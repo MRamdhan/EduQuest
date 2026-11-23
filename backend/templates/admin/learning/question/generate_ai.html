@@ -1,0 +1,75 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="eq-page-grid">
+  <section class="eq-card eq-card--form" aria-labelledby="eq-ai-title">
+    <div class="eq-card-head">
+      <div>
+        <h2 id="eq-ai-title">Buat soal dari materi</h2>
+        <p class="eq-muted">AI menyusun draf soal pilihan ganda dari isi materi yang dipilih.</p>
+      </div>
+      <span class="eq-chip eq-chip--info">Draf AI</span>
+    </div>
+
+    {% if form.non_field_errors %}
+      <div class="eq-alert eq-alert--danger" role="alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <form method="post" class="eq-form" novalidate>
+      {% csrf_token %}
+
+      <div class="eq-field {% if form.material.errors %}has-error{% endif %}">
+        <label for="{{ form.material.id_for_label }}">{{ form.material.label }}</label>
+        {{ form.material }}
+        {% if form.material.help_text %}<p class="eq-help">{{ form.material.help_text }}</p>{% endif %}
+        {{ form.material.errors }}
+      </div>
+
+      <div class="eq-field-row">
+        <div class="eq-field {% if form.count.errors %}has-error{% endif %}">
+          <label for="{{ form.count.id_for_label }}">{{ form.count.label }}</label>
+          {{ form.count }}
+          <p class="eq-help">Maksimal {{ max_questions }} soal per permintaan.</p>
+          {{ form.count.errors }}
+        </div>
+        <div class="eq-field {% if form.difficulty.errors %}has-error{% endif %}">
+          <label for="{{ form.difficulty.id_for_label }}">{{ form.difficulty.label }}</label>
+          {{ form.difficulty }}
+          {{ form.difficulty.errors }}
+        </div>
+      </div>
+
+      <div class="eq-field {% if form.api_key.errors %}has-error{% endif %}">
+        <label for="{{ form.api_key.id_for_label }}">{{ form.api_key.label }}</label>
+        {{ form.api_key }}
+        <p class="eq-help">{{ form.api_key.help_text }}</p>
+        {{ form.api_key.errors }}
+      </div>
+
+      <div class="eq-form-actions">
+        <button type="submit" class="eq-btn eq-btn--primary">Generate soal</button>
+        <a class="eq-btn eq-btn--ghost" href="{% url 'admin:learning_question_changelist' %}">Batal</a>
+      </div>
+    </form>
+  </section>
+
+  <aside class="eq-card eq-card--aside">
+    <h2>Sebelum generate</h2>
+    <ul class="eq-list-check">
+      <li>Materi sudah punya isi dan kode topik agar soal masuk ke kuis materi.</li>
+      <li>Kunci API dikirim hanya untuk permintaan ini dan tidak disimpan.</li>
+      <li>Semua soal tersimpan sebagai <strong>Diimpor</strong> dan belum muncul di kuis.</li>
+      <li>Tinjau teks, opsi, dan kunci jawaban sebelum menerbitkan.</li>
+    </ul>
+
+    <div class="eq-note">
+      <strong>Punya kunci sendiri?</strong>
+      <p>Tempel kunci Gemini dari Google AI Studio di kolom API key. Kosongkan bila server sudah punya kunci.</p>
+      <a class="eq-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">
+        Buka Google AI Studio <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </aside>
+</div>
+{% endblock %}

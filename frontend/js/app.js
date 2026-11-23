@@ -28,6 +28,7 @@ import { MaterialController } from './controllers/material-controller.js';
 import { QuizController } from './controllers/quiz-controller.js';
 import { AiTutorController } from './controllers/ai-tutor-controller.js';
 import { ProfileController } from './controllers/profile-controller.js';
+import { AdminController } from './controllers/admin-controller.js';
 
 export class EduQuestApp {
   constructor() {
@@ -141,6 +142,11 @@ export class EduQuestApp {
         path: '/profil',
         template: 'pages/profile.html',
         create: () => new ProfileController(this)
+      },
+      {
+        path: '/admin',
+        template: 'pages/admin.html',
+        create: () => new AdminController(this)
       }
     ];
   }
@@ -155,6 +161,12 @@ export class EduQuestApp {
     }
 
     if (loggedIn && path === '/') {
+      await this.router.navigate(ROUTES.beranda, { replace: true });
+      return false;
+    }
+
+    if (path.startsWith('/admin') && !this.store.state.user.isStaff) {
+      this.toast.show('Akses Ditolak', 'Halaman admin hanya untuk staff.', '🔒');
       await this.router.navigate(ROUTES.beranda, { replace: true });
       return false;
     }

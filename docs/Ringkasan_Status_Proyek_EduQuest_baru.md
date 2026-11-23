@@ -225,7 +225,16 @@ diisi pada tahap ini.
 - Deployment dan finalisasi dokumentasi: 2–6 Desember (PRD menyebut batas 11 Desember; PM perlu menetapkan satu tanggal resmi).
 
 ### 6.3 Setelah itu
-Laporan audit dataset; kalibrasi tingkat kesulitan dari data jawaban; generator soal AI (fase berikut); jalur PTN; pengumpulan data pengguna nyata; eksperimen ML terhadap baseline rule-based.
+Laporan audit dataset; kalibrasi tingkat kesulitan dari data jawaban; jalur PTN; pengumpulan data pengguna nyata; eksperimen ML terhadap baseline rule-based.
+
+### 6.4 Panel admin Django dan generator soal AI
+
+- **[Selesai] Tampilan Django Admin bergaya dashboard sendiri.** Template `base_site.html`, sidebar, topbar, kartu statistik, grafik aktivitas, gauge tinjauan, tabel berchip status, dan halaman impor CSV diganti tanpa mengubah model atau form yang sudah ada. Token warna dan komponen ada di `apps/learning/static/admin_theme/`.
+- **[Selesai] Dashboard admin.** `/admin/` menghitung Total Materi, Total Soal, Soal Perlu Tinjauan, Laporan Terbuka, persentase soal ditinjau, aktivitas kuis 6/12 bulan, dan laporan terbaru langsung dari model.
+- **[Selesai] Panel admin konten di dalam aplikasi frontend.** Halaman `#/admin` (khusus `is_staff`) untuk daftar materi, unggah materi Markdown, daftar soal per materi, pembuatan satu soal pilihan ganda, dan impor CSV. API-nya `admin/materials/`, `admin/questions/`, dan `admin/questions/import/` dengan `IsAdminUser`.
+- **[Selesai] Generator soal AI.** Memakai ulang adapter `apps/tutor/services/provider.py` (`get_provider()`). Admin memilih materi, jumlah soal, dan tingkat kesulitan; AI mengembalikan JSON terstruktur; soal disimpan sebagai `Question` berstatus `imported` (`source_dataset="ai"`) dan dicatat di `QuestionGeneration`. Soal tidak langsung tayang ke siswa.
+- **[Selesai] Opsi kunci API sendiri saat generate.** Admin dapat menempel kunci Gemini di form; kunci hanya diteruskan untuk satu permintaan, tidak disimpan, dan tidak dicatat ke log/database. Jika kosong, server memakai `AI_API_KEY`. Penyimpanan kunci per admin terenkripsi tetap **[Belum]** karena belum dibutuhkan untuk demo.
+- Prasyarat: kunci API aktif (`AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`), batas kuota, dan validasi format JSON (opsi A–E, satu jawaban benar, `topic_code` sama dengan materi).
 
 ## 7. Status Trello (menurut tangkapan layar terakhir)
 

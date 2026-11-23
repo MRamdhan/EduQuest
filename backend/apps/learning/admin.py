@@ -7,9 +7,13 @@ from django.core.exceptions import PermissionDenied
 from django.http import HttpResponse, HttpResponseRedirect
 from django.template.response import TemplateResponse
 from django.urls import path, reverse
+from django.utils.decorators import method_decorator
 from django.utils.html import format_html
 from django.utils.text import slugify
+from django.utils import timezone
+from django.views.decorators.debug import sensitive_post_parameters
 
+from apps.learning.admin_dashboard import REASON_LABELS
 from apps.learning.management.commands.import_materials import parse_material_text
 from apps.learning.models import (
     EducationLevel,
@@ -22,6 +26,10 @@ from apps.learning.models import (
     QuizQuestion,
     Subject,
 )
+from apps.learning.services.question_ai import (
+    MAX_GENERATED_QUESTIONS,
+    generate_questions,
+)
 from apps.learning.services.question_import import (
     CSV_COLUMNS,
     OPTION_KEYS,
@@ -33,6 +41,27 @@ from apps.learning.services.question_import import (
 from eduquest_logic.question_selector import ALLOWED_STATUS
 
 MAX_MATERIAL_UPLOAD_BYTES = 500_000
+
+STATUS_TONES = {
+    "draft": "warning",
+    "published": "success",
+    "archived": "muted",
+    "imported": "muted",
+    "validated": "info",
+    "reviewed": "warning",
+    "rejected": "danger",
+    "open": "warning",
+    "resolved": "success",
+    "in_progress": "info",
+    "submitted": "success",
+    "expired": "muted",
+}
+
+
+def status_chip(label: str, value: str) -> str:
+    tone = STATUS_TONES.get(value, "muted")
+    return format_html('<span class="eq-chip eq-chip--{}">{}</span>', tone, label)
+
 
 
 def quiz_question_count(material: Material) -> int:
@@ -145,13 +174,14 @@ class MaterialAdminForm(forms.ModelForm):
 class MaterialAdmin(admin.ModelAdmin):
     form = MaterialAdminForm
     change_form_template = "admin/learning/material/change_form.html"
+    change_list_template = "admin/learning/material/change_list.html"
     list_display = [
         "title",
         "subject",
         "kelas",
         "topic_code",
         "quiz_questions",
-        "status",
+        "status_badge",
         "order",
         "updated_at",
     ]
@@ -190,6 +220,10 @@ class MaterialAdmin(admin.ModelAdmin):
         count = quiz_question_count(obj)
         url = reverse("admin:learning_question_changelist") + f"?q={quote(obj.topic_code)}"
         return format_html('<a href="{}">{} soal</a>', url, count)
+
+    @admin.display(description="Status", ordering="status")
+    def status_badge(self, obj):
+        return status_chip(obj.get_status_display(), obj.status)
 
     def change_view(self, request, object_id, form_url="", extra_context=None):
         extra_context = extra_context or {}
@@ -294,6 +328,39 @@ class QuestionAdminForm(forms.ModelForm):
         return cleaned
 
 
+class QuestionAIGenerateForm(forms.Form):
+    material = forms.ModelChoiceField(
+        queryset=Material.objects.select_related("subject__level").all(),
+        label="Materi sumber",
+        help_text="Soal mengikuti jenjang, mapel, kelas, dan kode topik materi ini.",
+    )
+    count = forms.IntegerField(
+        min_value=1,
+        max_value=MAX_GENERATED_QUESTIONS,
+        initial=5,
+        label="Jumlah soal",
+    )
+    difficulty = forms.ChoiceField(
+        required=False,
+        choices=[("", "Campuran"), (1, "Dasar"), (2, "Menengah"), (3, "Lanjut")],
+        label="Tingkat kesulitan",
+    )
+    api_key = forms.CharField(
+        required=False,
+        widget=forms.PasswordInput(render_value=False),
+        label="API key Gemini (opsional)",
+        help_text=(
+            "Tempel kunci dari Google AI Studio. Kunci hanya dipakai untuk "
+            "permintaan ini, tidak disimpan, dan tidak ditulis ke log. "
+            "Kosongkan untuk memakai kunci server."
+        ),
+    )
+
+    def clean_difficulty(self):
+        value = self.cleaned_data.get("difficulty")
+        return int(value) if value else None
+
+
 @admin.register(Question)
 class QuestionAdmin(admin.ModelAdmin):
     form = QuestionAdminForm
@@ -305,7 +372,7 @@ class QuestionAdmin(admin.ModelAdmin):
         "kelas",
         "topic_code",
         "difficulty",
-        "review_status",
+        "review_badge",
         "is_active",
     ]
     list_filter = ["review_status", "subject__level", "subject", "kelas", "difficulty", "is_active"]
@@ -323,6 +390,10 @@ class QuestionAdmin(admin.ModelAdmin):
     @admin.display(description="Soal")
     def short_text(self, obj):
         return obj.question_text[:80]
+
+    @admin.display(description="Status tinjauan", ordering="review_status")
+    def review_badge(self, obj):
+        return status_chip(obj.get_review_status_display(), obj.review_status)
 
     def get_changeform_initial_data(self, request):
         """Prefill form saat admin menekan "Buat soal" dari halaman materi."""
@@ -377,8 +448,66 @@ class QuestionAdmin(admin.ModelAdmin):
                 self.admin_site.admin_view(self.import_csv_view),
                 name="learning_question_import_csv",
             ),
+            path(
+                "generate-ai/",
+                self.admin_site.admin_view(self.generate_ai_view),
+                name="learning_question_generate_ai",
+            ),
         ]
         return custom + super().get_urls()
+
+    @method_decorator(sensitive_post_parameters("api_key"))
+    def generate_ai_view(self, request):
+        if not self.has_add_permission(request):
+            raise PermissionDenied
+
+        initial = {}
+        material_id = request.GET.get("material")
+        if material_id:
+            initial["material"] = material_id
+        form = QuestionAIGenerateForm(request.POST or None, initial=initial)
+
+        if request.method == "POST" and form.is_valid():
+            material = form.cleaned_data["material"]
+            result = generate_questions(
+                material,
+                count=form.cleaned_data["count"],
+                difficulty=form.cleaned_data["difficulty"],
+                api_key=form.cleaned_data["api_key"],
+            )
+            if result.created:
+                self.message_user(
+                    request,
+                    f"{result.created} soal dibuat AI dan menunggu tinjauan.",
+                    messages.SUCCESS,
+                )
+                if result.errors:
+                    self.message_user(
+                        request,
+                        f"{len(result.errors)} soal dilewati. " + " ".join(result.errors[:3]),
+                        messages.WARNING,
+                    )
+                changelist = reverse("admin:learning_question_changelist")
+                changelist += f"?review_status__exact={Question.ReviewStatus.IMPORTED}"
+                if material.topic_code:
+                    changelist += f"&q={quote(material.topic_code)}"
+                return HttpResponseRedirect(changelist)
+            self.message_user(
+                request,
+                " ".join(result.errors[:3]) or "AI tidak menghasilkan soal.",
+                messages.ERROR,
+            )
+
+        context = {
+            **self.admin_site.each_context(request),
+            "opts": self.model._meta,
+            "title": "Generate soal dengan AI",
+            "form": form,
+            "max_questions": MAX_GENERATED_QUESTIONS,
+        }
+        return TemplateResponse(
+            request, "admin/learning/question/generate_ai.html", context
+        )
 
     def import_csv_view(self, request):
         if not self.has_add_permission(request):
@@ -450,10 +579,29 @@ class QuestionAdmin(admin.ModelAdmin):
 
 @admin.register(QuestionReport)
 class QuestionReportAdmin(admin.ModelAdmin):
-    list_display = ["id", "question", "user", "reason", "status", "created_at"]
+    list_display = ["id", "question", "user", "reason_label", "status_badge", "created_at"]
     list_filter = ["status", "reason"]
     search_fields = ["question__question_text", "note"]
     readonly_fields = ["created_at"]
+    actions = ["mark_reviewed", "mark_resolved"]
+
+    @admin.display(description="Alasan")
+    def reason_label(self, obj):
+        return REASON_LABELS.get(obj.reason, obj.reason)
+
+    @admin.display(description="Status", ordering="status")
+    def status_badge(self, obj):
+        return status_chip(obj.get_status_display(), obj.status)
+
+    @admin.action(description="Tandai laporan ditinjau")
+    def mark_reviewed(self, request, queryset):
+        count = queryset.update(status=QuestionReport.Status.REVIEWED)
+        self.message_user(request, f"{count} laporan ditandai ditinjau.", messages.SUCCESS)
+
+    @admin.action(description="Tandai laporan selesai")
+    def mark_resolved(self, request, queryset):
+        count = queryset.update(status=QuestionReport.Status.RESOLVED)
+        self.message_user(request, f"{count} laporan ditandai selesai.", messages.SUCCESS)
 
 
 @admin.register(QuestionGeneration)
@@ -487,14 +635,26 @@ class QuizAttemptAdmin(admin.ModelAdmin):
         "id",
         "user",
         "material",
-        "status",
+        "status_badge",
         "target_difficulty",
         "correct_count",
         "total_questions",
         "percent",
         "started_at",
+        "duration",
     ]
     list_filter = ["status", "target_difficulty"]
     search_fields = ["user__username", "material__title"]
     readonly_fields = ["started_at", "submitted_at"]
     inlines = [QuizQuestionInline]
+
+    @admin.display(description="Status", ordering="status")
+    def status_badge(self, obj):
+        return status_chip(obj.get_status_display(), obj.status)
+
+    @admin.display(description="Durasi")
+    def duration(self, obj):
+        end = obj.submitted_at or timezone.now()
+        minutes = max(0, int((end - obj.started_at).total_seconds() // 60))
+        label = f"{minutes} menit" if minutes else "< 1 menit"
+        return label if obj.submitted_at else "Sedang berjalan"

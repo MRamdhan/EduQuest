@@ -26,6 +26,9 @@
             <a class="button" href="{% url 'admin:learning_question_import_csv' %}?material={{ original.pk }}">
               Impor banyak soal (CSV)
             </a>
+            <a class="button" href="{% url 'admin:learning_question_generate_ai' %}?material={{ original.pk }}">
+              Generate soal dengan AI
+            </a>
             {% if original.topic_code %}
               <a class="button" href="{% url 'admin:learning_question_changelist' %}?q={{ original.topic_code|urlencode }}">
                 Lihat semua soal materi ini

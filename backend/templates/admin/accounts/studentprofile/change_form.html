@@ -1,0 +1,40 @@
+{% extends "admin/change_form.html" %}
+{% load i18n admin_urls %}
+
+{% block after_field_sets %}
+  {{ block.super }}
+  {% if original %}
+    <fieldset class="module aligned">
+      <h2>Ringkasan belajar</h2>
+      <div class="form-row">
+        <div>
+          {% with progress=original.user.progress %}
+            <p>
+              XP: <strong>{{ progress.xp|default:0 }}</strong>
+              · Rank: <strong>{% if progress and progress.rank %}{{ progress.rank.name }}{% else %}-{% endif %}</strong>
+              · Level: <strong>{% if progress %}{{ progress.level }}{% else %}-{% endif %}</strong>
+            </p>
+          {% endwith %}
+
+          <p>Nyawa per mapel:</p>
+          <ul>
+            {% for item in original.user.subject_progress.all|slice:":6" %}
+              <li>{{ item.subject }}: {{ item.lives }} nyawa</li>
+            {% empty %}
+              <li>Belum ada data nyawa per mapel.</li>
+            {% endfor %}
+          </ul>
+
+          <div class="submit-row">
+            <a class="button" href="{% url 'admin:learning_quizattempt_changelist' %}?q={{ original.user.get_username|urlencode }}">
+              Lihat riwayat kuis
+            </a>
+            <a class="button" href="{% url 'admin:progress_subjectprogress_changelist' %}?q={{ original.user.get_username|urlencode }}">
+              Lihat nyawa per mapel
+            </a>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+  {% endif %}
+{% endblock %}

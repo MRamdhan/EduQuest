@@ -15,6 +15,7 @@ export function createDefaultUser() {
     kelas: 'Kelas 10',
     kelasNumber: 10,
     education_level: 'SMA',
+    isStaff: false,
     level: 1,
     rank: 'Bronze',
     totalXp: 0,

@@ -48,6 +48,9 @@ export class NavbarView {
     if (mobileMenu) {
       mobileMenu.querySelectorAll('[data-nav]').forEach(button => button.classList.remove('hidden'));
     }
+    this.root.querySelectorAll('[data-staff-only]').forEach(element => {
+      element.classList.toggle('hidden', !state.user.isStaff);
+    });
 
     const user = state.user;
     const initial = getInitials(user.fullName);
@@ -165,6 +168,8 @@ export class NavbarView {
       ? 'kuis'
       : path.startsWith('/quest')
       ? 'quest'
+      : path.startsWith('/admin')
+      ? 'admin'
       : '';
 
     this.root.querySelectorAll('button[data-nav]').forEach(button => {

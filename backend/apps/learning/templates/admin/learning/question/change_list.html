@@ -4,6 +4,11 @@
 {% block object-tools-items %}
   {{ block.super }}
   <li>
+    <a href="{% url 'admin:learning_question_generate_ai' %}" class="addlink">
+      Generate dengan AI
+    </a>
+  </li>
+  <li>
     <a href="{% url 'admin:learning_question_import_csv' %}" class="addlink">
       Impor soal dari CSV
     </a>

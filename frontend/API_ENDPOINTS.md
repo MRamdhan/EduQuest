@@ -415,3 +415,119 @@ Dokumentasi ini dibuat khusus untuk mempermudah developer Frontend (**Raffa & Ra
     "latency_seconds": 1.42
   }
   ```
+
+## 6. 🛠️ Admin Konten (`/admin/`)
+
+Semua endpoint di bagian ini memakai header `Authorization: Token <token>` dan hanya untuk akun dengan `is_staff = true` (cek lewat `GET /api/auth/me/` → `is_staff`). Akun siswa mendapat `403`.
+
+### Dashboard Admin
+- **Endpoint**: `GET /api/admin/dashboard/`
+- Menyediakan ringkasan total materi/soal, antrean tinjauan, laporan terbuka, aktivitas kuis enam bulan terakhir, persentase soal ditinjau, dan enam laporan soal terbaru.
+
+### A. Daftar Materi
+- **Endpoint**: `GET /api/admin/materials/?search=&subject=`
+- **Response `200 OK`**:
+  ```json
+  [
+    {
+      "id": 12,
+      "title": "Besaran dan Pengukuran",
+      "subject": "IPA",
+      "subject_id": 3,
+      "level": "SMP",
+      "kelas": 7,
+      "topic": "Besaran dan Pengukuran",
+      "topic_code": "SMP-IPA-01",
+      "status": "published",
+      "question_count": 5
+    }
+  ]
+  ```
+
+### B. Unggah Materi
+- **Endpoint**: `POST /api/admin/materials/`
+- **Request Body** (Markdown mengikuti format `content/`):
+  ```json
+  {
+    "subject": 3,
+    "markdown": "# Besaran dan Pengukuran\n\n**ID Topik:** SMP-IPA-01\n**Kelas:** 7\n...",
+    "title": "Opsional, menimpa judul Markdown",
+    "topic_code": "Opsional, menimpa ID topik",
+    "status": "published"
+  }
+  ```
+- `markdown` boleh diganti `title` + `content` biasa. Response `201 Created` memakai bentuk daftar materi di atas.
+
+### C. Daftar Soal
+- **Endpoint**: `GET /api/admin/questions/?material=<id>`
+- Tanpa `material`, mengembalikan 100 soal terbaru.
+- **Response `200 OK`**:
+  ```json
+  [
+    {
+      "id": 88,
+      "question_text": "Apa satuan gaya?",
+      "subject": "IPA",
+      "level": "SMP",
+      "kelas": 8,
+      "topic": "Gerak dan Gaya",
+      "topic_code": "SMP-IPA-04",
+      "difficulty": 1,
+      "review_status": "reviewed",
+      "is_active": true
+    }
+  ]
+  ```
+
+### D. Buat Soal
+- **Endpoint**: `POST /api/admin/questions/`
+- **Request Body**:
+  ```json
+  {
+    "material": 12,
+    "difficulty": 1,
+    "question_text": "Apa satuan gaya?",
+    "option_a": "Newton",
+    "option_b": "Joule",
+    "option_c": "Watt",
+    "option_d": "Pascal",
+    "correct": "A",
+    "explanation": "Gaya diukur dalam newton.",
+    "hint": "Ingat nama ilmuwan yang merumuskan hukum gerak."
+  }
+  ```
+- Mapel, kelas, topik, dan `topic_code` diambil dari materi. `review_status` default `reviewed`. Response `201 Created` memakai bentuk daftar soal di atas.
+
+### E. Template & Impor CSV
+- **Endpoint template**: `GET /api/admin/questions/import/?material=<id>` → `{ "csv": "...", "columns": ["question_text", ...] }`
+- **Endpoint impor**: `POST /api/admin/questions/import/`
+  ```json
+  {
+    "material": 12,
+    "csv": "question_text,option_a,option_b,correct\nApa satuan gaya?,Newton,Joule,A\n",
+    "review_status": "validated"
+  }
+  ```
+- `review_status` yang diterima: `reviewed`, `validated`, `imported`.
+- Response `201 Created`: `{ "created": 2, "errors": [] }`. Jika ada baris salah, `400` dan tidak ada soal yang disimpan: `{ "created": 0, "errors": ["Baris 2: ..."] }`.
+
+### F. Generate Soal dengan AI
+- **Endpoint**: `POST /api/admin/questions/generate-ai/`
+- **Request Body**:
+  ```json
+  {
+    "material": 12,
+    "count": 5,
+    "difficulty": 1,
+    "api_key": "opsional"
+  }
+  ```
+- `api_key` opsional adalah API key Google AI Studio untuk satu permintaan. Jika kosong, server memakai key dari environment. Key tidak disimpan; hasil soal berstatus `imported` dan perlu ditinjau.
+- `count` maksimal 10; `difficulty` dapat dikosongkan atau memakai nilai 1–3. Response memuat jumlah soal dibuat dan galat validasi per soal.
+
+### G. Tinjauan dan Data Admin
+- **Daftar siswa**: `GET /api/admin/students/` → hingga 100 siswa dengan jenjang, kelas, XP, dan rank.
+- **Riwayat kuis**: `GET /api/admin/quiz-history/` → hingga 100 percobaan terbaru.
+- **Daftar laporan**: `GET /api/admin/questions/reports/` → hingga 100 laporan terbaru.
+- **Tindak lanjuti laporan**: `PATCH /api/admin/questions/reports/<id>/` dengan `{"status":"reviewed"}` atau `{"status":"resolved"}`.
+- **Aksi massal soal**: `PATCH /api/admin/questions/` dengan `{"ids":[88,89],"review_status":"published"}`. Status yang diizinkan: `reviewed`, `published`, `rejected`.

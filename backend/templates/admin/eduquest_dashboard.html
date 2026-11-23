@@ -1,0 +1,177 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="eq-dashboard">
+  <div class="eq-stats">
+    <a class="eq-card eq-stat eq-stat--highlight" href="{% url 'admin:learning_material_changelist' %}">
+      <span class="eq-stat-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 4h9a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4Z"/><path d="M16 7h4v13h-4"/></svg>
+      </span>
+      <span class="eq-stat-label">Total Materi</span>
+      <strong class="eq-stat-value">{{ stats.materials }}</strong>
+      <span class="eq-stat-meta">Materi di semua jenjang <span aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="eq-card eq-stat" href="{% url 'admin:learning_question_changelist' %}">
+      <span class="eq-stat-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 5 2.2c-.8.7-2 1.3-2 2.8"/><path d="M12 18h.01"/><circle cx="12" cy="12" r="9"/></svg>
+      </span>
+      <span class="eq-stat-label">Total Soal</span>
+      <strong class="eq-stat-value">{{ stats.questions }}</strong>
+      <span class="eq-stat-meta">{{ stats.reviewed_percent }}% sudah ditinjau</span>
+    </a>
+
+    <a class="eq-card eq-stat" href="{% url 'admin:learning_question_changelist' %}?review_status__in=imported,validated">
+      <span class="eq-stat-icon eq-stat-icon--warning" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 8v5M12 17h.01"/><path d="M10.3 4.3 2.9 17a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0Z"/></svg>
+      </span>
+      <span class="eq-stat-label">Soal Perlu Tinjauan</span>
+      <strong class="eq-stat-value">{{ stats.pending_questions }}</strong>
+      <span class="eq-stat-meta">Diimpor atau baru divalidasi</span>
+    </a>
+
+    <a class="eq-card eq-stat" href="{% url 'admin:learning_questionreport_changelist' %}?status__exact=open">
+      <span class="eq-stat-icon eq-stat-icon--danger" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 21V4h14v17"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+      </span>
+      <span class="eq-stat-label">Laporan Terbuka</span>
+      <strong class="eq-stat-value">{{ stats.open_reports }}</strong>
+      <span class="eq-stat-meta">Laporan siswa belum selesai</span>
+    </a>
+  </div>
+
+  <div class="eq-dashboard-grid">
+    <section class="eq-card eq-card--chart" aria-labelledby="eq-activity-title">
+      <div class="eq-card-head">
+        <div>
+          <h2 id="eq-activity-title">Aktivitas kuis</h2>
+          <p class="eq-muted">Percobaan kuis per bulan dari data siswa.</p>
+        </div>
+        <form method="get" class="eq-select-form">
+          <label class="eq-sr-only" for="eq-months">Periode</label>
+          <select id="eq-months" name="months" data-eq-autosubmit>
+            {% for value, label in month_options %}
+              <option value="{{ value }}" {% if value == months %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </form>
+      </div>
+
+      <div class="eq-chart-summary">
+        <strong>{{ activity.total }}</strong>
+        <span>percobaan dalam {{ months }} bulan</span>
+        <span class="eq-chip eq-chip--info">Tertinggi {{ activity.max }}</span>
+      </div>
+
+      <div class="eq-chart-wrap">
+        <svg class="eq-chart" viewBox="0 0 640 200" role="img"
+             aria-label="Grafik area aktivitas kuis {{ months }} bulan terakhir">
+          <defs>
+            <linearGradient id="eq-area-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3DBE9F" stop-opacity=".35"/>
+              <stop offset="100%" stop-color="#3DBE9F" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="eq-chart-area" d="{{ activity.area }}"/>
+          <polyline class="eq-chart-line" points="{{ activity.line }}"/>
+          {% for point in activity.points %}
+            <circle class="eq-chart-dot" cx="{{ point.x }}" cy="{{ point.y }}" r="4">
+              <title>{{ point.label }} {{ point.year }}: {{ point.count }} percobaan</title>
+            </circle>
+          {% endfor %}
+        </svg>
+        <div class="eq-chart-labels" aria-hidden="true">
+          {% for point in activity.points %}<span>{{ point.label }}</span>{% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="eq-card eq-card--gauge" aria-labelledby="eq-review-title">
+      <div class="eq-card-head">
+        <div>
+          <h2 id="eq-review-title">Kualitas soal</h2>
+          <p class="eq-muted">Soal yang sudah ditinjau atau terbit.</p>
+        </div>
+      </div>
+
+      <div class="eq-gauge">
+        <svg viewBox="0 0 200 120" role="img"
+             aria-label="{{ stats.reviewed_percent }} persen soal sudah ditinjau">
+          <path class="eq-gauge-track" d="M 20 100 A 80 80 0 0 1 180 100" pathLength="100"/>
+          <path class="eq-gauge-value" d="M 20 100 A 80 80 0 0 1 180 100" pathLength="100"
+                style="stroke-dasharray: {{ stats.reviewed_percent }} 100"/>
+        </svg>
+        <div class="eq-gauge-label">
+          <strong>{{ stats.reviewed_percent }}%</strong>
+          <span>soal sudah ditinjau</span>
+        </div>
+      </div>
+
+      <div class="eq-gauge-legend">
+        <span><i class="eq-dot eq-dot--primary" aria-hidden="true"></i>{{ stats.reviewed_percent }}% selesai</span>
+        <span><i class="eq-dot eq-dot--soft" aria-hidden="true"></i>{{ stats.pending_questions }} menunggu</span>
+      </div>
+
+      <a class="eq-btn eq-btn--outline eq-btn--block"
+         href="{% url 'admin:learning_question_changelist' %}?review_status__in=imported,validated">
+        Tinjau soal masuk
+      </a>
+    </section>
+  </div>
+
+  <section class="eq-card eq-card--reports" aria-labelledby="eq-reports-title">
+    <div class="eq-card-head">
+      <div>
+        <h2 id="eq-reports-title">Laporan soal terbaru</h2>
+        <p class="eq-muted">Masukan siswa yang perlu dicek admin.</p>
+      </div>
+      <a class="eq-btn eq-btn--ghost" href="{% url 'admin:learning_questionreport_changelist' %}">
+        Lihat semua <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    {% if recent_reports %}
+      <div class="eq-table-wrap">
+        <table class="eq-table">
+          <thead>
+            <tr>
+              <th scope="col">Soal</th>
+              <th scope="col">Pelapor</th>
+              <th scope="col">Alasan</th>
+              <th scope="col">Status</th>
+              <th scope="col">Waktu</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for report in recent_reports %}
+              <tr>
+                <td>
+                  <a class="eq-table-title" href="{% url 'admin:learning_questionreport_change' report.id %}">
+                    {{ report.question }}
+                  </a>
+                </td>
+                <td>{{ report.user }}</td>
+                <td>{{ report.reason }}</td>
+                <td><span class="eq-chip {% if report.status_value == 'open' %}eq-chip--warning{% elif report.status_value == 'resolved' %}eq-chip--success{% else %}eq-chip--info{% endif %}">{{ report.status }}</span></td>
+                <td class="eq-muted">{{ report.created_at|date:"d M Y, H:i" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="eq-empty">
+        <span class="eq-empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 21V4h14v17"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+        </span>
+        <strong>Belum ada laporan soal</strong>
+        <p>Laporan dari siswa akan muncul di sini. Buka daftar laporan untuk memeriksa riwayat.</p>
+        <a class="eq-btn eq-btn--outline" href="{% url 'admin:learning_questionreport_changelist' %}">
+          Buka laporan soal
+        </a>
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

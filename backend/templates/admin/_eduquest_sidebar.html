@@ -1,0 +1,60 @@
+{% load eduquest_admin %}
+{% admin_summary as summary %}
+<aside id="eq-sidebar" class="eq-sidebar" aria-label="Menu admin">
+  <a class="eq-logo" href="{% url 'admin:index' %}">
+    <span class="eq-logo-mark" aria-hidden="true">EQ</span>
+    <span class="eq-logo-text">EduQuest<small>Admin</small></span>
+  </a>
+
+  <nav class="eq-nav" aria-label="Navigasi utama">
+    <a class="eq-nav-item {% if request.path == '/' or request.path == '/admin/' %}is-active{% endif %}"
+       href="{% url 'admin:index' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+      <span>Dashboard</span>
+    </a>
+    <a class="eq-nav-item {% if '/learning/material/' in request.path %}is-active{% endif %}"
+       href="{% url 'admin:learning_material_changelist' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4Z"/><path d="M16 7h4v13h-4"/></svg>
+      <span>Materi</span>
+    </a>
+    <a class="eq-nav-item {% if '/learning/question/' in request.path %}is-active{% endif %}"
+       href="{% url 'admin:learning_question_changelist' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 5 2.2c-.8.7-2 1.3-2 2.8"/><path d="M12 18h.01"/><circle cx="12" cy="12" r="9"/></svg>
+      <span>Soal</span>
+      {% if summary.pending_questions %}<span class="eq-nav-count">{{ summary.pending_questions }}</span>{% endif %}
+    </a>
+    <a class="eq-nav-item {% if '/learning/subject/' in request.path or '/learning/educationlevel/' in request.path %}is-active{% endif %}"
+       href="{% url 'admin:learning_subject_changelist' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M4 9h16M8 5v14"/></svg>
+      <span>Mapel</span>
+    </a>
+    <a class="eq-nav-item {% if '/accounts/studentprofile/' in request.path or '/auth/user/' in request.path %}is-active{% endif %}"
+       href="{% url 'admin:accounts_studentprofile_changelist' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      <span>Siswa</span>
+    </a>
+    <a class="eq-nav-item {% if '/learning/quizattempt/' in request.path %}is-active{% endif %}"
+       href="{% url 'admin:learning_quizattempt_changelist' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>Riwayat Kuis</span>
+    </a>
+    <a class="eq-nav-item {% if '/learning/questionreport/' in request.path %}is-active{% endif %}"
+       href="{% url 'admin:learning_questionreport_changelist' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h14v17"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+      <span>Laporan Soal</span>
+      {% if summary.open_reports %}<span class="eq-nav-count eq-nav-count--danger">{{ summary.open_reports }}</span>{% endif %}
+    </a>
+  </nav>
+
+  <div class="eq-sidebar-card">
+    <span class="eq-sidebar-card-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg>
+    </span>
+    <strong>{{ summary.pending_questions }} soal menunggu tinjauan</strong>
+    <p>Periksa soal baru dari impor dan AI sebelum tampil di kuis.</p>
+    <a class="eq-btn eq-btn--soft" href="{% url 'admin:learning_question_changelist' %}?review_status__in=imported,validated">
+      Tinjau sekarang
+    </a>
+  </div>
+</aside>
+<div class="eq-sidebar-scrim" id="eq-sidebar-scrim" hidden></div>

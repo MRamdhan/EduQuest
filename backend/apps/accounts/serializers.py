@@ -73,8 +73,9 @@ class UserSerializer(serializers.ModelSerializer):
             "date_joined",
             "education_level",
             "kelas",
+            "is_staff",
         ]
-        read_only_fields = ["id", "username", "date_joined"]
+        read_only_fields = ["id", "username", "date_joined", "is_staff"]
 
     def validate(self, attrs):
         profile_data = attrs.get("student_profile", {})

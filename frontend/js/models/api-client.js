@@ -263,6 +263,83 @@ export class ApiClient {
   }
 
   // ==========================================
+  // Admin konten (staff)
+  // ==========================================
+
+  static adminGetDashboard() {
+    return this.request('/admin/dashboard/');
+  }
+
+  static adminGetStudents() {
+    return this.request('/admin/students/');
+  }
+
+  static adminGetQuizHistory() {
+    return this.request('/admin/quiz-history/');
+  }
+
+  static adminGetReports() {
+    return this.request('/admin/questions/reports/');
+  }
+
+  static adminUpdateReport(id, status) {
+    return this.request(`/admin/questions/reports/${id}/`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status })
+    });
+  }
+
+  static adminGetMaterials(search = '') {
+    const query = search ? `?search=${encodeURIComponent(search)}` : '';
+    return this.request(`/admin/materials/${query}`);
+  }
+
+  static adminCreateMaterial(payload) {
+    return this.request('/admin/materials/', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  }
+
+  static adminGetQuestions(materialId = null) {
+    const query = materialId ? `?material=${materialId}` : '';
+    return this.request(`/admin/questions/${query}`);
+  }
+
+  static adminUpdateQuestionStatus(ids, reviewStatus) {
+    return this.request('/admin/questions/', {
+      method: 'PATCH',
+      body: JSON.stringify({ ids, review_status: reviewStatus })
+    });
+  }
+
+  static adminCreateQuestion(payload) {
+    return this.request('/admin/questions/', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  }
+
+  static adminGenerateQuestions(payload) {
+    return this.request('/admin/questions/generate-ai/', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  }
+
+  static adminQuestionTemplate(materialId = null) {
+    const query = materialId ? `?material=${materialId}` : '';
+    return this.request(`/admin/questions/import/${query}`);
+  }
+
+  static adminImportQuestions(payload) {
+    return this.request('/admin/questions/import/', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  }
+
+  // ==========================================
   // AI Tutor
   // ==========================================
 

@@ -8,7 +8,8 @@ const NAV_ROUTES = {
   beranda: '/beranda',
   quest: '/quest',
   kuis: '/kuis',
-  'ai-tutor': '/ai-tutor'
+  'ai-tutor': '/ai-tutor',
+  admin: '/admin'
 };
 
 export class NavbarController {

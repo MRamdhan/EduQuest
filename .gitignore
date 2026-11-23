@@ -54,6 +54,11 @@ logs/
 
 # --- OpenCode / agents (lokal) ---
 .agents/
+.opencode/
+AGENTS.md
+
+# --- Graphify (knowledge graph lokal, tidak untuk di-commit) ---
+graphify-out/
 
 # --- Frontend (jika ada di kemudian hari) ---
 node_modules/

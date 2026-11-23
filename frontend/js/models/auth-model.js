@@ -43,6 +43,7 @@ export class AuthModel {
       jenjangDisplay: JENJANG_LABEL[jenjang] || jenjang,
       kelas: kelasNumber ? `Kelas ${kelasNumber}` : '-',
       education_level: jenjangCode || this.normalizeJenjangForBackend(jenjang) || 'SMA',
+      isStaff: Boolean(apiUser?.is_staff),
       level: 1,
       rank: 'Bronze',
       totalXp: 0,

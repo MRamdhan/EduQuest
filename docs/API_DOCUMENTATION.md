@@ -430,7 +430,97 @@
 
 ---
 
-## 6. Helper JavaScript untuk Frontend
+## 6. Admin Konten (Staff)
+
+Semua endpoint admin memakai `Authorization: Token <token>` dan hanya bisa diakses akun `is_staff = true` (tersedia di response `GET /api/auth/me/`). Akun siswa mendapat `403`.
+
+### 🔹 Dashboard Admin
+- **Endpoint:** `GET /api/admin/dashboard/`
+- Mengembalikan statistik konten, aktivitas kuis enam bulan terakhir, persentase soal ditinjau, serta enam laporan terbaru untuk halaman admin frontend.
+
+### 🔹 Daftar Materi
+- **Endpoint:** `GET /api/admin/materials/?search=&subject=`
+- **Response Success (200 OK):**
+```json
+[
+  {
+    "id": 12,
+    "title": "Besaran dan Pengukuran",
+    "subject": "IPA",
+    "subject_id": 3,
+    "level": "SMP",
+    "kelas": 7,
+    "topic": "Besaran dan Pengukuran",
+    "topic_code": "SMP-IPA-01",
+    "status": "published",
+    "question_count": 5
+  }
+]
+```
+
+### 🔹 Unggah Materi
+- **Endpoint:** `POST /api/admin/materials/`
+- **Request Body:**
+```json
+{
+  "subject": 3,
+  "markdown": "# Besaran dan Pengukuran\n\n**ID Topik:** SMP-IPA-01\n**Kelas:** 7\n...",
+  "status": "published"
+}
+```
+- `markdown` boleh diganti `title` + `content`. Field `title` dan `topic_code` opsional untuk menimpa hasil parsing Markdown.
+
+### 🔹 Daftar & Buat Soal
+- **Daftar:** `GET /api/admin/questions/?material=<id>` (tanpa `material` = 100 soal terbaru).
+- **Buat:** `POST /api/admin/questions/`
+```json
+{
+  "material": 12,
+  "difficulty": 1,
+  "question_text": "Apa satuan gaya?",
+  "option_a": "Newton",
+  "option_b": "Joule",
+  "option_c": "Watt",
+  "option_d": "Pascal",
+  "correct": "A",
+  "explanation": "Gaya diukur dalam newton."
+}
+```
+- Mapel, kelas, topik, dan `topic_code` diambil dari materi. `review_status` default `reviewed`.
+
+### 🔹 Template & Impor CSV
+- **Template:** `GET /api/admin/questions/import/?material=<id>` → `{ "csv": "...", "columns": [...] }`
+- **Impor:** `POST /api/admin/questions/import/`
+```json
+{
+  "material": 12,
+  "csv": "question_text,option_a,option_b,correct\nApa satuan gaya?,Newton,Joule,A\n",
+  "review_status": "validated"
+}
+```
+- Response `201 Created`: `{ "created": 2, "errors": [] }`. Jika ada baris salah, `400` dan tidak ada soal yang disimpan.
+
+### 🔹 Generate Soal dengan AI
+- **Endpoint:** `POST /api/admin/questions/generate-ai/`
+```json
+{
+  "material": 12,
+  "count": 5,
+  "difficulty": 1,
+  "api_key": "opsional"
+}
+```
+- API key Google AI Studio hanya digunakan untuk permintaan tersebut dan tidak disimpan. Jika dikosongkan, server memakai key environment. Soal baru masuk sebagai `imported` untuk ditinjau sebelum digunakan.
+
+### 🔹 Data Siswa, Riwayat, dan Laporan
+- **Siswa:** `GET /api/admin/students/` (hingga 100 siswa dengan jenjang, kelas, XP, dan rank).
+- **Riwayat kuis:** `GET /api/admin/quiz-history/` (hingga 100 percobaan terbaru).
+- **Laporan:** `GET /api/admin/questions/reports/`; perbarui status lewat `PATCH /api/admin/questions/reports/<id>/` dengan status `reviewed` atau `resolved`.
+- **Tinjauan soal massal:** `PATCH /api/admin/questions/` dengan daftar `ids` dan `review_status` `reviewed`, `published`, atau `rejected`.
+
+---
+
+## 7. Helper JavaScript untuk Frontend
 
 Frontend developer dapat menyalin file JavaScript bantuan ini untuk mempermudah pemanggilan API:
 

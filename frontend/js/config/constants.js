@@ -24,7 +24,8 @@ export const ROUTES = {
   material: (subjectId, materialId, step = 1) => `/quest/${subjectId || 0}/${materialId}?step=${step}`,
   quiz: '/kuis',
   aiTutor: '/ai-tutor',
-  profile: '/profil'
+  profile: '/profil',
+  admin: '/admin'
 };
 
 export const JENJANG_LABEL = {

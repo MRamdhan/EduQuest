@@ -1,6 +1,14 @@
 from django.urls import path
 
 from apps.learning.views import (
+    AdminMaterialView,
+    AdminDashboardView,
+    AdminQuizHistoryView,
+    AdminQuestionReportView,
+    AdminStudentListView,
+    AdminQuestionGenerateView,
+    AdminQuestionImportView,
+    AdminQuestionView,
     AnswerQuestionView,
     EducationLevelListView,
     MaterialCompleteView,
@@ -24,4 +32,29 @@ urlpatterns = [
     path("quizzes/<int:pk>/", QuizAttemptDetailView.as_view(), name="quiz-detail"),
     path("quizzes/<int:pk>/answer/", AnswerQuestionView.as_view(), name="quiz-answer"),
     path("questions/<int:pk>/report/", QuestionReportView.as_view(), name="question-report"),
+    path("admin/materials/", AdminMaterialView.as_view(), name="admin-materials"),
+    path("admin/dashboard/", AdminDashboardView.as_view(), name="admin-dashboard"),
+    path("admin/students/", AdminStudentListView.as_view(), name="admin-students"),
+    path("admin/quiz-history/", AdminQuizHistoryView.as_view(), name="admin-quiz-history"),
+    path("admin/questions/", AdminQuestionView.as_view(), name="admin-questions"),
+    path(
+        "admin/questions/reports/",
+        AdminQuestionReportView.as_view(),
+        name="admin-question-reports",
+    ),
+    path(
+        "admin/questions/reports/<int:pk>/",
+        AdminQuestionReportView.as_view(),
+        name="admin-question-report-detail",
+    ),
+    path(
+        "admin/questions/generate-ai/",
+        AdminQuestionGenerateView.as_view(),
+        name="admin-question-generate-ai",
+    ),
+    path(
+        "admin/questions/import/",
+        AdminQuestionImportView.as_view(),
+        name="admin-question-import",
+    ),
 ]

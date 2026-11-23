@@ -99,8 +99,9 @@ class OpenAICompatibleProvider(TutorProvider):
     default_base_url = ""
     default_model = ""
 
-    def __init__(self):
-        self.api_key = settings.AI_API_KEY
+    def __init__(self, api_key: str | None = None):
+        # Kunci dari form admin hanya dipakai untuk permintaan ini, tidak disimpan.
+        self.api_key = (api_key or "").strip() or settings.AI_API_KEY
         self.base_url = (settings.AI_BASE_URL or self.default_base_url).rstrip("/")
         self.model = settings.AI_MODEL or self.default_model
         if not (self.api_key and self.base_url and self.model):
@@ -218,10 +219,14 @@ class GeminiProvider(OpenAICompatibleProvider):
     default_model = "gemini-3.5-flash-lite"
 
 
-def get_provider() -> TutorProvider:
+def get_provider(api_key: str | None = None) -> TutorProvider:
     provider = settings.AI_PROVIDER.strip().lower()
+    # Admin boleh mengisi kunci sendiri tanpa mengubah .env; anggap Gemini
+    # karena itu penyedia yang paling mungkin dipakai untuk kunci pribadi.
+    if not provider and api_key:
+        provider = "gemini"
     if provider in {"gemini", "google", "google-ai", "google-ai-studio"}:
-        return GeminiProvider()
+        return GeminiProvider(api_key=api_key)
     if provider in {"openai-compatible", "openai", "compatible"}:
-        return OpenAICompatibleProvider()
+        return OpenAICompatibleProvider(api_key=api_key)
     return NullProvider()
