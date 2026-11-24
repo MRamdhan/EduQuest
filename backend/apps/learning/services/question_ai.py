@@ -144,6 +144,7 @@ def _build_question(item: dict, material: Material, difficulty: int | None):
         source_dataset="ai",
         level=material.subject.level,
         subject=material.subject,
+        material=material,
         kelas=material.kelas,
         topic=(material.topic or material.title)[:160],
         topic_code=material.topic_code,

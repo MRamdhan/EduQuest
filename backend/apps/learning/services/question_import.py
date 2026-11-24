@@ -151,6 +151,7 @@ def _row_to_question(
         source_dataset="admin-csv",
         level=subject.level,
         subject=subject,
+        material=material,
         kelas=kelas,
         topic=topic,
         topic_code=topic_code,

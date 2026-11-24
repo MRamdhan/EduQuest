@@ -38,7 +38,9 @@ export class DashboardOldView {
     const stats = state.profileStats || {};
     const quest = state.quest || {};
     const materials = Array.isArray(quest.materials) ? quest.materials : [];
-    const subjects = Array.isArray(quest.subjects) ? quest.subjects : [];
+    const subjectIdsWithMaterials = new Set(materials.map(item => Number(item.subject_id)));
+    const subjects = (Array.isArray(quest.subjects) ? quest.subjects : [])
+      .filter(subject => subjectIdsWithMaterials.has(Number(subject.id)));
     const shortName = getShortName(user.fullName);
     const displayJenjang = jenjangText(user);
     const percent = xpPercent(user);

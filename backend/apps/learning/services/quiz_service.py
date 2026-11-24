@@ -230,6 +230,17 @@ def _material_relevance(pool, material) -> dict[int, float]:
     relevance: dict[int, float] = {}
     for question, terms in zip(questions, document_terms):
         own = score_terms(terms, own_terms, idf)
+
+        # Relasi foreign key adalah sumber kebenaran utama. Soal yang sudah
+        # ditautkan ke materi lain tidak boleh muncul hanya karena kode
+        # topiknya kebetulan sama.
+        if question.material_id:
+            if question.material_id == material.pk:
+                relevance[question.pk] = TOPIC_MATCH_BOOST + own
+            else:
+                relevance[question.pk] = TOPIC_MISMATCH_SCORE
+            continue
+
         question_topic = (question.topic_code or "").strip().lower()
 
         if material_topic and question_topic:

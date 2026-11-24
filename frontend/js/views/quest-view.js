@@ -52,9 +52,10 @@ export class QuestView {
 
     const levelNote = this.root.querySelector('#quest-subject-level-note');
     if (levelNote) {
+      const withMaterials = data.subjects.filter(subject => Number(subject.total || 0) > 0).length;
       levelNote.textContent = data.loading
         ? 'Memuat mapel dan materi dari backend...'
-        : `${data.subjects.length} mapel dengan materi tersedia untuk jenjang ${jenjang}.`;
+        : `${data.subjects.length} mapel untuk jenjang ${jenjang} • ${withMaterials} sudah punya materi.`;
     }
 
     this.renderStatus(data);
@@ -92,8 +93,8 @@ export class QuestView {
     if (data.subjects.length === 0) {
       container.innerHTML = `
         <div class="rounded-3xl border border-dashed border-brand-200 bg-brand-50/60 p-6 text-center">
-          <p class="font-display text-sm font-extrabold text-ink-900">Belum ada materi untuk jenjang ini</p>
-          <p class="mt-1 text-xs text-slate-600">Materi yang tersedia di backend saat ini belum mencakup jenjang ${escapeHtml(data.user?.jenjangDisplay || data.user?.jenjang || '')}.</p>
+          <p class="font-display text-sm font-extrabold text-ink-900">Belum ada mapel untuk jenjang ini</p>
+          <p class="mt-1 text-xs text-slate-600">Mapel yang tersedia di backend saat ini belum mencakup jenjang ${escapeHtml(data.user?.jenjangDisplay || data.user?.jenjang || '')}.</p>
           <button type="button" data-action="quest-refresh" class="btn-outline mt-4">Muat Ulang</button>
         </div>
       `;
@@ -107,9 +108,32 @@ export class QuestView {
     }
 
     const materials = data.activeMaterials || [];
-    const next = materials.find(material => !material.is_completed) || materials[0] || null;
     const completed = materials.filter(material => material.is_completed).length;
     const total = materials.length;
+
+    if (total === 0) {
+      const fallbackSubject = data.subjects.find(item => Number(item.total || 0) > 0) || null;
+      container.innerHTML = `
+        <div class="flex flex-col items-start justify-between gap-4 rounded-3xl border border-dashed border-brand-200 bg-brand-50/70 p-5 md:flex-row md:items-center">
+          <div class="flex items-start gap-3.5">
+            <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white text-xl ring-1 ring-brand-100">${escapeHtml(subject.icon || subjectEmoji(subject.name))}</span>
+            <div class="space-y-1 text-xs text-slate-600 sm:text-sm">
+              <p class="font-extrabold text-ink-900">${escapeHtml(subject.name)} sudah tersedia</p>
+              <p>Materi untuk mapel ini belum diunggah ke backend, jadi kuis belum bisa dimulai. Mapel tetap tampil agar katalog sesuai jenjangmu.</p>
+            </div>
+          </div>
+          ${fallbackSubject ? `
+            <button type="button" data-action="select-subject" data-subject="${fallbackSubject.id}"
+              class="shrink-0 cursor-pointer rounded-2xl bg-brand-700 px-5 py-2.5 font-display text-xs font-extrabold text-white shadow-btn transition hover:bg-brand-600 sm:text-sm">
+              Buka ${escapeHtml(fallbackSubject.name)}
+            </button>
+          ` : ''}
+        </div>
+      `;
+      return;
+    }
+
+    const next = materials.find(material => !material.is_completed) || materials[0] || null;
     const percent = total ? Math.round((completed / total) * 100) : 0;
 
     container.innerHTML = `
@@ -171,9 +195,12 @@ export class QuestView {
     container.innerHTML = data.subjects.map(subject => {
       const active = data.activeSubject && Number(data.activeSubject.id) === Number(subject.id);
       const percent = clampPercent(subject.percent);
-      const firstTopic = subject.materials?.[0]?.topicLabel || subject.materials?.[0]?.title || 'Materi dari backend';
+      const hasMaterials = Number(subject.total || 0) > 0;
+      const firstTopic = subject.materials?.[0]?.topicLabel
+        || subject.materials?.[0]?.title
+        || 'Materi belum tersedia di backend';
       return `
-        <div class="flex flex-col justify-between rounded-3xl bg-white p-6 shadow-xs ${active ? 'border-2 border-brand-700' : 'border border-brand-100'}">
+        <div class="flex flex-col justify-between rounded-3xl bg-white p-6 shadow-xs ${active ? 'border-2 border-brand-700' : 'border border-brand-100'} ${hasMaterials ? '' : 'opacity-90'}">
           <div>
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3.5">
@@ -187,18 +214,22 @@ export class QuestView {
             </div>
             <div class="mt-5 flex justify-between text-xs font-extrabold ${active ? 'text-brand-700' : 'text-slate-600'}">
               <span>${subject.completed} dari ${subject.total} materi</span>
-              <span>${percent}%</span>
+              <span>${hasMaterials ? `${percent}%` : '—'}</span>
             </div>
             <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full ${active ? 'bg-brand-100' : 'bg-slate-100'}">
               <div class="h-full rounded-full ${active ? 'bg-brand-700' : 'bg-slate-400'} transition-all duration-300" style="width:${percent}%"></div>
             </div>
-            <p class="mt-2 text-[11px] font-bold text-slate-400">${subject.total} materi tersedia · ${subject.lives}/${subject.maxLives} nyawa</p>
+            <p class="mt-2 text-[11px] font-bold ${hasMaterials ? 'text-slate-400' : 'text-amber-700'}">
+              ${hasMaterials ? `${subject.total} materi tersedia · ${subject.lives}/${subject.maxLives} nyawa` : 'Materi belum tersedia · tetap tampil sesuai jenjangmu'}
+            </p>
           </div>
           <button type="button" data-action="select-subject" data-subject="${subject.id}"
             class="mt-5 w-full cursor-pointer rounded-2xl py-2.5 font-display text-xs font-extrabold transition sm:text-sm ${active
               ? 'bg-brand-700 text-white shadow-btn hover:bg-brand-600'
-              : 'border-2 border-brand-700 text-brand-700 hover:bg-brand-50'}">
-            ${active ? 'Lanjutkan Quest' : 'Lihat Materi'}
+              : hasMaterials
+                ? 'border-2 border-brand-700 text-brand-700 hover:bg-brand-50'
+                : 'border border-slate-200 text-slate-500 hover:bg-slate-50'}">
+            ${active ? (hasMaterials ? 'Lanjutkan Quest' : 'Mapel Aktif') : (hasMaterials ? 'Lihat Materi' : 'Lihat Mapel')}
           </button>
         </div>
       `;
@@ -221,12 +252,15 @@ export class QuestView {
     const searching = Boolean(data.search);
     const materials = data.visibleMaterials || [];
     const subject = data.activeSubject;
+    const subjectHasMaterials = Number(subject?.total || 0) > 0;
     const title = searching
       ? `Hasil pencarian "${escapeHtml(data.search)}"`
       : `Jelajahi materi — ${escapeHtml(subject?.name || '')}`;
     const subtitle = searching
       ? `${materials.length} materi cocok di seluruh mapel jenjangmu.`
-      : `Materi ${escapeHtml(subject?.name || '')} diambil langsung dari katalog backend. Klik materi untuk membaca, atau mulai kuisnya.`;
+      : subjectHasMaterials
+        ? `Materi ${escapeHtml(subject?.name || '')} diambil langsung dari katalog backend. Klik materi untuk membaca, atau mulai kuisnya.`
+        : `${escapeHtml(subject?.name || 'Mapel ini')} sudah terdaftar untuk jenjangmu, tetapi materinya belum diunggah ke backend.`;
 
     const rows = materials.map(material => this.materialRow(material, searching)).join('');
 
@@ -261,8 +295,12 @@ export class QuestView {
 
         ${rows ? `<div class="space-y-3">${rows}</div>` : `
           <div class="rounded-3xl border border-dashed border-brand-200 bg-white p-8 text-center">
-            <p class="font-display text-sm font-extrabold text-ink-900">Materi tidak ditemukan</p>
-            <p class="mt-1 text-xs text-slate-500">Coba kata kunci lain, atau pilih mapel di atas.</p>
+            <p class="font-display text-sm font-extrabold text-ink-900">${searching ? 'Materi tidak ditemukan' : 'Materi belum tersedia'}</p>
+            <p class="mt-1 text-xs text-slate-500">
+              ${searching
+                ? 'Coba kata kunci lain, atau pilih mapel di atas.'
+                : `Mapel ${escapeHtml(subject?.name || 'ini')} tetap tampil karena terdaftar di backend. Pilih mapel lain yang materinya sudah tersedia.`}
+            </p>
           </div>
         `}
 

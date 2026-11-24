@@ -270,16 +270,26 @@ export class ApiClient {
     return this.request('/admin/dashboard/');
   }
 
-  static adminGetStudents() {
-    return this.request('/admin/students/');
+  static _adminQuery({ page = null, pageSize = null } = {}) {
+    const params = new URLSearchParams();
+    if (page) params.append('page', page);
+    if (pageSize) params.append('page_size', pageSize);
+    return params.toString();
   }
 
-  static adminGetQuizHistory() {
-    return this.request('/admin/quiz-history/');
+  static adminGetStudents({ page = null, pageSize = null } = {}) {
+    const query = this._adminQuery({ page, pageSize });
+    return this.request(`/admin/students/${query ? `?${query}` : ''}`);
   }
 
-  static adminGetReports() {
-    return this.request('/admin/questions/reports/');
+  static adminGetQuizHistory({ page = null, pageSize = null } = {}) {
+    const query = this._adminQuery({ page, pageSize });
+    return this.request(`/admin/quiz-history/${query ? `?${query}` : ''}`);
+  }
+
+  static adminGetReports({ page = null, pageSize = null } = {}) {
+    const query = this._adminQuery({ page, pageSize });
+    return this.request(`/admin/questions/reports/${query ? `?${query}` : ''}`);
   }
 
   static adminUpdateReport(id, status) {
@@ -289,9 +299,25 @@ export class ApiClient {
     });
   }
 
-  static adminGetMaterials(search = '') {
-    const query = search ? `?search=${encodeURIComponent(search)}` : '';
-    return this.request(`/admin/materials/${query}`);
+  static adminGetMaterials(options = {}) {
+    const { search = '', page = null, pageSize = null, grouped = false } = (
+      typeof options === 'string' ? { search: options } : options
+    );
+    const params = new URLSearchParams();
+    if (search) params.append('search', search);
+    if (page) params.append('page', page);
+    if (pageSize) params.append('page_size', pageSize);
+    if (grouped) params.append('grouped', '1');
+    const query = params.toString();
+    return this.request(`/admin/materials/${query ? `?${query}` : ''}`);
+  }
+
+  static adminGetMaterialGroups(page = 1, pageSize = 6) {
+    return this.adminGetMaterials({ page, pageSize, grouped: true });
+  }
+
+  static adminGetMaterial(id) {
+    return this.request(`/admin/materials/${id}/`);
   }
 
   static adminCreateMaterial(payload) {
@@ -301,9 +327,33 @@ export class ApiClient {
     });
   }
 
-  static adminGetQuestions(materialId = null) {
-    const query = materialId ? `?material=${materialId}` : '';
-    return this.request(`/admin/questions/${query}`);
+  static adminUpdateMaterial(id, payload) {
+    return this.request(`/admin/materials/${id}/`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload)
+    });
+  }
+
+  static adminDeleteMaterial(id) {
+    return this.request(`/admin/materials/${id}/`, { method: 'DELETE' });
+  }
+
+  static adminGetQuestions(options = {}) {
+    const {
+      material = null,
+      page = null,
+      pageSize = null
+    } = (typeof options === 'number' ? { material: options } : options);
+    const params = new URLSearchParams();
+    if (material) params.append('material', material);
+    if (page) params.append('page', page);
+    if (pageSize) params.append('page_size', pageSize);
+    const query = params.toString();
+    return this.request(`/admin/questions/${query ? `?${query}` : ''}`);
+  }
+
+  static adminGetQuestion(id) {
+    return this.request(`/admin/questions/${id}/`);
   }
 
   static adminUpdateQuestionStatus(ids, reviewStatus) {
@@ -311,6 +361,17 @@ export class ApiClient {
       method: 'PATCH',
       body: JSON.stringify({ ids, review_status: reviewStatus })
     });
+  }
+
+  static adminUpdateQuestion(id, payload) {
+    return this.request(`/admin/questions/${id}/`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload)
+    });
+  }
+
+  static adminDeleteQuestion(id) {
+    return this.request(`/admin/questions/${id}/`, { method: 'DELETE' });
   }
 
   static adminCreateQuestion(payload) {

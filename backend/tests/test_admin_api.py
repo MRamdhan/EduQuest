@@ -130,6 +130,83 @@ def test_staff_creates_question_scoped_to_material(api, staff, material):
     assert question.source_dataset == "admin"
 
 
+def test_material_without_topic_code_stays_linked_to_new_questions(api, staff, subject):
+    """Materi tanpa ID Topik tetap tersinkron dengan soal yang dibuat dari form."""
+    api.force_authenticate(staff)
+    created = api.post(
+        "/api/admin/materials/",
+        {
+            "subject": subject.id,
+            "title": "Materi Tanpa Kode Topik",
+            "content": "# Materi Tanpa Kode Topik\n\nIsi materi uji.",
+        },
+        format="json",
+    )
+
+    assert created.status_code == 201, created.data
+    assert created.data["topic_code"].startswith("ADM-")
+
+    question = api.post(
+        "/api/admin/questions/",
+        {
+            "material": created.data["id"],
+            "question_text": "Soal untuk materi tanpa kode topik?",
+            "option_a": "Benar",
+            "option_b": "Salah",
+            "correct": "A",
+        },
+        format="json",
+    )
+    assert question.status_code == 201, question.data
+
+    listing = api.get(f"/api/admin/questions/?material={created.data['id']}")
+    assert [item["id"] for item in listing.data] == [question.data["id"]]
+
+    materials = api.get("/api/admin/materials/")
+    row = next(item for item in materials.data if item["id"] == created.data["id"])
+    assert row["question_count"] == 1
+
+
+def test_legacy_material_without_topic_code_only_lists_its_questions(api, staff, subject):
+    material = Material.objects.create(
+        subject=subject,
+        title="Materi Lama",
+        slug="smp-ipa-materi-lama",
+        kelas=8,
+        topic="Materi Lama",
+        content="# Materi Lama\n\nIsi materi lama.",
+    )
+    related = Question.objects.create(
+        source_id="legacy-related",
+        source_dataset="test",
+        level=subject.level,
+        subject=subject,
+        kelas=8,
+        topic="Materi Lama",
+        question_text="Soal milik materi lama?",
+        options=[{"key": "A", "text": "Benar"}, {"key": "B", "text": "Salah"}],
+        correct_option="A",
+    )
+    Question.objects.create(
+        source_id="legacy-unrelated",
+        source_dataset="test",
+        level=subject.level,
+        subject=subject,
+        kelas=8,
+        topic="Topik Lain",
+        topic_code="SMP-IPA-99",
+        question_text="Soal topik lain?",
+        options=[{"key": "A", "text": "Benar"}, {"key": "B", "text": "Salah"}],
+        correct_option="A",
+    )
+    api.force_authenticate(staff)
+
+    listing = api.get(f"/api/admin/questions/?material={material.pk}")
+
+    assert listing.status_code == 200
+    assert [item["id"] for item in listing.data] == [related.pk]
+
+
 def test_staff_imports_csv_scoped_to_material(api, staff, material):
     api.force_authenticate(staff)
     csv_text = (
@@ -291,3 +368,130 @@ def test_admin_student_and_quiz_history_lists(api, staff, student, material):
     assert history.status_code == 200
     assert history.data[0]["material"] == material.title
     assert history.data[0]["percent"] == 80
+
+
+def test_admin_grouped_materials_counts_published_only_with_pagination(api, staff, subject):
+    api.force_authenticate(staff)
+
+    # Buat subjek kedua
+    subject2 = Subject.objects.create(
+        level=subject.level,
+        name="Ilmu Pengetahuan Sosial",
+        slug="smp-ips",
+        icon="🧭",
+    )
+
+    # Subject 1 (subject): 1 published, 1 draft
+    Material.objects.create(
+        subject=subject,
+        title="Materi IPA Terbit",
+        slug="smp-ipa-terbit",
+        kelas=7,
+        content="# Materi IPA Terbit",
+        status=Material.Status.PUBLISHED,
+    )
+    Material.objects.create(
+        subject=subject,
+        title="Materi IPA Draf",
+        slug="smp-ipa-draf",
+        kelas=7,
+        content="# Materi IPA Draf",
+        status=Material.Status.DRAFT,
+    )
+
+    # Subject 2: 1 draft saja
+    Material.objects.create(
+        subject=subject2,
+        title="Materi IPS Draf",
+        slug="smp-ips-draf",
+        kelas=7,
+        content="# Materi IPS Draf",
+        status=Material.Status.DRAFT,
+    )
+
+    response = api.get("/api/admin/materials/?grouped=1&page=1&page_size=1")
+    assert response.status_code == 200
+    data = response.data
+    assert data["count"] >= 2
+    assert data["total_pages"] >= 2
+    assert data["page"] == 1
+    assert len(data["results"]) == 1
+
+    # Ambil semua grup dengan page_size lebih besar
+    response_all = api.get("/api/admin/materials/?grouped=1&page_size=10")
+    groups = {g["subject_id"]: g for g in response_all.data["results"]}
+
+    ipa_group = groups[subject.id]
+    # Jumlah materi di mapel HANYA menghitung status terbit sesuai instruksi
+    assert ipa_group["material_count"] == 1
+    assert ipa_group["published_count"] == 1
+    assert ipa_group["draft_count"] == 1
+    assert len(ipa_group["materials"]) == 2
+
+    ips_group = groups[subject2.id]
+    assert ips_group["material_count"] == 0
+    assert ips_group["published_count"] == 0
+    assert ips_group["draft_count"] == 1
+
+
+def test_admin_can_edit_and_delete_material(api, staff, subject):
+    api.force_authenticate(staff)
+    material = Material.objects.create(
+        subject=subject,
+        title="Materi Sebelum Edit",
+        slug="smp-ipa-sebelum-edit",
+        kelas=7,
+        content="# Isi sebelum edit",
+        status=Material.Status.DRAFT,
+    )
+
+    # Edit
+    edit_resp = api.patch(
+        f"/api/admin/materials/{material.id}/",
+        {"title": "Materi Setelah Edit", "status": "published"},
+        format="json",
+    )
+    assert edit_resp.status_code == 200
+    material.refresh_from_db()
+    assert material.title == "Materi Setelah Edit"
+    assert material.status == Material.Status.PUBLISHED
+
+    # Delete
+    del_resp = api.delete(f"/api/admin/materials/{material.id}/")
+    assert del_resp.status_code == 200
+    assert not Material.objects.filter(id=material.id).exists()
+
+
+def test_admin_can_edit_and_delete_question(api, staff, subject, material):
+    api.force_authenticate(staff)
+    question = Question.objects.create(
+        source_id="test-q-crud",
+        source_dataset="test",
+        level=subject.level,
+        subject=subject,
+        material=material,
+        question_text="Soal sebelum edit?",
+        options=[{"key": "A", "text": "Opsi A"}, {"key": "B", "text": "Opsi B"}],
+        correct_option="A",
+    )
+
+    # Edit
+    edit_resp = api.patch(
+        f"/api/admin/questions/{question.id}/",
+        {
+            "question_text": "Soal setelah edit?",
+            "option_a": "Opsi A baru",
+            "option_b": "Opsi B baru",
+            "correct": "B",
+        },
+        format="json",
+    )
+    assert edit_resp.status_code == 200
+    question.refresh_from_db()
+    assert question.question_text == "Soal setelah edit?"
+    assert question.correct_option == "B"
+
+    # Delete
+    del_resp = api.delete(f"/api/admin/questions/{question.id}/")
+    assert del_resp.status_code == 200
+    assert not Question.objects.filter(id=question.id).exists()

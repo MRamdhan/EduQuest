@@ -1,9 +1,11 @@
 from django.urls import path
 
 from apps.learning.views import (
+    AdminMaterialDetailView,
     AdminMaterialView,
     AdminDashboardView,
     AdminQuizHistoryView,
+    AdminQuestionDetailView,
     AdminQuestionReportView,
     AdminStudentListView,
     AdminQuestionGenerateView,
@@ -33,10 +35,20 @@ urlpatterns = [
     path("quizzes/<int:pk>/answer/", AnswerQuestionView.as_view(), name="quiz-answer"),
     path("questions/<int:pk>/report/", QuestionReportView.as_view(), name="question-report"),
     path("admin/materials/", AdminMaterialView.as_view(), name="admin-materials"),
+    path(
+        "admin/materials/<int:pk>/",
+        AdminMaterialDetailView.as_view(),
+        name="admin-material-detail",
+    ),
     path("admin/dashboard/", AdminDashboardView.as_view(), name="admin-dashboard"),
     path("admin/students/", AdminStudentListView.as_view(), name="admin-students"),
     path("admin/quiz-history/", AdminQuizHistoryView.as_view(), name="admin-quiz-history"),
     path("admin/questions/", AdminQuestionView.as_view(), name="admin-questions"),
+    path(
+        "admin/questions/<int:pk>/",
+        AdminQuestionDetailView.as_view(),
+        name="admin-question-detail",
+    ),
     path(
         "admin/questions/reports/",
         AdminQuestionReportView.as_view(),

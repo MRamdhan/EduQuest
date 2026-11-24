@@ -83,8 +83,9 @@ export class QuizController extends BaseController {
 
     if (quiz.state.loading) return;
 
-    // Materi dipilih dari state (tombol kuis) atau materi pertama yang belum selesai.
-    const activeSubject = quest.activeSubject();
+    // Materi dipilih dari state (tombol kuis) atau materi pertama yang belum
+    // selesai. Materi hanya boleh berasal dari katalog jenjang yang aktif.
+    const activeSubject = quest.firstSubjectWithMaterials() || quest.activeSubject();
     const candidates = activeSubject
       ? quest.materialsForSubject(activeSubject.id)
       : quest.materials();
@@ -93,7 +94,8 @@ export class QuizController extends BaseController {
       || quest.firstIncompleteMaterial();
 
     const requestedId = Number(state.quiz.materialId || state.quiz.pendingMaterialId || 0);
-    const materialId = requestedId > 0 ? requestedId : Number(fallbackMaterial?.id || 0);
+    const requestedMaterial = requestedId > 0 ? quest.getMaterial(requestedId) : null;
+    const materialId = requestedMaterial?.id || Number(fallbackMaterial?.id || 0);
 
     if (!materialId) {
       quiz.state.phase = 'error';

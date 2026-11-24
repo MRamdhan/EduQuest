@@ -1,6 +1,7 @@
 import uuid
 
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db.models import Q
 from django.utils.text import slugify
 from rest_framework import serializers
 
@@ -8,6 +9,7 @@ from apps.learning.constants import kelas_options
 from apps.learning.management.commands.import_materials import parse_material_text
 from apps.learning.models import EducationLevel, Material, Question, Subject
 from apps.learning.services.question_import import OPTION_KEYS, build_options, new_source_id
+from eduquest_logic.question_selector import ALLOWED_STATUS
 
 
 class EducationLevelSerializer(serializers.ModelSerializer):
@@ -61,6 +63,84 @@ class SubjectSerializer(serializers.ModelSerializer):
 
     def get_seconds_to_next_life(self, obj):
         return self._life(obj).get("seconds_to_next_life")
+
+
+class AdminSubjectSerializer(serializers.ModelSerializer):
+    level = serializers.PrimaryKeyRelatedField(queryset=EducationLevel.objects.all())
+    level_code = serializers.CharField(source="level.code", read_only=True)
+    level_name = serializers.CharField(source="level.name", read_only=True)
+    material_count = serializers.SerializerMethodField()
+    published_count = serializers.SerializerMethodField()
+    draft_count = serializers.SerializerMethodField()
+    archived_count = serializers.SerializerMethodField()
+    total_materials = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Subject
+        fields = [
+            "id",
+            "level",
+            "level_code",
+            "level_name",
+            "name",
+            "slug",
+            "icon",
+            "material_count",
+            "published_count",
+            "draft_count",
+            "archived_count",
+            "total_materials",
+        ]
+        read_only_fields = ["id", "slug"]
+
+    def get_material_count(self, obj) -> int:
+        return obj.materials.filter(status=Material.Status.PUBLISHED).count()
+
+    def get_published_count(self, obj) -> int:
+        return obj.materials.filter(status=Material.Status.PUBLISHED).count()
+
+    def get_draft_count(self, obj) -> int:
+        return obj.materials.filter(status=Material.Status.DRAFT).count()
+
+    def get_archived_count(self, obj) -> int:
+        return obj.materials.filter(status=Material.Status.ARCHIVED).count()
+
+    def get_total_materials(self, obj) -> int:
+        return obj.materials.count()
+
+    def create(self, validated_data):
+        name = validated_data["name"]
+        level = validated_data["level"]
+        slug = validated_data.get("slug")
+        if not slug:
+            base_slug = slugify(name) or "mapel"
+            slug = base_slug
+            counter = 1
+            while Subject.objects.filter(level=level, slug=slug).exists():
+                slug = f"{base_slug}-{counter}"
+                counter += 1
+        validated_data["slug"] = slug
+        if not validated_data.get("icon"):
+            validated_data["icon"] = "📚"
+        return super().create(validated_data)
+
+    def update(self, instance, validated_data):
+        if "name" in validated_data and "slug" not in validated_data:
+            new_name = validated_data["name"]
+            level = validated_data.get("level", instance.level)
+            if new_name != instance.name:
+                base_slug = slugify(new_name) or "mapel"
+                slug = base_slug
+                counter = 1
+                while (
+                    Subject.objects.filter(level=level, slug=slug)
+                    .exclude(pk=instance.pk)
+                    .exists()
+                ):
+                    slug = f"{base_slug}-{counter}"
+                    counter += 1
+                validated_data["slug"] = slug
+        return super().update(instance, validated_data)
 
 
 class MaterialListSerializer(serializers.ModelSerializer):
@@ -150,6 +230,7 @@ class QuestionReportSerializer(serializers.Serializer):
 class AdminMaterialListSerializer(serializers.ModelSerializer):
     subject = serializers.CharField(source="subject.name", read_only=True)
     subject_id = serializers.IntegerField(read_only=True)
+    subject_icon = serializers.CharField(source="subject.icon", read_only=True, default="")
     level = serializers.CharField(source="subject.level.code", read_only=True)
     question_count = serializers.SerializerMethodField()
 
@@ -160,6 +241,7 @@ class AdminMaterialListSerializer(serializers.ModelSerializer):
             "title",
             "subject",
             "subject_id",
+            "subject_icon",
             "level",
             "kelas",
             "topic",
@@ -169,14 +251,43 @@ class AdminMaterialListSerializer(serializers.ModelSerializer):
         ]
 
     def get_question_count(self, obj) -> int:
-        if not obj.topic_code:
-            return 0
-        return Question.objects.filter(
-            subject_id=obj.subject_id,
-            topic_code=obj.topic_code,
-            is_active=True,
-            review_status__in=["validated", "reviewed", "published"],
-        ).count()
+        # QuerySet admin menganotasi quiz_question_count agar daftar materi
+        # tidak melakukan satu query per baris.
+        annotated = getattr(obj, "quiz_question_count", None)
+        if annotated is not None:
+            return int(annotated)
+
+        filters = Q(material=obj)
+        if obj.topic_code:
+            # Cadangan untuk soal lama yang belum sempat di-backfill.
+            filters |= Q(
+                material__isnull=True,
+                subject_id=obj.subject_id,
+                topic_code=obj.topic_code,
+            )
+        return (
+            Question.objects.filter(
+                filters,
+                is_active=True,
+                review_status__in=ALLOWED_STATUS,
+            )
+            .distinct()
+            .count()
+        )
+
+
+class AdminMaterialDetailSerializer(AdminMaterialListSerializer):
+    class Meta(AdminMaterialListSerializer.Meta):
+        fields = AdminMaterialListSerializer.Meta.fields + [
+            "slug",
+            "summary",
+            "content",
+            "source",
+            "estimated_minutes",
+            "order",
+            "created_at",
+            "updated_at",
+        ]
 
 
 class AdminMaterialSerializer(serializers.ModelSerializer):
@@ -240,6 +351,13 @@ class AdminMaterialSerializer(serializers.ModelSerializer):
             slug = f"{base[:190]}-{number}"
             number += 1
 
+        # Soal terhubung ke materi lewat topic_code. Beri kode otomatis bila
+        # admin tidak mengisinya supaya soal baru tetap tersinkron ke materi.
+        if not validated_data.get("topic_code"):
+            validated_data["topic_code"] = f"ADM-{uuid.uuid4().hex[:8].upper()}"
+        if not validated_data.get("topic"):
+            validated_data["topic"] = validated_data["title"][:160]
+
         material = Material(**validated_data, slug=slug)
         try:
             material.full_clean()
@@ -247,6 +365,64 @@ class AdminMaterialSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(exc.message_dict) from exc
         material.save()
         return material
+
+
+class AdminMaterialUpdateSerializer(serializers.ModelSerializer):
+    """Edit materi dari panel admin tanpa menghapus relasi soal yang ada."""
+
+    class Meta:
+        model = Material
+        fields = [
+            "subject",
+            "title",
+            "kelas",
+            "topic",
+            "topic_code",
+            "summary",
+            "content",
+            "source",
+            "estimated_minutes",
+            "status",
+        ]
+
+    def validate(self, attrs):
+        if "title" in attrs and not (attrs["title"] or "").strip():
+            raise serializers.ValidationError({"title": "Judul materi wajib diisi."})
+        if "content" in attrs and not (attrs["content"] or "").strip():
+            raise serializers.ValidationError({"content": "Isi materi wajib diisi."})
+        if "topic_code" in attrs and not (attrs["topic_code"] or "").strip():
+            attrs["topic_code"] = f"ADM-{uuid.uuid4().hex[:8].upper()}"
+        if "topic" in attrs and not (attrs["topic"] or "").strip() and attrs.get("title"):
+            attrs["topic"] = attrs["title"][:160]
+        return attrs
+
+    def update(self, instance, validated_data):
+        metadata_changed = any(
+            key in validated_data
+            for key in ("subject", "kelas", "topic", "topic_code")
+        )
+        for attr, value in validated_data.items():
+            setattr(instance, attr, value)
+        if not instance.topic_code:
+            instance.topic_code = f"ADM-{uuid.uuid4().hex[:8].upper()}"
+        if not instance.topic and instance.title:
+            instance.topic = instance.title[:160]
+        try:
+            instance.full_clean()
+        except DjangoValidationError as exc:
+            raise serializers.ValidationError(exc.message_dict) from exc
+        instance.save()
+
+        if metadata_changed and instance.questions.exists():
+            # Jaga konteks soal tetap selaras saat mapel/kelas/topik materi diedit.
+            instance.questions.update(
+                subject=instance.subject,
+                level=instance.subject.level,
+                kelas=instance.kelas,
+                topic=instance.topic,
+                topic_code=instance.topic_code,
+            )
+        return instance
 
 
 class AdminQuestionSerializer(serializers.Serializer):
@@ -315,11 +491,13 @@ class AdminQuestionSerializer(serializers.Serializer):
 
     def create(self, validated_data):
         subject = validated_data["subject"]
+        material = validated_data.get("material")
         question = Question(
             source_id=new_source_id(),
             source_dataset="admin",
             level=subject.level,
             subject=subject,
+            material=material,
             kelas=validated_data.get("kelas"),
             topic=validated_data.get("topic", ""),
             topic_code=validated_data.get("topic_code", ""),
@@ -342,9 +520,128 @@ class AdminQuestionSerializer(serializers.Serializer):
         return question
 
 
+class AdminQuestionUpdateSerializer(serializers.Serializer):
+    """Edit satu soal dari panel admin (PATCH parsial)."""
+
+    material = serializers.PrimaryKeyRelatedField(
+        queryset=Material.objects.select_related("subject__level"),
+        required=False,
+        allow_null=True,
+    )
+    subject = serializers.PrimaryKeyRelatedField(
+        queryset=Subject.objects.select_related("level"),
+        required=False,
+    )
+    kelas = serializers.IntegerField(required=False, allow_null=True, min_value=1, max_value=12)
+    topic = serializers.CharField(required=False, allow_blank=True, max_length=160)
+    topic_code = serializers.CharField(required=False, allow_blank=True, max_length=40)
+    difficulty = serializers.IntegerField(required=False, allow_null=True, min_value=1, max_value=3)
+    question_text = serializers.CharField(required=False)
+    option_a = serializers.CharField(required=False, allow_blank=True)
+    option_b = serializers.CharField(required=False, allow_blank=True)
+    option_c = serializers.CharField(required=False, allow_blank=True)
+    option_d = serializers.CharField(required=False, allow_blank=True)
+    option_e = serializers.CharField(required=False, allow_blank=True)
+    correct = serializers.CharField(required=False, max_length=4)
+    explanation = serializers.CharField(required=False, allow_blank=True)
+    hint = serializers.CharField(required=False, allow_blank=True)
+    review_status = serializers.ChoiceField(
+        choices=Question.ReviewStatus.choices,
+        required=False,
+    )
+    is_active = serializers.BooleanField(required=False)
+
+    def validate(self, attrs):
+        instance = self.instance
+        material = attrs.get("material", instance.material)
+        material_changed = (
+            "material" in attrs
+            and (material.pk if material else None) != instance.material_id
+        )
+
+        if material_changed and material is not None:
+            subject = material.subject
+        else:
+            subject = attrs.get("subject")
+            if subject is None:
+                subject = material.subject if material else instance.subject
+        attrs["subject"] = subject
+        attrs["level"] = subject.level
+
+        if material_changed and material is not None:
+            if "kelas" not in attrs:
+                attrs["kelas"] = material.kelas
+            if "topic" not in attrs:
+                attrs["topic"] = (material.topic or material.title)[:160]
+            if "topic_code" not in attrs:
+                attrs["topic_code"] = material.topic_code
+
+        if "question_text" in attrs and not (attrs["question_text"] or "").strip():
+            raise serializers.ValidationError(
+                {"question_text": "Teks soal wajib diisi."}
+            )
+
+        option_fields = {key: f"option_{key.lower()}" for key in OPTION_KEYS}
+        options_provided = any(
+            field in self.initial_data for field in option_fields.values()
+        )
+        if options_provided:
+            existing = {
+                str(option.get("key", "")).strip().upper(): str(option.get("text", ""))
+                for option in (instance.options or [])
+            }
+            for key, field in option_fields.items():
+                if field in self.initial_data:
+                    existing[key] = (self.initial_data.get(field) or "").strip()
+            options = build_options(existing)
+            if len(options) < 2:
+                raise serializers.ValidationError(
+                    {"option_b": "Isi minimal dua opsi."}
+                )
+            attrs["options"] = options
+            correct = (
+                attrs.get("correct") or instance.correct_option or ""
+            ).strip().upper()
+            if correct not in [option["key"] for option in options]:
+                raise serializers.ValidationError(
+                    {
+                        "correct": (
+                            f"Opsi {correct or '-'} kosong; pilih kunci dari "
+                            "opsi yang terisi."
+                        )
+                    }
+                )
+            attrs["correct_option"] = correct
+        elif "correct" in attrs:
+            correct = (attrs["correct"] or "").strip().upper()
+            if correct not in [
+                str(option.get("key", "")).upper()
+                for option in (instance.options or [])
+            ]:
+                raise serializers.ValidationError(
+                    {"correct": "Kunci jawaban harus salah satu opsi yang terisi."}
+                )
+            attrs["correct_option"] = correct
+
+        return attrs
+
+    def update(self, instance, validated_data):
+        for attr, value in validated_data.items():
+            setattr(instance, attr, value)
+        try:
+            instance.full_clean()
+        except DjangoValidationError as exc:
+            raise serializers.ValidationError(exc.message_dict) from exc
+        instance.save()
+        return instance
+
+
 class AdminQuestionListSerializer(serializers.ModelSerializer):
     subject = serializers.CharField(source="subject.name", read_only=True)
+    subject_id = serializers.IntegerField(read_only=True)
     level = serializers.CharField(source="subject.level.code", read_only=True)
+    material_id = serializers.IntegerField(read_only=True)
+    material_title = serializers.SerializerMethodField()
 
     class Meta:
         model = Question
@@ -352,14 +649,24 @@ class AdminQuestionListSerializer(serializers.ModelSerializer):
             "id",
             "question_text",
             "subject",
+            "subject_id",
             "level",
+            "material_id",
+            "material_title",
             "kelas",
             "topic",
             "topic_code",
             "difficulty",
             "review_status",
             "is_active",
+            "options",
+            "correct_option",
+            "explanation",
+            "hint",
         ]
+
+    def get_material_title(self, obj) -> str:
+        return obj.material.title if obj.material_id else ""
 
 
 class QuizAttemptHistorySerializer(serializers.Serializer):

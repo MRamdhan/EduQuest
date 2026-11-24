@@ -2,15 +2,19 @@
  * QuestModel — katalog mata pelajaran dan materi yang berasal dari backend.
  *
  * Semua data diambil dari endpoint /levels/, /subjects/?, dan /materials/?.
- * Filter utama memakai jenjang pengguna (education_level). Parameter kelas
- * hanya dipakai sebagai penyaring tambahan jika backend menyediakan materi
- * khusus kelas; jika tidak ada, katalog tingkat jenjang tetap ditampilkan.
+ * Filter utama memakai jenjang pengguna (education_level). Seluruh mapel pada
+ * jenjang tersebut ditampilkan, termasuk yang materinya belum tersedia; materi
+ * dan kuis hanya memakai data dari jenjang yang sama.
  */
 const CACHE_TTL_MS = 2 * 60 * 1000;
 
-function normalizeLevelCode(code) {
-  const value = String(code || '').toUpperCase();
-  return value === 'SMA/SMK' ? 'SMA' : value;
+export function normalizeLevelCode(code) {
+  const raw = code && typeof code === 'object'
+    ? (code.code || code.name || '')
+    : code;
+  const value = String(raw || '').trim().toUpperCase();
+  if (value === 'SMA/SMK' || value === 'SMK') return 'SMA';
+  return value;
 }
 
 function asNumber(value) {
@@ -74,6 +78,11 @@ export class QuestModel {
 
   /**
    * Muat katalog mapel + materi untuk jenjang pengguna.
+   *
+   * Mapel diambil dari /subjects/?level=... dan ditampilkan semua, termasuk
+   * mapel yang materinya belum tersedia di backend. Materi dan kuis tetap
+   * difilter hanya untuk jenjang yang sedang dipilih pengguna.
+   *
    * @param {{force?: boolean, level?: string}} options
    */
   async loadCatalog({ force = false, level = null } = {}) {
@@ -95,49 +104,57 @@ export class QuestModel {
 
     this.loadPromise = (async () => {
       try {
-        const [subjects, firstMaterials] = await Promise.all([
+        const [subjects, materials] = await Promise.all([
           this.api.getSubjects(requestedLevel),
-          this.api.getMaterials({ level: requestedLevel, kelas: requestedKelas })
+          this.api.getMaterials({ level: requestedLevel })
         ]);
 
-        // Jika kelas siswa belum punya materi, tampilkan materi lain pada
-        // jenjang yang sama agar katalog tidak kosong.
-        let materials = firstMaterials;
-        let kelasFilterApplied = Boolean(requestedKelas && Array.isArray(firstMaterials) && firstMaterials.length);
-        if (requestedKelas && (!Array.isArray(firstMaterials) || firstMaterials.length === 0)) {
-          materials = await this.api.getMaterials({ level: requestedLevel });
-          kelasFilterApplied = false;
-        }
+        // Jaga-jaga: buang data yang bukan milik jenjang aktif.
+        const normalizedMaterials = (Array.isArray(materials) ? materials : [])
+          .filter(material => !material.level || normalizeLevelCode(material.level) === requestedLevel)
+          .map(material => ({
+            ...material,
+            id: Number(material.id),
+            subject_id: Number(material.subject_id),
+            is_completed: Boolean(material.is_completed),
+            __done: Boolean(material.is_completed),
+            durationLabel: material.estimated_minutes
+              ? `± ${material.estimated_minutes} menit`
+              : 'Materi singkat',
+            topicLabel: material.topic || material.title
+          }));
 
-        const normalizedMaterials = (Array.isArray(materials) ? materials : []).map(material => ({
-          ...material,
-          id: Number(material.id),
-          subject_id: Number(material.subject_id),
-          is_completed: Boolean(material.is_completed),
-          __done: Boolean(material.is_completed),
-          durationLabel: material.estimated_minutes
-            ? `± ${material.estimated_minutes} menit`
-            : 'Materi singkat',
-          topicLabel: material.topic || material.title
-        }));
+        const levelSubjects = (Array.isArray(subjects) ? subjects : [])
+          .map(subject => ({
+            ...subject,
+            id: Number(subject.id),
+            material_count: Number(subject.material_count || 0)
+          }))
+          .filter(subject => !subject.level || normalizeLevelCode(subject.level) === requestedLevel);
 
-        const materialSubjectIds = new Set(normalizedMaterials.map(item => item.subject_id));
-        const allSubjects = (Array.isArray(subjects) ? subjects : []).map(subject => ({
-          ...subject,
-          id: Number(subject.id)
-        }));
-        const usableSubjects = allSubjects.filter(subject => materialSubjectIds.has(subject.id));
+        const subjectsWithMaterials = new Set(
+          normalizedMaterials.map(material => Number(material.subject_id))
+        );
 
-        state.subjects = usableSubjects;
+        state.subjects = levelSubjects;
         state.materials = normalizedMaterials;
         state.loaded = true;
         state.loadedLevel = requestedLevel;
         state.loadedKelas = requestedKelas;
-        state.kelasFilterApplied = kelasFilterApplied;
+        state.kelasFilterApplied = false;
         state.loadedAt = Date.now();
 
-        if (!usableSubjects.some(subject => subject.id === state.activeSubjectId)) {
-          state.activeSubjectId = usableSubjects[0]?.id || null;
+        // Pertahankan mapel aktif bila masih ada. Jika mapel aktif belum punya
+        // materi, arahkan ke mapel pertama yang punya materi agar quest bisa
+        // langsung dilanjutkan (mapel tanpa materi tetap tampil di daftar).
+        const activeStillExists = levelSubjects.some(
+          subject => subject.id === state.activeSubjectId
+        );
+        const activeHasMaterials = subjectsWithMaterials.has(Number(state.activeSubjectId));
+        if (!activeStillExists || !activeHasMaterials) {
+          state.activeSubjectId = levelSubjects.find(
+            subject => subjectsWithMaterials.has(subject.id)
+          )?.id || levelSubjects[0]?.id || null;
         }
 
         const completed = {};
@@ -269,12 +286,23 @@ export class QuestModel {
         materials,
         completed,
         total,
+        hasMaterials: total > 0,
         percent: total ? Math.round((completed / total) * 100) : 0,
         lives: Number(subject.lives ?? 3),
         maxLives: Number(subject.max_lives ?? 3),
         icon: subject.icon || '📚'
       };
     });
+  }
+
+  /** Mapel yang sudah memiliki materi (dipakai AI Tutor & dashboard). */
+  subjectsWithMaterials() {
+    return this.subjectCards().filter(subject => subject.hasMaterials);
+  }
+
+  /** Mapel pertama yang punya materi pada jenjang aktif. */
+  firstSubjectWithMaterials() {
+    return this.subjectsWithMaterials()[0] || null;
   }
 
   /** Tandai materi selesai di backend lalu sinkronkan state lokal. */

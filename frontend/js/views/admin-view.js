@@ -1,8 +1,9 @@
 /**
- * AdminView — panel admin konten: unggah materi, buat soal, dan impor CSV.
+ * AdminView — panel admin konten dengan halaman terpisah per menu sidebar.
  * Markup dirender ulang dari data controller; input hanya di-reset setelah aksi.
  */
 import { escapeHtml } from '../core/dom.js';
+import { ROUTES } from '../config/constants.js';
 
 const MATERIAL_STATUS = [
   ['published', 'Terbit'],
@@ -14,6 +15,14 @@ const QUESTION_STATUS = [
   ['reviewed', 'Ditinjau (tampil di kuis)'],
   ['validated', 'Tervalidasi (tampil di kuis)'],
   ['imported', 'Diimpor (belum tampil di kuis)']
+];
+
+const REVIEW_STATUS_OPTIONS = [
+  ['imported', 'Diimpor (belum tampil di kuis)'],
+  ['validated', 'Tervalidasi (tampil di kuis)'],
+  ['reviewed', 'Ditinjau (tampil di kuis)'],
+  ['published', 'Terbit'],
+  ['rejected', 'Ditolak']
 ];
 
 const DIFFICULTY = [
@@ -39,6 +48,93 @@ const REPORT_LABEL = {
   resolved: ['Selesai', 'bg-emerald-100 text-emerald-800']
 };
 
+const NAV_ICONS = {
+  dashboard: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+  materi: '<path d="M4 4h9a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4Z"/><path d="M16 7h4v13h-4"/>',
+  'buat-soal': '<path d="M12 5v14M5 12h14"/>',
+  tinjauan: '<path d="M9 9a3 3 0 1 1 5 2.2c-.8.7-2 1.3-2 2.8"/><path d="M12 18h.01"/><circle cx="12" cy="12" r="9"/>',
+  impor: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
+  laporan: '<path d="M5 21V4h14v17"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+  mapel: '<path d="M4 5h16v14H4z"/><path d="M4 9h16M8 5v14"/>',
+  siswa: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  riwayat: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+};
+
+/** Daftar menu sidebar sekaligus metadata judul tiap halaman. */
+export const ADMIN_SECTIONS = [
+  {
+    key: 'dashboard',
+    label: 'Dashboard',
+    title: 'Dashboard Admin',
+    subtitle: 'Kelola materi, soal, dan tinjauan konten pembelajaran.'
+  },
+  {
+    key: 'materi',
+    label: 'Materi',
+    title: 'Materi Pembelajaran',
+    subtitle: 'Unggah materi baru dan pantau daftar materi terbaru.'
+  },
+  {
+    key: 'buat-soal',
+    label: 'Buat soal',
+    title: 'Buat Soal',
+    subtitle: 'Tulis soal manual, generate dengan AI, dan lihat soal materi terpilih.'
+  },
+  {
+    key: 'tinjauan',
+    label: 'Tinjauan soal',
+    title: 'Tinjauan & Kelola Soal',
+    subtitle: 'Pilih soal lalu tandai ditinjau, terbitkan, atau tolak.'
+  },
+  {
+    key: 'impor',
+    label: 'Impor CSV',
+    title: 'Impor Soal Massal (CSV)',
+    subtitle: 'Unggah soal sekaligus ke materi tujuan yang dipilih.'
+  },
+  {
+    key: 'laporan',
+    label: 'Laporan soal',
+    title: 'Laporan Soal',
+    subtitle: 'Tinjau laporan siswa dan selesaikan tindak lanjutnya.'
+  },
+  {
+    key: 'mapel',
+    label: 'Mata pelajaran',
+    title: 'Mata Pelajaran',
+    subtitle: 'Mapel yang tersedia untuk jenjang siswa.'
+  },
+  {
+    key: 'siswa',
+    label: 'Data siswa',
+    title: 'Data Siswa',
+    subtitle: 'Ringkasan jenjang, kelas, XP, dan rank siswa.'
+  },
+  {
+    key: 'riwayat',
+    label: 'Riwayat kuis',
+    title: 'Riwayat Kuis',
+    subtitle: 'Percobaan terbaru, skor, status, dan durasi.'
+  }
+];
+
+const SECTION_KEYS = new Set(ADMIN_SECTIONS.map(section => section.key));
+
+/** Normalisasi segmen URL admin menjadi kunci section yang valid. */
+export function normalizeAdminSection(raw) {
+  const key = String(raw || '').trim().toLowerCase();
+  return SECTION_KEYS.has(key) ? key : 'dashboard';
+}
+
+function sectionMeta(key) {
+  return ADMIN_SECTIONS.find(section => section.key === key) || ADMIN_SECTIONS[0];
+}
+
+/** Semua navigasi admin memakai router hash (#/admin/...). */
+function adminHref(section = 'dashboard') {
+  return `#${ROUTES.adminSection(section)}`;
+}
+
 function optionsHtml(pairs, selected) {
   return pairs
     .map(([value, label]) => `<option value="${value}" ${String(value) === String(selected) ? 'selected' : ''}>${escapeHtml(label)}</option>`)
@@ -57,6 +153,38 @@ function materialOptions(materials, selected) {
   return materials
     .map(material => `<option value="${material.id}" ${String(material.id) === String(selected) ? 'selected' : ''}>${escapeHtml(`[${material.level}] ${material.subject} — ${material.title}`)}</option>`)
     .join('');
+}
+
+function paginationMarkup(data, target, unit = 'item') {
+  const meta = data.pagination?.[target];
+  if (!meta) return '';
+  const current = Number(meta.page || 1);
+  const totalPages = Number(meta.totalPages || 1);
+  if (totalPages <= 1) return '';
+
+  const count = Number(meta.count || 0);
+  const start = Math.max(1, current - 2);
+  const end = Math.min(totalPages, current + 2);
+  const pages = [];
+  for (let page = start; page <= end; page += 1) pages.push(page);
+
+  const base = 'rounded-xl px-3 py-1.5 text-[11px] font-extrabold transition';
+  const disabled = 'cursor-not-allowed opacity-40';
+  return `
+    <div class="mt-4 flex flex-col items-center justify-between gap-3 border-t border-brand-50 pt-3 sm:flex-row">
+      <p class="text-[11px] font-semibold text-slate-500">Halaman ${current} dari ${totalPages} · ${count.toLocaleString('id-ID')} ${escapeHtml(unit)}</p>
+      <div class="flex items-center gap-1">
+        <button type="button" data-page-target="${target}" data-page="${current - 1}" ${current <= 1 ? 'disabled' : ''}
+          class="${base} border border-brand-100 text-brand-700 hover:bg-brand-50 ${current <= 1 ? disabled : ''}">‹</button>
+        ${pages.map(page => `
+          <button type="button" data-page-target="${target}" data-page="${page}"
+            class="${base} ${page === current ? 'bg-brand-700 text-white' : 'border border-brand-100 text-brand-700 hover:bg-brand-50'}">${page}</button>
+        `).join('')}
+        <button type="button" data-page-target="${target}" data-page="${current + 1}" ${current >= totalPages ? 'disabled' : ''}
+          class="${base} border border-brand-100 text-brand-700 hover:bg-brand-50 ${current >= totalPages ? disabled : ''}">›</button>
+      </div>
+    </div>
+  `;
 }
 
 function statusBanner(data) {
@@ -78,43 +206,114 @@ function materialBadge(status) {
     : status === 'draft'
     ? 'bg-amber-50 text-amber-700'
     : 'bg-slate-100 text-slate-600';
-  return `<span class="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${color}">${escapeHtml(status)}</span>`;
+  const label = status === 'published' ? 'Terbit' : status === 'draft' ? 'Draf' : 'Arsip';
+  return `<span class="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${color}">${escapeHtml(label)}</span>`;
 }
 
-function materialRows(data) {
-  if (!data.materials.length) {
-    return '<p class="py-6 text-center text-xs text-slate-500">Belum ada materi. Unggah materi pertama di atas.</p>';
+function materialGroupCards(data) {
+  const groups = data.materialGroups || [];
+  if (!groups.length) {
+    if (data.materials && data.materials.length) {
+      // Cadangan bila kelompok belum dimuat
+      return `
+        <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+          <p class="py-6 text-center text-xs text-slate-500">Materi sedang dimuat dalam kelompok mata pelajaran...</p>
+        </div>
+      `;
+    }
+    return `
+      <div class="rounded-3xl border border-brand-100 bg-white p-8 text-center text-xs text-slate-500">
+        Belum ada data mata pelajaran atau materi. Unggah materi pertama pada formulir di atas.
+      </div>
+    `;
   }
+
   return `
-    <div class="overflow-x-auto">
-      <table class="w-full text-left text-xs">
-        <thead class="text-[10px] uppercase tracking-wide text-slate-500">
-          <tr>
-            <th class="px-3 py-2">Materi</th>
-            <th class="px-3 py-2">Soal</th>
-            <th class="px-3 py-2">Status</th>
-            <th class="px-3 py-2"></th>
-          </tr>
-        </thead>
-        <tbody>
-          ${data.materials.map(material => `
-            <tr class="border-t border-brand-50">
-              <td class="px-3 py-2">
-                <p class="font-extrabold text-ink-900">${escapeHtml(material.title)}</p>
-                <p class="text-[11px] text-slate-500">${escapeHtml(material.subject)} • Kelas ${material.kelas ?? '-'} • ${escapeHtml(material.topic_code || 'tanpa kode topik')}</p>
-              </td>
-              <td class="px-3 py-2 font-extrabold text-brand-700">${material.question_count}</td>
-              <td class="px-3 py-2">${materialBadge(material.status)}</td>
-              <td class="px-3 py-2 text-right">
-                <button type="button" data-action="pick-material" data-id="${material.id}"
-                  class="cursor-pointer rounded-xl border border-brand-200 px-3 py-1 font-display text-[11px] font-extrabold text-brand-700 transition hover:bg-brand-50">
-                  Buat Soal
-                </button>
-              </td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
+    <div class="space-y-4">
+      ${groups.map(group => `
+        <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+          <div class="flex flex-col gap-2 border-b border-brand-50 pb-3 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl" aria-hidden="true">${escapeHtml(group.subject_icon || '📚')}</span>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="font-display text-base font-extrabold text-ink-900">${escapeHtml(group.subject)}</h3>
+                  <span class="rounded-full bg-brand-50 px-2.5 py-0.5 text-[10px] font-extrabold text-brand-700">${escapeHtml(group.level)}</span>
+                </div>
+                <p class="text-xs text-slate-500">
+                  <strong class="font-extrabold text-brand-700">${Number(group.material_count || 0)} materi terbit</strong>
+                  ${group.draft_count ? ` · <span class="font-semibold text-amber-700">${Number(group.draft_count)} draf</span>` : ''}
+                  ${group.archived_count ? ` · <span class="font-semibold text-slate-500">${Number(group.archived_count)} arsip</span>` : ''}
+                  · <span class="text-slate-400">Total ${Number(group.total_count || group.materials?.length || 0)} materi</span>
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-action="quick-add-material" data-subject-id="${group.subject_id}"
+                class="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-brand-200 px-3 py-1.5 font-display text-[11px] font-extrabold text-brand-700 transition hover:bg-brand-50">
+                + Tambah Materi di ${escapeHtml(group.subject)}
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            ${group.materials && group.materials.length ? `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="text-[10px] uppercase tracking-wide text-slate-500">
+                    <tr>
+                      <th class="px-3 py-2">Materi</th>
+                      <th class="px-3 py-2">Kelas</th>
+                      <th class="px-3 py-2">Kode Topik</th>
+                      <th class="px-3 py-2 text-center">Soal Siap Kuis</th>
+                      <th class="px-3 py-2">Status</th>
+                      <th class="px-3 py-2 text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${group.materials.map(material => `
+                      <tr class="border-t border-brand-50 hover:bg-brand-50/20">
+                        <td class="px-3 py-2.5">
+                          <p class="font-extrabold text-ink-900">${escapeHtml(material.title)}</p>
+                          ${material.topic && material.topic !== material.title ? `<p class="text-[11px] text-slate-400">${escapeHtml(material.topic)}</p>` : ''}
+                        </td>
+                        <td class="px-3 py-2.5 font-medium text-slate-600">Kelas ${material.kelas ?? '-'}</td>
+                        <td class="px-3 py-2.5 font-mono text-[11px] text-slate-500">${escapeHtml(material.topic_code || '—')}</td>
+                        <td class="px-3 py-2.5 text-center font-extrabold text-brand-700">${material.question_count}</td>
+                        <td class="px-3 py-2.5">${materialBadge(material.status)}</td>
+                        <td class="whitespace-nowrap px-3 py-2.5 text-right">
+                          <div class="inline-flex items-center gap-1.5">
+                            <a href="${adminHref('buat-soal')}?material=${material.id}"
+                              class="rounded-xl border border-brand-200 px-2.5 py-1 font-display text-[11px] font-extrabold text-brand-700 transition hover:bg-brand-50" title="Kelola / buat soal">
+                              Buat Soal
+                            </a>
+                            <button type="button" data-action="edit-material" data-id="${material.id}"
+                              class="cursor-pointer rounded-xl border border-brand-200 px-2.5 py-1 font-display text-[11px] font-extrabold text-slate-700 transition hover:bg-brand-50" title="Edit materi">
+                              Edit
+                            </button>
+                            <button type="button" data-action="delete-material" data-id="${material.id}" data-title="${escapeHtml(material.title)}"
+                              class="cursor-pointer rounded-xl border border-rose-200 px-2.5 py-1 font-display text-[11px] font-extrabold text-rose-600 transition hover:bg-rose-50" title="Hapus materi">
+                              Hapus
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : `
+              <div class="rounded-2xl border border-dashed border-brand-100 bg-brand-50/20 p-4 text-center">
+                <p class="text-xs text-slate-500">Belum ada materi untuk mata pelajaran ini.</p>
+              </div>
+            `}
+          </div>
+        </div>
+      `).join('')}
+
+      <div id="admin-material-groups-pagination">
+        ${paginationMarkup(data, 'material-groups', 'mata pelajaran')}
+      </div>
     </div>
   `;
 }
@@ -132,11 +331,23 @@ function questionRows(data) {
   return `
     <div class="space-y-2">
       ${data.materialQuestions.map(question => `
-        <div class="rounded-2xl border border-brand-50 bg-brand-50/40 px-3.5 py-2.5">
-          <p class="text-xs font-semibold text-ink-900">${escapeHtml(question.question_text)}</p>
-          <p class="mt-1 text-[11px] text-slate-500">
-            #${question.id} • ${escapeHtml(DIFFICULTY_LABEL[question.difficulty] || 'Tanpa tingkat')} • ${escapeHtml(question.review_status)}${question.is_active ? '' : ' • nonaktif'}
-          </p>
+        <div class="flex flex-col gap-2 rounded-2xl border border-brand-50 bg-brand-50/40 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-semibold text-ink-900">${escapeHtml(question.question_text)}</p>
+            <p class="mt-1 text-[11px] text-slate-500">
+              #${question.id} • ${escapeHtml(DIFFICULTY_LABEL[question.difficulty] || 'Tanpa tingkat')} • ${escapeHtml(question.review_status)}${question.is_active ? '' : ' • nonaktif'}
+            </p>
+          </div>
+          <div class="flex shrink-0 items-center gap-1.5">
+            <button type="button" data-action="edit-question" data-id="${question.id}"
+              class="cursor-pointer rounded-xl border border-brand-200 px-2.5 py-1 text-[11px] font-extrabold text-brand-700 hover:bg-brand-50" title="Edit soal">
+              Edit
+            </button>
+            <button type="button" data-action="delete-question" data-id="${question.id}"
+              class="cursor-pointer rounded-xl border border-rose-200 px-2.5 py-1 text-[11px] font-extrabold text-rose-600 hover:bg-rose-50" title="Hapus soal">
+              Hapus
+            </button>
+          </div>
         </div>
       `).join('')}
     </div>
@@ -150,10 +361,10 @@ function reviewStatus(status) {
 
 function questionReviewRows(data) {
   if (!data.questions.length) {
-    return '<tr><td colspan="5" class="px-4 py-8 text-center text-xs text-slate-500">Belum ada soal. Tambah soal manual atau generate dari materi.</td></tr>';
+    return '<tr><td colspan="6" class="px-4 py-8 text-center text-xs text-slate-500">Belum ada soal. Tambah soal manual atau generate dari materi.</td></tr>';
   }
   return data.questions.map(question => `
-    <tr class="border-t border-brand-50">
+    <tr class="border-t border-brand-50 hover:bg-brand-50/20">
       <td class="px-3 py-3"><input type="checkbox" value="${Number(question.id)}" data-question-select aria-label="Pilih soal ${Number(question.id)}" class="h-4 w-4 accent-brand-700"></td>
       <td class="min-w-64 px-3 py-3">
         <p class="font-bold text-ink-900">${escapeHtml(question.question_text)}</p>
@@ -162,6 +373,16 @@ function questionReviewRows(data) {
       <td class="px-3 py-3 text-slate-600">${escapeHtml(question.subject)}<span class="block text-[10px] text-slate-400">${escapeHtml(question.topic_code || 'Tanpa kode topik')}</span></td>
       <td class="px-3 py-3">${reviewStatus(question.review_status)}</td>
       <td class="px-3 py-3 text-center">${question.is_active ? 'Aktif' : 'Nonaktif'}</td>
+      <td class="whitespace-nowrap px-3 py-3 text-right">
+        <button type="button" data-action="edit-question" data-id="${question.id}"
+          class="cursor-pointer rounded-xl border border-brand-200 px-2 py-1 text-[10px] font-extrabold text-brand-700 hover:bg-brand-50" title="Edit soal">
+          Edit
+        </button>
+        <button type="button" data-action="delete-question" data-id="${question.id}"
+          class="ml-1 cursor-pointer rounded-xl border border-rose-200 px-2 py-1 text-[10px] font-extrabold text-rose-600 hover:bg-rose-50" title="Hapus soal">
+          Hapus
+        </button>
+      </td>
     </tr>
   `).join('');
 }
@@ -174,7 +395,7 @@ function subjectRows(subjects) {
     <tr class="border-t border-brand-50">
       <td class="px-3 py-3 font-bold text-ink-900">${escapeHtml(subject.icon || '📚')} ${escapeHtml(subject.name)}</td>
       <td class="px-3 py-3 text-slate-600">${escapeHtml(subject.level)}</td>
-      <td class="px-3 py-3 text-slate-600">${Number(subject.material_count || 0)} materi</td>
+      <td class="px-3 py-3 font-semibold text-slate-700">${Number(subject.material_count || 0)} materi terbit</td>
     </tr>
   `).join('');
 }
@@ -236,6 +457,49 @@ function reportRows(reports) {
   }).join('');
 }
 
+function navBadge(value, danger = false) {
+  const count = Number(value || 0);
+  if (!count) return '';
+  const tone = danger ? 'bg-rose-100 text-rose-700' : 'bg-brand-100 text-brand-700';
+  return `<span class="ml-auto rounded-full ${tone} px-2 py-0.5 text-[10px] font-extrabold">${count}</span>`;
+}
+
+function sidebarMarkup(data) {
+  const stats = data.dashboard?.stats || {};
+  const pending = Number(stats.pending_questions || 0);
+  const openReports = Number(stats.open_reports || 0);
+
+  return `
+    <aside class="h-fit rounded-3xl border border-brand-100 bg-white p-3 lg:sticky lg:top-24">
+      <p class="px-3 py-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Menu admin</p>
+      <nav class="flex gap-1 overflow-x-auto lg:flex-col" aria-label="Navigasi admin">
+        ${ADMIN_SECTIONS.map(section => {
+          const active = data.section === section.key;
+          const badge = section.key === 'tinjauan'
+            ? navBadge(pending, true)
+            : section.key === 'laporan'
+            ? navBadge(openReports, true)
+            : '';
+          return `
+            <a href="${adminHref(section.key)}"
+              ${active ? 'aria-current="page"' : ''}
+              class="flex shrink-0 items-center gap-2 rounded-xl px-3 py-2.5 text-xs font-extrabold transition ${active ? 'bg-brand-700 text-white shadow-sm' : 'text-slate-600 hover:bg-brand-50 hover:text-brand-700'}">
+              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_ICONS[section.key] || NAV_ICONS.dashboard}</svg>
+              <span>${escapeHtml(section.label)}</span>
+              ${badge}
+            </a>
+          `;
+        }).join('')}
+      </nav>
+      <div class="mt-4 hidden rounded-2xl bg-brand-50 p-4 lg:block">
+        <p class="font-display text-sm font-extrabold text-ink-900">${pending} soal menunggu</p>
+        <p class="mt-1 text-[11px] leading-relaxed text-slate-600">Tinjau soal impor dan hasil AI sebelum dipakai di kuis.</p>
+        <a href="${adminHref('tinjauan')}" class="mt-3 inline-flex text-[11px] font-extrabold text-brand-700">Mulai tinjau →</a>
+      </div>
+    </aside>
+  `;
+}
+
 function dashboardMarkup(data) {
   const dashboard = data.dashboard;
   if (!dashboard) {
@@ -264,14 +528,17 @@ function dashboardMarkup(data) {
           <thead class="text-[10px] uppercase tracking-wide text-slate-500">
             <tr><th class="px-3 py-2">Laporan soal</th><th class="px-3 py-2">Pelapor</th><th class="px-3 py-2">Alasan</th><th class="px-3 py-2">Status</th></tr>
           </thead>
-          <tbody>${dashboard.recent_reports.map(report => `
-            <tr class="border-t border-brand-50">
-              <td class="max-w-sm px-3 py-3 font-bold text-ink-900">${escapeHtml(report.question)}</td>
-              <td class="px-3 py-3 text-slate-600">${escapeHtml(report.user)}</td>
-              <td class="px-3 py-3 text-slate-600">${escapeHtml(report.reason)}</td>
-              <td class="px-3 py-3"><span class="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-extrabold text-amber-800">${escapeHtml(report.status_label)}</span></td>
-            </tr>
-          `).join('')}</tbody>
+          <tbody>${dashboard.recent_reports.map(report => {
+            const [label, tone] = REPORT_LABEL[report.status] || [report.status_label, 'bg-slate-100 text-slate-600'];
+            return `
+              <tr class="border-t border-brand-50">
+                <td class="max-w-sm px-3 py-3 font-bold text-ink-900">${escapeHtml(report.question)}</td>
+                <td class="px-3 py-3 text-slate-600">${escapeHtml(report.user)}</td>
+                <td class="px-3 py-3 text-slate-600">${escapeHtml(report.reason)}</td>
+                <td class="px-3 py-3"><span class="rounded-full px-2.5 py-1 text-[10px] font-extrabold ${tone}">${escapeHtml(label)}</span></td>
+              </tr>
+            `;
+          }).join('')}</tbody>
         </table>
       </div>`
     : '<div class="py-8 text-center"><p class="font-display font-extrabold text-ink-900">Belum ada laporan soal</p><p class="mt-1 text-xs text-slate-500">Laporan dari siswa akan muncul di sini.</p></div>';
@@ -279,17 +546,45 @@ function dashboardMarkup(data) {
   return `
     <div class="space-y-5">
       <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        ${[
-          ['Total Materi', stats.materials, 'bg-brand-50'],
-          ['Total Soal', stats.questions, 'bg-white'],
-          ['Perlu Tinjauan', stats.pending_questions, 'bg-amber-50'],
-          ['Laporan Terbuka', stats.open_reports, 'bg-white']
-        ].map(([label, value, tone]) => `
-          <article class="rounded-3xl border border-brand-100 ${tone} p-4 sm:p-5">
-            <p class="text-xs font-bold text-slate-500">${label}</p>
-            <p class="mt-2 font-display text-3xl font-extrabold leading-none text-ink-900">${Number(value || 0).toLocaleString('id-ID')}</p>
-          </article>
-        `).join('')}
+        <a href="${adminHref('materi')}" class="block rounded-3xl border border-brand-100 bg-brand-50 p-4 transition hover:border-brand-300 hover:shadow-card sm:p-5">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-slate-500">Total Materi</p>
+            <span class="text-xs" aria-hidden="true">📚</span>
+          </div>
+          <p class="mt-2 font-display text-3xl font-extrabold leading-none text-ink-900">${Number(stats.materials || 0).toLocaleString('id-ID')}</p>
+          <div class="mt-3 flex flex-wrap gap-1 text-[10px] font-bold">
+            <span class="rounded-md bg-emerald-100 px-1.5 py-0.5 text-emerald-800">${Number(stats.materials_published || 0)} terbit</span>
+            <span class="rounded-md bg-amber-100 px-1.5 py-0.5 text-amber-800">${Number(stats.materials_draft || 0)} draf</span>
+            <span class="rounded-md bg-slate-200 px-1.5 py-0.5 text-slate-700">${Number(stats.materials_archived || 0)} arsip</span>
+          </div>
+        </a>
+
+        <a href="${adminHref('tinjauan')}" class="block rounded-3xl border border-brand-100 bg-white p-4 transition hover:border-brand-300 hover:shadow-card sm:p-5">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-slate-500">Total Soal</p>
+            <span class="text-xs" aria-hidden="true">❓</span>
+          </div>
+          <p class="mt-2 font-display text-3xl font-extrabold leading-none text-ink-900">${Number(stats.questions || 0).toLocaleString('id-ID')}</p>
+          <p class="mt-3 text-[10px] font-bold text-brand-700">${Number(stats.reviewed_percent || 0)}% siap dipakai di kuis</p>
+        </a>
+
+        <a href="${adminHref('tinjauan')}" class="block rounded-3xl border border-brand-100 bg-amber-50 p-4 transition hover:border-brand-300 hover:shadow-card sm:p-5">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-amber-800">Perlu Tinjauan</p>
+            <span class="text-xs" aria-hidden="true">⏳</span>
+          </div>
+          <p class="mt-2 font-display text-3xl font-extrabold leading-none text-amber-900">${Number(stats.pending_questions || 0).toLocaleString('id-ID')}</p>
+          <p class="mt-3 text-[10px] font-bold text-amber-700">Soal impor & AI menunggu verifikasi</p>
+        </a>
+
+        <a href="${adminHref('laporan')}" class="block rounded-3xl border border-brand-100 bg-white p-4 transition hover:border-brand-300 hover:shadow-card sm:p-5">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-slate-500">Laporan Terbuka</p>
+            <span class="text-xs" aria-hidden="true">⚠️</span>
+          </div>
+          <p class="mt-2 font-display text-3xl font-extrabold leading-none text-ink-900">${Number(stats.open_reports || 0).toLocaleString('id-ID')}</p>
+          <p class="mt-3 text-[10px] font-bold text-rose-600">Laporan soal dari siswa</p>
+        </a>
       </div>
 
       <div class="grid gap-5 xl:grid-cols-[minmax(0,1.7fr)_minmax(240px,0.8fr)]">
@@ -314,20 +609,498 @@ function dashboardMarkup(data) {
               <span class="text-[10px] font-bold text-slate-500">sudah ditinjau</span>
             </div>
           </div>
-          <a href="#admin-question-section" data-admin-scroll="admin-question-section" class="mt-5 inline-flex w-full justify-center rounded-xl bg-brand-700 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-brand-600">Tinjau soal</a>
+          <a href="${adminHref('tinjauan')}" class="mt-5 inline-flex w-full justify-center rounded-xl bg-brand-700 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-brand-600">Tinjau soal</a>
         </section>
       </div>
 
       <section class="rounded-3xl border border-brand-100 bg-white p-5">
-        <div class="mb-3 flex items-center justify-between gap-3">
+        <div class="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 class="font-display text-lg font-extrabold text-ink-900">Laporan soal terbaru</h2>
             <p class="mt-1 text-xs text-slate-500">Laporan siswa yang perlu diperiksa.</p>
           </div>
-          <span class="rounded-full bg-brand-50 px-3 py-1 text-[11px] font-extrabold text-brand-700">${Number(stats.open_reports || 0)} terbuka</span>
+          <div class="flex items-center gap-2">
+            <span class="rounded-full bg-brand-50 px-3 py-1 text-[11px] font-extrabold text-brand-700">${Number(stats.open_reports || 0)} terbuka</span>
+            <a href="${adminHref('laporan')}" class="text-[11px] font-extrabold text-brand-700 hover:underline">Lihat semua →</a>
+          </div>
         </div>
         ${reports}
       </section>
+    </div>
+  `;
+}
+
+function materialSectionMarkup(data) {
+  return `
+    <div class="space-y-5">
+      <form id="admin-material-form" class="space-y-3 rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+        <div>
+          <h2 class="font-display text-lg font-extrabold text-ink-900">Unggah Materi</h2>
+          <p class="mt-0.5 text-xs text-slate-500">Unggah file Markdown atau tempel isinya. Judul, kelas, dan ID topik dibaca otomatis dari format materi.</p>
+        </div>
+        <label class="block text-xs font-extrabold text-ink-900">Mata Pelajaran
+          <select name="subject" required class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
+            ${subjectOptions(data.subjects, '')}
+          </select>
+        </label>
+        <label class="block text-xs font-extrabold text-ink-900">File Markdown (.md)
+          <input type="file" name="markdown_file" accept=".md,.markdown,text/markdown,text/plain"
+            class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
+        </label>
+        <label class="block text-xs font-extrabold text-ink-900">Atau tempel Markdown
+          <textarea id="admin-material-markdown" name="markdown" rows="7" placeholder="# Judul materi&#10;&#10;**ID Topik:** SMP-IPA-01&#10;**Kelas:** 7"
+            class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 font-mono text-xs outline-none focus:border-brand-600"></textarea>
+        </label>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <label class="block text-xs font-extrabold text-ink-900">Judul (opsional)
+            <input type="text" name="title" maxlength="200" placeholder="Ikuti judul di Markdown"
+              class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs outline-none focus:border-brand-600">
+          </label>
+          <label class="block text-xs font-extrabold text-ink-900">ID Topik (opsional)
+            <input type="text" name="topic_code" maxlength="40" placeholder="SMP-IPA-01"
+              class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs outline-none focus:border-brand-600">
+          </label>
+        </div>
+        <label class="block text-xs font-extrabold text-ink-900">Status
+          <select name="status" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
+            ${optionsHtml(MATERIAL_STATUS, 'published')}
+          </select>
+        </label>
+        <button type="submit" class="btn-primary btn-sm w-full sm:w-auto">Simpan Materi</button>
+      </form>
+
+      <section class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-display text-lg font-extrabold text-ink-900">Materi per Mata Pelajaran</h2>
+            <p class="mt-0.5 text-xs text-slate-500">Materi dikelompokkan dalam kartu sesuai mata pelajaran beserta jumlah materi terbit.</p>
+          </div>
+          <span class="rounded-full bg-brand-100/90 px-3 py-1 font-display text-[11px] font-extrabold text-brand-700">
+            ${data.materialPagination?.count || data.materialGroups?.length || data.subjects.length} mata pelajaran
+          </span>
+        </div>
+        ${materialGroupCards(data)}
+      </section>
+    </div>
+  `;
+}
+
+function questionFormMarkup(data) {
+  return `
+    <div class="space-y-4 rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h2 class="font-display text-lg font-extrabold text-ink-900">Buat Soal</h2>
+          <p class="mt-0.5 text-xs text-slate-500">Tulis soal sendiri atau buat draf dari materi menggunakan AI.</p>
+        </div>
+        <div class="inline-flex w-fit rounded-full bg-brand-50 p-1" role="tablist" aria-label="Cara membuat soal">
+          <button type="button" data-question-mode="manual" role="tab" aria-selected="${data.questionMode === 'manual'}" class="rounded-full px-3 py-2 text-[11px] font-extrabold ${data.questionMode === 'manual' ? 'bg-brand-700 text-white' : 'text-brand-700'}">Manual</button>
+          <button type="button" data-question-mode="ai" role="tab" aria-selected="${data.questionMode === 'ai'}" class="rounded-full px-3 py-2 text-[11px] font-extrabold ${data.questionMode === 'ai' ? 'bg-brand-700 text-white' : 'text-brand-700'}">Generate AI</button>
+        </div>
+      </div>
+
+      <form id="admin-question-form" class="${data.questionMode === 'manual' ? 'space-y-3' : 'hidden space-y-3'}">
+        <label class="block text-xs font-extrabold text-ink-900">Materi
+          <select id="admin-question-material" name="material" required class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
+            ${materialOptions(data.materials, data.materialId)}
+          </select>
+        </label>
+        <label class="block text-xs font-extrabold text-ink-900">Tingkat Kesulitan
+          <select name="difficulty" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
+            ${optionsHtml(DIFFICULTY, '')}
+          </select>
+        </label>
+        <label class="block text-xs font-extrabold text-ink-900">Teks Soal
+          <textarea name="question_text" rows="3" required placeholder="Apa satuan gaya?"
+            class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600"></textarea>
+        </label>
+        <div class="grid gap-2 sm:grid-cols-2">
+          ${OPTION_KEYS.map((key, index) => `
+            <label class="block text-xs font-extrabold text-ink-900">Opsi ${key.toUpperCase()}${index < 2 ? ' *' : ''}
+              <input type="text" name="option_${key}" ${index < 2 ? 'required' : ''}
+                class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
+            </label>
+          `).join('')}
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <label class="block text-xs font-extrabold text-ink-900">Kunci Jawaban
+            <select name="correct" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
+              ${optionsHtml(OPTION_KEYS.map(key => [key.toUpperCase(), key.toUpperCase()]), 'A')}
+            </select>
+          </label>
+          <label class="block text-xs font-extrabold text-ink-900">Petunjuk (opsional)
+            <input type="text" name="hint"
+              class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs outline-none focus:border-brand-600">
+          </label>
+        </div>
+        <label class="block text-xs font-extrabold text-ink-900">Pembahasan (opsional)
+          <textarea name="explanation" rows="2"
+            class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600"></textarea>
+        </label>
+        <button type="submit" class="btn-primary btn-sm w-full sm:w-auto">Simpan Soal</button>
+      </form>
+
+      <form id="admin-ai-form" class="${data.questionMode === 'ai' ? 'space-y-3' : 'hidden space-y-3'}">
+        <label class="block text-xs font-extrabold text-ink-900">Materi sumber
+          <select name="material" required class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
+            ${materialOptions(data.materials, data.materialId)}
+          </select>
+        </label>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <label class="block text-xs font-extrabold text-ink-900">Jumlah soal (maksimal 10)
+            <input type="number" name="count" min="1" max="10" value="5" required class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs outline-none focus:border-brand-600">
+          </label>
+          <label class="block text-xs font-extrabold text-ink-900">Tingkat kesulitan
+            <select name="difficulty" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
+              ${optionsHtml(DIFFICULTY, '')}
+            </select>
+          </label>
+        </div>
+        <label class="block text-xs font-extrabold text-ink-900">API key Google AI Studio (opsional)
+          <input type="password" name="api_key" autocomplete="off" spellcheck="false" placeholder="Tempel API key untuk permintaan ini"
+            class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs outline-none focus:border-brand-600">
+        </label>
+        <p class="-mt-2 text-[11px] leading-relaxed text-slate-500">Kosongkan untuk memakai API key yang dikonfigurasi di server. Key yang Anda masukkan hanya dikirim untuk proses ini dan tidak disimpan.</p>
+        <button type="submit" class="btn-primary btn-sm">Generate soal dengan AI</button>
+      </form>
+    </div>
+  `;
+}
+
+function questionSectionMarkup(data) {
+  return `
+    <div class="space-y-5">
+      ${questionFormMarkup(data)}
+
+      <section class="rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+        <div class="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="font-display text-lg font-extrabold text-ink-900">Soal Materi Terpilih</h2>
+            <p class="mt-0.5 text-xs text-slate-500">Soal yang terhubung ke materi melalui ID topik.</p>
+          </div>
+          <span id="admin-question-count" class="w-fit rounded-full bg-brand-100/90 px-3 py-1 font-display text-[11px] font-extrabold text-brand-700">${data.materialQuestions.length} soal</span>
+        </div>
+        <div id="admin-question-list">${questionRows(data)}</div>
+        <a href="${adminHref('tinjauan')}" class="mt-4 inline-flex text-[11px] font-extrabold text-brand-700 hover:underline">Kelola semua soal →</a>
+      </section>
+    </div>
+  `;
+}
+
+function reviewSectionMarkup(data) {
+  return `
+    <section class="overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+      <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h2 class="font-display text-lg font-extrabold text-ink-900">Tinjau dan kelola soal</h2>
+          <p class="mt-1 text-xs text-slate-500">Pilih soal lalu tandai ditinjau, terbitkan, atau tolak.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-question-action="reviewed" class="rounded-full border border-brand-200 px-3 py-2 text-[10px] font-extrabold text-brand-700 hover:bg-brand-50">Tandai ditinjau</button>
+          <button type="button" data-question-action="published" class="rounded-full bg-brand-700 px-3 py-2 text-[10px] font-extrabold text-white hover:bg-brand-600">Terbitkan</button>
+          <button type="button" data-question-action="rejected" class="rounded-full border border-rose-200 px-3 py-2 text-[10px] font-extrabold text-rose-700 hover:bg-rose-50">Tolak</button>
+        </div>
+      </div>
+      <p class="mb-2 text-[10px] font-bold text-slate-500"><span id="admin-selected-question-count">0</span> soal dipilih · Maksimal 100 soal terbaru ditampilkan</p>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[760px] text-left text-xs">
+          <thead class="text-[10px] uppercase tracking-wide text-slate-500">
+            <tr><th class="w-10 px-3 py-2"><input id="admin-select-all-questions" type="checkbox" aria-label="Pilih semua soal" class="h-4 w-4 accent-brand-700"></th><th class="px-3 py-2">Soal</th><th class="px-3 py-2">Mapel</th><th class="px-3 py-2">Status</th><th class="px-3 py-2">Aktif</th><th class="px-3 py-2 text-right">Aksi</th></tr>
+          </thead>
+          <tbody id="admin-question-review-list">${questionReviewRows(data)}</tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+function importSectionMarkup(data) {
+  return `
+    <form id="admin-csv-form" class="space-y-3 rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+      <div>
+        <h2 class="font-display text-lg font-extrabold text-ink-900">Impor Soal Massal (CSV)</h2>
+        <p class="mt-0.5 text-xs text-slate-500">Semua baris divalidasi; jika ada satu yang salah, tidak ada soal yang disimpan.</p>
+      </div>
+      <label class="block text-xs font-extrabold text-ink-900">Materi tujuan
+        <select id="admin-csv-material" name="material" required class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
+          ${materialOptions(data.materials, data.materialId)}
+        </select>
+      </label>
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
+        <label class="block flex-1 text-xs font-extrabold text-ink-900">File CSV
+          <input type="file" name="csv_file" accept=".csv,text/csv" required
+            class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
+        </label>
+        <label class="block text-xs font-extrabold text-ink-900">Status Soal
+          <select name="review_status" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600 sm:w-56">
+            ${optionsHtml(QUESTION_STATUS, 'reviewed')}
+          </select>
+        </label>
+        <button type="submit" class="btn-primary btn-sm shrink-0">Impor CSV</button>
+        <button type="button" data-action="csv-template"
+          class="shrink-0 cursor-pointer rounded-2xl border border-brand-200 px-4 py-2.5 font-display text-xs font-extrabold text-brand-700 transition hover:bg-brand-50">
+          Unduh Template
+        </button>
+      </div>
+      <div class="rounded-2xl border border-brand-100 bg-brand-50/60 p-4 text-[11px] leading-relaxed text-slate-600">
+        <p class="font-extrabold text-ink-900">Tips impor</p>
+        <p class="mt-1">Kolom wajib: <span class="font-bold">question_text, option_a, option_b, correct</span>. Kolom jenjang, mapel, kelas, topic_code, dan topic akan diisi otomatis dari materi tujuan.</p>
+        <p class="mt-1">Unduh template untuk melihat contoh format lengkap sebelum mengunggah.</p>
+      </div>
+    </form>
+  `;
+}
+
+function reportSectionMarkup(data) {
+  return `
+    <section class="overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+      <div class="mb-3">
+        <h2 class="font-display text-lg font-extrabold text-ink-900">Laporan soal</h2>
+        <p class="mt-1 text-xs text-slate-500">Tinjau laporan dan selesaikan tindak lanjutnya.</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[760px] text-left text-xs">
+          <thead class="text-[10px] uppercase tracking-wide text-slate-500">
+            <tr><th class="px-3 py-2">Soal dan catatan</th><th class="px-3 py-2">Pelapor</th><th class="px-3 py-2">Alasan</th><th class="px-3 py-2">Status</th><th class="px-3 py-2">Aksi</th></tr>
+          </thead>
+          <tbody id="admin-report-list">${reportRows(data.reports)}</tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+function subjectSectionMarkup(data) {
+  return `
+    <section class="overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+      <div class="mb-3">
+        <h2 class="font-display text-lg font-extrabold text-ink-900">Mata Pelajaran</h2>
+        <p class="mt-1 text-xs text-slate-500">Mapel yang tersedia untuk jenjang siswa.</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[420px] text-left text-xs">
+          <thead class="text-[10px] uppercase tracking-wide text-slate-500"><tr><th class="px-3 py-2">Mapel</th><th class="px-3 py-2">Jenjang</th><th class="px-3 py-2">Materi terbit</th></tr></thead>
+          <tbody>${subjectRows(data.subjects)}</tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+function studentSectionMarkup(data) {
+  return `
+    <section class="overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+      <div class="mb-3">
+        <h2 class="font-display text-lg font-extrabold text-ink-900">Data Siswa</h2>
+        <p class="mt-1 text-xs text-slate-500">Ringkasan jenjang, kelas, XP, dan rank siswa.</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[620px] text-left text-xs">
+          <thead class="text-[10px] uppercase tracking-wide text-slate-500"><tr><th class="px-3 py-2">Siswa</th><th class="px-3 py-2">Jenjang</th><th class="px-3 py-2">Kelas</th><th class="px-3 py-2">XP</th><th class="px-3 py-2">Rank</th></tr></thead>
+          <tbody>${studentRows(data.students)}</tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+function historySectionMarkup(data) {
+  return `
+    <section class="overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+      <div class="mb-3">
+        <h2 class="font-display text-lg font-extrabold text-ink-900">Riwayat Kuis</h2>
+        <p class="mt-1 text-xs text-slate-500">Percobaan terbaru, skor, status, dan durasi.</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[720px] text-left text-xs">
+          <thead class="text-[10px] uppercase tracking-wide text-slate-500"><tr><th class="px-3 py-2">Siswa</th><th class="px-3 py-2">Materi</th><th class="px-3 py-2">Skor</th><th class="px-3 py-2">Status</th><th class="px-3 py-2">Durasi</th><th class="px-3 py-2">Tanggal</th></tr></thead>
+          <tbody>${quizHistoryRows(data.quizHistory)}</tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+function sectionMarkup(data) {
+  if (data.loading) {
+    return `<div class="rounded-3xl border border-brand-100 bg-white p-8 text-center text-xs font-semibold text-slate-500">Memuat ${escapeHtml(sectionMeta(data.section).label.toLowerCase())}...</div>`;
+  }
+  switch (data.section) {
+    case 'materi':
+      return materialSectionMarkup(data);
+    case 'buat-soal':
+      return questionSectionMarkup(data);
+    case 'tinjauan':
+      return reviewSectionMarkup(data);
+    case 'impor':
+      return importSectionMarkup(data);
+    case 'laporan':
+      return reportSectionMarkup(data);
+    case 'mapel':
+      return subjectSectionMarkup(data);
+    case 'siswa':
+      return studentSectionMarkup(data);
+    case 'riwayat':
+      return historySectionMarkup(data);
+    case 'dashboard':
+    default:
+      return dashboardMarkup(data);
+  }
+}
+
+function headerMarkup(data) {
+  const meta = sectionMeta(data.section);
+  const isDashboard = data.section === 'dashboard';
+  return `
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <span class="font-display text-xs font-extrabold uppercase tracking-wider text-brand-700">EduQuest · Area Staf</span>
+        <h1 class="mt-1 font-display text-3xl font-extrabold text-ink-900 sm:text-4xl">${escapeHtml(meta.title)}</h1>
+        <p class="mt-1 text-xs text-slate-600 sm:text-sm">${escapeHtml(meta.subtitle)}</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        ${isDashboard ? `
+          <a href="${adminHref('materi')}" class="btn-outline w-auto px-4 py-2 text-xs">Tambah materi</a>
+          <a href="${adminHref('buat-soal')}" class="btn-primary btn-sm">Buat soal</a>
+        ` : `
+          <a href="${adminHref('dashboard')}" class="btn-outline w-auto px-4 py-2 text-xs">← Dashboard</a>
+        `}
+      </div>
+    </header>
+  `;
+}
+
+function editMaterialModalMarkup(data) {
+  const m = data.editingMaterial;
+  if (!m) return '';
+  return `
+    <div class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ink-950/60 p-4 backdrop-blur-xs">
+      <div class="relative my-auto max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-brand-100 bg-white p-6 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-brand-100 pb-3">
+          <div>
+            <h3 class="font-display text-lg font-extrabold text-ink-900">Edit Materi</h3>
+            <p class="text-xs text-slate-500">Perbarui rincian, status, atau konten materi pembelajaran.</p>
+          </div>
+          <button type="button" data-action="close-modal" aria-label="Tutup" class="cursor-pointer rounded-xl p-2 text-slate-400 hover:bg-brand-50 hover:text-brand-700">✕</button>
+        </div>
+        <form id="admin-edit-material-form" class="mt-4 space-y-3">
+          <label class="block text-xs font-extrabold text-ink-900">Judul Materi *
+            <input type="text" name="title" value="${escapeHtml(m.title || '')}" required maxlength="200"
+              class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
+          </label>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="block text-xs font-extrabold text-ink-900">Mata Pelajaran *
+              <select name="subject" required class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs font-semibold outline-none focus:border-brand-600">
+                ${subjectOptions(data.subjects, m.subject_id || m.subject)}
+              </select>
+            </label>
+            <label class="block text-xs font-extrabold text-ink-900">Status
+              <select name="status" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs font-semibold outline-none focus:border-brand-600">
+                ${optionsHtml(MATERIAL_STATUS, m.status)}
+              </select>
+            </label>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-3">
+            <label class="block text-xs font-extrabold text-ink-900">Kelas (1-12)
+              <input type="number" name="kelas" min="1" max="12" value="${m.kelas ?? ''}" placeholder="Contoh: 7"
+                class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
+            </label>
+            <label class="block text-xs font-extrabold text-ink-900">Kode Topik
+              <input type="text" name="topic_code" value="${escapeHtml(m.topic_code || '')}" maxlength="40" placeholder="SMP-IPA-01"
+                class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 font-mono text-xs outline-none focus:border-brand-600">
+            </label>
+            <label class="block text-xs font-extrabold text-ink-900">Topik
+              <input type="text" name="topic" value="${escapeHtml(m.topic || '')}" maxlength="160" placeholder="Topik materi"
+                class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
+            </label>
+          </div>
+          <label class="block text-xs font-extrabold text-ink-900">Ringkasan (opsional)
+            <textarea name="summary" rows="2" placeholder="Ringkasan materi..."
+              class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">${escapeHtml(m.summary || '')}</textarea>
+          </label>
+          <label class="block text-xs font-extrabold text-ink-900">Konten Markdown
+            <textarea name="content" rows="8" placeholder="Konten materi dalam format markdown..."
+              class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 font-mono text-xs outline-none focus:border-brand-600">${escapeHtml(m.content || '')}</textarea>
+          </label>
+          <div class="flex items-center justify-end gap-2 border-t border-brand-50 pt-3">
+            <button type="button" data-action="close-modal" class="cursor-pointer rounded-2xl border border-slate-200 px-4 py-2 text-xs font-extrabold text-slate-600 hover:bg-slate-50">Batal</button>
+            <button type="submit" class="btn-primary btn-sm">Simpan Perubahan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+}
+
+function editQuestionModalMarkup(data) {
+  const q = data.editingQuestion;
+  if (!q) return '';
+  const optionsMap = {};
+  if (Array.isArray(q.options)) {
+    q.options.forEach(opt => {
+      if (opt.key) optionsMap[opt.key.toLowerCase()] = opt.text || '';
+    });
+  }
+  return `
+    <div class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ink-950/60 p-4 backdrop-blur-xs">
+      <div class="relative my-auto max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-brand-100 bg-white p-6 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-brand-100 pb-3">
+          <div>
+            <h3 class="font-display text-lg font-extrabold text-ink-900">Edit Soal #${q.id}</h3>
+            <p class="text-xs text-slate-500">Perbarui teks soal, opsi jawaban, tingkat kesulitan, atau status.</p>
+          </div>
+          <button type="button" data-action="close-modal" aria-label="Tutup" class="cursor-pointer rounded-xl p-2 text-slate-400 hover:bg-brand-50 hover:text-brand-700">✕</button>
+        </div>
+        <form id="admin-edit-question-form" class="mt-4 space-y-3">
+          <label class="block text-xs font-extrabold text-ink-900">Teks Soal *
+            <textarea name="question_text" rows="3" required
+              class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">${escapeHtml(q.question_text || '')}</textarea>
+          </label>
+          <div class="grid gap-2 sm:grid-cols-2">
+            ${OPTION_KEYS.map((key, index) => `
+              <label class="block text-xs font-extrabold text-ink-900">Opsi ${key.toUpperCase()}${index < 2 ? ' *' : ''}
+                <input type="text" name="option_${key}" value="${escapeHtml(optionsMap[key] || q[`option_${key}`] || '')}" ${index < 2 ? 'required' : ''}
+                  class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
+              </label>
+            `).join('')}
+          </div>
+          <div class="grid gap-3 sm:grid-cols-3">
+            <label class="block text-xs font-extrabold text-ink-900">Kunci Jawaban
+              <select name="correct" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs font-semibold outline-none focus:border-brand-600">
+                ${optionsHtml(OPTION_KEYS.map(k => [k.toUpperCase(), k.toUpperCase()]), q.correct_option || q.correct || 'A')}
+              </select>
+            </label>
+            <label class="block text-xs font-extrabold text-ink-900">Tingkat Kesulitan
+              <select name="difficulty" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs font-semibold outline-none focus:border-brand-600">
+                ${optionsHtml(DIFFICULTY, q.difficulty ?? '')}
+              </select>
+            </label>
+            <label class="block text-xs font-extrabold text-ink-900">Status Review
+              <select name="review_status" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs font-semibold outline-none focus:border-brand-600">
+                ${optionsHtml(REVIEW_STATUS_OPTIONS, q.review_status || 'reviewed')}
+              </select>
+            </label>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-extrabold text-ink-900">
+            <input type="checkbox" name="is_active" ${q.is_active !== false ? 'checked' : ''} class="h-4 w-4 accent-brand-700">
+            <span>Soal aktif (dapat dipilih untuk kuis)</span>
+          </label>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="block text-xs font-extrabold text-ink-900">Petunjuk (opsional)
+              <input type="text" name="hint" value="${escapeHtml(q.hint || '')}"
+                class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
+            </label>
+            <label class="block text-xs font-extrabold text-ink-900">Pembahasan (opsional)
+              <input type="text" name="explanation" value="${escapeHtml(q.explanation || '')}"
+                class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
+            </label>
+          </div>
+          <div class="flex items-center justify-end gap-2 border-t border-brand-50 pt-3">
+            <button type="button" data-action="close-modal" class="cursor-pointer rounded-2xl border border-slate-200 px-4 py-2 text-xs font-extrabold text-slate-600 hover:bg-slate-50">Batal</button>
+            <button type="submit" class="btn-primary btn-sm">Simpan Perubahan</button>
+          </div>
+        </form>
+      </div>
     </div>
   `;
 }
@@ -341,281 +1114,16 @@ export class AdminView {
     if (!this.root) return;
     this.root.innerHTML = `
       <div class="space-y-5">
-        <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <span class="font-display text-xs font-extrabold uppercase tracking-wider text-brand-700">EduQuest · Area Staf</span>
-            <h1 class="mt-1 font-display text-3xl font-extrabold text-ink-900 sm:text-4xl">Dashboard Admin</h1>
-            <p class="mt-1 text-xs text-slate-600 sm:text-sm">Kelola materi, soal, dan tinjauan konten pembelajaran.</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <a href="#admin-material-section" data-admin-scroll="admin-material-section" class="btn-outline w-auto px-4 py-2 text-xs">Tambah materi</a>
-            <a href="#admin-question-section" data-admin-scroll="admin-question-section" class="btn-primary btn-sm">Buat soal</a>
-          </div>
-        </header>
-
+        ${headerMarkup(data)}
         <div id="admin-status" aria-live="polite">${statusBanner(data)}</div>
-
-        <div class="grid gap-5 lg:grid-cols-[190px_minmax(0,1fr)]">
-          <aside class="h-fit rounded-3xl border border-brand-100 bg-white p-3 lg:sticky lg:top-24">
-            <p class="px-3 py-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Menu admin</p>
-            <nav class="flex gap-1 overflow-x-auto lg:flex-col" aria-label="Navigasi admin">
-              ${[
-                ['Dashboard', 'admin-dashboard-section'],
-                ['Materi', 'admin-material-section'],
-                ['Soal', 'admin-review-section'],
-                ['Mapel', 'admin-subjects-section'],
-                ['Siswa', 'admin-students-section'],
-                ['Riwayat kuis', 'admin-history-section'],
-                ['Laporan soal', 'admin-reports-section'],
-                ['Impor CSV', 'admin-csv-section'],
-                ['Daftar konten', 'admin-content-section']
-              ].map(([label, target], index) => `
-                <a href="#${target}" data-admin-scroll="${target}" class="shrink-0 rounded-xl px-3 py-2.5 text-xs font-extrabold ${index === 0 ? 'bg-brand-700 text-white' : 'text-slate-600 hover:bg-brand-50 hover:text-brand-700'}">${label}</a>
-              `).join('')}
-            </nav>
-            <div class="mt-4 hidden rounded-2xl bg-brand-50 p-4 lg:block">
-              <p class="font-display text-sm font-extrabold text-ink-900">${Number(data.dashboard?.stats?.pending_questions || 0)} soal menunggu</p>
-              <p class="mt-1 text-[11px] leading-relaxed text-slate-600">Tinjau soal impor dan hasil AI sebelum dipakai di kuis.</p>
-              <a href="#admin-question-section" data-admin-scroll="admin-question-section" class="mt-3 inline-flex text-[11px] font-extrabold text-brand-700">Mulai tinjau →</a>
-            </div>
-          </aside>
-
-          <div class="min-w-0 space-y-5">
-            <div id="admin-dashboard-section">${dashboardMarkup(data)}</div>
-
-            <form id="admin-material-form" class="scroll-mt-24 space-y-3 rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
-            <div>
-              <h2 id="admin-material-section" class="scroll-mt-24 font-display text-lg font-extrabold text-ink-900">Unggah Materi</h2>
-              <p class="mt-0.5 text-xs text-slate-500">Unggah file Markdown atau tempel isinya. Judul, kelas, dan ID topik dibaca otomatis dari format materi.</p>
-            </div>
-            <label class="block text-xs font-extrabold text-ink-900">Mata Pelajaran
-              <select name="subject" required class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
-                ${subjectOptions(data.subjects, '')}
-              </select>
-            </label>
-            <label class="block text-xs font-extrabold text-ink-900">File Markdown (.md)
-              <input type="file" name="markdown_file" accept=".md,.markdown,text/markdown,text/plain"
-                class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
-            </label>
-            <label class="block text-xs font-extrabold text-ink-900">Atau tempel Markdown
-              <textarea id="admin-material-markdown" name="markdown" rows="7" placeholder="# Judul materi&#10;&#10;**ID Topik:** SMP-IPA-01&#10;**Kelas:** 7"
-                class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 font-mono text-xs outline-none focus:border-brand-600"></textarea>
-            </label>
-            <div class="grid gap-3 sm:grid-cols-2">
-              <label class="block text-xs font-extrabold text-ink-900">Judul (opsional)
-                <input type="text" name="title" maxlength="200" placeholder="Ikuti judul di Markdown"
-                  class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs outline-none focus:border-brand-600">
-              </label>
-              <label class="block text-xs font-extrabold text-ink-900">ID Topik (opsional)
-                <input type="text" name="topic_code" maxlength="40" placeholder="SMP-IPA-01"
-                  class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs outline-none focus:border-brand-600">
-              </label>
-            </div>
-            <label class="block text-xs font-extrabold text-ink-900">Status
-              <select name="status" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
-                ${optionsHtml(MATERIAL_STATUS, 'published')}
-              </select>
-            </label>
-            <button type="submit" class="btn-primary btn-sm w-full sm:w-auto">Simpan Materi</button>
-          </form>
-
-          <section id="admin-question-section" class="scroll-mt-24 space-y-4 rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <h2 class="font-display text-lg font-extrabold text-ink-900">Buat Soal</h2>
-                <p class="mt-0.5 text-xs text-slate-500">Tulis soal sendiri atau buat draf dari materi menggunakan AI.</p>
-              </div>
-              <div class="inline-flex w-fit rounded-full bg-brand-50 p-1" role="tablist" aria-label="Cara membuat soal">
-                <button type="button" data-question-mode="manual" role="tab" aria-selected="${data.questionMode === 'manual'}" class="rounded-full px-3 py-2 text-[11px] font-extrabold ${data.questionMode === 'manual' ? 'bg-brand-700 text-white' : 'text-brand-700'}">Manual</button>
-                <button type="button" data-question-mode="ai" role="tab" aria-selected="${data.questionMode === 'ai'}" class="rounded-full px-3 py-2 text-[11px] font-extrabold ${data.questionMode === 'ai' ? 'bg-brand-700 text-white' : 'text-brand-700'}">Generate AI</button>
-              </div>
-            </div>
-
-            <form id="admin-question-form" class="${data.questionMode === 'manual' ? 'space-y-3' : 'hidden space-y-3'}">
-              <label class="block text-xs font-extrabold text-ink-900">Materi
-                <select id="admin-question-material" name="material" required class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
-                  ${materialOptions(data.materials, data.materialId)}
-                </select>
-              </label>
-            <label class="block text-xs font-extrabold text-ink-900">Tingkat Kesulitan
-              <select name="difficulty" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
-                ${optionsHtml(DIFFICULTY, '')}
-              </select>
-            </label>
-            <label class="block text-xs font-extrabold text-ink-900">Teks Soal
-              <textarea name="question_text" rows="3" required placeholder="Apa satuan gaya?"
-                class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600"></textarea>
-            </label>
-            <div class="grid gap-2 sm:grid-cols-2">
-              ${OPTION_KEYS.map((key, index) => `
-                <label class="block text-xs font-extrabold text-ink-900">Opsi ${key.toUpperCase()}${index < 2 ? ' *' : ''}
-                  <input type="text" name="option_${key}" ${index < 2 ? 'required' : ''}
-                    class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
-                </label>
-              `).join('')}
-            </div>
-            <div class="grid gap-3 sm:grid-cols-2">
-              <label class="block text-xs font-extrabold text-ink-900">Kunci Jawaban
-                <select name="correct" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
-                  ${optionsHtml(OPTION_KEYS.map(key => [key.toUpperCase(), key.toUpperCase()]), 'A')}
-                </select>
-              </label>
-              <label class="block text-xs font-extrabold text-ink-900">Petunjuk (opsional)
-                <input type="text" name="hint"
-                  class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs outline-none focus:border-brand-600">
-              </label>
-            </div>
-            <label class="block text-xs font-extrabold text-ink-900">Pembahasan (opsional)
-              <textarea name="explanation" rows="2"
-                class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600"></textarea>
-            </label>
-            <button type="submit" class="btn-primary btn-sm w-full sm:w-auto">Simpan Soal</button>
-            </form>
-
-            <form id="admin-ai-form" class="${data.questionMode === 'ai' ? 'space-y-3' : 'hidden space-y-3'}">
-              <label class="block text-xs font-extrabold text-ink-900">Materi sumber
-                <select name="material" required class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
-                  ${materialOptions(data.materials, data.materialId)}
-                </select>
-              </label>
-              <div class="grid gap-3 sm:grid-cols-2">
-                <label class="block text-xs font-extrabold text-ink-900">Jumlah soal (maksimal 10)
-                  <input type="number" name="count" min="1" max="10" value="5" required class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs outline-none focus:border-brand-600">
-                </label>
-                <label class="block text-xs font-extrabold text-ink-900">Tingkat kesulitan
-                  <select name="difficulty" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
-                    ${optionsHtml(DIFFICULTY, '')}
-                  </select>
-                </label>
-              </div>
-              <label class="block text-xs font-extrabold text-ink-900">API key Google AI Studio (opsional)
-                <input type="password" name="api_key" autocomplete="off" spellcheck="false" placeholder="Tempel API key untuk permintaan ini"
-                  class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs outline-none focus:border-brand-600">
-              </label>
-              <p class="-mt-2 text-[11px] leading-relaxed text-slate-500">Kosongkan untuk memakai API key yang dikonfigurasi di server. Key yang Anda masukkan hanya dikirim untuk proses ini dan tidak disimpan.</p>
-              <button type="submit" class="btn-primary btn-sm">Generate soal dengan AI</button>
-            </form>
-          </section>
-
-          <section id="admin-review-section" class="scroll-mt-24 overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
-            <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <h2 class="font-display text-lg font-extrabold text-ink-900">Tinjau dan kelola soal</h2>
-                <p class="mt-1 text-xs text-slate-500">Pilih soal lalu tandai ditinjau, terbitkan, atau tolak.</p>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" data-question-action="reviewed" class="rounded-full border border-brand-200 px-3 py-2 text-[10px] font-extrabold text-brand-700 hover:bg-brand-50">Tandai ditinjau</button>
-                <button type="button" data-question-action="published" class="rounded-full bg-brand-700 px-3 py-2 text-[10px] font-extrabold text-white hover:bg-brand-600">Terbitkan</button>
-                <button type="button" data-question-action="rejected" class="rounded-full border border-rose-200 px-3 py-2 text-[10px] font-extrabold text-rose-700 hover:bg-rose-50">Tolak</button>
-              </div>
-            </div>
-            <p class="mb-2 text-[10px] font-bold text-slate-500"><span id="admin-selected-question-count">0</span> soal dipilih · Maksimal 100 soal terbaru ditampilkan</p>
-            <div class="overflow-x-auto">
-              <table class="w-full min-w-[760px] text-left text-xs">
-                <thead class="text-[10px] uppercase tracking-wide text-slate-500">
-                  <tr><th class="w-10 px-3 py-2"><input id="admin-select-all-questions" type="checkbox" aria-label="Pilih semua soal" class="h-4 w-4 accent-brand-700"></th><th class="px-3 py-2">Soal</th><th class="px-3 py-2">Mapel</th><th class="px-3 py-2">Status</th><th class="px-3 py-2">Aktif</th></tr>
-                </thead>
-                <tbody id="admin-question-review-list">${questionReviewRows(data)}</tbody>
-              </table>
-            </div>
-          </section>
-
-          <form id="admin-csv-form" class="scroll-mt-24 space-y-3 rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
-          <div>
-            <h2 id="admin-csv-section" class="scroll-mt-24 font-display text-lg font-extrabold text-ink-900">Impor Soal Massal (CSV)</h2>
-            <p class="mt-0.5 text-xs text-slate-500">Soal masuk ke materi yang dipilih pada formulir Buat Soal. Semua baris divalidasi; jika ada satu yang salah, tidak ada soal yang disimpan.</p>
-          </div>
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
-            <label class="block flex-1 text-xs font-extrabold text-ink-900">File CSV
-              <input type="file" name="csv_file" accept=".csv,text/csv" required
-                class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
-            </label>
-            <label class="block text-xs font-extrabold text-ink-900">Status Soal
-              <select name="review_status" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600 sm:w-56">
-                ${optionsHtml(QUESTION_STATUS, 'reviewed')}
-              </select>
-            </label>
-            <button type="submit" class="btn-primary btn-sm shrink-0">Impor CSV</button>
-            <button type="button" data-action="csv-template"
-              class="shrink-0 cursor-pointer rounded-2xl border border-brand-200 px-4 py-2.5 font-display text-xs font-extrabold text-brand-700 transition hover:bg-brand-50">
-              Unduh Template
-            </button>
-          </div>
-        </form>
-
-        <section id="admin-reports-section" class="scroll-mt-24 overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
-          <div class="mb-3">
-            <h2 class="font-display text-lg font-extrabold text-ink-900">Laporan soal</h2>
-            <p class="mt-1 text-xs text-slate-500">Tinjau laporan dan selesaikan tindak lanjutnya.</p>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full min-w-[760px] text-left text-xs">
-              <thead class="text-[10px] uppercase tracking-wide text-slate-500">
-                <tr><th class="px-3 py-2">Soal dan catatan</th><th class="px-3 py-2">Pelapor</th><th class="px-3 py-2">Alasan</th><th class="px-3 py-2">Status</th><th class="px-3 py-2">Aksi</th></tr>
-              </thead>
-              <tbody id="admin-report-list">${reportRows(data.reports)}</tbody>
-            </table>
-          </div>
-        </section>
-
-        <div id="admin-content-section" class="scroll-mt-24 grid gap-5 lg:grid-cols-2">
-          <section class="rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
-            <div class="mb-3 flex items-center justify-between">
-              <h2 class="font-display text-lg font-extrabold text-ink-900">Materi Terbaru</h2>
-              <span class="rounded-full bg-brand-100/90 px-3 py-1 font-display text-[11px] font-extrabold text-brand-700">${data.materials.length} materi</span>
-            </div>
-            ${materialRows(data)}
-          </section>
-
-          <section class="rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
-            <div class="mb-3 flex items-center justify-between">
-              <h2 class="font-display text-lg font-extrabold text-ink-900">Soal Materi Terpilih</h2>
-              <span id="admin-question-count" class="rounded-full bg-brand-100/90 px-3 py-1 font-display text-[11px] font-extrabold text-brand-700">${data.materialQuestions.length} soal</span>
-            </div>
-            <div id="admin-question-list">${questionRows(data)}</div>
-          </section>
-        </div>
-
-        <section id="admin-subjects-section" class="scroll-mt-24 overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
-          <div class="mb-3">
-            <h2 class="font-display text-lg font-extrabold text-ink-900">Mata Pelajaran</h2>
-            <p class="mt-1 text-xs text-slate-500">Mapel yang tersedia untuk jenjang siswa.</p>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full min-w-[420px] text-left text-xs">
-              <thead class="text-[10px] uppercase tracking-wide text-slate-500"><tr><th class="px-3 py-2">Mapel</th><th class="px-3 py-2">Jenjang</th><th class="px-3 py-2">Materi</th></tr></thead>
-              <tbody>${subjectRows(data.subjects)}</tbody>
-            </table>
-          </div>
-        </section>
-
-        <section id="admin-students-section" class="scroll-mt-24 overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
-          <div class="mb-3">
-            <h2 class="font-display text-lg font-extrabold text-ink-900">Data Siswa</h2>
-            <p class="mt-1 text-xs text-slate-500">Ringkasan jenjang, kelas, XP, dan rank siswa.</p>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full min-w-[620px] text-left text-xs">
-              <thead class="text-[10px] uppercase tracking-wide text-slate-500"><tr><th class="px-3 py-2">Siswa</th><th class="px-3 py-2">Jenjang</th><th class="px-3 py-2">Kelas</th><th class="px-3 py-2">XP</th><th class="px-3 py-2">Rank</th></tr></thead>
-              <tbody>${studentRows(data.students)}</tbody>
-            </table>
-          </div>
-        </section>
-
-        <section id="admin-history-section" class="scroll-mt-24 overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
-          <div class="mb-3">
-            <h2 class="font-display text-lg font-extrabold text-ink-900">Riwayat Kuis</h2>
-            <p class="mt-1 text-xs text-slate-500">Percobaan terbaru, skor, status, dan durasi.</p>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full min-w-[720px] text-left text-xs">
-              <thead class="text-[10px] uppercase tracking-wide text-slate-500"><tr><th class="px-3 py-2">Siswa</th><th class="px-3 py-2">Materi</th><th class="px-3 py-2">Skor</th><th class="px-3 py-2">Status</th><th class="px-3 py-2">Durasi</th><th class="px-3 py-2">Tanggal</th></tr></thead>
-              <tbody>${quizHistoryRows(data.quizHistory)}</tbody>
-            </table>
-          </div>
-        </section>
+        <div class="grid gap-5 lg:grid-cols-[210px_minmax(0,1fr)]">
+          ${sidebarMarkup(data)}
+          <div class="min-w-0">
+            <div id="admin-section-body">${sectionMarkup(data)}</div>
           </div>
         </div>
+        ${editMaterialModalMarkup(data)}
+        ${editQuestionModalMarkup(data)}
       </div>
     `;
   }

@@ -146,7 +146,12 @@ export class EduQuestApp {
       {
         path: '/admin',
         template: 'pages/admin.html',
-        create: () => new AdminController(this)
+        create: (params, query) => new AdminController(this, params, query)
+      },
+      {
+        path: '/admin/:section',
+        template: 'pages/admin.html',
+        create: (params, query) => new AdminController(this, params, query)
       }
     ];
   }

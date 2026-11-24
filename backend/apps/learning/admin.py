@@ -1,9 +1,11 @@
+import uuid
 from pathlib import Path
 from urllib.parse import quote
 
 from django import forms
 from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied
+from django.db.models import Q
 from django.http import HttpResponse, HttpResponseRedirect
 from django.template.response import TemplateResponse
 from django.urls import path, reverse
@@ -66,14 +68,23 @@ def status_chip(label: str, value: str) -> str:
 
 def quiz_question_count(material: Material) -> int:
     """Jumlah soal siap pakai yang akan muncul di kuis materi ini."""
-    if not material.topic_code:
-        return 0
-    return Question.objects.filter(
-        subject_id=material.subject_id,
-        topic_code=material.topic_code,
-        is_active=True,
-        review_status__in=ALLOWED_STATUS,
-    ).count()
+    filters = Q(material=material)
+    if material.topic_code:
+        # Cadangan untuk soal lama yang belum sempat di-backfill.
+        filters |= Q(
+            material__isnull=True,
+            subject_id=material.subject_id,
+            topic_code=material.topic_code,
+        )
+    return (
+        Question.objects.filter(
+            filters,
+            is_active=True,
+            review_status__in=ALLOWED_STATUS,
+        )
+        .distinct()
+        .count()
+    )
 
 
 class MaterialPrerequisiteInline(admin.TabularInline):
@@ -167,6 +178,13 @@ class MaterialAdminForm(forms.ModelForm):
                 slug = f"{base}-{n}"
                 n += 1
             cleaned["slug"] = slug
+
+        # Materi tanpa ID Topik tetap diberi kode otomatis agar soal baru
+        # dapat ditautkan tanpa menunggu backfill manual.
+        if not cleaned.get("topic_code"):
+            cleaned["topic_code"] = f"ADM-{uuid.uuid4().hex[:8].upper()}"
+        if not cleaned.get("topic") and cleaned.get("title"):
+            cleaned["topic"] = cleaned["title"][:160]
         return cleaned
 
 
@@ -304,6 +322,8 @@ class QuestionAdminForm(forms.ModelForm):
         else:
             cleaned["subject"] = subject
         if material:
+            # Simpan relasi langsung agar soal tidak bergantung pada topic_code.
+            self.instance.material = material
             for name, value in (
                 ("kelas", material.kelas),
                 ("topic", material.topic),

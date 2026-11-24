@@ -14,7 +14,7 @@ export class AiTutorModel {
   }
 
   get subjects() {
-    return this.quest ? this.quest.subjectCards() : [];
+    return this.quest ? this.quest.subjectsWithMaterials() : [];
   }
 
   activeSubject() {

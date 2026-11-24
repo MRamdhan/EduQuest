@@ -1,8 +1,9 @@
 /**
- * AdminController — unggah materi, buat soal, dan impor CSV untuk staff.
+ * AdminController — halaman admin per menu sidebar: materi, soal, tinjauan,
+ * impor CSV, laporan, mapel, siswa, dan riwayat kuis.
  */
 import { BaseController } from './base-controller.js';
-import { AdminView } from '../views/admin-view.js';
+import { AdminView, normalizeAdminSection } from '../views/admin-view.js';
 import { ApiClient } from '../models/api-client.js';
 
 const OPTION_KEYS = ['a', 'b', 'c', 'd', 'e'];
@@ -24,8 +25,17 @@ function errorText(error) {
 export class AdminController extends BaseController {
   constructor(app, params = {}, query = {}) {
     super(app, params, query);
+    this.section = normalizeAdminSection(params.section);
     this.subjects = [];
     this.materials = [];
+    this.materialGroups = [];
+    this.materialPage = 1;
+    this.materialPageSize = 5;
+    this.materialTotalPages = 1;
+    this.materialTotalCount = 0;
+    this.editingMaterial = null;
+    this.editingQuestion = null;
+    this.pagination = {};
     this.questions = [];
     this.dashboard = null;
     this.reports = [];
@@ -33,12 +43,13 @@ export class AdminController extends BaseController {
     this.quizHistory = [];
     this.selectedQuestionIds = [];
     this.materialQuestions = [];
-    this.materialId = null;
+    this.materialId = Number(query.material) || null;
+    this.requestedMaterialId = Number(query.material) || null;
     this.questionMode = 'manual';
     this.loading = true;
     this.questionsLoading = false;
     this.error = null;
-    this.notice = null;
+    this.notice = query.imported ? `${Number(query.imported)} soal berhasil diimpor ke materi.` : null;
   }
 
   mount() {
@@ -90,22 +101,64 @@ export class AdminController extends BaseController {
     });
 
     this.bind('change', '#admin-question-material', (event, select) => {
-      this.materialId = Number(select.value) || null;
-      this.loadQuestions();
+      this.setMaterial(select.value);
     });
 
     this.bind('change', '#admin-ai-form select[name="material"]', (event, select) => {
-      this.materialId = Number(select.value) || null;
-      const manualSelect = this.root?.querySelector('#admin-question-material');
-      if (manualSelect) manualSelect.value = String(this.materialId || '');
-      this.loadQuestions();
+      this.setMaterial(select.value);
     });
 
-    this.bind('click', '[data-action="pick-material"]', (event, button) => {
-      this.selectMaterial(Number(button.dataset.id) || null);
+    this.bind('change', '#admin-csv-material', (event, select) => {
+      this.setMaterial(select.value, { refreshQuestions: false });
     });
 
     this.bind('click', '[data-action="csv-template"]', () => this.downloadTemplate());
+
+    // Modal dialog controls
+    this.bind('click', '[data-action="close-modal"]', () => {
+      this.editingMaterial = null;
+      this.editingQuestion = null;
+      this.view.render(this);
+    });
+
+    // Material Edit / Delete
+    this.bind('click', '[data-action="edit-material"]', (event, button) => {
+      this.startEditMaterial(Number(button.dataset.id));
+    });
+    this.bind('click', '[data-action="delete-material"]', (event, button) => {
+      this.deleteMaterial(Number(button.dataset.id), button.dataset.title || '');
+    });
+    this.onSubmit('#admin-edit-material-form', (event, form) => this.saveEditMaterial(form));
+
+    // Question Edit / Delete
+    this.bind('click', '[data-action="edit-question"]', (event, button) => {
+      this.startEditQuestion(Number(button.dataset.id));
+    });
+    this.bind('click', '[data-action="delete-question"]', (event, button) => {
+      this.deleteQuestion(Number(button.dataset.id));
+    });
+    this.onSubmit('#admin-edit-question-form', (event, form) => this.saveEditQuestion(form));
+
+    // Quick add material in subject card
+    this.bind('click', '[data-action="quick-add-material"]', (event, button) => {
+      const subjectId = button.dataset.subjectId;
+      const select = this.root?.querySelector('#admin-material-form select[name="subject"]');
+      if (select) {
+        select.value = subjectId;
+        select.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        select.focus();
+      }
+    });
+
+    // Pagination for grouped materials
+    this.bind('click', '[data-page-target]', (event, button) => {
+      const target = button.dataset.pageTarget;
+      const page = Number(button.dataset.page);
+      if (!page || button.hasAttribute('disabled')) return;
+      if (target === 'material-groups') {
+        this.changeMaterialPage(page);
+      }
+    });
   }
 
   async load() {
@@ -114,30 +167,219 @@ export class AdminController extends BaseController {
     this.view.render(this);
 
     try {
-      const [subjects, materials, dashboard, questions, reports, students, quizHistory] = await Promise.all([
-        ApiClient.getSubjects(),
-        ApiClient.adminGetMaterials(),
-        ApiClient.adminGetDashboard(),
-        ApiClient.adminGetQuestions(),
-        ApiClient.adminGetReports(),
-        ApiClient.adminGetStudents(),
-        ApiClient.adminGetQuizHistory()
-      ]);
-      this.subjects = subjects || [];
-      this.materials = materials || [];
-      this.dashboard = dashboard;
-      this.questions = questions || [];
-      this.reports = reports || [];
-      this.students = students || [];
-      this.quizHistory = quizHistory || [];
-      this.keepMaterialSelection();
+      await this.fetchCore();
+      this.applyInitialMaterial();
+      await this.fetchSectionData();
     } catch (error) {
       this.error = errorText(error);
     }
 
     this.loading = false;
     this.view.render(this);
-    await this.loadQuestions();
+    if (this.section === 'buat-soal') await this.loadQuestions();
+  }
+
+  async fetchCore() {
+    const [subjects, materials, dashboard] = await Promise.all([
+      ApiClient.getSubjects(),
+      ApiClient.adminGetMaterials(),
+      ApiClient.adminGetDashboard()
+    ]);
+    this.subjects = subjects || [];
+    this.materials = materials || [];
+    this.dashboard = dashboard;
+  }
+
+  /** Muat data tambahan sesuai halaman aktif, bukan seluruh panel admin. */
+  async fetchSectionData() {
+    switch (this.section) {
+      case 'materi':
+        await this.loadMaterialGroups();
+        break;
+      case 'tinjauan':
+        this.questions = await ApiClient.adminGetQuestions() || [];
+        this.selectedQuestionIds = [];
+        break;
+      case 'laporan':
+        this.reports = await ApiClient.adminGetReports() || [];
+        break;
+      case 'siswa':
+        this.students = await ApiClient.adminGetStudents() || [];
+        break;
+      case 'riwayat':
+        this.quizHistory = await ApiClient.adminGetQuizHistory() || [];
+        break;
+      default:
+        break;
+    }
+  }
+
+  async loadMaterialGroups() {
+    try {
+      const response = await ApiClient.adminGetMaterialGroups(this.materialPage, this.materialPageSize);
+      if (response && response.results) {
+        this.materialGroups = response.results;
+        this.materialPage = response.page;
+        this.materialTotalPages = response.total_pages;
+        this.materialTotalCount = response.count;
+      } else if (Array.isArray(response)) {
+        this.materialGroups = response;
+        this.materialTotalPages = 1;
+        this.materialTotalCount = response.length;
+      }
+      this.pagination['material-groups'] = {
+        page: this.materialPage,
+        totalPages: this.materialTotalPages,
+        count: this.materialTotalCount
+      };
+    } catch (error) {
+      this.materialGroups = [];
+      this.setFeedback(errorText(error), null);
+    }
+  }
+
+  async changeMaterialPage(page) {
+    if (page < 1 || (this.materialTotalPages && page > this.materialTotalPages)) return;
+    this.materialPage = page;
+    await this.loadMaterialGroups();
+    this.view.render(this);
+  }
+
+  async startEditMaterial(id) {
+    if (!id) return;
+    try {
+      this.editingMaterial = await ApiClient.adminGetMaterial(id);
+      this.editingQuestion = null;
+      this.view.render(this);
+    } catch (error) {
+      this.setFeedback(errorText(error), null);
+    }
+  }
+
+  async saveEditMaterial(form) {
+    if (!this.editingMaterial) return;
+    const id = this.editingMaterial.id;
+    const payload = {
+      title: form.elements.title.value.trim(),
+      subject: Number(form.elements.subject.value),
+      status: form.elements.status.value,
+      topic_code: form.elements.topic_code.value.trim(),
+      topic: form.elements.topic.value.trim(),
+      summary: form.elements.summary.value.trim(),
+      content: form.elements.content.value
+    };
+    const kelasVal = form.elements.kelas.value.trim();
+    payload.kelas = kelasVal ? Number(kelasVal) : null;
+
+    try {
+      const updated = await ApiClient.adminUpdateMaterial(id, payload);
+      this.editingMaterial = null;
+      this.notice = `Materi "${updated.title}" berhasil diperbarui.`;
+      this.error = null;
+      await this.refreshData();
+    } catch (error) {
+      this.setFeedback(errorText(error), null);
+      return;
+    }
+    this.view.render(this);
+  }
+
+  async deleteMaterial(id, title) {
+    if (!id) return;
+    if (!window.confirm(`Hapus materi "${title}"? Soal yang terhubung akan dilepas dari materi ini.`)) {
+      return;
+    }
+    try {
+      await ApiClient.adminDeleteMaterial(id);
+      this.notice = `Materi "${title}" berhasil dihapus.`;
+      this.error = null;
+      await this.refreshData();
+    } catch (error) {
+      this.setFeedback(errorText(error), null);
+      return;
+    }
+    this.view.render(this);
+  }
+
+  async startEditQuestion(id) {
+    if (!id) return;
+    try {
+      this.editingQuestion = await ApiClient.adminGetQuestion(id);
+      this.editingMaterial = null;
+      this.view.render(this);
+    } catch (error) {
+      this.setFeedback(errorText(error), null);
+    }
+  }
+
+  async saveEditQuestion(form) {
+    if (!this.editingQuestion) return;
+    const id = this.editingQuestion.id;
+    const payload = {
+      question_text: form.elements.question_text.value.trim(),
+      correct: form.elements.correct.value,
+      review_status: form.elements.review_status.value,
+      is_active: form.elements.is_active.checked,
+      explanation: form.elements.explanation.value.trim(),
+      hint: form.elements.hint.value.trim()
+    };
+    const diff = Number(form.elements.difficulty.value);
+    payload.difficulty = diff || null;
+
+    OPTION_KEYS.forEach(key => {
+      const input = form.elements[`option_${key}`];
+      if (input) payload[`option_${key}`] = input.value.trim();
+    });
+
+    try {
+      await ApiClient.adminUpdateQuestion(id, payload);
+      this.editingQuestion = null;
+      this.notice = `Soal #${id} berhasil diperbarui.`;
+      this.error = null;
+      await this.refreshData();
+      if (this.materialId) await this.loadQuestions();
+    } catch (error) {
+      this.setFeedback(errorText(error), null);
+      return;
+    }
+    this.view.render(this);
+  }
+
+  async deleteQuestion(id) {
+    if (!id) return;
+    if (!window.confirm(`Hapus soal #${id}?`)) {
+      return;
+    }
+    try {
+      await ApiClient.adminDeleteQuestion(id);
+      this.notice = `Soal #${id} berhasil dihapus.`;
+      this.error = null;
+      await this.refreshData();
+      if (this.materialId) await this.loadQuestions();
+    } catch (error) {
+      this.setFeedback(errorText(error), null);
+      return;
+    }
+    this.view.render(this);
+  }
+
+  /** Muat ulang seluruh data yang relevan agar statistik dan daftar tetap sinkron. */
+  async refreshData() {
+    await Promise.all([
+      this.fetchCore(),
+      this.fetchSectionData()
+    ]);
+    this.keepMaterialSelection();
+  }
+
+  applyInitialMaterial() {
+    const requested = Number(this.requestedMaterialId);
+    if (requested && this.materials.some(material => material.id === requested)) {
+      this.materialId = requested;
+    } else {
+      this.keepMaterialSelection();
+    }
+    this.requestedMaterialId = null;
   }
 
   keepMaterialSelection() {
@@ -146,18 +388,21 @@ export class AdminController extends BaseController {
     }
   }
 
-  async loadMaterials() {
-    this.materials = await ApiClient.adminGetMaterials();
-    this.keepMaterialSelection();
+  syncMaterialSelects(id) {
+    this.root?.querySelectorAll('select[name="material"]').forEach(select => {
+      const options = Array.from(select.options || []);
+      if (options.some(option => option.value === String(id))) {
+        select.value = String(id);
+      }
+    });
   }
 
-  async refreshDashboard() {
-    this.dashboard = await ApiClient.adminGetDashboard();
-  }
-
-  async refreshQuestionList() {
-    this.questions = await ApiClient.adminGetQuestions();
-    this.selectedQuestionIds = [];
+  setMaterial(rawId, { refreshQuestions = true } = {}) {
+    const id = Number(rawId) || null;
+    if (!id) return;
+    this.materialId = id;
+    this.syncMaterialSelects(id);
+    if (refreshQuestions) this.loadQuestions();
   }
 
   async loadQuestions() {
@@ -177,16 +422,6 @@ export class AdminController extends BaseController {
     }
     this.questionsLoading = false;
     this.view.renderQuestions(this);
-  }
-
-  selectMaterial(id) {
-    if (!id) return;
-    this.materialId = id;
-    this.root?.querySelectorAll('select[name="material"]').forEach(select => {
-      select.value = String(id);
-    });
-    this.loadQuestions();
-    this.root?.querySelector('#admin-question-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   setFeedback(error, notice) {
@@ -219,14 +454,14 @@ export class AdminController extends BaseController {
       );
       this.notice = `${result.updated} soal ${labels[reviewStatus].toLowerCase()}.`;
       this.error = null;
-      await Promise.all([this.refreshDashboard(), this.refreshQuestionList()]);
+      await this.refreshData();
     } catch (error) {
       this.setFeedback(errorText(error), null);
       return;
     }
 
     this.view.render(this);
-    await this.loadQuestions();
+    if (this.section === 'buat-soal') await this.loadQuestions();
   }
 
   async updateReportStatus(id, status) {
@@ -237,16 +472,12 @@ export class AdminController extends BaseController {
       await ApiClient.adminUpdateReport(id, status);
       this.notice = label;
       this.error = null;
-      [this.reports, this.dashboard] = await Promise.all([
-        ApiClient.adminGetReports(),
-        ApiClient.adminGetDashboard()
-      ]);
+      await this.refreshData();
     } catch (error) {
       this.setFeedback(errorText(error), null);
       return;
     }
     this.view.render(this);
-    await this.loadQuestions();
   }
 
   async createMaterial(form) {
@@ -274,18 +505,20 @@ export class AdminController extends BaseController {
       this.error = null;
       this.notice = `Materi "${created.title}" tersimpan.`;
       this.materialId = created.id;
-      await Promise.all([this.loadMaterials(), this.refreshDashboard(), this.refreshQuestionList()]);
+      form.reset();
+      await this.refreshData();
     } catch (error) {
       this.setFeedback(errorText(error), null);
       return;
     }
 
     this.view.render(this);
-    await this.loadQuestions();
+    if (this.section === 'buat-soal') await this.loadQuestions();
   }
 
   async createQuestion(form) {
-    if (!this.materialId) {
+    const materialId = Number(form.elements.material?.value) || this.materialId;
+    if (!materialId) {
       this.setFeedback('Pilih materi dulu.', null);
       return;
     }
@@ -295,8 +528,9 @@ export class AdminController extends BaseController {
       return;
     }
 
+    this.materialId = materialId;
     const payload = {
-      material: this.materialId,
+      material: materialId,
       question_text: questionText,
       correct: form.elements.correct.value
     };
@@ -314,7 +548,8 @@ export class AdminController extends BaseController {
       const created = await ApiClient.adminCreateQuestion(payload);
       this.error = null;
       this.notice = `Soal #${created.id} tersimpan.`;
-      await Promise.all([this.loadMaterials(), this.refreshDashboard(), this.refreshQuestionList()]);
+      form.reset();
+      await this.refreshData();
     } catch (error) {
       this.setFeedback(errorText(error), null);
       return;
@@ -325,12 +560,13 @@ export class AdminController extends BaseController {
   }
 
   async generateQuestions(form) {
-    const materialId = Number(form.elements.material.value);
+    const materialId = Number(form.elements.material?.value) || this.materialId;
     if (!materialId) {
       this.setFeedback('Pilih materi sumber soal terlebih dahulu.', null);
       return;
     }
 
+    this.materialId = materialId;
     const payload = {
       material: materialId,
       count: Number(form.elements.count.value),
@@ -341,16 +577,20 @@ export class AdminController extends BaseController {
 
     try {
       const result = await ApiClient.adminGenerateQuestions(payload);
-      this.materialId = materialId;
       this.error = null;
       this.notice = `${result.created} soal berhasil dibuat AI dan menunggu tinjauan.`;
       if (result.errors?.length) {
         this.notice += ` ${result.errors.length} soal dilewati karena tidak lolos validasi.`;
       }
       form.elements.api_key.value = '';
-      await Promise.all([this.loadMaterials(), this.refreshDashboard(), this.refreshQuestionList()]);
+      await this.refreshData();
     } catch (error) {
-      this.setFeedback(errorText(error), null);
+      const errors = error?.data?.errors;
+      if (Array.isArray(errors) && errors.length) {
+        this.setFeedback(`Generate AI gagal: ${errors.slice(0, 2).join(' ')}`, null);
+      } else {
+        this.setFeedback(errorText(error), null);
+      }
       return;
     }
 
@@ -359,8 +599,9 @@ export class AdminController extends BaseController {
   }
 
   async importCsv(form) {
-    if (!this.materialId) {
-      this.setFeedback('Pilih materi pada formulir Buat Soal dulu.', null);
+    const materialId = Number(form.elements.material?.value) || this.materialId;
+    if (!materialId) {
+      this.setFeedback('Pilih materi tujuan terlebih dahulu.', null);
       return;
     }
     const file = form.elements.csv_file.files?.[0];
@@ -374,22 +615,21 @@ export class AdminController extends BaseController {
       return;
     }
 
+    this.materialId = materialId;
     try {
       const result = await ApiClient.adminImportQuestions({
-        material: this.materialId,
+        material: materialId,
         csv,
         review_status: form.elements.review_status.value
       });
       this.error = null;
-      this.notice = `${result.created} soal berhasil diimpor.`;
-      await Promise.all([this.loadMaterials(), this.refreshDashboard(), this.refreshQuestionList()]);
+      // Otomatis redirect dari halaman impor ke halaman buat soal materi tersebut
+      await this.app.router.navigate(
+        `${ROUTES.adminSection('buat-soal')}?material=${materialId}&imported=${result.created}`
+      );
     } catch (error) {
       this.setFeedback(errorText(error), null);
-      return;
     }
-
-    this.view.render(this);
-    await this.loadQuestions();
   }
 
   async downloadTemplate() {

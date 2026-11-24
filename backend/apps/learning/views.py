@@ -1,4 +1,6 @@
+from django.core.paginator import Paginator
 from django.db.models import Count, Q
+from django.db.models.deletion import ProtectedError
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import serializers, status
@@ -17,10 +19,13 @@ from apps.learning.models import (
     Subject,
 )
 from apps.learning.serializers import (
+    AdminMaterialDetailSerializer,
     AdminMaterialListSerializer,
     AdminMaterialSerializer,
+    AdminMaterialUpdateSerializer,
     AdminQuestionListSerializer,
     AdminQuestionSerializer,
+    AdminQuestionUpdateSerializer,
     AnswerQuestionSerializer,
     EducationLevelSerializer,
     MaterialDetailSerializer,
@@ -41,6 +46,161 @@ from apps.accounts.models import StudentProfile
 from apps.progress.models import Rank, UserMaterialProgress
 from apps.progress.serializers import UserProgressSerializer
 from apps.progress.services import complete_material, subject_lives_map
+from eduquest_logic.question_selector import ALLOWED_STATUS
+
+
+def _page_params(request, *, default_size: int = 10, max_size: int = 100):
+    try:
+        page_number = int(request.query_params.get("page", 1))
+    except (TypeError, ValueError):
+        page_number = 1
+    try:
+        page_size = int(request.query_params.get("page_size", default_size))
+    except (TypeError, ValueError):
+        page_size = default_size
+    page_size = max(1, min(page_size, max_size))
+    return max(1, page_number), page_size
+
+
+def _pagination_payload(paginator, page, page_size: int, results) -> dict:
+    return {
+        "count": paginator.count,
+        "page": page.number,
+        "page_size": page_size,
+        "total_pages": paginator.num_pages,
+        "next": page.next_page_number() if page.has_next() else None,
+        "previous": page.previous_page_number() if page.has_previous() else None,
+        "results": results,
+    }
+
+
+def _paginated_serializer(
+    request,
+    queryset,
+    serializer_class,
+    *,
+    default_size: int = 10,
+    max_size: int = 100,
+    context=None,
+):
+    page_number, page_size = _page_params(
+        request, default_size=default_size, max_size=max_size
+    )
+    paginator = Paginator(queryset, page_size)
+    page = paginator.get_page(page_number)
+    results = serializer_class(
+        page.object_list,
+        many=True,
+        context=context or {},
+    ).data
+    return Response(_pagination_payload(paginator, page, page_size, results))
+
+
+def _admin_material_queryset():
+    """Materi admin dengan hitungan soal siap kuis teranotasi."""
+    return Material.objects.select_related("subject__level").annotate(
+        quiz_question_count=Count(
+            "questions",
+            filter=Q(
+                questions__is_active=True,
+                questions__review_status__in=ALLOWED_STATUS,
+            ),
+            distinct=True,
+        )
+    )
+
+
+def _grouped_material_payload(request, materials) -> dict:
+    """Kelompokkan materi per mata pelajaran, lalu paginate per mapel.
+
+    Jumlah materi di tiap mapel hanya menghitung status terbit (published),
+    sesuai endpoint publik. Status draf dan arsip tetap dicatat untuk
+    kebutuhan manajemen staf.
+    """
+    page_number, page_size = _page_params(request, default_size=5, max_size=50)
+
+    subject_param = request.query_params.get("subject")
+    search_param = (request.query_params.get("search") or "").strip()
+
+    subjects_qs = Subject.objects.select_related("level").order_by(
+        "level__order", "name", "id"
+    )
+    if subject_param and subject_param.isdigit():
+        subjects_qs = subjects_qs.filter(id=int(subject_param))
+    if search_param:
+        matching_subject_ids = materials.values_list("subject_id", flat=True).distinct()
+        subjects_qs = subjects_qs.filter(
+            Q(name__icontains=search_param) | Q(id__in=matching_subject_ids)
+        )
+
+    materials_by_subject: dict[int, list] = {}
+    for material in materials.order_by("order", "title", "id"):
+        materials_by_subject.setdefault(material.subject_id, []).append(material)
+
+    all_groups = []
+    for subject in subjects_qs:
+        sub_materials = materials_by_subject.get(subject.id, [])
+        published_count = sum(
+            1 for m in sub_materials if m.status == Material.Status.PUBLISHED
+        )
+        draft_count = sum(
+            1 for m in sub_materials if m.status == Material.Status.DRAFT
+        )
+        archived_count = sum(
+            1 for m in sub_materials if m.status == Material.Status.ARCHIVED
+        )
+
+        all_groups.append(
+            {
+                "subject_id": subject.id,
+                "subject": subject.name,
+                "subject_icon": subject.icon or "📚",
+                "level": subject.level.code,
+                "level_name": subject.level.name,
+                "material_count": published_count,  # Hanya materi terbit sesuai endpoint publik
+                "published_count": published_count,
+                "draft_count": draft_count,
+                "archived_count": archived_count,
+                "total_count": len(sub_materials),
+                "materials_raw": sub_materials,
+            }
+        )
+
+    paginator = Paginator(all_groups, page_size)
+    page = paginator.get_page(page_number)
+    results = []
+    for group in page.object_list:
+        serialized = AdminMaterialListSerializer(
+            group["materials_raw"], many=True
+        ).data
+        item = {k: v for k, v in group.items() if k != "materials_raw"}
+        item["materials"] = serialized
+        results.append(item)
+
+    return _pagination_payload(paginator, page, page_size, results)
+
+
+def _questions_for_material(questions, material: Material):
+    """Batasi daftar soal ke materi, dengan cadangan untuk data lama."""
+    filters = Q(material=material)
+    if material.topic_code:
+        filters |= Q(
+            material__isnull=True,
+            subject_id=material.subject_id,
+            topic_code=material.topic_code,
+        )
+    else:
+        legacy = Q(
+            material__isnull=True,
+            subject_id=material.subject_id,
+            topic_code="",
+        )
+        if material.kelas is not None:
+            legacy &= Q(kelas=material.kelas)
+        if material.topic:
+            legacy &= Q(topic__iexact=material.topic)
+        filters |= legacy
+    return questions.filter(filters).distinct()
 
 
 class EducationLevelListView(APIView):
@@ -254,9 +414,7 @@ class AdminMaterialView(APIView):
     permission_classes = [IsAdminUser]
 
     def get(self, request):
-        materials = Material.objects.select_related("subject__level").order_by(
-            "-updated_at"
-        )
+        materials = _admin_material_queryset().order_by("-updated_at")
         search = request.query_params.get("search")
         if search:
             materials = materials.filter(
@@ -267,6 +425,17 @@ class AdminMaterialView(APIView):
         subject = request.query_params.get("subject")
         if subject and subject.isdigit():
             materials = materials.filter(subject_id=int(subject))
+
+        if request.query_params.get("grouped") in ("1", "true", "yes"):
+            return Response(_grouped_material_payload(request, materials))
+        if "page" in request.query_params:
+            return _paginated_serializer(
+                request,
+                materials,
+                AdminMaterialListSerializer,
+                default_size=12,
+                max_size=200,
+            )
         return Response(AdminMaterialListSerializer(materials[:200], many=True).data)
 
     def post(self, request):
@@ -279,20 +448,70 @@ class AdminMaterialView(APIView):
         )
 
 
+class AdminMaterialDetailView(APIView):
+    """Detail, edit, dan hapus materi dari panel admin."""
+
+    permission_classes = [IsAdminUser]
+
+    def get(self, request, pk: int):
+        material = get_object_or_404(_admin_material_queryset(), pk=pk)
+        return Response(AdminMaterialDetailSerializer(material).data)
+
+    def patch(self, request, pk: int):
+        material = get_object_or_404(
+            Material.objects.select_related("subject__level"),
+            pk=pk,
+        )
+        serializer = AdminMaterialUpdateSerializer(
+            material,
+            data=request.data,
+            partial=True,
+        )
+        serializer.is_valid(raise_exception=True)
+        material = serializer.save()
+        return Response(AdminMaterialListSerializer(material).data)
+
+    def delete(self, request, pk: int):
+        material = get_object_or_404(Material, pk=pk)
+        title = material.title
+        try:
+            material.delete()
+        except ProtectedError:
+            return Response(
+                {
+                    "detail": (
+                        "Materi tidak dapat dihapus karena masih menjadi prasyarat "
+                        "atau dilindungi oleh relasi lain."
+                    )
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        return Response({"deleted": True, "id": pk, "title": title})
+
+
 class AdminQuestionView(APIView):
     """Daftar dan pembuatan soal untuk admin konten (staff)."""
 
     permission_classes = [IsAdminUser]
 
     def get(self, request):
-        questions = Question.objects.select_related("subject__level").order_by("-id")
+        questions = Question.objects.select_related(
+            "subject__level", "material"
+        ).order_by("-id")
         material_id = request.query_params.get("material")
         if material_id and material_id.isdigit():
             material = Material.objects.filter(pk=int(material_id)).first()
             if material is not None:
-                questions = questions.filter(subject_id=material.subject_id)
-                if material.topic_code:
-                    questions = questions.filter(topic_code=material.topic_code)
+                questions = _questions_for_material(questions, material)
+
+        if "page" in request.query_params:
+            return _paginated_serializer(
+                request,
+                questions,
+                AdminQuestionListSerializer,
+                default_size=10,
+                max_size=100,
+            )
         return Response(AdminQuestionListSerializer(questions[:100], many=True).data)
 
     def post(self, request):
@@ -317,6 +536,49 @@ class AdminQuestionView(APIView):
             review_status=serializer.validated_data["review_status"]
         )
         return Response({"updated": updated})
+
+
+class AdminQuestionDetailView(APIView):
+    """Detail, edit, dan hapus satu soal dari panel admin."""
+
+    permission_classes = [IsAdminUser]
+
+    def get(self, request, pk: int):
+        question = get_object_or_404(
+            Question.objects.select_related("subject__level", "material"),
+            pk=pk,
+        )
+        return Response(AdminQuestionListSerializer(question).data)
+
+    def patch(self, request, pk: int):
+        question = get_object_or_404(
+            Question.objects.select_related("subject__level", "material"),
+            pk=pk,
+        )
+        serializer = AdminQuestionUpdateSerializer(
+            question,
+            data=request.data,
+            partial=True,
+        )
+        serializer.is_valid(raise_exception=True)
+        question = serializer.save()
+        return Response(AdminQuestionListSerializer(question).data)
+
+    def delete(self, request, pk: int):
+        question = get_object_or_404(Question, pk=pk)
+        try:
+            question.delete()
+        except ProtectedError:
+            return Response(
+                {
+                    "detail": (
+                        "Soal sudah dipakai di riwayat kuis sehingga tidak dapat "
+                        "dihapus. Nonaktifkan soal lewat tombol Edit."
+                    )
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        return Response({"deleted": True, "id": pk})
 
 
 class AdminQuestionBulkActionSerializer(serializers.Serializer):
@@ -394,23 +656,40 @@ class AdminQuestionReportView(APIView):
         QuestionReport.Status.RESOLVED,
     }
 
+    def _serialize(self, reports):
+        return [
+            {
+                "id": report.pk,
+                "question": report.question.question_text,
+                "user": report.user.get_username(),
+                "reason": REASON_LABELS.get(report.reason, report.reason),
+                "note": report.note,
+                "status": report.status,
+                "status_label": report.get_status_display(),
+                "created_at": report.created_at,
+            }
+            for report in reports
+        ]
+
     def get(self, request):
-        reports = QuestionReport.objects.select_related("question", "user")[:100]
-        return Response(
-            [
-                {
-                    "id": report.pk,
-                    "question": report.question.question_text,
-                    "user": report.user.get_username(),
-                    "reason": REASON_LABELS.get(report.reason, report.reason),
-                    "note": report.note,
-                    "status": report.status,
-                    "status_label": report.get_status_display(),
-                    "created_at": report.created_at,
-                }
-                for report in reports
-            ]
-        )
+        reports = QuestionReport.objects.select_related(
+            "question", "user"
+        ).order_by("-created_at")
+        if "page" in request.query_params:
+            page_number, page_size = _page_params(
+                request, default_size=10, max_size=100
+            )
+            paginator = Paginator(reports, page_size)
+            page = paginator.get_page(page_number)
+            return Response(
+                _pagination_payload(
+                    paginator,
+                    page,
+                    page_size,
+                    self._serialize(page.object_list),
+                )
+            )
+        return Response(self._serialize(reports[:100]))
 
     def patch(self, request, pk: int):
         report = get_object_or_404(QuestionReport, pk=pk)
@@ -434,13 +713,7 @@ class AdminQuestionReportView(APIView):
 class AdminStudentListView(APIView):
     permission_classes = [IsAdminUser]
 
-    def get(self, request):
-        profiles = (
-            StudentProfile.objects.filter(user__is_staff=False)
-            .select_related("user", "education_level", "user__progress")
-            .order_by("user__username")[:100]
-        )
-        ranks = list(Rank.objects.filter(is_active=True).order_by("min_xp", "order"))
+    def _serialize(self, profiles, ranks):
         students = []
         for profile in profiles:
             progress = getattr(profile.user, "progress", None)
@@ -460,37 +733,75 @@ class AdminStudentListView(APIView):
                     "rank": rank.name if rank else "-",
                 }
             )
-        return Response(students)
+        return students
+
+    def get(self, request):
+        profiles = (
+            StudentProfile.objects.filter(user__is_staff=False)
+            .select_related("user", "education_level", "user__progress")
+            .order_by("user__username")
+        )
+        ranks = list(Rank.objects.filter(is_active=True).order_by("min_xp", "order"))
+        if "page" in request.query_params:
+            page_number, page_size = _page_params(
+                request, default_size=10, max_size=100
+            )
+            paginator = Paginator(profiles, page_size)
+            page = paginator.get_page(page_number)
+            return Response(
+                _pagination_payload(
+                    paginator,
+                    page,
+                    page_size,
+                    self._serialize(page.object_list, ranks),
+                )
+            )
+        return Response(self._serialize(profiles[:100], ranks))
 
 
 class AdminQuizHistoryView(APIView):
     permission_classes = [IsAdminUser]
 
+    def _serialize(self, attempts, now):
+        return [
+            {
+                "id": attempt.pk,
+                "user": attempt.user.get_username(),
+                "material": attempt.material.title if attempt.material else "-",
+                "status": attempt.status,
+                "status_label": attempt.get_status_display(),
+                "correct_count": attempt.correct_count,
+                "total_questions": attempt.total_questions,
+                "percent": attempt.percent,
+                "started_at": attempt.started_at,
+                "duration_seconds": int(
+                    ((attempt.submitted_at or now) - attempt.started_at).total_seconds()
+                ),
+            }
+            for attempt in attempts
+        ]
+
     def get(self, request):
         now = timezone.now()
         attempts = (
             QuizAttempt.objects.select_related("user", "material")
-            .order_by("-started_at")[:100]
+            .order_by("-started_at")
         )
-        return Response(
-            [
-                {
-                    "id": attempt.pk,
-                    "user": attempt.user.get_username(),
-                    "material": attempt.material.title if attempt.material else "-",
-                    "status": attempt.status,
-                    "status_label": attempt.get_status_display(),
-                    "correct_count": attempt.correct_count,
-                    "total_questions": attempt.total_questions,
-                    "percent": attempt.percent,
-                    "started_at": attempt.started_at,
-                    "duration_seconds": int(
-                        ((attempt.submitted_at or now) - attempt.started_at).total_seconds()
-                    ),
-                }
-                for attempt in attempts
-            ]
-        )
+        if "page" in request.query_params:
+            page_number, page_size = _page_params(
+                request, default_size=10, max_size=100
+            )
+            paginator = Paginator(attempts, page_size)
+            page = paginator.get_page(page_number)
+            return Response(
+                _pagination_payload(
+                    paginator,
+                    page,
+                    page_size,
+                    self._serialize(page.object_list, now),
+                )
+            )
+        return Response(self._serialize(attempts[:100], now))
 
 
 class AdminQuestionImportView(APIView):

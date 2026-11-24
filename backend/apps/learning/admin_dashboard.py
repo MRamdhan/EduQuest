@@ -33,11 +33,24 @@ REASON_LABELS = {
 
 
 def summary_counts() -> dict:
-    """Angka yang dipakai sidebar dan kartu dashboard."""
+    """Angka yang dipakai sidebar dan kartu dashboard.
+
+    ``materials`` sengaja menghitung semua status (draf, terbit, arsip) agar
+    admin melihat total konten. Halaman mata pelajaran memakai endpoint publik
+    yang hanya menghitung materi terbit, sehingga rincian status ikut
+    dikirim untuk ditampilkan di kartu dashboard.
+    """
     total_questions = Question.objects.count()
     reviewed = Question.objects.filter(review_status__in=REVIEWED_STATUSES).count()
+    material_status = {
+        row["status"]: row["total"]
+        for row in Material.objects.values("status").annotate(total=Count("id"))
+    }
     return {
         "materials": Material.objects.count(),
+        "materials_published": material_status.get(Material.Status.PUBLISHED, 0),
+        "materials_draft": material_status.get(Material.Status.DRAFT, 0),
+        "materials_archived": material_status.get(Material.Status.ARCHIVED, 0),
         "questions": total_questions,
         "pending_questions": Question.objects.filter(
             is_active=True, review_status__in=PENDING_STATUSES

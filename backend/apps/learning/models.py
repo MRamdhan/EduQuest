@@ -173,6 +173,14 @@ class Question(models.Model):
 
     level = models.ForeignKey(EducationLevel, on_delete=models.PROTECT, related_name="questions")
     subject = models.ForeignKey(Subject, on_delete=models.PROTECT, related_name="questions")
+    material = models.ForeignKey(
+        Material,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="questions",
+        help_text="Materi asal soal. Relasi langsung ini menggantikan ketergantungan pada topic_code.",
+    )
     kelas = models.PositiveSmallIntegerField(null=True, blank=True)
     mapel_asli = models.CharField(max_length=80, blank=True)
     topic = models.CharField(max_length=160, blank=True)
@@ -212,6 +220,7 @@ class Question(models.Model):
         ordering = ["id"]
         indexes = [
             models.Index(fields=["subject", "difficulty", "review_status"]),
+            models.Index(fields=["material", "review_status"], name="learning_q_material_status"),
         ]
         verbose_name = "Soal"
         verbose_name_plural = "Soal"

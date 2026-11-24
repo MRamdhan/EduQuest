@@ -64,6 +64,15 @@ frontend/
 | `#/kuis` | Kuis 3 Nyawa dari bank soal backend | Login |
 | `#/ai-tutor` | Percakapan AI Tutor | Login |
 | `#/profil` | Profil, statistik, riwayat kuis | Login |
+| `#/admin` | Dashboard admin (ringkasan & aksi cepat) | Staff |
+| `#/admin/materi` | Daftar + unggah materi | Staff |
+| `#/admin/buat-soal` | Buat soal manual/AI & soal materi terpilih | Staff |
+| `#/admin/tinjauan` | Tinjauan & kelola status soal | Staff |
+| `#/admin/impor` | Impor soal massal CSV | Staff |
+| `#/admin/laporan` | Laporan soal dari siswa | Staff |
+| `#/admin/mapel` | Daftar mata pelajaran | Staff |
+| `#/admin/siswa` | Data siswa | Staff |
+| `#/admin/riwayat` | Riwayat kuis siswa | Staff |
 
 Route guard:
 - Pengguna belum login yang membuka rute terproteksi akan diarahkan ke `#/` dan modal login dibuka otomatis.

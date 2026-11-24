@@ -25,7 +25,11 @@ export const ROUTES = {
   quiz: '/kuis',
   aiTutor: '/ai-tutor',
   profile: '/profil',
-  admin: '/admin'
+  admin: '/admin',
+  /** Halaman admin per menu sidebar; dashboard memakai URL utama /admin. */
+  adminSection: (section = 'dashboard') => (
+    !section || section === 'dashboard' ? '/admin' : `/admin/${section}`
+  )
 };
 
 export const JENJANG_LABEL = {
