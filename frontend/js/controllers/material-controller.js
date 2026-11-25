@@ -36,8 +36,13 @@ export class MaterialController extends BaseController {
       this.app.go(ROUTES.material(this.subjectId, this.materialId, nextStep));
     });
 
-    this.bind('click', '[data-action="material-retry"]', () => {
-      this.load();
+    this.bind('click', '[data-action="material-retry"]', async () => {
+      await this.load();
+      if (this.error) {
+        this.app.toast.show('Gagal Memuat Materi', this.error?.message || 'Coba lagi sebentar.', '⚠️');
+      } else {
+        this.app.toast.show('Materi Dimuat', 'Detail materi berhasil diperbarui.', '✅');
+      }
     });
 
     this.bind('click', '[data-action="finish-next"]', async (event, target) => {
@@ -47,6 +52,12 @@ export class MaterialController extends BaseController {
 
       if (result.ok && !result.already) {
         this.app.toast.show('Materi Selesai!', 'Progres materi tersimpan di akunmu.', '🎉');
+      } else if (result.ok && result.already) {
+        this.app.toast.show(
+          'Materi Sudah Selesai',
+          nextId ? 'Melanjutkan ke materi berikutnya.' : 'Kembali ke daftar quest.',
+          '📘'
+        );
       } else if (!result.ok) {
         this.app.toast.show('Gagal Menyimpan', result.error?.message || 'Coba lagi sebentar.', '⚠️');
         return;

@@ -10,11 +10,15 @@ export class AiTutorController extends BaseController {
     this.subscribe();
 
     this.bind('click', '[data-action="select-ai-subject"]', (event, target) => {
-      this.app.models.aiTutor.selectSubject(target.dataset.subject);
+      if (this.app.models.aiTutor.selectSubject(target.dataset.subject)) {
+        this.app.toast.show('Mapel Dipilih', 'Topik AI Tutor berhasil diperbarui.', '📚');
+      }
     });
 
     this.bind('change', '[data-field="ai-material"]', (event, target) => {
-      this.app.models.aiTutor.selectMaterial(target.value);
+      if (this.app.models.aiTutor.selectMaterial(target.value)) {
+        this.app.toast.show('Materi Dipilih', 'Konteks materi AI Tutor diperbarui.', '📘');
+      }
     });
 
     this.bind('click', '[data-action="ask-ai-starter"]', (event, target) => {
@@ -33,6 +37,11 @@ export class AiTutorController extends BaseController {
 
     this.bind('click', '[data-action="ai-retry"]', async () => {
       await this.load({ force: true });
+      if (this.app.models.quest.state.error) {
+        this.app.toast.show('Gagal Memuat Materi', this.app.models.quest.state.error?.message || 'Coba lagi sebentar.', '⚠️');
+      } else {
+        this.app.toast.show('Katalog Diperbarui', 'Daftar materi AI Tutor berhasil dimuat ulang.', '✅');
+      }
     });
 
     this.bind('input', '[data-field="ai-draft"]', (event, target) => {
@@ -52,6 +61,9 @@ export class AiTutorController extends BaseController {
         return;
       }
       await this.app.models.aiTutor.send(text);
+      if (state.aiTutor.error) {
+        this.app.toast.show('AI Tutor Sedang Sibuk', state.aiTutor.error.message || 'Menampilkan panduan materi sebagai alternatif.', '⚠️');
+      }
     });
 
     this.render();

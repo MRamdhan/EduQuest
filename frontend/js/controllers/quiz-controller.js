@@ -26,10 +26,13 @@ export class QuizController extends BaseController {
       const result = await this.app.models.quiz.restart();
       if (result?.ok === false && result.error) {
         this.app.toast.show('Kuis Gagal Dimulai', result.error.message, '⚠️');
+      } else {
+        this.app.toast.show('Kuis Dimulai Ulang', 'Sesi kuis baru siap dikerjakan.', '🎯');
       }
     });
 
     this.bind('click', '[data-action="quiz-exit"]', () => {
+      this.app.toast.show('Keluar dari Kuis', 'Kamu kembali ke halaman sebelumnya.', '👋');
       const returnPath = this.app.store.state.quiz.returnPath || ROUTES.beranda;
       this.app.go(returnPath);
     });

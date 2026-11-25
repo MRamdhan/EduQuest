@@ -5,6 +5,7 @@
 import { BaseController } from './base-controller.js';
 import { AdminView, normalizeAdminSection } from '../views/admin-view.js';
 import { ApiClient } from '../models/api-client.js';
+import { ROUTES } from '../config/constants.js';
 
 const OPTION_KEYS = ['a', 'b', 'c', 'd', 'e'];
 
@@ -65,6 +66,9 @@ export class AdminController extends BaseController {
     this.view = new AdminView(this.root);
     this.bindEvents();
     this.view.render(this);
+    if (this.notice) {
+      this.app.toast.show('Impor Berhasil', this.notice, '✅');
+    }
     this.load();
   }
 
@@ -184,6 +188,7 @@ export class AdminController extends BaseController {
         select.value = subjectId;
         select.scrollIntoView({ behavior: 'smooth', block: 'center' });
         select.focus();
+        this.app.toast.show('Mapel Dipilih', 'Silakan lengkapi detail materi pada formulir.', '✍️');
       }
     });
 
@@ -353,6 +358,7 @@ export class AdminController extends BaseController {
       this.editingMaterial = null;
       this.notice = `Materi "${updated.title}" berhasil diperbarui.`;
       this.error = null;
+      this.app.toast.show('Materi Diperbarui', this.notice, '✅');
       await this.refreshData();
     } catch (error) {
       this.setFeedback(errorText(error), null);
@@ -363,13 +369,17 @@ export class AdminController extends BaseController {
 
   async deleteMaterial(id, title) {
     if (!id) return;
-    if (!window.confirm(`Hapus materi "${title}"? Soal yang terhubung akan dilepas dari materi ini.`)) {
-      return;
-    }
+    const confirmed = await this.app.toast.confirm(
+      'Hapus Materi?',
+      `Hapus materi "${title}"? Soal yang terhubung akan dilepas dari materi ini.`,
+      { confirmText: 'Ya, Hapus' }
+    );
+    if (!confirmed) return;
     try {
       await ApiClient.adminDeleteMaterial(id);
       this.notice = `Materi "${title}" berhasil dihapus.`;
       this.error = null;
+      this.app.toast.show('Materi Dihapus', this.notice, '✅');
       await this.refreshData();
     } catch (error) {
       this.setFeedback(errorText(error), null);
@@ -393,6 +403,7 @@ export class AdminController extends BaseController {
       });
       this.error = null;
       this.notice = `Mapel "${created.name}" tersimpan.`;
+      this.app.toast.show('Mapel Ditambahkan', this.notice, '✅');
       await this.refreshData();
     } catch (error) {
       this.setFeedback(errorText(error), null);
@@ -423,6 +434,7 @@ export class AdminController extends BaseController {
       this.editingSubject = null;
       this.notice = `Mapel "${payload.name}" berhasil diperbarui.`;
       this.error = null;
+      this.app.toast.show('Mapel Diperbarui', this.notice, '✅');
       await this.refreshData();
     } catch (error) {
       this.setFeedback(errorText(error), null);
@@ -433,13 +445,17 @@ export class AdminController extends BaseController {
 
   async deleteSubject(id, name) {
     if (!id) return;
-    if (!window.confirm(`Hapus mapel "${name}"? Mapel yang masih punya materi tidak bisa dihapus.`)) {
-      return;
-    }
+    const confirmed = await this.app.toast.confirm(
+      'Hapus Mapel?',
+      `Hapus mapel "${name}"? Mapel yang masih punya materi tidak bisa dihapus.`,
+      { confirmText: 'Ya, Hapus' }
+    );
+    if (!confirmed) return;
     try {
       await ApiClient.adminDeleteSubject(id);
       this.notice = `Mapel "${name}" berhasil dihapus.`;
       this.error = null;
+      this.app.toast.show('Mapel Dihapus', this.notice, '✅');
       await this.refreshData();
     } catch (error) {
       this.setFeedback(errorText(error), null);
@@ -483,6 +499,7 @@ export class AdminController extends BaseController {
       this.editingQuestion = null;
       this.notice = `Soal #${id} berhasil diperbarui.`;
       this.error = null;
+      this.app.toast.show('Soal Diperbarui', this.notice, '✅');
       await this.refreshData();
       if (this.materialId) await this.loadQuestions();
     } catch (error) {
@@ -494,13 +511,17 @@ export class AdminController extends BaseController {
 
   async deleteQuestion(id) {
     if (!id) return;
-    if (!window.confirm(`Hapus soal #${id}?`)) {
-      return;
-    }
+    const confirmed = await this.app.toast.confirm(
+      'Hapus Soal?',
+      `Hapus soal #${id}? Tindakan ini tidak dapat dibatalkan.`,
+      { confirmText: 'Ya, Hapus' }
+    );
+    if (!confirmed) return;
     try {
       await ApiClient.adminDeleteQuestion(id);
       this.notice = `Soal #${id} berhasil dihapus.`;
       this.error = null;
+      this.app.toast.show('Soal Dihapus', this.notice, '✅');
       await this.refreshData();
       if (this.materialId) await this.loadQuestions();
     } catch (error) {
@@ -578,6 +599,11 @@ export class AdminController extends BaseController {
     this.error = error;
     this.notice = notice;
     this.view.renderStatus(this);
+    if (error) {
+      this.app.toast.show('Terjadi Kesalahan', error, '⚠️');
+    } else if (notice) {
+      this.app.toast.show('Berhasil', notice, '✅');
+    }
   }
 
   async updateQuestionStatus(reviewStatus) {
@@ -585,11 +611,13 @@ export class AdminController extends BaseController {
       this.setFeedback('Pilih minimal satu soal terlebih dahulu.', null);
       return;
     }
-    if (
-      reviewStatus === 'rejected'
-      && !window.confirm('Tolak soal yang dipilih? Soal yang ditolak tidak digunakan dalam kuis.')
-    ) {
-      return;
+    if (reviewStatus === 'rejected') {
+      const confirmed = await this.app.toast.confirm(
+        'Tolak Soal?',
+        'Tolak soal yang dipilih? Soal yang ditolak tidak digunakan dalam kuis.',
+        { confirmText: 'Ya, Tolak' }
+      );
+      if (!confirmed) return;
     }
 
     const labels = {
@@ -604,6 +632,7 @@ export class AdminController extends BaseController {
       );
       this.notice = `${result.updated} soal ${labels[reviewStatus].toLowerCase()}.`;
       this.error = null;
+      this.app.toast.show('Status Soal Diperbarui', this.notice, '✅');
       await this.refreshData();
     } catch (error) {
       this.setFeedback(errorText(error), null);
@@ -622,6 +651,7 @@ export class AdminController extends BaseController {
       await ApiClient.adminUpdateReport(id, status);
       this.notice = label;
       this.error = null;
+      this.app.toast.show('Laporan Diperbarui', this.notice, '✅');
       await this.refreshData();
     } catch (error) {
       this.setFeedback(errorText(error), null);
@@ -658,6 +688,7 @@ export class AdminController extends BaseController {
       this.notice = `Materi "${created.title}" tersimpan.`;
       this.materialId = created.id;
       form.reset();
+      this.app.toast.show('Materi Disimpan', this.notice, '✅');
       await this.refreshData();
     } catch (error) {
       this.setFeedback(errorText(error), null);
@@ -703,6 +734,7 @@ export class AdminController extends BaseController {
       this.error = null;
       this.notice = `Soal #${created.id} tersimpan.`;
       form.reset();
+      this.app.toast.show('Soal Disimpan', this.notice, '✅');
       await this.refreshData();
     } catch (error) {
       this.setFeedback(errorText(error), null);
@@ -737,6 +769,7 @@ export class AdminController extends BaseController {
         this.notice += ` ${result.errors.length} soal dilewati karena tidak lolos validasi.`;
       }
       form.elements.api_key.value = '';
+      this.app.toast.show('Generate AI Selesai', this.notice, '✅');
       await this.refreshData();
     } catch (error) {
       const errors = error?.data?.errors;
@@ -777,9 +810,9 @@ export class AdminController extends BaseController {
         review_status: form.elements.review_status.value
       });
       this.error = null;
-      // Otomatis redirect dari halaman impor ke halaman buat soal materi tersebut
+      // Otomatis redirect dari halaman impor ke halaman tinjauan soal untuk memantau status
       await this.app.router.navigate(
-        `${ROUTES.adminSection('buat-soal')}?material=${materialId}&imported=${result.created}`
+        `${ROUTES.adminSection('tinjauan')}?material=${materialId}&imported=${result.created}`
       );
     } catch (error) {
       this.setFeedback(errorText(error), null);

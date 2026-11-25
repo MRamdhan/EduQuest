@@ -15,8 +15,13 @@ export class QuestController extends BaseController {
     });
 
     this.bind('click', '[data-action="quest-refresh"]', async () => {
-      await this.app.models.quest.loadCatalog({ force: true });
+      const ok = await this.app.models.quest.loadCatalog({ force: true });
       this.render();
+      if (ok) {
+        this.app.toast.show('Katalog Diperbarui', 'Daftar mata pelajaran dan materi terbaru telah dimuat.', '✅');
+      } else {
+        this.app.toast.show('Gagal Memuat Katalog', this.app.models.quest.state.error?.message || 'Coba lagi sebentar.', '⚠️');
+      }
     });
 
     this.render();

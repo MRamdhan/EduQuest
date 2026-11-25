@@ -98,22 +98,27 @@ export class AuthController {
     const values = this.view.getRegisterValues();
     if (!values.terms) {
       this.view.setRegisterError('Centang Syarat &amp; Ketentuan sebelum mendaftar.');
+      this.app.toast.show('Syarat & Ketentuan', 'Centang Syarat & Ketentuan sebelum mendaftar.', '⚠️');
       return;
     }
     if (values.pass !== values.confirm) {
       this.view.setRegisterError('Konfirmasi kata sandi belum sama dengan kata sandi.');
+      this.app.toast.show('Kata Sandi Tidak Cocok', 'Konfirmasi kata sandi belum sama dengan kata sandi.', '⚠️');
       return;
     }
     if (!values.nama || !values.username || !values.email || !values.jenjang || !values.kelas) {
       this.view.setRegisterError('Lengkapi nama, nama pengguna, email, jenjang, dan kelas.');
+      this.app.toast.show('Data Belum Lengkap', 'Lengkapi nama, nama pengguna, email, jenjang, dan kelas.', '✍️');
       return;
     }
     if (!USERNAME_PATTERN.test(values.username)) {
       this.view.setRegisterError('Nama pengguna hanya boleh berisi huruf, angka, dan karakter . @ + - _');
+      this.app.toast.show('Nama Pengguna Tidak Valid', 'Gunakan hanya huruf, angka, dan karakter . @ + - _', '⚠️');
       return;
     }
     if (values.pass.length < 8) {
       this.view.setRegisterError('Kata sandi minimal 8 karakter.');
+      this.app.toast.show('Kata Sandi Terlalu Pendek', 'Kata sandi minimal 8 karakter.', '⚠️');
       return;
     }
 
@@ -129,6 +134,7 @@ export class AuthController {
       this.app.go('/beranda');
     } catch (error) {
       this.view.showRegisterServerErrors(error);
+      this.app.toast.show('Pendaftaran Gagal', error?.message || 'Periksa kembali data pendaftaranmu.', '⚠️');
     } finally {
       this.loading = false;
       this.view.setRegisterLoading(false);
@@ -141,6 +147,7 @@ export class AuthController {
     const values = this.view.getLoginValues();
     if (!values.username || !values.password) {
       this.view.setLoginError('Isi nama pengguna dan kata sandi terlebih dahulu.');
+      this.app.toast.show('Data Belum Lengkap', 'Isi nama pengguna dan kata sandi terlebih dahulu.', '✍️');
       if (!values.username) this.view.markLoginFieldInvalid('username');
       if (!values.password) this.view.markLoginFieldInvalid('password');
       return;
@@ -153,13 +160,17 @@ export class AuthController {
       await this.app.models.auth.login(values.username, values.password);
       this.view.close();
       this.view.resetLoginForm();
-      this.app.toast.show('Selamat Datang Kembali!', 'Petualanganmu siap dilanjutkan.', '👋');
+      const user = this.app.store.state.user || {};
+      const displayName = user.fullName || user.firstName || user.username || values.username;
+      this.app.toast.show(`Selamat datang, ${displayName}!`, 'Petualanganmu siap dilanjutkan.', '👋');
       await this.app.afterLogin().catch(() => {});
       this.app.go('/beranda');
     } catch (error) {
-      this.view.setLoginError(this.view.loginErrorMessage(error));
+      const msg = this.view.loginErrorMessage(error);
+      this.view.setLoginError(msg);
       this.view.markLoginFieldInvalid('username');
       this.view.markLoginFieldInvalid('password');
+      this.app.toast.show('Gagal Masuk', msg, '⚠️');
     } finally {
       this.loading = false;
       this.view.setLoginLoading(false);
@@ -167,6 +178,17 @@ export class AuthController {
   }
 
   async logout() {
+    const confirmed = await this.app.toast.confirm(
+      'Yakin ingin keluar?',
+      'Kamu akan keluar dari sesi EduQuest saat ini.',
+      {
+        icon: 'question',
+        confirmText: 'Ya, Keluar',
+        cancelText: 'Batal'
+      }
+    );
+    if (!confirmed) return;
+
     await this.app.models.auth.logout();
     this.app.toast.show('Berhasil Keluar', 'Sampai jumpa kembali di petualangan EduQuest berikutnya!', '👋');
     this.app.go('/');

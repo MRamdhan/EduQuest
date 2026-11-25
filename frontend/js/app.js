@@ -92,7 +92,6 @@ export class EduQuestApp {
 
   async mountLayout() {
     const layouts = [
-      ['layout-toast', 'layout/toast.html'],
       ['layout-auth-modal', 'layout/auth-modal.html'],
       ['layout-feature-modal', 'layout/feature-modal.html'],
       ['layout-navbar', 'layout/navbar.html'],

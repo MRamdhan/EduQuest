@@ -16,6 +16,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="js/tailwind-config.js"></script>
 
+  <!-- SweetAlert2 CSS via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
   <style type="text/tailwindcss">
     @layer components {
       .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-700 text-white font-display font-bold text-sm shadow-btn transition hover:bg-brand-600 hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer; }
@@ -50,8 +53,7 @@
 </head>
 <body class="flex min-h-screen flex-col bg-[#f8f6ff] font-sans text-slate-700 antialiased">
 
-  <!-- Layout global: toast, modal autentikasi, modal fitur -->
-  <div id="layout-toast"></div>
+  <!-- Layout global: modal autentikasi, modal fitur -->
   <div id="layout-auth-modal"></div>
   <div id="layout-feature-modal"></div>
 
@@ -75,6 +77,9 @@
       EduQuest membutuhkan JavaScript untuk menampilkan halaman.
     </div>
   </noscript>
+
+  <!-- SweetAlert2 untuk notifikasi & konfirmasi interaktif -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
   <!-- Aplikasi MVC (ES Modules) -->
   <script type="module" src="js/main.js"></script>

@@ -9,8 +9,13 @@ export class LandingController extends BaseController {
     this.view = new LandingView(this.root);
     this.subscribe();
 
-    this.bind('click', '[data-action="landing-retry-levels"]', () => {
-      this.loadLevels({ force: true });
+    this.bind('click', '[data-action="landing-retry-levels"]', async () => {
+      await this.loadLevels({ force: true });
+      if (this.app.store.state.levelsError) {
+        this.app.toast.show('Gagal Memuat Jenjang', this.app.store.state.levelsError?.message || 'Coba lagi sebentar.', '⚠️');
+      } else {
+        this.app.toast.show('Jenjang Dimuat', 'Daftar jenjang belajar berhasil diperbarui.', '✅');
+      }
     });
 
     this.render();
