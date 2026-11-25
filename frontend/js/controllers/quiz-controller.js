@@ -8,6 +8,8 @@ import { ROUTES } from '../config/constants.js';
 export class QuizController extends BaseController {
   mount() {
     this.view = new QuizView(this.root);
+    // Masuk lewat navbar/URL: tampilkan pilihan kuis, bukan langsung mulai.
+    if (!this.app.store.state.quiz.autoStart) this.app.models.quiz.resetState();
     this.subscribe();
     this.render();
 
@@ -80,6 +82,14 @@ export class QuizController extends BaseController {
         return;
       }
     }
+
+    // Tanpa autoStart (klik navbar Kuis / buka URL /kuis), berhenti di layar
+    // pilihan kuis. Sesi dimulai hanya dari tombol "Mulai Kuis".
+    if (!state.quiz.autoStart) {
+      this.app.store.touch();
+      return;
+    }
+    state.quiz.autoStart = false;
 
     if (quiz.state.loading) return;
 

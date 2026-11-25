@@ -495,3 +495,62 @@ def test_admin_can_edit_and_delete_question(api, staff, subject, material):
     del_resp = api.delete(f"/api/admin/questions/{question.id}/")
     assert del_resp.status_code == 200
     assert not Question.objects.filter(id=question.id).exists()
+
+
+def test_admin_can_create_update_and_delete_subject(api, staff, subject, material):
+    api.force_authenticate(staff)
+    level = subject.level
+
+    create_resp = api.post(
+        "/api/admin/subjects/",
+        {"level": level.id, "name": "Matematika", "icon": "🔢"},
+        format="json",
+    )
+    assert create_resp.status_code == 201, create_resp.data
+    created = Subject.objects.get(pk=create_resp.data["id"])
+    assert created.slug == "matematika"
+    assert created.level_id == level.id
+    assert created.icon == "🔢"
+
+    duplicate = api.post(
+        "/api/admin/subjects/",
+        {"level": level.id, "name": "matematika"},
+        format="json",
+    )
+    assert duplicate.status_code == 400
+
+    edit_resp = api.patch(
+        f"/api/admin/subjects/{created.id}/",
+        {"name": "Matematika Lanjut", "icon": "📐"},
+        format="json",
+    )
+    assert edit_resp.status_code == 200
+    created.refresh_from_db()
+    assert created.name == "Matematika Lanjut"
+    assert created.slug == "matematika-lanjut"
+    assert created.icon == "📐"
+
+    list_resp = api.get(f"/api/admin/subjects/?level={level.code}")
+    assert list_resp.status_code == 200
+    assert any(item["id"] == created.id for item in list_resp.data)
+
+    del_resp = api.delete(f"/api/admin/subjects/{created.id}/")
+    assert del_resp.status_code == 200
+    assert not Subject.objects.filter(id=created.id).exists()
+
+    # Mapel yang masih punya materi tidak boleh terhapus.
+    blocked = api.delete(f"/api/admin/subjects/{subject.id}/")
+    assert blocked.status_code == 400
+    assert Subject.objects.filter(id=subject.id).exists()
+
+
+def test_non_staff_cannot_manage_subjects(api, student, subject):
+    api.force_authenticate(student)
+    assert api.get("/api/admin/subjects/").status_code == 403
+    create_resp = api.post(
+        "/api/admin/subjects/",
+        {"level": subject.level_id, "name": "Mapel Baru"},
+        format="json",
+    )
+    assert create_resp.status_code == 403
+    assert api.delete(f"/api/admin/subjects/{subject.id}/").status_code == 403

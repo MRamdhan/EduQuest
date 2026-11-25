@@ -96,12 +96,34 @@ export class QuizView {
 
   renderIdle(state) {
     const quiz = state.quiz || {};
+    const materials = state.quest?.materials || [];
+    const rows = materials.map(material => `
+      <li class="flex flex-col gap-3 rounded-2xl border border-brand-100 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="min-w-0">
+          <p class="text-[10px] font-extrabold uppercase tracking-wide text-brand-700">${escapeHtml(material.subject || 'Materi')}</p>
+          <p class="mt-1 font-display text-sm font-extrabold text-ink-900">${escapeHtml(material.title)}</p>
+        </div>
+        <button type="button" data-action="start-quiz" data-material="${Number(material.id)}"
+          class="btn-primary btn-sm shrink-0">Mulai Kuis</button>
+      </li>
+    `).join('');
+
     return `
-      <div class="mx-auto max-w-2xl rounded-3xl border border-brand-100 bg-white p-6 text-center shadow-card sm:p-10">
-        <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-brand-100 text-3xl">⚔️</span>
-        <h2 class="mt-5 font-display text-2xl font-extrabold text-ink-900">Pilih Materi untuk Kuis</h2>
-        <p class="mt-3 text-sm text-slate-600">Kuis dibuat dari materi yang sudah kamu baca. Buka Quest lalu pilih materi dan mulai tantangannya.</p>
-        <button type="button" data-action="go" data-route="/quest" class="btn-primary mt-6">Buka Quest</button>
+      <div class="mx-auto max-w-2xl">
+        ${this.renderTopBar(state, quiz, 'Pilih Kuis')}
+        <div class="rounded-3xl border border-brand-100 bg-white p-6 shadow-card sm:p-8">
+          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-brand-100 text-3xl">⚔️</span>
+          <h2 class="mt-5 text-center font-display text-2xl font-extrabold text-ink-900">Pilih Kuis</h2>
+          <p class="mt-2 text-center text-sm text-slate-600">Pilih materi yang ingin ditantang. Soal diambil dari bank soal sesuai jenjangmu.</p>
+          ${rows ? `<ul class="mt-6 space-y-3">${rows}</ul>` : `
+            <div class="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-center text-sm text-amber-900">
+              Belum ada materi yang bisa dikuiskan di jenjangmu.
+            </div>
+          `}
+          <div class="mt-6 text-center">
+            <button type="button" data-action="go" data-route="/quest" class="text-xs font-extrabold text-brand-700 hover:underline">Jelajahi materi di Quest →</button>
+          </div>
+        </div>
       </div>
     `;
   }

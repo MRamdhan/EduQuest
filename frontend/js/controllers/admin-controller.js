@@ -27,6 +27,7 @@ export class AdminController extends BaseController {
     super(app, params, query);
     this.section = normalizeAdminSection(params.section);
     this.subjects = [];
+    this.levels = [];
     this.materials = [];
     this.materialGroups = [];
     this.materialPage = 1;
@@ -35,6 +36,7 @@ export class AdminController extends BaseController {
     this.materialTotalCount = 0;
     this.editingMaterial = null;
     this.editingQuestion = null;
+    this.editingSubject = null;
     this.pagination = {};
     this.questions = [];
     this.dashboard = null;
@@ -61,6 +63,7 @@ export class AdminController extends BaseController {
 
   bindEvents() {
     this.onSubmit('#admin-material-form', (event, form) => this.createMaterial(form));
+    this.onSubmit('#admin-subject-form', (event, form) => this.createSubject(form));
     this.onSubmit('#admin-question-form', (event, form) => this.createQuestion(form));
     this.onSubmit('#admin-ai-form', (event, form) => this.generateQuestions(form));
     this.onSubmit('#admin-csv-form', (event, form) => this.importCsv(form));
@@ -118,8 +121,18 @@ export class AdminController extends BaseController {
     this.bind('click', '[data-action="close-modal"]', () => {
       this.editingMaterial = null;
       this.editingQuestion = null;
+      this.editingSubject = null;
       this.view.render(this);
     });
+
+    // Mapel (mata pelajaran) CRUD
+    this.bind('click', '[data-action="edit-subject"]', (event, button) => {
+      this.startEditSubject(Number(button.dataset.id));
+    });
+    this.bind('click', '[data-action="delete-subject"]', (event, button) => {
+      this.deleteSubject(Number(button.dataset.id), button.dataset.name || '');
+    });
+    this.onSubmit('#admin-edit-subject-form', (event, form) => this.saveEditSubject(form));
 
     // Material Edit / Delete
     this.bind('click', '[data-action="edit-material"]', (event, button) => {
@@ -180,12 +193,14 @@ export class AdminController extends BaseController {
   }
 
   async fetchCore() {
-    const [subjects, materials, dashboard] = await Promise.all([
-      ApiClient.getSubjects(),
+    const [subjects, levels, materials, dashboard] = await Promise.all([
+      ApiClient.adminGetSubjects(),
+      ApiClient.getLevels(),
       ApiClient.adminGetMaterials(),
       ApiClient.adminGetDashboard()
     ]);
     this.subjects = subjects || [];
+    this.levels = levels || [];
     this.materials = materials || [];
     this.dashboard = dashboard;
   }
@@ -292,6 +307,76 @@ export class AdminController extends BaseController {
     try {
       await ApiClient.adminDeleteMaterial(id);
       this.notice = `Materi "${title}" berhasil dihapus.`;
+      this.error = null;
+      await this.refreshData();
+    } catch (error) {
+      this.setFeedback(errorText(error), null);
+      return;
+    }
+    this.view.render(this);
+  }
+
+  async createSubject(form) {
+    const level = Number(form.elements.level.value);
+    const name = form.elements.name.value.trim();
+    if (!level || !name) {
+      this.setFeedback('Pilih jenjang dan isi nama mapel dulu.', null);
+      return;
+    }
+    try {
+      const created = await ApiClient.adminCreateSubject({
+        level,
+        name,
+        icon: form.elements.icon.value.trim()
+      });
+      this.error = null;
+      this.notice = `Mapel "${created.name}" tersimpan.`;
+      await this.refreshData();
+    } catch (error) {
+      this.setFeedback(errorText(error), null);
+      return;
+    }
+    this.view.render(this);
+  }
+
+  startEditSubject(id) {
+    const subject = this.subjects.find(item => Number(item.id) === id);
+    if (!subject) return;
+    this.editingSubject = subject;
+    this.editingMaterial = null;
+    this.editingQuestion = null;
+    this.view.render(this);
+  }
+
+  async saveEditSubject(form) {
+    if (!this.editingSubject) return;
+    const id = this.editingSubject.id;
+    const payload = {
+      level: Number(form.elements.level.value),
+      name: form.elements.name.value.trim(),
+      icon: form.elements.icon.value.trim() || '📚'
+    };
+    try {
+      await ApiClient.adminUpdateSubject(id, payload);
+      this.editingSubject = null;
+      this.notice = `Mapel "${payload.name}" berhasil diperbarui.`;
+      this.error = null;
+      await this.refreshData();
+    } catch (error) {
+      this.setFeedback(errorText(error), null);
+      return;
+    }
+    this.view.render(this);
+  }
+
+  async deleteSubject(id, name) {
+    if (!id) return;
+    if (!window.confirm(`Hapus mapel "${name}"? Mapel yang masih punya materi tidak bisa dihapus.`)) {
+      return;
+    }
+    try {
+      await ApiClient.adminDeleteSubject(id);
+      this.notice = `Mapel "${name}" berhasil dihapus.`;
       this.error = null;
       await this.refreshData();
     } catch (error) {

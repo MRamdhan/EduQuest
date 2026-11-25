@@ -26,6 +26,7 @@ from apps.learning.serializers import (
     AdminQuestionListSerializer,
     AdminQuestionSerializer,
     AdminQuestionUpdateSerializer,
+    AdminSubjectSerializer,
     AnswerQuestionSerializer,
     EducationLevelSerializer,
     MaterialDetailSerializer,
@@ -487,6 +488,70 @@ class AdminMaterialDetailView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
         return Response({"deleted": True, "id": pk, "title": title})
+
+
+class AdminSubjectView(APIView):
+    """Daftar dan pembuatan mata pelajaran untuk admin konten (staff)."""
+
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        subjects = Subject.objects.select_related("level").order_by(
+            "level__order", "name"
+        )
+        level = request.query_params.get("level")
+        if level:
+            subjects = subjects.filter(
+                Q(level__code__iexact=level)
+                | Q(level_id=level if level.isdigit() else None)
+            )
+        search = request.query_params.get("search")
+        if search:
+            subjects = subjects.filter(name__icontains=search)
+        return Response(AdminSubjectSerializer(subjects, many=True).data)
+
+    def post(self, request):
+        serializer = AdminSubjectSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        subject = serializer.save()
+        return Response(
+            AdminSubjectSerializer(subject).data,
+            status=status.HTTP_201_CREATED,
+        )
+
+
+class AdminSubjectDetailView(APIView):
+    """Edit dan hapus mata pelajaran dari panel admin."""
+
+    permission_classes = [IsAdminUser]
+
+    def patch(self, request, pk: int):
+        subject = get_object_or_404(
+            Subject.objects.select_related("level"), pk=pk
+        )
+        serializer = AdminSubjectSerializer(
+            subject, data=request.data, partial=True
+        )
+        serializer.is_valid(raise_exception=True)
+        subject = serializer.save()
+        return Response(AdminSubjectSerializer(subject).data)
+
+    def delete(self, request, pk: int):
+        subject = get_object_or_404(Subject, pk=pk)
+        name = subject.name
+        try:
+            subject.delete()
+        except ProtectedError:
+            return Response(
+                {
+                    "detail": (
+                        "Mapel tidak dapat dihapus karena masih punya materi "
+                        "atau soal. Hapus atau pindahkan isinya dulu."
+                    )
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        return Response({"deleted": True, "id": pk, "name": name})
 
 
 class AdminQuestionView(APIView):

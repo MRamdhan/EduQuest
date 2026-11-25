@@ -316,6 +316,28 @@ export class ApiClient {
     return this.adminGetMaterials({ page, pageSize, grouped: true });
   }
 
+  static adminGetSubjects() {
+    return this.request('/admin/subjects/');
+  }
+
+  static adminCreateSubject(payload) {
+    return this.request('/admin/subjects/', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  }
+
+  static adminUpdateSubject(id, payload) {
+    return this.request(`/admin/subjects/${id}/`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload)
+    });
+  }
+
+  static adminDeleteSubject(id) {
+    return this.request(`/admin/subjects/${id}/`, { method: 'DELETE' });
+  }
+
   static adminGetMaterial(id) {
     return this.request(`/admin/materials/${id}/`);
   }

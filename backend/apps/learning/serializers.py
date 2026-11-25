@@ -108,6 +108,19 @@ class AdminSubjectSerializer(serializers.ModelSerializer):
     def get_total_materials(self, obj) -> int:
         return obj.materials.count()
 
+    def validate(self, attrs):
+        name = attrs.get("name", getattr(self.instance, "name", ""))
+        level = attrs.get("level", getattr(self.instance, "level", None))
+        if name and level:
+            duplicates = Subject.objects.filter(level=level, name__iexact=name)
+            if self.instance is not None:
+                duplicates = duplicates.exclude(pk=self.instance.pk)
+            if duplicates.exists():
+                raise serializers.ValidationError(
+                    {"name": "Mapel dengan nama ini sudah ada di jenjang tersebut."}
+                )
+        return attrs
+
     def create(self, validated_data):
         name = validated_data["name"]
         level = validated_data["level"]

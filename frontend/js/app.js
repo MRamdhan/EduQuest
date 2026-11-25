@@ -202,11 +202,12 @@ export class EduQuestApp {
       ? targetDifficulty
       : null;
     this.store.state.quiz.phase = 'idle';
+    this.store.state.quiz.autoStart = true;
     this.store.state.quiz.feedback = null;
     this.store.state.quiz.summary = null;
     this.store.state.quiz.selectedOption = null;
     this.store.state.quiz.error = null;
-    if (returnPath) quiz.setReturnPath(returnPath);
+    if (returnPath && returnPath !== ROUTES.quiz) quiz.setReturnPath(returnPath);
 
     return this.go(ROUTES.quiz, {
       returnPath: returnPath || this.router?.currentPath || ROUTES.beranda

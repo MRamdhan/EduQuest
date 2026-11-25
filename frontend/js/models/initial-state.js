@@ -47,6 +47,7 @@ export function createQuizState() {
   return {
     phase: 'idle',
     returnPath: '/beranda',
+    autoStart: false,
     materialId: null,
     material: null,
     subject: null,

@@ -144,7 +144,17 @@ function optionsHtml(pairs, selected) {
 function subjectOptions(subjects, selected) {
   if (!subjects.length) return '<option value="">Belum ada mapel</option>';
   return subjects
-    .map(subject => `<option value="${subject.id}" ${String(subject.id) === String(selected) ? 'selected' : ''}>${escapeHtml(`${subject.level} • ${subject.name}`)}</option>`)
+    .map(subject => {
+      const level = subject.level_code || subject.level;
+      return `<option value="${subject.id}" ${String(subject.id) === String(selected) ? 'selected' : ''}>${escapeHtml(`${level} • ${subject.name}`)}</option>`;
+    })
+    .join('');
+}
+
+function levelOptions(levels, selected) {
+  if (!levels.length) return '<option value="">Belum ada jenjang</option>';
+  return levels
+    .map(level => `<option value="${level.id}" ${String(level.id) === String(selected) ? 'selected' : ''}>${escapeHtml(`${level.code} — ${level.name}`)}</option>`)
     .join('');
 }
 
@@ -389,15 +399,24 @@ function questionReviewRows(data) {
 
 function subjectRows(subjects) {
   if (!subjects.length) {
-    return '<tr><td colspan="3" class="px-4 py-8 text-center text-xs text-slate-500">Belum ada data mapel.</td></tr>';
+    return '<tr><td colspan="4" class="px-4 py-8 text-center text-xs text-slate-500">Belum ada data mapel.</td></tr>';
   }
-  return subjects.map(subject => `
+  return subjects.map(subject => {
+    const level = subject.level_code || subject.level;
+    return `
     <tr class="border-t border-brand-50">
       <td class="px-3 py-3 font-bold text-ink-900">${escapeHtml(subject.icon || '📚')} ${escapeHtml(subject.name)}</td>
-      <td class="px-3 py-3 text-slate-600">${escapeHtml(subject.level)}</td>
+      <td class="px-3 py-3 text-slate-600">${escapeHtml(level || '')}</td>
       <td class="px-3 py-3 font-semibold text-slate-700">${Number(subject.material_count || 0)} materi terbit</td>
+      <td class="px-3 py-3 text-right">
+        <button type="button" data-action="edit-subject" data-id="${subject.id}"
+          class="cursor-pointer rounded-xl border border-brand-200 px-2 py-1 text-[10px] font-extrabold text-brand-700 hover:bg-brand-50">Edit</button>
+        <button type="button" data-action="delete-subject" data-id="${subject.id}" data-name="${escapeHtml(subject.name)}"
+          class="ml-1 cursor-pointer rounded-xl border border-rose-200 px-2 py-1 text-[10px] font-extrabold text-rose-600 hover:bg-rose-50">Hapus</button>
+      </td>
     </tr>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function studentRows(students) {
@@ -872,18 +891,43 @@ function reportSectionMarkup(data) {
 
 function subjectSectionMarkup(data) {
   return `
-    <section class="overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
-      <div class="mb-3">
-        <h2 class="font-display text-lg font-extrabold text-ink-900">Mata Pelajaran</h2>
-        <p class="mt-1 text-xs text-slate-500">Mapel yang tersedia untuk jenjang siswa.</p>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="w-full min-w-[420px] text-left text-xs">
-          <thead class="text-[10px] uppercase tracking-wide text-slate-500"><tr><th class="px-3 py-2">Mapel</th><th class="px-3 py-2">Jenjang</th><th class="px-3 py-2">Materi terbit</th></tr></thead>
-          <tbody>${subjectRows(data.subjects)}</tbody>
-        </table>
-      </div>
-    </section>
+    <div class="space-y-5">
+      <form id="admin-subject-form" class="space-y-3 rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+        <div>
+          <h2 class="font-display text-lg font-extrabold text-ink-900">Tambah Mata Pelajaran</h2>
+          <p class="mt-0.5 text-xs text-slate-500">Mapel baru langsung tampil di halaman Quest siswa pada jenjang yang dipilih.</p>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <label class="block text-xs font-extrabold text-ink-900">Jenjang *
+            <select name="level" required class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
+              ${levelOptions(data.levels, '')}
+            </select>
+          </label>
+          <label class="block text-xs font-extrabold text-ink-900">Nama Mapel *
+            <input type="text" name="name" required maxlength="80" placeholder="Contoh: Matematika"
+              class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs outline-none focus:border-brand-600">
+          </label>
+          <label class="block text-xs font-extrabold text-ink-900">Ikon (opsional)
+            <input type="text" name="icon" maxlength="40" placeholder="📚"
+              class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs outline-none focus:border-brand-600">
+          </label>
+        </div>
+        <button type="submit" class="btn-primary btn-sm w-full sm:w-auto">Simpan Mapel</button>
+      </form>
+
+      <section class="overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+        <div class="mb-3">
+          <h2 class="font-display text-lg font-extrabold text-ink-900">Mata Pelajaran</h2>
+          <p class="mt-1 text-xs text-slate-500">Mapel yang tersedia untuk jenjang siswa.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[520px] text-left text-xs">
+            <thead class="text-[10px] uppercase tracking-wide text-slate-500"><tr><th class="px-3 py-2">Mapel</th><th class="px-3 py-2">Jenjang</th><th class="px-3 py-2">Materi terbit</th><th class="px-3 py-2 text-right">Aksi</th></tr></thead>
+            <tbody>${subjectRows(data.subjects)}</tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   `;
 }
 
@@ -967,6 +1011,43 @@ function headerMarkup(data) {
         `}
       </div>
     </header>
+  `;
+}
+
+function editSubjectModalMarkup(data) {
+  const subject = data.editingSubject;
+  if (!subject) return '';
+  return `
+    <div class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ink-950/60 p-4 backdrop-blur-xs">
+      <div class="relative my-auto max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-brand-100 bg-white p-6 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-brand-100 pb-3">
+          <div>
+            <h3 class="font-display text-lg font-extrabold text-ink-900">Edit Mapel</h3>
+            <p class="text-xs text-slate-500">Ubah jenjang, nama, atau ikon mapel ini.</p>
+          </div>
+          <button type="button" data-action="close-modal" aria-label="Tutup" class="cursor-pointer rounded-xl p-2 text-slate-400 hover:bg-brand-50 hover:text-brand-700">✕</button>
+        </div>
+        <form id="admin-edit-subject-form" class="mt-4 space-y-3">
+          <label class="block text-xs font-extrabold text-ink-900">Jenjang *
+            <select name="level" required class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs font-semibold outline-none focus:border-brand-600">
+              ${levelOptions(data.levels, subject.level)}
+            </select>
+          </label>
+          <label class="block text-xs font-extrabold text-ink-900">Nama Mapel *
+            <input type="text" name="name" value="${escapeHtml(subject.name || '')}" required maxlength="80"
+              class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
+          </label>
+          <label class="block text-xs font-extrabold text-ink-900">Ikon
+            <input type="text" name="icon" value="${escapeHtml(subject.icon || '')}" maxlength="40" placeholder="📚"
+              class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
+          </label>
+          <div class="flex items-center justify-end gap-2 border-t border-brand-50 pt-3">
+            <button type="button" data-action="close-modal" class="cursor-pointer rounded-2xl border border-slate-200 px-4 py-2 text-xs font-extrabold text-slate-600 hover:bg-slate-50">Batal</button>
+            <button type="submit" class="btn-primary btn-sm">Simpan Perubahan</button>
+          </div>
+        </form>
+      </div>
+    </div>
   `;
 }
 
@@ -1122,6 +1203,7 @@ export class AdminView {
             <div id="admin-section-body">${sectionMarkup(data)}</div>
           </div>
         </div>
+        ${editSubjectModalMarkup(data)}
         ${editMaterialModalMarkup(data)}
         ${editQuestionModalMarkup(data)}
       </div>
