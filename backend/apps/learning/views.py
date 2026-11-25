@@ -569,6 +569,19 @@ class AdminQuestionView(APIView):
             if material is not None:
                 questions = _questions_for_material(questions, material)
 
+        # Filter berdasarkan jenjang (level code) dan kelas.
+        level = request.query_params.get("level")
+        if level:
+            questions = questions.filter(subject__level__code__iexact=level)
+        kelas = request.query_params.get("kelas")
+        if kelas and kelas.isdigit() and 1 <= int(kelas) <= 12:
+            questions = questions.filter(kelas=int(kelas))
+
+        # Filter berdasarkan status review.
+        review_status = request.query_params.get("review_status")
+        if review_status and review_status in dict(Question.ReviewStatus.choices):
+            questions = questions.filter(review_status=review_status)
+
         if "page" in request.query_params:
             return _paginated_serializer(
                 request,

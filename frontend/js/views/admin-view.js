@@ -649,19 +649,47 @@ function dashboardMarkup(data) {
   `;
 }
 
+function kelasOptionsForLevel(levels, levelCode, selected = '') {
+  const level = (levels || []).find(item => item.code === levelCode);
+  const options = level?.kelas_options || [];
+  if (!options.length) return '<option value="">Pilih jenjang dulu / ikuti Markdown</option>';
+  return [
+    '<option value="">Ikuti Markdown / otomatis</option>',
+    ...options.map(k => `<option value="${k}" ${String(k) === String(selected) ? 'selected' : ''}>Kelas ${k}</option>`)
+  ].join('');
+}
+
 function materialSectionMarkup(data) {
+  const selectedLevel = data.materialFormLevel || '';
+  const filteredSubjects = selectedLevel
+    ? (data.subjects || []).filter(s => (s.level_code || s.level) === selectedLevel)
+    : (data.subjects || []);
+
   return `
     <div class="space-y-5">
       <form id="admin-material-form" class="space-y-3 rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
         <div>
           <h2 class="font-display text-lg font-extrabold text-ink-900">Unggah Materi</h2>
-          <p class="mt-0.5 text-xs text-slate-500">Unggah file Markdown atau tempel isinya. Judul, kelas, dan ID topik dibaca otomatis dari format materi.</p>
+          <p class="mt-0.5 text-xs text-slate-500">Pilih jenjang, kelas, dan mata pelajaran, lalu unggah file Markdown atau tempel isinya.</p>
         </div>
-        <label class="block text-xs font-extrabold text-ink-900">Mata Pelajaran
-          <select name="subject" required class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
-            ${subjectOptions(data.subjects, '')}
-          </select>
-        </label>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <label class="block text-xs font-extrabold text-ink-900">Jenjang
+            <select id="admin-material-level" name="level" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
+              <option value="">Semua jenjang</option>
+              ${(data.levels || []).map(level => `<option value="${level.code}" ${level.code === selectedLevel ? 'selected' : ''}>${escapeHtml(`${level.code} — ${level.name}`)}</option>`).join('')}
+            </select>
+          </label>
+          <label class="block text-xs font-extrabold text-ink-900">Kelas
+            <select id="admin-material-kelas" name="kelas" ${!selectedLevel ? 'disabled' : ''} class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600 disabled:bg-slate-50 disabled:text-slate-400">
+              ${kelasOptionsForLevel(data.levels, selectedLevel, '')}
+            </select>
+          </label>
+          <label class="block text-xs font-extrabold text-ink-900">Mata Pelajaran *
+            <select name="subject" required class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
+              ${subjectOptions(filteredSubjects, '')}
+            </select>
+          </label>
+        </div>
         <label class="block text-xs font-extrabold text-ink-900">File Markdown (.md)
           <input type="file" name="markdown_file" accept=".md,.markdown,text/markdown,text/plain"
             class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
@@ -705,6 +733,14 @@ function materialSectionMarkup(data) {
 }
 
 function questionFormMarkup(data) {
+  const selectedLevel = data.questionFormLevel || '';
+  const filteredMaterials = selectedLevel
+    ? (data.materials || []).filter(m => m.level === selectedLevel)
+    : (data.materials || []);
+  const activeMaterial = (data.materials || []).find(m => m.id === data.materialId) || filteredMaterials[0] || null;
+  const effectiveLevel = selectedLevel || activeMaterial?.level || '';
+  const defaultKelas = activeMaterial?.kelas ?? '';
+
   return `
     <div class="space-y-4 rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -719,11 +755,24 @@ function questionFormMarkup(data) {
       </div>
 
       <form id="admin-question-form" class="${data.questionMode === 'manual' ? 'space-y-3' : 'hidden space-y-3'}">
-        <label class="block text-xs font-extrabold text-ink-900">Materi
-          <select id="admin-question-material" name="material" required class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
-            ${materialOptions(data.materials, data.materialId)}
-          </select>
-        </label>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <label class="block text-xs font-extrabold text-ink-900">Jenjang
+            <select id="admin-question-level" name="level" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
+              <option value="">Semua jenjang</option>
+              ${(data.levels || []).map(level => `<option value="${level.code}" ${level.code === selectedLevel ? 'selected' : ''}>${escapeHtml(`${level.code} — ${level.name}`)}</option>`).join('')}
+            </select>
+          </label>
+          <label class="block text-xs font-extrabold text-ink-900">Kelas
+            <select id="admin-question-kelas" name="kelas" ${!effectiveLevel ? 'disabled' : ''} class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600 disabled:bg-slate-50 disabled:text-slate-400">
+              ${kelasOptionsForLevel(data.levels, effectiveLevel, defaultKelas)}
+            </select>
+          </label>
+          <label class="block text-xs font-extrabold text-ink-900">Materi *
+            <select id="admin-question-material" name="material" required class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
+              ${materialOptions(filteredMaterials, data.materialId)}
+            </select>
+          </label>
+        </div>
         <label class="block text-xs font-extrabold text-ink-900">Tingkat Kesulitan
           <select name="difficulty" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
             ${optionsHtml(DIFFICULTY, '')}
@@ -807,12 +856,16 @@ function questionSectionMarkup(data) {
 }
 
 function reviewSectionMarkup(data) {
+  const levels = data.levels || [];
+  const kelasOpts = levels.find(l => l.code === data.filterLevel)?.kelas_options || [];
+  const hasFilter = data.filterLevel || data.filterKelas || data.filterReviewStatus;
+
   return `
     <section class="overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
       <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 class="font-display text-lg font-extrabold text-ink-900">Tinjau dan kelola soal</h2>
-          <p class="mt-1 text-xs text-slate-500">Pilih soal lalu tandai ditinjau, terbitkan, atau tolak.</p>
+          <p class="mt-1 text-xs text-slate-500">Filter, pilih soal lalu tandai ditinjau, terbitkan, atau tolak.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" data-question-action="reviewed" class="rounded-full border border-brand-200 px-3 py-2 text-[10px] font-extrabold text-brand-700 hover:bg-brand-50">Tandai ditinjau</button>
@@ -820,7 +873,31 @@ function reviewSectionMarkup(data) {
           <button type="button" data-question-action="rejected" class="rounded-full border border-rose-200 px-3 py-2 text-[10px] font-extrabold text-rose-700 hover:bg-rose-50">Tolak</button>
         </div>
       </div>
-      <p class="mb-2 text-[10px] font-bold text-slate-500"><span id="admin-selected-question-count">0</span> soal dipilih · Maksimal 100 soal terbaru ditampilkan</p>
+
+      <!-- Filter Bar -->
+      <div class="mb-4 flex flex-wrap items-end gap-3 rounded-2xl border border-brand-50 bg-brand-50/40 p-3">
+        <label class="block min-w-28 text-[11px] font-extrabold text-ink-900">Jenjang
+          <select id="admin-filter-level" class="mt-1 block w-full rounded-xl border border-brand-100 bg-white px-2.5 py-2 text-xs font-semibold outline-none focus:border-brand-600">
+            <option value="">Semua jenjang</option>
+            ${levels.map(level => `<option value="${level.code}" ${level.code === data.filterLevel ? 'selected' : ''}>${escapeHtml(`${level.code} — ${level.name}`)}</option>`).join('')}
+          </select>
+        </label>
+        <label class="block min-w-24 text-[11px] font-extrabold text-ink-900">Kelas
+          <select id="admin-filter-kelas" class="mt-1 block w-full rounded-xl border border-brand-100 bg-white px-2.5 py-2 text-xs font-semibold outline-none focus:border-brand-600" ${!data.filterLevel ? 'disabled' : ''}>
+            <option value="">Semua kelas</option>
+            ${kelasOpts.map(k => `<option value="${k}" ${String(k) === String(data.filterKelas) ? 'selected' : ''}>Kelas ${k}</option>`).join('')}
+          </select>
+        </label>
+        <label class="block min-w-32 text-[11px] font-extrabold text-ink-900">Status
+          <select id="admin-filter-review-status" class="mt-1 block w-full rounded-xl border border-brand-100 bg-white px-2.5 py-2 text-xs font-semibold outline-none focus:border-brand-600">
+            <option value="">Semua status</option>
+            ${REVIEW_STATUS_OPTIONS.map(([value, label]) => `<option value="${value}" ${value === data.filterReviewStatus ? 'selected' : ''}>${escapeHtml(label)}</option>`).join('')}
+          </select>
+        </label>
+        ${hasFilter ? `<button type="button" data-action="reset-question-filter" class="mt-auto cursor-pointer rounded-xl border border-slate-200 px-3 py-2 text-[11px] font-extrabold text-slate-600 hover:bg-slate-50" title="Reset filter">✕ Reset</button>` : ''}
+      </div>
+
+      <p class="mb-2 text-[10px] font-bold text-slate-500"><span id="admin-selected-question-count">0</span> soal dipilih · ${data.questions.length} soal ditampilkan (maksimal 100 soal terbaru)</p>
       <div class="overflow-x-auto">
         <table class="w-full min-w-[760px] text-left text-xs">
           <thead class="text-[10px] uppercase tracking-wide text-slate-500">
@@ -1251,5 +1328,44 @@ export class AdminView {
   setMarkdown(text) {
     const field = this.root?.querySelector('#admin-material-markdown');
     if (field) field.value = text;
+  }
+
+  /** Perbarui opsi kelas & mapel pada form materi tanpa mereset isi form. */
+  updateMaterialFormOptions(data) {
+    const selectedLevel = data.materialFormLevel || '';
+    const filteredSubjects = selectedLevel
+      ? (data.subjects || []).filter(s => (s.level_code || s.level) === selectedLevel)
+      : (data.subjects || []);
+
+    const kelasSelect = this.root?.querySelector('#admin-material-kelas');
+    if (kelasSelect) {
+      kelasSelect.disabled = !selectedLevel;
+      kelasSelect.innerHTML = kelasOptionsForLevel(data.levels, selectedLevel, '');
+    }
+    const subjectSelect = this.root?.querySelector('#admin-material-form select[name="subject"]');
+    if (subjectSelect) {
+      subjectSelect.innerHTML = subjectOptions(filteredSubjects, '');
+    }
+  }
+
+  /** Perbarui opsi kelas & materi pada form buat soal tanpa mereset isi form. */
+  updateQuestionFormOptions(data) {
+    const selectedLevel = data.questionFormLevel || '';
+    const filteredMaterials = selectedLevel
+      ? (data.materials || []).filter(m => m.level === selectedLevel)
+      : (data.materials || []);
+    const activeMaterial = (data.materials || []).find(m => m.id === data.materialId) || filteredMaterials[0] || null;
+    const effectiveLevel = selectedLevel || activeMaterial?.level || '';
+    const defaultKelas = activeMaterial?.kelas ?? '';
+
+    const kelasSelect = this.root?.querySelector('#admin-question-kelas');
+    if (kelasSelect) {
+      kelasSelect.disabled = !effectiveLevel;
+      kelasSelect.innerHTML = kelasOptionsForLevel(data.levels, effectiveLevel, defaultKelas);
+    }
+    const materialSelect = this.root?.querySelector('#admin-question-material');
+    if (materialSelect) {
+      materialSelect.innerHTML = materialOptions(filteredMaterials, data.materialId);
+    }
   }
 }

@@ -363,11 +363,17 @@ export class ApiClient {
   static adminGetQuestions(options = {}) {
     const {
       material = null,
+      level = null,
+      kelas = null,
+      review_status = null,
       page = null,
       pageSize = null
     } = (typeof options === 'number' ? { material: options } : options);
     const params = new URLSearchParams();
     if (material) params.append('material', material);
+    if (level) params.append('level', level);
+    if (kelas) params.append('kelas', kelas);
+    if (review_status) params.append('review_status', review_status);
     if (page) params.append('page', page);
     if (pageSize) params.append('page_size', pageSize);
     const query = params.toString();

@@ -746,3 +746,36 @@ def test_material_explorer_unlocks_after_five_materials(api, student, material):
     # 5 materi x 15 XP + material-explorer 30 XP.
     assert UserProgress.objects.get(user=student).xp == 105
     assert student.achievements.filter(achievement__code="material-explorer").exists()
+
+
+@pytest.mark.django_db
+def test_start_quiz_top_class_falls_back_to_same_jenjang(api, student, seeded_ranks):
+    sd_level = EducationLevel.objects.create(code="SD", name="SD", order=1)
+    sd_subject = Subject.objects.create(level=sd_level, name="IPA", slug="ipa-sd")
+    kelas6_material = Material.objects.create(
+        subject=sd_subject,
+        title="IPA Kelas 6",
+        slug="ipa-kelas-6",
+        kelas=6,
+        content="# IPA\n\nIsi materi.",
+        status=Material.Status.PUBLISHED,
+    )
+    opts = [{"key": "A", "text": "Benar"}, {"key": "B", "text": "Salah"}]
+    for i in range(5):
+        Question.objects.create(
+            source_id=f"sd-k4-{i}",
+            level=sd_level,
+            subject=sd_subject,
+            kelas=4,
+            difficulty=1,
+            question_text=f"Soal kelas 4 #{i}",
+            options=opts,
+            correct_option="A",
+            review_status=Question.ReviewStatus.VALIDATED,
+        )
+
+    api.force_authenticate(student)
+    response = start_quiz(api, kelas6_material)
+    assert response.status_code == 201
+    assert response.data["attempt"]["selection_fallback"] is True
+    assert len(response.data["attempt"]["questions"]) == 5

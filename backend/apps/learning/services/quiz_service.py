@@ -30,7 +30,7 @@ from apps.core.errors import (
     QuizAlreadySubmitted,
     QuizNotInProgress,
 )
-from apps.learning.constants import QUIZ_LEVEL_LABELS
+from apps.learning.constants import QUIZ_LEVEL_LABELS, is_valid_kelas
 from apps.learning.models import (
     Material,
     Question,
@@ -327,24 +327,41 @@ def start_quiz(user, material: Material, *, requested_difficulty: int | None = N
     )
     selection = None
     if material.kelas:
-        selection = select_from(pool.filter(kelas=material.kelas))
-        if selection.questions:
-            selection.notes.insert(
-                0,
-                f"Soal diprioritaskan untuk kelas {material.kelas}.",
-            )
+        level_code = material.subject.level.code
+        candidate_classes = [
+            k
+            for k in range(material.kelas, material.kelas + 3)
+            if is_valid_kelas(level_code, k)
+        ]
+        for idx, target_kelas in enumerate(candidate_classes):
+            selection = select_from(pool.filter(kelas=target_kelas))
+            if selection.questions:
+                if idx == 0:
+                    selection.notes.insert(
+                        0,
+                        f"Soal diprioritaskan untuk kelas {target_kelas}.",
+                    )
+                else:
+                    selection.fallback = True
+                    selection.notes.insert(
+                        0,
+                        f"Soal kelas {material.kelas} belum tersedia; memakai soal kelas "
+                        f"{target_kelas} pada jenjang yang sama.",
+                    )
+                break
+        if selection is None or not selection.questions:
+            selection = select_from(pool)
+            if selection.questions:
+                selection.fallback = True
+                selection.notes.insert(
+                    0,
+                    f"Soal kelas {material.kelas} belum tersedia; memakai soal lain "
+                    "pada jenjang yang sama.",
+                )
+    else:
+        selection = select_from(pool)
 
     if selection is None or not selection.questions:
-        selection = select_from(pool)
-        if material.kelas:
-            selection.fallback = True
-            selection.notes.insert(
-                0,
-                f"Soal kelas {material.kelas} belum tersedia; memakai soal lain "
-                "pada jenjang yang sama.",
-            )
-
-    if not selection.questions:
         raise NoQuestionsAvailable(
             "Belum ada soal yang cocok untuk materi ini. Materi tetap dapat dibaca."
         )

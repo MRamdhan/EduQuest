@@ -48,6 +48,13 @@ export class AdminController extends BaseController {
     this.materialId = Number(query.material) || null;
     this.requestedMaterialId = Number(query.material) || null;
     this.questionMode = 'manual';
+    // Filter soal halaman tinjauan
+    this.filterLevel = '';
+    this.filterKelas = '';
+    this.filterReviewStatus = '';
+    // Filter jenjang pada form tambah materi & buat soal
+    this.materialFormLevel = '';
+    this.questionFormLevel = '';
     this.loading = true;
     this.questionsLoading = false;
     this.error = null;
@@ -101,6 +108,23 @@ export class AdminController extends BaseController {
     this.bind('change', '#admin-material-form input[name="markdown_file"]', async (event, input) => {
       const file = input.files?.[0];
       if (file) this.view.setMarkdown(await file.text());
+    });
+
+    this.bind('change', '#admin-material-level', (event, select) => {
+      this.materialFormLevel = select.value;
+      this.view.updateMaterialFormOptions(this);
+    });
+
+    this.bind('change', '#admin-question-level', (event, select) => {
+      this.questionFormLevel = select.value;
+      const filtered = this.questionFormLevel
+        ? this.materials.filter(m => m.level === this.questionFormLevel)
+        : this.materials;
+      if (filtered.length && !filtered.some(m => m.id === this.materialId)) {
+        this.materialId = filtered[0].id;
+      }
+      this.view.updateQuestionFormOptions(this);
+      this.loadQuestions();
     });
 
     this.bind('change', '#admin-question-material', (event, select) => {
@@ -172,6 +196,27 @@ export class AdminController extends BaseController {
         this.changeMaterialPage(page);
       }
     });
+
+    // Filter soal di halaman tinjauan
+    this.bind('change', '#admin-filter-level', (event, select) => {
+      this.filterLevel = select.value;
+      this.filterKelas = '';
+      this.loadFilteredQuestions();
+    });
+    this.bind('change', '#admin-filter-kelas', (event, select) => {
+      this.filterKelas = select.value;
+      this.loadFilteredQuestions();
+    });
+    this.bind('change', '#admin-filter-review-status', (event, select) => {
+      this.filterReviewStatus = select.value;
+      this.loadFilteredQuestions();
+    });
+    this.bind('click', '[data-action="reset-question-filter"]', () => {
+      this.filterLevel = '';
+      this.filterKelas = '';
+      this.filterReviewStatus = '';
+      this.loadFilteredQuestions();
+    });
   }
 
   async load() {
@@ -212,7 +257,11 @@ export class AdminController extends BaseController {
         await this.loadMaterialGroups();
         break;
       case 'tinjauan':
-        this.questions = await ApiClient.adminGetQuestions() || [];
+        this.questions = await ApiClient.adminGetQuestions({
+          level: this.filterLevel || null,
+          kelas: this.filterKelas || null,
+          review_status: this.filterReviewStatus || null
+        }) || [];
         this.selectedQuestionIds = [];
         break;
       case 'laporan':
@@ -257,6 +306,19 @@ export class AdminController extends BaseController {
     if (page < 1 || (this.materialTotalPages && page > this.materialTotalPages)) return;
     this.materialPage = page;
     await this.loadMaterialGroups();
+    this.view.render(this);
+  }
+
+  async loadFilteredQuestions() {
+    this.loading = true;
+    this.view.render(this);
+    try {
+      await this.fetchSectionData();
+    } catch (error) {
+      this.questions = [];
+      this.setFeedback(errorText(error), null);
+    }
+    this.loading = false;
     this.view.render(this);
   }
 
@@ -487,6 +549,9 @@ export class AdminController extends BaseController {
     if (!id) return;
     this.materialId = id;
     this.syncMaterialSelects(id);
+    if (this.section === 'buat-soal') {
+      this.view.updateQuestionFormOptions(this);
+    }
     if (refreshQuestions) this.loadQuestions();
   }
 
@@ -580,6 +645,8 @@ export class AdminController extends BaseController {
     }
 
     const payload = { subject: subjectId, markdown, status: form.elements.status.value };
+    const kelasVal = form.elements.kelas?.value;
+    if (kelasVal) payload.kelas = Number(kelasVal);
     const title = form.elements.title.value.trim();
     const topicCode = form.elements.topic_code.value.trim();
     if (title) payload.title = title;
@@ -619,6 +686,8 @@ export class AdminController extends BaseController {
       question_text: questionText,
       correct: form.elements.correct.value
     };
+    const kelasVal = form.elements.kelas?.value;
+    if (kelasVal) payload.kelas = Number(kelasVal);
     OPTION_KEYS.forEach(key => {
       payload[`option_${key}`] = form.elements[`option_${key}`].value.trim();
     });

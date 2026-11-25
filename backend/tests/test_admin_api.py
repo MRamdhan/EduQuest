@@ -554,3 +554,47 @@ def test_non_staff_cannot_manage_subjects(api, student, subject):
     )
     assert create_resp.status_code == 403
     assert api.delete(f"/api/admin/subjects/{subject.id}/").status_code == 403
+
+
+def test_admin_questions_filter_by_level_kelas_and_status(api, staff):
+    sd_level = EducationLevel.objects.create(code="SD", name="SD", order=1)
+    smp_level = EducationLevel.objects.create(code="SMP", name="SMP", order=2)
+    sd_subject = Subject.objects.create(level=sd_level, name="IPA", slug="ipa-sd")
+    smp_subject = Subject.objects.create(level=smp_level, name="IPA", slug="ipa-smp")
+
+    opts = [{"key": "A", "text": "Benar"}, {"key": "B", "text": "Salah"}]
+    match = Question.objects.create(
+        source_id="flt-1",
+        level=sd_level,
+        subject=sd_subject,
+        kelas=4,
+        question_text="Soal SD kelas 4 tervalidasi",
+        options=opts,
+        correct_option="A",
+        review_status=Question.ReviewStatus.VALIDATED,
+    )
+    Question.objects.create(
+        source_id="flt-2",
+        level=sd_level,
+        subject=sd_subject,
+        kelas=5,
+        question_text="Soal SD kelas 5 tervalidasi",
+        options=opts,
+        correct_option="A",
+        review_status=Question.ReviewStatus.VALIDATED,
+    )
+    Question.objects.create(
+        source_id="flt-3",
+        level=smp_level,
+        subject=smp_subject,
+        kelas=7,
+        question_text="Soal SMP kelas 7",
+        options=opts,
+        correct_option="A",
+        review_status=Question.ReviewStatus.VALIDATED,
+    )
+
+    api.force_authenticate(staff)
+    resp = api.get("/api/admin/questions/?level=SD&kelas=4&review_status=validated")
+    assert resp.status_code == 200
+    assert [q["id"] for q in resp.data] == [match.id]
