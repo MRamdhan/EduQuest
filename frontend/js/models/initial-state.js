@@ -66,7 +66,12 @@ export function createQuizState() {
     feedback: null,
     summary: null,
     error: null,
-    loading: false
+    loading: false,
+    filter: {
+      search: '',
+      subjectId: 'all',
+      status: 'all'
+    }
   };
 }
 

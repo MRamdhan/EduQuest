@@ -3,6 +3,7 @@
  */
 import { BaseController } from './base-controller.js';
 import { QuizView } from '../views/quiz-view.js';
+import { ApiClient } from '../models/api-client.js';
 import { ROUTES } from '../config/constants.js';
 
 export class QuizController extends BaseController {
@@ -12,6 +13,24 @@ export class QuizController extends BaseController {
     if (!this.app.store.state.quiz.autoStart) this.app.models.quiz.resetState();
     this.subscribe();
     this.render();
+
+    this.bind('input', '[data-quiz-search]', (event, target) => {
+      const filter = this.app.store.state.quiz.filter;
+      if (filter) filter.search = target.value || '';
+      this.view.updateQuizList(this.viewData());
+    });
+
+    this.bind('change', '[data-quiz-subject]', (event, target) => {
+      const filter = this.app.store.state.quiz.filter;
+      if (filter) filter.subjectId = target.value || 'all';
+      this.view.updateQuizList(this.viewData());
+    });
+
+    this.bind('click', '[data-action="quiz-filter-status"]', (event, target) => {
+      const filter = this.app.store.state.quiz.filter;
+      if (filter) filter.status = target.dataset.status || 'all';
+      this.render();
+    });
 
     this.bind('click', '[data-action="select-option"]', (event, target) => {
       this.app.models.quiz.selectOption(target.dataset.option);
@@ -87,8 +106,15 @@ export class QuizController extends BaseController {
     }
 
     // Tanpa autoStart (klik navbar Kuis / buka URL /kuis), berhenti di layar
-    // pilihan kuis. Sesi dimulai hanya dari tombol "Mulai Kuis".
+    // pilihan kuis sambil menyegarkan riwayat kuis & progres dari backend.
     if (!state.quiz.autoStart) {
+      const [historyResult] = await Promise.allSettled([
+        ApiClient.getQuizHistory(),
+        this.app.models.progress.refresh().catch(() => null)
+      ]);
+      if (historyResult.status === 'fulfilled' && Array.isArray(historyResult.value)) {
+        state.profileQuizHistory = historyResult.value;
+      }
       this.app.store.touch();
       return;
     }

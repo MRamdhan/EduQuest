@@ -206,7 +206,7 @@ export class EduQuestApp {
     this.store.state.quiz.summary = null;
     this.store.state.quiz.selectedOption = null;
     this.store.state.quiz.error = null;
-    if (returnPath && returnPath !== ROUTES.quiz) quiz.setReturnPath(returnPath);
+    if (returnPath) quiz.setReturnPath(returnPath);
 
     return this.go(ROUTES.quiz, {
       returnPath: returnPath || this.router?.currentPath || ROUTES.beranda
