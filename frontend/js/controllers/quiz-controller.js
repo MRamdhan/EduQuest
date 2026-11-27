@@ -45,11 +45,29 @@ export class QuizController extends BaseController {
 
     this.bind('click', '[data-action="quiz-back-to-list"]', () => {
       const quiz = this.app.models.quiz;
+      const wasSummary = quiz.state.phase === 'summary';
       quiz.state.phase = 'idle';
       quiz.state.materialId = null;
       quiz.state.error = null;
       this.app.store.touch();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (wasSummary) {
+        ApiClient.getQuizHistory()
+          .then(history => {
+            if (Array.isArray(history)) {
+              this.app.store.state.profileQuizHistory = history;
+              this.app.store.touch();
+            }
+          })
+          .catch(() => {});
+      }
+    });
+
+    this.bind('click', '[data-action="toggle-quiz-review"]', () => {
+      const details = this.root?.querySelector('#quiz-review-section');
+      if (!details) return;
+      details.open = true;
+      details.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     this.bind('click', '[data-action="confirm-start-quiz"]', async (event, target) => {
@@ -68,6 +86,11 @@ export class QuizController extends BaseController {
     this.bind('click', '[data-action="submit-answer"]', async () => {
       const result = await this.app.models.quiz.submitAnswer();
       this.showAnswerToast(result);
+    });
+
+    this.bind('click', '[data-action="next-question"]', () => {
+      this.app.models.quiz.advanceQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     this.bind('click', '[data-action="quiz-retry"]', async () => {

@@ -733,11 +733,14 @@ export class QuizView {
     }
 
     if (feedback.correct) {
-      const xp = feedback.xpGained > 0 ? ` <span class="text-emerald-700">+${feedback.xpGained} XP</span>` : '';
+      const xp = feedback.xpGained > 0 ? ` +${feedback.xpGained} XP` : '';
+      const explanation = feedback.explanation
+        ? `<p class="mt-1 text-xs leading-relaxed text-emerald-800">${escapeHtml(feedback.explanation)}</p>`
+        : `<p class="mt-1 text-xs leading-relaxed text-emerald-800">Jawabanmu sudah tepat. Lanjut ke soal berikutnya untuk meraih lebih banyak XP!</p>`;
       return `
-        <div class="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-          <p class="font-extrabold">Jawaban benar!${xp}</p>
-          <p class="mt-1 text-xs leading-relaxed">Lanjut ke soal berikutnya. Pertahankan fokusmu!</p>
+        <div class="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50/90 p-4 text-sm text-emerald-900">
+          <p class="font-extrabold text-emerald-800">Tepat sekali!${xp}</p>
+          ${explanation}
         </div>
       `;
     }
@@ -746,11 +749,11 @@ export class QuizView {
       ? `<p class="mt-1 text-xs font-bold">Jawaban benar: ${escapeHtml(feedback.correctOption)}</p>`
       : '';
     const explanation = feedback.explanation
-      ? `<p class="mt-2 text-xs leading-relaxed">${escapeHtml(feedback.explanation)}</p>`
+      ? `<p class="mt-1.5 text-xs leading-relaxed">${escapeHtml(feedback.explanation)}</p>`
       : '';
 
     return `
-      <div class="mt-5 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900">
+      <div class="mt-5 rounded-2xl border border-rose-200 bg-rose-50/90 p-4 text-sm text-rose-900">
         <p class="font-extrabold">Jawaban belum tepat.</p>
         ${correctText}
         ${explanation}
@@ -764,77 +767,208 @@ export class QuizView {
     const question = quiz.question;
     if (!question) return this.renderLoading(quiz);
 
+    const user = state.user || {};
+    const firstName = user.firstName || 'Petualang';
     const questionText = question.question_text || question.text || 'Soal tidak tersedia.';
     const options = Array.isArray(question.options) ? question.options : [];
     const feedback = quiz.feedback;
     const feedbackForCurrent = feedback && feedback.questionId === question.id;
+    const isResolved = Boolean(quiz.pendingNextQuestion || quiz.pendingSummary);
     const selected = quiz.selectedOption;
+
     const total = Math.max(1, Number(quiz.totalQuestions || 0));
     const current = Math.max(1, Number(quiz.questionNumber || 1));
-    const percent = Math.min(100, Math.round((Math.min(current - 1, total) / total) * 100));
-    const subjectName = quiz.subject?.name || state.quest?.subjects?.find(item => item.id === quiz.subject?.id)?.name || '';
-    const materialTitle = quiz.material?.title || '';
-    const botName = state.user?.firstName || 'Petualang';
+    const completedCount = isResolved ? Math.min(total, current) : Math.max(0, current - 1);
+    const percent = Math.min(100, Math.round((completedCount / total) * 100));
+
+    const subjectName = quiz.subject?.name || state.quest?.subjects?.find(item => item.id === quiz.subject?.id)?.name || 'Kuis';
+    const materialTitle = quiz.material?.title || 'Kuis';
+    const difficultyLabel = DIFFICULTY_LABEL[quiz.difficulty] || 'Dasar';
+    const lives = Number(quiz.lives || 0);
+    const maxLives = Number(quiz.maxLives || 3);
+    const sessionXp = Number(quiz.sessionXp || 0);
+    const sessionCorrect = Number(quiz.sessionCorrect || 0);
+    const attemptsUsed = Math.min(2, Number(question.attempts || 0));
+
+    const pad2 = (n) => String(n).padStart(2, '0');
+
+    const subtitleText = feedbackForCurrent?.correct
+      ? `Bagus, ${firstName}! Jawabanmu sudah tepat.`
+      : (feedbackForCurrent?.retry
+        ? `Tetap fokus, ${firstName}! Masih ada 1 kesempatan lagi untuk soal ini.`
+        : `Pilih jawaban paling tepat untuk soal ke-${current}, ${firstName}.`);
+
+    const segmentsHtml = Array.from({ length: total }, (_, idx) => {
+      const filled = idx < completedCount;
+      return `<span class="h-2 flex-1 rounded-full transition-all duration-300 ${filled ? 'bg-brand-700' : 'bg-slate-200/80'}"></span>`;
+    }).join('');
 
     const optionsHtml = options.map((option, index) => {
       const key = String(option.key || String.fromCharCode(65 + index)).toUpperCase();
       const text = option.text || option.label || String(option);
       const isSelected = selected === key;
-      const isRevealedCorrect = feedbackForCurrent && feedback.revealed && feedback.correctOption === key;
-      const isRevealedWrong = feedbackForCurrent && feedback.revealed && isSelected && feedback.correctOption !== key;
+      const isCorrectOption = feedbackForCurrent && (
+        (feedback.correct && isSelected) || (feedback.revealed && feedback.correctOption === key)
+      );
+      const isWrongOption = feedbackForCurrent && !feedback.correct && isSelected && (feedback.revealed || isResolved);
 
-      let classes = 'border-slate-200 bg-white hover:border-brand-300 hover:bg-brand-50/40';
-      if (isSelected) classes = 'border-brand-500 bg-brand-50 ring-2 ring-brand-200';
-      if (isRevealedCorrect) classes = 'border-emerald-400 bg-emerald-50';
-      if (isRevealedWrong) classes = 'border-rose-300 bg-rose-50';
+      let cardClasses = 'border-slate-200 bg-white hover:border-brand-300 hover:bg-brand-50/40';
+      let badgeClasses = 'border border-slate-200 bg-slate-50 text-ink-900 group-hover:border-brand-300';
+      let statusTag = '';
+
+      if (isSelected && !isResolved) {
+        cardClasses = 'border-brand-500 bg-brand-50 ring-2 ring-brand-200';
+        badgeClasses = 'bg-brand-700 text-white border-brand-700';
+      }
+      if (isCorrectOption) {
+        cardClasses = 'border-2 border-emerald-500 bg-emerald-50/60';
+        badgeClasses = 'bg-emerald-600 text-white border-emerald-600';
+        statusTag = '<span class="ml-auto shrink-0 text-xs font-extrabold text-emerald-700">✓ Jawaban benar</span>';
+      } else if (isWrongOption) {
+        cardClasses = 'border-2 border-rose-400 bg-rose-50/60';
+        badgeClasses = 'bg-rose-600 text-white border-rose-600';
+        statusTag = '<span class="ml-auto shrink-0 text-xs font-extrabold text-rose-700">✕ Belum tepat</span>';
+      }
+
+      const disabled = quiz.loading || isResolved;
 
       return `
         <button type="button" data-action="select-option" data-option="${escapeHtml(key)}"
           aria-pressed="${isSelected ? 'true' : 'false'}"
-          class="group flex w-full items-start gap-3 rounded-2xl border p-4 text-left transition ${classes} ${quiz.loading ? 'opacity-70' : ''}"
-          ${quiz.loading ? 'disabled' : ''}>
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white font-display text-sm font-extrabold text-ink-900 group-hover:border-brand-300">${escapeHtml(key)}</span>
-          <span class="pt-1.5 text-sm font-semibold leading-relaxed text-ink-900">${escapeHtml(text)}</span>
+          class="group flex w-full items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition ${cardClasses} ${quiz.loading ? 'opacity-70' : ''} ${isResolved ? 'cursor-default' : 'cursor-pointer'}"
+          ${disabled ? 'disabled' : ''}>
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-display text-xs font-extrabold transition ${badgeClasses}">${escapeHtml(key)}</span>
+          <span class="text-sm font-bold leading-relaxed text-ink-900">${escapeHtml(text)}</span>
+          ${statusTag}
         </button>
       `;
     }).join('');
 
     const submitLabel = feedbackForCurrent?.retry ? 'Coba Jawaban Lain' : 'Periksa Jawaban';
+    const nextLabel = quiz.pendingSummary ? 'Lihat Ringkasan' : 'Soal Berikutnya';
+
+    const encouragementText = completedCount > 0
+      ? `Kamu sudah menyelesaikan ${completedCount} soal. ${isResolved && quiz.pendingNextQuestion ? `Lanjutkan ke soal ${pad2(current + 1)} untuk menguji pemahaman berikutnya.` : 'Pertahankan fokusmu!'}`
+      : `Baca soal dengan cermat sebelum memilih jawaban. Semangat, ${firstName}!`;
 
     return `
-      <div class="mx-auto max-w-3xl">
-        ${this.renderTopBar(state, quiz, materialTitle)}
-        <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-card sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="mx-auto max-w-6xl space-y-6">
+        <div>
+          <div class="flex items-center gap-1.5 text-xs font-extrabold text-brand-700">
+            <button type="button" data-action="quiz-exit" class="cursor-pointer hover:underline">Kuis</button>
+            <span class="text-slate-400">/</span>
+            <span class="truncate">${escapeHtml(materialTitle)}</span>
+          </div>
+          <div class="mt-2 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
             <div>
-              <span class="pill">${escapeHtml(subjectName || 'Kuis')}</span>
-              <p class="mt-2 text-xs font-bold text-slate-400">${escapeHtml(materialTitle)}</p>
+              <h1 class="font-display text-2xl font-extrabold text-ink-900 sm:text-3xl">${escapeHtml(materialTitle)}</h1>
+              <p class="mt-1 text-sm text-slate-600">${escapeHtml(subtitleText)}</p>
             </div>
-            <span class="font-display text-sm font-extrabold text-ink-900">Soal ${current} <span class="text-slate-400">/ ${total}</span></span>
+            <span class="inline-flex self-start rounded-full bg-brand-100 px-4 py-1.5 font-display text-xs font-extrabold text-brand-700">
+              ${escapeHtml(jenjangText(user))}
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-5 rounded-3xl border border-brand-100 bg-white p-5 shadow-card md:flex-row md:items-center md:justify-between">
+          <div class="flex-1">
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span class="text-ink-900">${completedCount} dari ${total} soal terselesaikan</span>
+              <span class="text-brand-700">${percent}%</span>
+            </div>
+            <div class="mt-2.5 flex items-center gap-1.5">
+              ${segmentsHtml}
+            </div>
           </div>
 
-          <div class="mt-4 h-2 w-full overflow-hidden rounded-full bg-brand-100">
-            <div class="h-full rounded-full bg-brand-700 transition-all duration-300" style="width:${percent}%"></div>
-          </div>
-
-          <div class="mt-6 flex items-start gap-3">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-100 text-xl">🦉</span>
+          <div class="flex items-center gap-6 border-t border-slate-100 pt-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
             <div>
-              <p class="text-xs font-extrabold uppercase tracking-wide text-brand-700">Tantangan untuk ${escapeHtml(botName)}</p>
-              <h1 class="mt-1 font-display text-xl font-extrabold leading-snug text-ink-900 sm:text-2xl">${escapeHtml(questionText)}</h1>
+              <div class="flex items-center gap-1.5 text-xs font-extrabold text-rose-700">
+                ${renderHeartsInline(lives, maxLives, 'h-4 w-4')}
+                <span>${lives}/${maxLives}</span>
+              </div>
+              <p class="mt-0.5 text-[11px] font-semibold text-slate-500">Nyawa ${escapeHtml(subjectName)}</p>
+            </div>
+            <div class="border-l border-slate-100 pl-6">
+              <p class="font-display text-lg font-extrabold leading-none text-brand-700">+${formatNumber(sessionXp)} XP</p>
+              <p class="mt-1 text-[11px] font-semibold text-slate-500">Sesi ini</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+          <div class="space-y-4 lg:col-span-8">
+            <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-card sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-full bg-brand-100 px-3.5 py-1 text-[11px] font-extrabold tracking-wide text-brand-700">
+                  SOAL ${pad2(current)} / ${pad2(total)}
+                </span>
+                <span class="text-xs font-bold text-slate-500">${attemptsUsed} dari 2 percobaan terpakai</span>
+              </div>
+
+              <h2 class="mt-4 font-display text-xl font-extrabold leading-snug text-ink-900 sm:text-2xl">
+                ${escapeHtml(questionText)}
+              </h2>
+
+              <div class="mt-6 space-y-3">${optionsHtml}</div>
+
+              ${this.renderFeedback(quiz)}
+
+              <div class="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <p class="text-xs font-semibold text-slate-500">
+                  ${isResolved ? 'Jawaban tersimpan • Tidak bisa diubah' : 'Pilih jawaban • Maksimal 2 percobaan per soal'}
+                </p>
+                ${isResolved ? `
+                  <button type="button" data-action="next-question"
+                    class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-brand-700 px-6 py-3 font-display text-sm font-extrabold text-white shadow-btn transition hover:bg-brand-600 sm:w-auto">
+                    ${nextLabel}
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                ` : `
+                  <button type="button" data-action="submit-answer"
+                    class="btn-primary w-full px-6 py-3 sm:w-auto"
+                    ${(!selected || quiz.loading) ? 'disabled' : ''}>
+                    ${quiz.loading ? 'Memeriksa...' : submitLabel}
+                  </button>
+                `}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 px-1 text-xs">
+              <button type="button" data-action="quiz-exit"
+                class="cursor-pointer font-extrabold text-brand-700 hover:underline">
+                ← Keluar dari Kuis
+              </button>
+              <span class="text-slate-400">•</span>
+              <span class="font-semibold text-slate-500">${escapeHtml(subjectName)} • ${escapeHtml(materialTitle)} • Tingkat ${escapeHtml(difficultyLabel)}</span>
             </div>
           </div>
 
-          <div class="mt-6 space-y-3">${optionsHtml}</div>
+          <div class="space-y-5 lg:col-span-4">
+            <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-card">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-sm font-extrabold text-ink-900">Nyawa ${escapeHtml(subjectName)}</span>
+                <span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-extrabold text-rose-700">${lives}/${maxLives}</span>
+              </div>
+              <div class="mt-2.5 flex items-center gap-1.5">
+                ${renderHeartsInline(lives, maxLives, 'h-6 w-6')}
+              </div>
+              <p class="mt-2.5 text-xs text-slate-600">Pulih 1 nyawa tiap 5 menit.</p>
+              <p class="mt-0.5 text-[11px] text-slate-400">Terpisah per mata pelajaran • Maks. ${maxLives}</p>
+              <div class="mt-3.5">
+                <span class="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-700">
+                  ${sessionCorrect} benar • +${formatNumber(sessionXp)} XP sesi
+                </span>
+              </div>
+            </div>
 
-          ${this.renderFeedback(quiz)}
-
-          <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p class="text-[11px] font-bold text-slate-400">Nyawa: ${Number(quiz.lives || 0)}/${Number(quiz.maxLives || 3)} · XP total: ${Number(state.user?.totalXp || 0)}</p>
-            <button type="button" data-action="submit-answer" class="btn-primary w-full px-6 py-3 sm:w-auto"
-              ${(!selected || quiz.loading) ? 'disabled' : ''}>
-              ${quiz.loading ? 'Memeriksa...' : submitLabel}
-            </button>
+            <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-card">
+              <div class="flex items-center gap-3">
+                <img src="${ASSETS.mascot}" alt="Maskot EduQuest" class="h-14 w-14 shrink-0 object-contain" />
+                <h3 class="font-display text-base font-extrabold text-ink-900">Teruskan petualanganmu</h3>
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-slate-600">${escapeHtml(encouragementText)}</p>
+            </div>
           </div>
         </div>
       </div>
@@ -842,16 +976,72 @@ export class QuizView {
   }
 
   renderSummary(state) {
+    const user = state.user || {};
     const quiz = state.quiz;
     const summary = quiz.summary || {};
     const score = summary.score || {};
     const reward = summary.reward || {};
     const percent = Math.round(Number(score.percent || 0));
+    const total = Math.max(1, Number(score.total || quiz.totalQuestions || 5));
+    const correct = Number(score.correct || 0);
+    const wrong = Number(score.wrong || 0);
+    const unanswered = Number(score.unanswered || 0);
+    const answeredCount = Math.max(0, total - unanswered);
+    const xpGained = Number(reward.xp_gained || 0);
+    const lives = Number(reward.lives ?? quiz.lives ?? 0);
+    const maxLives = Number(quiz.maxLives || 3);
+    const livesLost = Number(reward.lives_lost || 0);
+
+    const firstName = user.firstName || 'Petualang';
+    const fullName = user.fullName || firstName;
     const materialTitle = quiz.material?.title || 'Materi';
-    const subjectName = quiz.subject?.name || '';
+    const subjectName = quiz.subject?.name || 'Kuis';
+    const difficultyLabel = DIFFICULTY_LABEL[quiz.difficulty] || 'Dasar';
+
+    const levelAfter = Number(reward.level_after || user.level || 1);
+    const rankName = user.rank || 'Bronze';
+    const rankIcon = state.progressSummary?.rank?.icon || '🏅';
+    const totalXpAfter = Number(user.totalXp || 0);
+    const xpBefore = Math.max(0, totalXpAfter - xpGained);
+    const xpIntoLevel = Number(user.xp || 0);
+    const nextLevelXp = Number(user.nextLevelXp || 100);
+    const xpPct = xpPercent(user);
+    const xpRemaining = Math.max(0, nextLevelXp - xpIntoLevel);
+
+    const progress = state.progressSummary || {};
+    const materialsCompleted = Number(
+      progress.materials_completed ?? (state.quest?.materials || []).filter(m => m.is_completed).length
+    );
+    const quizzesSubmitted = Number(progress.quizzes_submitted || 0);
+
     const answers = Array.isArray(summary.answers) ? summary.answers : [];
     const questions = Array.isArray(quiz.attempt?.questions) ? quiz.attempt.questions : [];
     const questionMap = new Map(questions.map(question => [Number(question.id), question]));
+
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const correctOrders = answers.filter(a => a.is_correct === true).map(a => pad2(a.order || 0));
+    const wrongOrders = answers.filter(a => a.is_correct !== true).map(a => pad2(a.order || 0));
+
+    const formatOrderSummary = (orders, emptyText) => {
+      if (!orders.length) return emptyText;
+      if (orders.length === 1) return `Soal ${orders[0]}`;
+      if (orders.length <= 3) return `Soal ${orders.join(', ')}`;
+      return `Soal ${orders[0]}–${orders[orders.length - 1]}`;
+    };
+
+    const headingText = reward.ended_early
+      ? `Sesi selesai. Terus semangat, ${firstName}!`
+      : (percent >= 60
+        ? `Tantangan selesai. Hebat, ${firstName}!`
+        : `Tantangan selesai. Tetap semangat, ${firstName}!`);
+
+    const strengthText = correct > 0
+      ? `Kamu menjawab ${correct} soal dengan benar (${formatOrderSummary(correctOrders, '')}). Pemahamanmu pada ${materialTitle} terus berkembang.`
+      : `Belum ada jawaban benar pada sesi ini. Coba baca kembali materi ${materialTitle} lalu ulangi kuisnya.`;
+
+    const practiceText = (wrong > 0 || unanswered > 0)
+      ? `${summary.adaptation?.reason ? `${summary.adaptation.reason} ` : ''}Perlu latihan pada ${formatOrderSummary(wrongOrders, 'beberapa soal')} agar hasil berikutnya lebih maksimal.`
+      : `Semua soal terjawab dengan benar tanpa kesalahan! Kamu siap melanjutkan ke materi atau tingkat berikutnya.`;
 
     const answerRows = answers.map((answer, index) => {
       const question = questionMap.get(Number(answer.question_id));
@@ -863,7 +1053,7 @@ export class QuizView {
         ? 'bg-emerald-100 text-emerald-800'
         : (isUnanswered ? 'bg-slate-100 text-slate-600' : 'bg-rose-100 text-rose-800');
       const selected = answer.selected_option || '—';
-      const correct = answer.correct_option || '—';
+      const correctOpt = answer.correct_option || '—';
       const explanation = answer.explanation
         ? `<p class="mt-2 text-xs leading-relaxed text-slate-500">${escapeHtml(answer.explanation)}</p>`
         : '';
@@ -897,73 +1087,177 @@ export class QuizView {
             <p class="text-sm font-bold leading-relaxed text-ink-900"><span class="text-slate-400">#${answer.order || index + 1}</span> ${escapeHtml(text)}</p>
             <span class="shrink-0 rounded-full px-2.5 py-1 text-[10px] font-extrabold ${statusClass}">${statusLabel}</span>
           </div>
-          <p class="mt-2 text-[11px] font-bold text-slate-500">Jawabanmu: <span class="text-ink-900">${escapeHtml(selected)}</span> · Kunci: <span class="text-emerald-700">${escapeHtml(correct)}</span></p>
+          <p class="mt-2 text-[11px] font-bold text-slate-500">Jawabanmu: <span class="text-ink-900">${escapeHtml(selected)}</span> · Kunci: <span class="text-emerald-700">${escapeHtml(correctOpt)}</span></p>
           ${explanation}
           ${reportForm}
         </div>
       `;
     }).join('');
 
-    const adaptation = summary.adaptation;
-    const adaptationText = adaptation?.reason
-      ? `<div class="mt-5 rounded-2xl border border-brand-100 bg-brand-50/60 p-4 text-xs leading-relaxed text-brand-900">
-           <span class="font-extrabold">Adaptasi berikutnya:</span> ${escapeHtml(adaptation.reason)}
-         </div>`
-      : '';
-
     return `
-      <div class="mx-auto max-w-3xl">
-        ${this.renderTopBar(state, quiz, materialTitle)}
-        <div class="overflow-hidden rounded-3xl border border-brand-100 bg-white shadow-card">
-          <div class="bg-gradient-to-br from-brand-700 to-brand-900 px-6 py-8 text-center text-white sm:px-10">
-            <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-100">Kuis Selesai</p>
-            <h1 class="mt-2 font-display text-3xl font-extrabold">${percent}%</h1>
-            <p class="mt-1 text-sm font-bold text-brand-100">${escapeHtml(subjectName)} · ${escapeHtml(materialTitle)}</p>
-            ${reward.ended_early ? '<p class="mt-3 inline-block rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold">Sesi berakhir lebih awal karena nyawa habis.</p>' : ''}
+      <div class="mx-auto max-w-6xl space-y-6">
+        <div>
+          <div class="flex items-center gap-1.5 text-xs font-extrabold text-brand-700">
+            <button type="button" data-action="quiz-back-to-list" class="cursor-pointer hover:underline">Kuis</button>
+            <span class="text-slate-400">/</span>
+            <span class="truncate">${escapeHtml(materialTitle)}</span>
+          </div>
+          <div class="mt-2 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+            <div>
+              <h1 class="font-display text-2xl font-extrabold text-ink-900 sm:text-3xl">${escapeHtml(headingText)}</h1>
+              <p class="mt-1 text-sm text-slate-600">${escapeHtml(materialTitle)} • ${escapeHtml(subjectName)} • Tingkat ${escapeHtml(difficultyLabel)}</p>
+            </div>
+            <span class="inline-flex self-start rounded-full bg-brand-100 px-4 py-1.5 font-display text-xs font-extrabold text-brand-700">
+              ${escapeHtml(jenjangText(user))}
+            </span>
+          </div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+          <div class="space-y-6 lg:col-span-8">
+            <div class="rounded-3xl border border-brand-100 bg-white p-6 shadow-card">
+              <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+                <div class="flex items-center gap-4">
+                  <img src="${ASSETS.mascot}" alt="Maskot EduQuest" class="h-20 w-20 shrink-0 object-contain" />
+                  <div>
+                    <span class="inline-flex items-center gap-1 rounded-full px-3 py-0.5 text-xs font-extrabold ${reward.ended_early ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-700'}">
+                      ${reward.ended_early ? 'Nyawa habis' : '✓ Selesai'} • ${answeredCount}/${total} soal
+                    </span>
+                    <p class="mt-1.5 font-display text-4xl font-extrabold leading-none text-ink-900">
+                      ${percent}<span class="text-xl font-bold text-slate-400"> /100</span>
+                    </p>
+                    <p class="mt-1 text-xs text-slate-600">${correct} jawaban benar dari ${total} soal</p>
+                  </div>
+                </div>
+
+                <div class="sm:text-right">
+                  <p class="font-display text-3xl font-extrabold leading-none text-brand-700">+${formatNumber(xpGained)} XP</p>
+                  <p class="mt-1.5 text-xs text-slate-500">${correct} benar × 10 XP</p>
+                  <p class="text-xs text-slate-500">XP sesi ini</p>
+                </div>
+              </div>
+
+              <div class="mt-6 grid gap-3 sm:grid-cols-3">
+                <div class="rounded-2xl bg-brand-50/50 p-4">
+                  <p class="font-display text-xl font-extrabold text-emerald-700">${correct} benar</p>
+                  <p class="mt-0.5 text-xs text-slate-500">${escapeHtml(formatOrderSummary(correctOrders, 'Belum ada'))}</p>
+                </div>
+                <div class="rounded-2xl bg-brand-50/50 p-4">
+                  <p class="font-display text-xl font-extrabold text-rose-700">${wrong} salah</p>
+                  <p class="mt-0.5 text-xs text-slate-500">${escapeHtml(formatOrderSummary(wrongOrders, 'Tidak ada kesalahan'))}</p>
+                </div>
+                <div class="rounded-2xl bg-brand-50/50 p-4">
+                  <p class="font-display text-xl font-extrabold text-ink-900">${answeredCount}/${total}</p>
+                  <p class="mt-0.5 text-xs text-slate-500">Soal terselesaikan</p>
+                </div>
+              </div>
+
+              <div class="mt-5 rounded-2xl border border-brand-100/70 bg-brand-50/60 p-4">
+                <p class="text-xs font-extrabold text-brand-700">XP sudah masuk ke totalmu</p>
+                <p class="mt-1 text-xs leading-relaxed text-slate-600">
+                  ${formatNumber(xpBefore)} XP sebelum sesi + ${formatNumber(xpGained)} XP sesi = ${formatNumber(totalXpAfter)} XP.
+                  ${reward.leveled_up ? `Selamat, naik ke Level ${levelAfter}!` : `Level ${levelAfter} dan rank ${escapeHtml(rankName)} tetap.`}
+                  Tidak ada XP tambahan dari membuka pembahasan.
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-3xl border border-brand-100 bg-white p-6 shadow-card">
+              <h2 class="font-display text-xl font-extrabold text-ink-900">Bekal untuk petualangan berikutnya</h2>
+              <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <div class="rounded-2xl border border-emerald-100 bg-emerald-50/80 p-4">
+                  <p class="text-sm font-extrabold text-emerald-800">✓ Kekuatanmu</p>
+                  <p class="mt-1.5 text-xs leading-relaxed text-slate-600">${escapeHtml(strengthText)}</p>
+                </div>
+                <div class="rounded-2xl border border-amber-100 bg-amber-50/80 p-4">
+                  <p class="text-sm font-extrabold text-amber-800">☀ Perlu dilatih</p>
+                  <p class="mt-1.5 text-xs leading-relaxed text-slate-600">${escapeHtml(practiceText)}</p>
+                </div>
+              </div>
+
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <button type="button" data-action="toggle-quiz-review"
+                  class="cursor-pointer rounded-2xl bg-brand-700 px-5 py-2.5 font-display text-sm font-extrabold text-white shadow-btn transition hover:bg-brand-600">
+                  Lihat Pembahasan
+                </button>
+                <button type="button" data-action="go" data-route="/ai-tutor"
+                  class="cursor-pointer rounded-2xl border-2 border-brand-700 px-5 py-2.5 font-display text-sm font-extrabold text-brand-700 transition hover:bg-brand-50">
+                  Tanya AI Tutor
+                </button>
+              </div>
+
+              ${answerRows ? `
+                <details id="quiz-review-section" class="mt-5 rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
+                  <summary class="cursor-pointer text-sm font-extrabold text-ink-900">Pembahasan & Rincian Jawaban (${answers.length} soal)</summary>
+                  <div class="mt-3 space-y-3">${answerRows}</div>
+                </details>
+              ` : ''}
+
+              <div class="mt-5 border-t border-slate-100 pt-4">
+                <button type="button" data-action="quiz-back-to-list"
+                  class="cursor-pointer text-xs font-extrabold text-brand-700 hover:underline">
+                  ← Kembali ke Kuis
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div class="p-5 sm:p-8">
-            <div class="grid gap-3 sm:grid-cols-4">
-              <div class="rounded-2xl bg-emerald-50 p-4 text-center"><p class="font-display text-2xl font-extrabold text-emerald-700">${Number(score.correct || 0)}</p><p class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-700">Benar</p></div>
-              <div class="rounded-2xl bg-rose-50 p-4 text-center"><p class="font-display text-2xl font-extrabold text-rose-700">${Number(score.wrong || 0)}</p><p class="text-[10px] font-extrabold uppercase tracking-wide text-rose-700">Salah</p></div>
-              <div class="rounded-2xl bg-slate-100 p-4 text-center"><p class="font-display text-2xl font-extrabold text-slate-700">${Number(score.unanswered || 0)}</p><p class="text-[10px] font-extrabold uppercase tracking-wide text-slate-600">Kosong</p></div>
-              <div class="rounded-2xl bg-brand-50 p-4 text-center"><p class="font-display text-2xl font-extrabold text-brand-700">+${Number(reward.xp_gained || 0)}</p><p class="text-[10px] font-extrabold uppercase tracking-wide text-brand-700">XP</p></div>
+          <div class="space-y-5 lg:col-span-4">
+            <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-card">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-2xl ring-1 ring-amber-200/70">${escapeHtml(rankIcon)}</span>
+                <div class="min-w-0">
+                  <p class="truncate font-display text-base font-extrabold text-ink-900">${escapeHtml(fullName)}</p>
+                  <p class="text-xs text-slate-500">Level ${levelAfter} • Rank ${escapeHtml(rankName)}</p>
+                </div>
+              </div>
+
+              <div class="mt-4 rounded-2xl bg-brand-50/70 p-3.5">
+                <div class="flex items-center justify-between gap-2 text-[11px] font-extrabold">
+                  <span class="text-ink-900">Level ${levelAfter} • ${escapeHtml(rankName)}</span>
+                  <span class="text-brand-700">${formatNumber(totalXpAfter)} XP • ${formatNumber(xpIntoLevel)}/${formatNumber(nextLevelXp)} ke Lv. ${levelAfter + 1}</span>
+                </div>
+                <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-brand-100">
+                  <div class="h-full rounded-full bg-brand-700 transition-all duration-300" style="width:${xpPct}%"></div>
+                </div>
+                <div class="mt-2.5 flex items-center justify-between text-[11px] font-bold text-slate-600">
+                  <span class="inline-flex items-center gap-0.5">${renderHeartsInline(lives, maxLives, 'h-3.5 w-3.5')}</span>
+                  <span>Nyawa ${escapeHtml(subjectName)} ${lives}/${maxLives}</span>
+                </div>
+              </div>
+
+              <div class="mt-3 text-xs leading-relaxed text-slate-600">
+                <p>${formatNumber(xpIntoLevel)}/${formatNumber(nextLevelXp)} XP • ${xpPct}% ke Level ${levelAfter + 1}</p>
+                <p>Sisa ${formatNumber(xpRemaining)} XP menuju Level ${levelAfter + 1}.</p>
+              </div>
+
+              <div class="mt-4 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
+                <div>
+                  <p class="font-display text-xl font-extrabold text-ink-900">${formatNumber(materialsCompleted)} materi</p>
+                  <p class="text-[11px] text-slate-500">Tetap selesai</p>
+                </div>
+                <div>
+                  <p class="font-display text-xl font-extrabold text-ink-900">${formatNumber(quizzesSubmitted)} kuis</p>
+                  <p class="text-[11px] text-slate-500">Total selesai</p>
+                </div>
+              </div>
             </div>
 
-            <div class="mt-5 grid gap-3 sm:grid-cols-3">
-              <div class="rounded-2xl border border-slate-200 p-4">
-                <p class="text-[10px] font-extrabold uppercase tracking-wide text-slate-400">Level</p>
-                <p class="mt-1 font-display text-lg font-extrabold text-ink-900">${Number(reward.level_after || state.user?.level || 1)}</p>
-                <p class="text-[11px] font-bold text-slate-500">${reward.leveled_up ? 'Naik level! 🎉' : 'Terus kumpulkan XP'}</p>
+            <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-card">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-sm font-extrabold text-ink-900">Nyawa ${escapeHtml(subjectName)}</span>
+                <span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-extrabold text-rose-700">${lives}/${maxLives}</span>
               </div>
-              <div class="rounded-2xl border border-slate-200 p-4">
-                <p class="text-[10px] font-extrabold uppercase tracking-wide text-slate-400">Nyawa tersisa</p>
-                <p class="mt-1 flex items-center gap-1 font-display text-lg font-extrabold text-ink-900">${renderHeartsInline(Number(reward.lives ?? quiz.lives ?? 0), Number(quiz.maxLives || 3), 'h-4 w-4')}</p>
-                <p class="text-[11px] font-bold text-slate-500">${Number(reward.lives_lost || 0)} nyawa terpakai</p>
+              <div class="mt-2.5 flex items-center gap-1.5">
+                ${renderHeartsInline(lives, maxLives, 'h-6 w-6')}
               </div>
-              <div class="rounded-2xl border border-slate-200 p-4">
-                <p class="text-[10px] font-extrabold uppercase tracking-wide text-slate-400">Total soal</p>
-                <p class="mt-1 font-display text-lg font-extrabold text-ink-900">${Number(score.total || questions.length || 0)}</p>
-                <p class="text-[11px] font-bold text-slate-500">Satu sesi kuis</p>
-              </div>
-            </div>
-
-            ${adaptationText}
-
-            <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-              <button type="button" data-action="quiz-retry" class="btn-primary flex-1">Ulangi Kuis</button>
-              <button type="button" data-action="quiz-exit" class="btn-outline flex-1">Kembali ke ${escapeHtml(this.returnLabel(quiz.returnPath))}</button>
-            </div>
-
-            ${answerRows ? `
-              <details class="mt-6 rounded-2xl border border-slate-200 bg-slate-50/60 p-4" open>
-                <summary class="cursor-pointer text-sm font-extrabold text-ink-900">Rincian Jawaban</summary>
-                <div class="mt-3 space-y-3">${answerRows}</div>
-              </details>
-            ` : ''}
-
-            <div class="mt-5 flex justify-center">
-              <button type="button" data-action="go" data-route="/quest" class="text-xs font-extrabold text-brand-700 hover:underline">Jelajahi materi lain →</button>
+              <p class="mt-2.5 text-xs text-slate-600">Pulih 1 nyawa tiap 5 menit.</p>
+              <p class="mt-0.5 text-[11px] text-slate-400">Terpisah per mata pelajaran • Maks. ${maxLives}</p>
+              <p class="mt-3 text-xs leading-relaxed text-slate-600">
+                ${livesLost > 0
+                  ? `${livesLost} nyawa ${escapeHtml(subjectName)} berkurang pada sesi ini. Jawaban benar tidak mengurangi nyawa.`
+                  : `Tidak ada nyawa ${escapeHtml(subjectName)} yang berkurang pada sesi ini. Pertahankan ketelitianmu!`}
+              </p>
             </div>
           </div>
         </div>

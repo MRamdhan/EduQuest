@@ -65,6 +65,10 @@ export function createQuizState() {
     selectedOption: null,
     feedback: null,
     summary: null,
+    pendingNextQuestion: null,
+    pendingSummary: null,
+    sessionXp: 0,
+    sessionCorrect: 0,
     error: null,
     loading: false,
     filter: {

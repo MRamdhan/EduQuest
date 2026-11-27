@@ -81,6 +81,10 @@ export class QuizModel {
     state.feedback = null;
     state.selectedOption = null;
     state.summary = null;
+    state.pendingNextQuestion = null;
+    state.pendingSummary = null;
+    state.sessionXp = 0;
+    state.sessionCorrect = 0;
     this.store.touch();
 
     try {
@@ -93,6 +97,8 @@ export class QuizModel {
       state.totalQuestions = Number(attempt?.total_questions || attempt?.questions?.length || 0);
       if (attempt?.material) state.material = attempt.material;
       state.difficulty = attempt?.target_difficulty ?? difficulty ?? null;
+      state.sessionXp = Number(attempt?.xp_gained || 0);
+      state.sessionCorrect = Number(attempt?.correct_count || 0);
 
       if (response.summary) {
         state.summary = response.summary;
@@ -193,10 +199,35 @@ export class QuizModel {
   selectOption(option) {
     const state = this.state;
     if (state.phase !== 'question' || state.loading) return false;
+    if (state.pendingNextQuestion || state.pendingSummary) return false;
     state.selectedOption = String(option || '').toUpperCase();
     state.feedback = null;
     this.store.touch();
     return true;
+  }
+
+  /** Lanjut ke soal berikutnya atau ringkasan setelah pengguna membaca umpan balik. */
+  advanceQuestion() {
+    const state = this.state;
+    if (state.pendingSummary) {
+      state.summary = state.pendingSummary;
+      state.pendingSummary = null;
+      state.phase = 'summary';
+      state.question = null;
+      state.selectedOption = null;
+      state.feedback = null;
+      this.store.touch();
+      return true;
+    }
+    if (state.pendingNextQuestion) {
+      this.setQuestion(state.pendingNextQuestion);
+      state.pendingNextQuestion = null;
+      state.feedback = null;
+      state.phase = 'question';
+      this.store.touch();
+      return true;
+    }
+    return false;
   }
 
   /** Kirim jawaban lalu perbarui soal, nyawa, dan ringkasan. */
@@ -237,11 +268,20 @@ export class QuizModel {
         selectedOption: selected
       };
 
+      if (response.xp_gained) {
+        state.sessionXp = Number(state.sessionXp || 0) + Number(response.xp_gained || 0);
+      }
+      if (response.correct) {
+        state.sessionCorrect = Number(state.sessionCorrect || 0) + 1;
+      }
+      if (state.question) {
+        state.question.attempts = Number(state.question.attempts || 0) + 1;
+      }
+
       if (response.session_ended) {
-        state.summary = response.summary || null;
-        state.phase = 'summary';
-        state.question = null;
-        state.selectedOption = null;
+        state.pendingSummary = response.summary || null;
+        state.pendingNextQuestion = null;
+        state.phase = 'question';
         state.loading = false;
         this.refreshProgressSoon();
         this.store.touch();
@@ -249,7 +289,8 @@ export class QuizModel {
       }
 
       if (response.next_question) {
-        this.setQuestion(response.next_question);
+        state.pendingNextQuestion = response.next_question;
+        state.pendingSummary = null;
         state.phase = 'question';
       } else {
         state.phase = 'question';
