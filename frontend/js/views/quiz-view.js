@@ -171,13 +171,20 @@ export class QuizView {
       const inProgressAttempt = inProgressByMaterial.get(id) || null;
 
       let status = 'locked';
+      let isPerfect = false;
       if (submittedAttempt) {
-        status = 'completed';
+        const totalQ = Number(submittedAttempt.total_questions || 0);
+        const correctQ = Number(submittedAttempt.correct_count || 0);
+        isPerfect = Math.round(Number(submittedAttempt.percent || 0)) >= 100
+          || (totalQ > 0 && correctQ >= totalQ);
+        status = isPerfect ? 'completed' : 'retry';
       } else if (material.is_completed || inProgressAttempt) {
         status = 'ready';
       }
 
-      const priority = status === 'ready' ? 0 : (status === 'locked' ? 1 : 2);
+      const priority = status === 'ready'
+        ? 0
+        : (status === 'retry' ? 1 : (status === 'locked' ? 2 : 3));
       const difficulty = Number(
         submittedAttempt?.target_difficulty
         || inProgressAttempt?.target_difficulty
@@ -209,6 +216,7 @@ export class QuizView {
         questionCount,
         maxXp,
         isMaterialCompleted: Boolean(material.is_completed),
+        isPerfect,
         lives: subjectLives,
         attempt: submittedAttempt,
         inProgress: Boolean(inProgressAttempt)
@@ -236,7 +244,7 @@ export class QuizView {
   }
 
   renderQuizCard(item) {
-    const metaText = item.status === 'completed' && item.attempt
+    const metaText = (item.status === 'completed' || item.status === 'retry') && item.attempt
       ? `${item.questionCount} soal • Skor ${Math.round(Number(item.attempt.percent || 0))}/100 • Min. rank ${item.minRank}`
       : `${item.questionCount} soal • Maks. ${item.maxXp} XP • Min. rank ${item.minRank}`;
 
@@ -247,10 +255,7 @@ export class QuizView {
       const attempt = item.attempt;
       const dateText = formatDate(attempt.submitted_at || attempt.started_at);
       const correctCount = Number(attempt.correct_count || 0);
-      const totalCount = Number(attempt.total_questions || item.questionCount || 0);
       const xpGained = Number(attempt.xp_gained || 0);
-      const isPerfect = Math.round(Number(attempt.percent || 0)) >= 100
-        || (totalCount > 0 && correctCount >= totalCount);
       statusBox = `
         <div class="mt-4 flex-1 rounded-2xl border border-slate-100 bg-slate-50/90 p-4">
           <p class="text-xs font-extrabold text-emerald-700">Selesai</p>
@@ -258,14 +263,25 @@ export class QuizView {
           <p class="mt-0.5 text-xs text-slate-600">XP diraih: +${formatNumber(xpGained)} XP</p>
         </div>
       `;
-      if (isPerfect) {
-        actionButton = `
-          <button type="button" data-action="open-attempt-review" data-attempt="${Number(attempt.id)}" data-material="${item.id}"
-            class="mt-4 w-full cursor-pointer rounded-2xl border-2 border-brand-700 py-2.5 font-display text-sm font-extrabold text-brand-700 transition hover:bg-brand-50">
-            Lihat Pembahasan
-          </button>
-        `;
-      } else if (Number(item.lives || 0) > 0) {
+      actionButton = `
+        <button type="button" data-action="open-attempt-review" data-attempt="${Number(attempt.id)}" data-material="${item.id}"
+          class="mt-4 w-full cursor-pointer rounded-2xl border-2 border-brand-700 py-2.5 font-display text-sm font-extrabold text-brand-700 transition hover:bg-brand-50">
+          Lihat Pembahasan
+        </button>
+      `;
+    } else if (item.status === 'retry' && item.attempt) {
+      const attempt = item.attempt;
+      const dateText = formatDate(attempt.submitted_at || attempt.started_at);
+      const correctCount = Number(attempt.correct_count || 0);
+      const xpGained = Number(attempt.xp_gained || 0);
+      statusBox = `
+        <div class="mt-4 flex-1 rounded-2xl border border-amber-100 bg-amber-50/70 p-4">
+          <p class="text-xs font-extrabold text-amber-800">Perlu diulang</p>
+          <p class="mt-1 text-xs text-slate-600">${escapeHtml(dateText)} • ${correctCount} dari ${item.questionCount} benar</p>
+          <p class="mt-0.5 text-xs text-slate-600">XP diraih: +${formatNumber(xpGained)} XP</p>
+        </div>
+      `;
+      if (Number(item.lives || 0) > 0) {
         actionButton = `
           <button type="button" data-action="preview-quiz" data-material="${item.id}"
             class="mt-4 w-full cursor-pointer rounded-2xl bg-brand-700 py-2.5 font-display text-sm font-extrabold text-white shadow-btn transition hover:bg-brand-600">
@@ -400,6 +416,7 @@ export class QuizView {
     const statusTabs = [
       ['all', 'Semua'],
       ['ready', 'Siap dikerjakan'],
+      ['retry', 'Perlu diulang'],
       ['locked', 'Belum terbuka'],
       ['completed', 'Selesai']
     ].map(([key, label]) => {
