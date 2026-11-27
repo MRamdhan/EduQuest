@@ -679,8 +679,10 @@ export class AdminController extends BaseController {
     if (kelasVal) payload.kelas = Number(kelasVal);
     const title = form.elements.title.value.trim();
     const topicCode = form.elements.topic_code.value.trim();
+    const summary = form.elements.summary?.value.trim();
     if (title) payload.title = title;
     if (topicCode) payload.topic_code = topicCode;
+    if (summary) payload.summary = summary;
 
     try {
       const created = await ApiClient.adminCreateMaterial(payload);

@@ -21,7 +21,7 @@
 
   <style type="text/tailwindcss">
     @layer components {
-      .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-700 text-white font-display font-bold text-sm shadow-btn transition hover:bg-brand-600 hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer; }
+      .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 py-2.5 text-white font-display font-bold text-sm shadow-btn transition hover:bg-brand-600 hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 cursor-pointer; }
       .btn-lg { @apply px-8 py-4 text-base; }
       .btn-sm { @apply px-4 py-2 text-sm; }
       .btn-outline { @apply inline-flex w-full items-center justify-center rounded-xl border-2 border-brand-700 bg-white px-4 py-2.5 font-display text-sm font-bold text-brand-700 transition hover:bg-brand-50 cursor-pointer; }

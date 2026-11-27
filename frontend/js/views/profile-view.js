@@ -275,7 +275,7 @@ export class ProfileView {
                 </span>
               `).join('') : '<span class="text-slate-500">Data nyawa belum tersedia.</span>'}
             </div>
-            <p class="mt-2 text-slate-600">Maksimal 3 nyawa per mapel; pulih 1 nyawa tiap 1 jam. Materi tetap bisa dibaca kapan saja tanpa batas.</p>
+            <p class="mt-2 text-slate-600">Maksimal 3 nyawa per mapel; pulih 1 nyawa tiap 5 menit. Materi tetap bisa dibaca kapan saja tanpa batas.</p>
           </div>
         </div>
 

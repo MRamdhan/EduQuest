@@ -361,7 +361,7 @@ akhirnya dijawab benar).
 ### 6.4 Nyawa per mata pelajaran
 
 Nyawa **tidak** disimpan di `UserProgress`, melainkan di `SubjectProgress`
-(unik per `user` + `subject`). Regenerasi: 1 nyawa per 1 jam
+(unik per `user` + `subject`). Regenerasi: 1 nyawa per 5 menit
 (`LIFE_REGEN_INTERVAL`), maksimum `MAX_LIVES = 3`. `life_regen_started_at`
 adalah awal interval berikutnya dan tidak di-reset saat kehilangan nyawa lagi.
 

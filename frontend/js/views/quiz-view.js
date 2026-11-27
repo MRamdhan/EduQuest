@@ -247,7 +247,7 @@ export class QuizView {
 
           <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p class="text-[11px] font-bold text-slate-400">Nyawa: ${Number(quiz.lives || 0)}/${Number(quiz.maxLives || 3)} · XP total: ${Number(state.user?.totalXp || 0)}</p>
-            <button type="button" data-action="submit-answer" class="btn-primary w-full sm:w-auto"
+            <button type="button" data-action="submit-answer" class="btn-primary w-full px-6 py-3 sm:w-auto"
               ${(!selected || quiz.loading) ? 'disabled' : ''}>
               ${quiz.loading ? 'Memeriksa...' : submitLabel}
             </button>

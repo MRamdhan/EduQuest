@@ -170,7 +170,7 @@
   }
 ]
 ```
-> *Catatan Nyawa:* Setiap mapel punya 3 nyawa. Jika berkurang, 1 nyawa pulih otomatis setiap 1 jam (3600 detik). `seconds_to_next_life` berisi hitungan mundur (detik).
+> *Catatan Nyawa:* Setiap mapel punya 3 nyawa. Jika berkurang, 1 nyawa pulih otomatis setiap 5 menit (300 detik). `seconds_to_next_life` berisi hitungan mundur (detik).
 
 ---
 

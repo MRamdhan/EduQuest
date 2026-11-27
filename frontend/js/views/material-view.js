@@ -137,7 +137,7 @@ export class MaterialView {
             ${done ? '<span class="rounded-full bg-emerald-100 px-2.5 py-1 font-bold text-emerald-700">✓ Selesai</span>' : ''}
           </div>
           <h1 class="mt-1.5 font-display text-3xl font-extrabold leading-tight text-ink-900 sm:text-4xl">${escapeHtml(material.title)}</h1>
-          <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-500">${escapeHtml(material.summary || 'Baca materi berikut, lalu uji pemahamanmu lewat kuis.')}</p>
+          <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-500">${escapeHtml(this.resolveTeaserText(material))}</p>
 
           <div class="mt-6 flex items-center gap-6 overflow-x-auto border-b border-brand-100 sm:gap-10">${stepper}</div>
 
@@ -212,6 +212,10 @@ export class MaterialView {
     const done = Boolean(material.is_completed);
     const unlockedDifficulty = Number(data.unlockedDifficulty || 1);
     const nextLabel = nextMaterial ? `Selesai & Lanjut ke ${nextMaterial.title}` : 'Selesai & Kembali ke Quest';
+    const summaryHeading = material.topic && material.topic.trim().toLowerCase() !== 'materi'
+      ? material.topic
+      : material.title;
+    const summaryText = this.resolveSummaryText(material);
     const difficultyButtons = DIFFICULTY_OPTIONS.map(option => {
       const locked = option.level > unlockedDifficulty;
       return `
@@ -231,9 +235,11 @@ export class MaterialView {
     return `
       <div class="space-y-5">
         <div class="rounded-3xl border border-brand-100 bg-white p-6 shadow-xs sm:p-9">
-          <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">RINGKASAN</p>
-          <h2 class="mt-1.5 font-display text-2xl font-extrabold text-ink-900 sm:text-3xl">${escapeHtml(material.topic || material.title)}</h2>
-          <p class="mt-3 text-sm leading-relaxed text-slate-600">${escapeHtml(material.summary || 'Gunakan ringkasan ini untuk mengingat inti materi sebelum mengerjakan kuis.')}</p>
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">RINGKASAN MATERI</p>
+          <h2 class="mt-1.5 font-display text-2xl font-extrabold text-ink-900 sm:text-3xl">${escapeHtml(summaryHeading)}</h2>
+          <div class="mt-4 rounded-2xl border border-brand-100 bg-brand-50/40 p-4 sm:p-5">
+            <p class="whitespace-pre-line text-sm leading-relaxed text-slate-700">${escapeHtml(summaryText)}</p>
+          </div>
 
           <div class="mt-6 grid gap-3 sm:grid-cols-3">
             <div class="rounded-2xl bg-brand-50 p-4">
@@ -288,5 +294,66 @@ export class MaterialView {
         </div>
       </div>
     `;
+  }
+
+  isPlaceholderSummary(text) {
+    const clean = (text || '').trim();
+    if (!clean) return true;
+    if (clean.length < 35 && !/[.!?]/.test(clean)) return true;
+    return /^[^\w\s]*\s*(informasi materi|tujuan pembelajaran|penjelasan konsep|pendahuluan|materi belajar)$/i.test(clean);
+  }
+
+  resolveTeaserText(material) {
+    const raw = (material.summary || '').trim();
+    if (!this.isPlaceholderSummary(raw)) {
+      const firstLine = raw.split(/\r?\n/)[0].replace(/^[-•*]\s*/, '').trim();
+      return firstLine.length > 180 ? `${firstLine.slice(0, 177).replace(/\s+\S*$/, '')}...` : firstLine;
+    }
+    return 'Baca materi berikut, lalu uji pemahamanmu lewat ringkasan dan kuis.';
+  }
+
+  resolveSummaryText(material) {
+    const raw = (material.summary || '').trim();
+    if (!this.isPlaceholderSummary(raw)) {
+      return raw;
+    }
+    if (material.content_html) {
+      const container = document.createElement('div');
+      container.innerHTML = material.content_html;
+
+      const headings = Array.from(container.querySelectorAll('h1, h2, h3, h4'));
+      const summaryHeading = headings.find(h =>
+        /(rangkuman|ringkasan|kesimpulan|intisari)/i.test(h.textContent || '')
+      );
+      if (summaryHeading) {
+        const items = [];
+        let node = summaryHeading.nextElementSibling;
+        while (node && !/^H[1-4]$|^HR$/i.test(node.tagName)) {
+          if (node.tagName === 'UL' || node.tagName === 'OL') {
+            node.querySelectorAll('li').forEach(li => {
+              const t = (li.textContent || '').replace(/\s+/g, ' ').trim();
+              if (t) items.push(`• ${t}`);
+            });
+          } else {
+            const t = (node.textContent || '').replace(/\s+/g, ' ').trim();
+            if (t) items.push(t);
+          }
+          node = node.nextElementSibling;
+        }
+        if (items.length) return items.join('\n');
+      }
+
+      const blocks = Array.from(container.querySelectorAll('p'))
+        .map(el => (el.textContent || '').replace(/\s+/g, ' ').trim())
+        .filter(text => text.length >= 35 && !/^(jenjang|mata pelajaran|id topik|fase|kelas|referensi)\s*:/i.test(text));
+      if (blocks.length) {
+        const joined = blocks.slice(0, 2).join('\n\n');
+        if (joined.length > 420) {
+          return `${joined.slice(0, 417).replace(/\s+\S*$/, '').replace(/[.,;:]+$/, '')}...`;
+        }
+        return joined;
+      }
+    }
+    return 'Gunakan ringkasan ini untuk mengingat inti materi sebelum mengerjakan kuis.';
   }
 }

@@ -209,7 +209,7 @@ Dokumentasi ini dibuat khusus untuk mempermudah developer Frontend (**Raffa & Ra
 > - Maksimal nyawa = **3 per mata pelajaran**.
 > - Salah menjawab soal = **-1 nyawa**.
 > - Jika nyawa habis (`0/3`), kuis langsung berhenti lebih awal (*ended early*) dan siswa harus menunggu regenerasi nyawa.
-> - Regenerasi nyawa: **+1 nyawa setiap 1 jam**.
+> - Regenerasi nyawa: **+1 nyawa setiap 5 menit**.
 > - Hint edukatif & pembahasan lengkap baru disertakan pada akhir sesi kuis atau saat nyawa habis.
 
 ### A. Mulai Kuis

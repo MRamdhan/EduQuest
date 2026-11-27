@@ -108,7 +108,7 @@ class UserProgress(models.Model):
 
 
 class SubjectProgress(models.Model):
-    """Nyawa per mata pelajaran, dengan regenerasi satu nyawa per 2 jam."""
+    """Nyawa per mata pelajaran, dengan regenerasi satu nyawa per 5 menit."""
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,

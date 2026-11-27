@@ -708,6 +708,10 @@ function materialSectionMarkup(data) {
               class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs outline-none focus:border-brand-600">
           </label>
         </div>
+        <label class="block text-xs font-extrabold text-ink-900">Ringkasan Materi (opsional)
+          <textarea name="summary" rows="3" placeholder="Ringkasan singkat inti materi (jika kosong, otomatis diringkas dari isi materi)"
+            class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600"></textarea>
+        </label>
         <label class="block text-xs font-extrabold text-ink-900">Status
           <select name="status" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
             ${optionsHtml(MATERIAL_STATUS, 'published')}

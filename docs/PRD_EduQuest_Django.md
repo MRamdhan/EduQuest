@@ -244,7 +244,7 @@ dan AI Tutor tidak boleh menghambat alur belajar dasar.
   FR-15             Nyawa per mapel   Nyawa berubah          Must
                                       berdasarkan aturan     
                                       kuis dan pulih 1 per   
-                                      1 jam                  
+                                      5 menit                
 
   FR-16             Adaptasi          Tingkat latihan        Must
                                       berikutnya ditentukan  
@@ -331,7 +331,7 @@ Kriteria:
 - Rank diturunkan dari XP dan dapat diubah melalui tabel rank di admin.
 - Nyawa disimpan per mata pelajaran; kehilangan nyawa di satu mapel tidak
   mengurangi nyawa mapel lain.
-- Satu nyawa pulih setiap 1 jam per mapel, maksimal 3 nyawa.
+- Satu nyawa pulih setiap 5 menit per mapel, maksimal 3 nyawa.
 - Tingkat kuis 2 dan 3 terkunci sampai rank tertentu tercapai.
 - Perubahan progres tersimpan secara konsisten.
 - Jika pengguna belum login, perilaku progres mengikuti keputusan produk
@@ -397,7 +397,7 @@ Aturan yang berlaku pada implementasi backend saat ini:
   1 nyawa mapel tersebut; soal tetap sama sampai dijawab benar.
 - **Hint:** hanya muncul saat nyawa mapel habis. Hint dibuat untuk semua soal
   yang pernah dijawab salah, termasuk soal yang akhirnya dijawab benar.
-- **Regenerasi:** 1 nyawa pulih setiap 1 jam per mapel, dihitung malas
+- **Regenerasi:** 1 nyawa pulih setiap 5 menit per mapel, dihitung malas
   saat progres dibaca. Timer tidak di-reset ketika nyawa kembali
   berkurang selama interval berjalan.
 - **Nyawa habis:** sesi kuis langsung selesai; soal yang pernah dicoba tetapi
@@ -483,7 +483,7 @@ model Django dibuat.
                                        hint yang dipakai dan sumbernya
 
   `SubjectProgress`                   Nyawa per mata pelajaran dan timer
-                                       regenerasi 1 jam
+                                       regenerasi 5 menit
 
   `UserProgress`                      XP, level, dan ringkasan progres
 
@@ -707,7 +707,7 @@ dependensi dan kapasitas tim.
 ## 18. Asumsi dan keputusan yang masih terbuka
 
 Keputusan gamifikasi utama (XP, ambang level, rank, nyawa per mapel, dan
-regenerasi 1 jam) sudah diterapkan seperti pada §8. Tim masih perlu
+regenerasi 5 menit) sudah diterapkan seperti pada §8. Tim masih perlu
 memutuskan dan mencatat:
 
 1. Jumlah soal per sesi dan jumlah percobaan (implementasi saat ini: 5

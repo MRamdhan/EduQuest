@@ -45,7 +45,7 @@ Dokumen lama menyebut Flask; **framework yang berlaku adalah Django**.
 | 3 | Ambang adaptasi: minimum 5 percobaan, jendela 10, naik jika akurasi ≥ 80%, turun jika < 50% | Diputuskan sebagai nilai awal (diuji kemudian) |
 | 4 | 10 XP per jawaban benar; 15 XP selesai materi (sekali per materi) | Diputuskan dan diimplementasikan |
 | 5 | Ambang level: XP dari level L ke L+1 = 100 × L (level 2 = 100 XP total, level 3 = 300, level 4 = 600, level 5 = 1.000) | Diputuskan dan diimplementasikan |
-| 6 | Nyawa maksimal 3 per mata pelajaran; jawaban salah −1; pulih 1 nyawa tiap 1 jam | Diputuskan dan diimplementasikan |
+| 6 | Nyawa maksimal 3 per mata pelajaran; jawaban salah −1; pulih 1 nyawa tiap 5 menit | Diputuskan dan diimplementasikan |
 | 7 | AI Tutor di MVP; generator soal AI di fase berikutnya | Diputuskan |
 | 8 | Layanan AI: Google AI Studio free tier (Gemini, endpoint kompatibel OpenAI); provider lain tetap didukung lewat `AI_PROVIDER` | Diputuskan dan diimplementasikan |
 | 9 | Peninjauan soal dan materi: tim membagi per mata pelajaran | Diputuskan; penanggung jawab per mapel belum ditulis |
@@ -54,7 +54,7 @@ Dokumen lama menyebut Flask; **framework yang berlaku adalah Django**.
 | 12 | Bank inti demo: SD sampai SMA, dari IndoMMLU, status `imported`/`validated` | Diputuskan |
 | 13 | Database dan model Django ditunda sampai struktur data final | Sudah diimplementasikan: SQLite + Django ORM |
 | 14 | Laporan audit dataset ditunda sampai pekerjaan dataset beres | Diputuskan |
-| 15 | Nyawa disimpan per mata pelajaran, maksimal 3, pulih 1 nyawa setiap 1 jam | Diputuskan dan diimplementasikan |
+| 15 | Nyawa disimpan per mata pelajaran, maksimal 3, pulih 1 nyawa setiap 5 menit | Diputuskan dan diimplementasikan |
 | 16 | Kuis tidak lanjut sampai jawaban benar; salah −1 nyawa tanpa hint; hint + pembahasan muncul saat nyawa habis atau semua soal selesai | Diputuskan dan diimplementasikan |
 | 17 | Tingkat kuis 2/3 terbuka berdasarkan rank; rank disimpan di tabel `Rank` yang dapat diedit lewat admin; tier rank **Bronze/Silver/Gold** | Diputuskan dan diimplementasikan |
 | 18 | Rank diturunkan dari XP; ambang **0/100/300 XP** untuk Bronze/Silver/Gold | Diputuskan dan diimplementasikan |
@@ -162,7 +162,7 @@ diisi pada tahap ini.
 
 | Area | Hasil | Status |
 |---|---|---|
-| Nyawa per mapel | `SubjectProgress` menyimpan maksimal 3 nyawa per mata pelajaran; 1 nyawa pulih tiap 1 jam; timer tidak di-reset saat kehilangan nyawa berikutnya | Selesai |
+| Nyawa per mapel | `SubjectProgress` menyimpan maksimal 3 nyawa per mata pelajaran; 1 nyawa pulih tiap 5 menit; timer tidak di-reset saat kehilangan nyawa berikutnya | Selesai |
 | Alur kuis per soal | `POST /api/quizzes/<id>/answer/` menilai satu jawaban dan mengembalikan hasil, nyawa, soal berikutnya, serta ringkasan saat sesi selesai | Selesai |
 | Relevansi soal | Seleksi memprioritaskan `topic_code` dan `kelas` materi; soal bertopik lain diberi skor negatif; kuis boleh berisi kurang dari 5 soal daripada ditambal soal di luar topik | Selesai |
 | Salah | Nyawa mapel −1, soal yang sama tetap aktif, tanpa hint; siswa mencoba lagi sampai benar | Selesai |
@@ -214,7 +214,7 @@ diisi pada tahap ini.
 5. **Bagikan keputusan produk ke desainer** agar layar kuis, nyawa, dan hasil sesi sesuai.
 6. **Finalisasi ERD dan model Django** (implementasi awal sudah ada; jadwal proposal: 25 Okt–1 Nov) dan dokumentasikan relasi `Rank`/`SubjectProgress`.
 7. **Teruskan aturan rank (Bronze/Silver/Gold) dan nyawa**
-   per mapel (maksimal 3, pulih 1 tiap 1 jam) ke desainer; saat nyawa 0
+   per mapel (maksimal 3, pulih 1 tiap 5 menit) ke desainer; saat nyawa 0
    siswa tetap bisa membaca materi dan memakai Tutor.
 
 ### 6.2 Fase pengembangan (mengikuti jadwal proposal)

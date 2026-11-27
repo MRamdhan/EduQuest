@@ -34,6 +34,8 @@ def parse_material_text(text: str, stem: str) -> dict:
     kelas = int(kelas_raw) if kelas_raw else None
     source = _extract(r"\*\*Referensi:\*\*\s*(.+)$", text)[:255]
 
+    explicit_summary = _extract(r"\*\*Ringkasan:\*\*\s*(.+)$", text)
+
     body_lines = lines[1:] if lines and lines[0].startswith("# ") else lines
     for index, line in enumerate(body_lines[:20]):
         if line.strip() == "---":
@@ -42,12 +44,38 @@ def parse_material_text(text: str, stem: str) -> dict:
     content = "\n".join(body_lines).strip()
 
     plain = re.sub(r"^#{1,6}\s*", "", content, flags=re.MULTILINE)
-    paragraphs = [
-        block.strip()
-        for block in plain.split("\n\n")
-        if block.strip() and not block.lstrip().startswith(("|", "-", "*", ">"))
-    ]
-    summary = re.sub(r"\s+", " ", paragraphs[0])[:280] if paragraphs else ""
+    rangkuman_match = re.search(
+        r"^#{1,3}\s*(?:Rangkuman|Ringkasan|Kesimpulan)\s*\n+([\s\S]*?)(?=\n---|\n#{1,3}\s|\Z)",
+        content,
+        flags=re.IGNORECASE | re.MULTILINE,
+    )
+    if explicit_summary:
+        summary = explicit_summary[:500]
+    elif rangkuman_match:
+        rangkuman_lines = [
+            re.sub(r"\*\*([^*]+)\*\*", r"\1", line).strip()
+            for line in rangkuman_match.group(1).splitlines()
+            if line.strip()
+        ]
+        summary = "\n".join(
+            f"• {line[2:].strip()}" if line.startswith(("- ", "* ")) else line
+            for line in rangkuman_lines
+        )[:500]
+    else:
+        paragraphs = []
+        for block in content.split("\n\n"):
+            stripped = block.strip()
+            if not stripped or stripped.startswith(("#", "|", "-", "*", ">")):
+                continue
+            cleaned = re.sub(r"\*\*([^*]+)\*\*", r"\1", stripped)
+            cleaned = re.sub(r"\s+", " ", cleaned).strip()
+            if len(cleaned) >= 20:
+                paragraphs.append(cleaned)
+        raw_summary = paragraphs[0] if paragraphs else ""
+        if len(raw_summary) > 320:
+            summary = raw_summary[:317].rsplit(" ", 1)[0].rstrip(".,;:") + "..."
+        else:
+            summary = raw_summary
     word_count = len(re.findall(r"\w+", plain))
     estimated_minutes = max(5, round(word_count / 160))
 

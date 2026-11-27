@@ -442,7 +442,7 @@ def test_lives_run_out_and_regenerate_after_one_hour(api, student, material, que
 
     subject_progress = SubjectProgress.objects.get(user=student, subject=material.subject)
     assert subject_progress.lives == 0
-    subject_progress.life_regen_started_at = timezone.now() - timedelta(hours=1, seconds=1)
+    subject_progress.life_regen_started_at = timezone.now() - timedelta(minutes=5, seconds=1)
     subject_progress.save(update_fields=["life_regen_started_at"])
 
     subjects = api.get("/api/subjects/")

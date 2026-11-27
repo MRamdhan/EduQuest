@@ -7,7 +7,7 @@ from datetime import timedelta
 from eduquest_logic.gamification import DEFAULT
 
 MAX_LIVES = DEFAULT.max_lives
-LIFE_REGEN_INTERVAL = timedelta(hours=1)
+LIFE_REGEN_INTERVAL = timedelta(minutes=5)
 
 # Tiga tier rank: Bronze → Silver → Gold. Setiap tier membuka satu tingkat kuis.
 RANKS = [
