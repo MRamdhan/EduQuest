@@ -137,6 +137,21 @@ export class QuizModel {
     }
   }
 
+  /** Muat sesi kuis yang sudah selesai langsung ke halaman pembahasan. */
+  async openReview(attemptId, materialId = null) {
+    if (materialId) this.state.materialId = Number(materialId);
+    this.state.phase = 'loading';
+    this.state.reviewIndex = 0;
+    this.state.reviewChat = [];
+    this.state.reviewChatLoading = false;
+    const result = await this.loadAttempt(attemptId);
+    if (result?.ok) {
+      this.state.phase = 'review';
+      this.store.touch();
+    }
+    return result;
+  }
+
   setQuestion(question) {
     const state = this.state;
     state.question = question;
@@ -166,6 +181,7 @@ export class QuizModel {
       state.attemptId = response.attempt_id || attempt?.id || attemptId;
       state.totalQuestions = Number(attempt?.total_questions || attempt?.questions?.length || 0);
       if (attempt?.material) state.material = attempt.material;
+      if (attempt?.target_difficulty) state.difficulty = attempt.target_difficulty;
 
       if (response.summary || attempt?.status === 'submitted') {
         state.summary = response.summary || null;

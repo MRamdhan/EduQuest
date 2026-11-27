@@ -69,6 +69,9 @@ export function createQuizState() {
     pendingSummary: null,
     sessionXp: 0,
     sessionCorrect: 0,
+    reviewIndex: 0,
+    reviewChat: [],
+    reviewChatLoading: false,
     error: null,
     loading: false,
     filter: {

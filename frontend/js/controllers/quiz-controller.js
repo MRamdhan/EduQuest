@@ -63,11 +63,81 @@ export class QuizController extends BaseController {
       }
     });
 
-    this.bind('click', '[data-action="toggle-quiz-review"]', () => {
-      const details = this.root?.querySelector('#quiz-review-section');
-      if (!details) return;
-      details.open = true;
-      details.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    this.bind('click', '[data-action="open-quiz-review"]', () => {
+      const quiz = this.app.models.quiz;
+      quiz.state.phase = 'review';
+      quiz.state.reviewIndex = 0;
+      quiz.state.reviewChat = [];
+      quiz.state.reviewChatLoading = false;
+      this.app.store.touch();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    this.bind('click', '[data-action="open-attempt-review"]', async (event, target) => {
+      const attemptId = Number(target.dataset.attempt || 0);
+      const materialId = Number(target.dataset.material || 0);
+      if (!attemptId) return;
+      const result = await this.app.models.quiz.openReview(attemptId, materialId);
+      if (result?.ok === false && result.error) {
+        this.app.toast.show('Pembahasan Gagal Dimuat', result.error.message, '⚠️');
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    this.bind('click', '[data-action="quiz-back-to-summary"]', () => {
+      const quiz = this.app.models.quiz;
+      quiz.state.phase = 'summary';
+      this.app.store.touch();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    this.bind('click', '[data-action="select-review-question"]', (event, target) => {
+      const quiz = this.app.models.quiz;
+      const index = Number(target.dataset.index || 0);
+      quiz.state.reviewIndex = Math.max(0, index);
+      this.app.store.touch();
+    });
+
+    this.onSubmit('[data-review-chat-form]', async (event, target) => {
+      const input = target.querySelector('[data-review-chat-input]');
+      const prompt = String(input?.value || '').trim();
+      if (!prompt) return;
+
+      const quiz = this.app.models.quiz;
+      if (quiz.state.reviewChatLoading) return;
+
+      const materialId = Number(quiz.state.material?.id || quiz.state.materialId || 0);
+      if (!materialId) return;
+
+      if (!Array.isArray(quiz.state.reviewChat)) quiz.state.reviewChat = [];
+      quiz.state.reviewChat.push({ role: 'user', text: prompt });
+      quiz.state.reviewChatLoading = true;
+      if (input) input.value = '';
+      this.app.store.touch();
+
+      try {
+        const answers = Array.isArray(quiz.state.summary?.answers) ? quiz.state.summary.answers : [];
+        const currentAnswer = answers[Number(quiz.state.reviewIndex || 0)] || null;
+        const questions = Array.isArray(quiz.state.attempt?.questions) ? quiz.state.attempt.questions : [];
+        const question = currentAnswer
+          ? questions.find(q => Number(q.id) === Number(currentAnswer.question_id))
+          : null;
+        const contextualPrompt = question
+          ? `Konteks soal: "${question.question_text}". Pertanyaan siswa: ${prompt}`
+          : prompt;
+        const response = await ApiClient.askTutor(materialId, contextualPrompt);
+        const answerText = response?.answer || response?.reply || response?.message || 'Silakan pelajari kembali materi terkait untuk memahami langkahnya.';
+        quiz.state.reviewChat.push({ role: 'ai', text: answerText });
+      } catch (error) {
+        quiz.state.reviewChat.push({
+          role: 'ai',
+          text: error?.message || 'AI Tutor belum tersedia saat ini. Kamu tetap dapat membaca pembahasan atau materi terkait.'
+        });
+      } finally {
+        quiz.state.reviewChatLoading = false;
+        this.app.store.touch();
+      }
     });
 
     this.bind('click', '[data-action="confirm-start-quiz"]', async (event, target) => {

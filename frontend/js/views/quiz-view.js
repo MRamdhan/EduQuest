@@ -55,6 +55,10 @@ export class QuizView {
       this.root.innerHTML = this.renderSummary(state);
       return;
     }
+    if (quiz.phase === 'review') {
+      this.root.innerHTML = this.renderReview(state);
+      return;
+    }
     if (quiz.phase === 'question') {
       this.root.innerHTML = this.renderQuestion(state);
       return;
@@ -125,6 +129,10 @@ export class QuizView {
     const materials = state.quest?.materials || [];
     const subjects = state.quest?.subjects || [];
     const subjectMap = new Map(subjects.map(item => [Number(item.id), item]));
+    const progressLivesList = Array.isArray(state.progressSummary?.subject_lives)
+      ? state.progressSummary.subject_lives
+      : [];
+    const livesMap = new Map(progressLivesList.map(entry => [Number(entry.subject_id), entry]));
     const unlockedDifficulty = Math.max(1, Number(state.user?.unlockedDifficulty || 1));
 
     const attemptMap = new Map();
@@ -156,6 +164,8 @@ export class QuizView {
       const id = Number(material.id);
       const subjectId = Number(material.subject_id);
       const subject = subjectMap.get(subjectId) || null;
+      const subjectLivesEntry = livesMap.get(subjectId) || null;
+      const subjectLives = Number(subjectLivesEntry?.lives ?? subject?.lives ?? 3);
       const subjectName = material.subject || subject?.name || 'Materi';
       const submittedAttempt = submittedByMaterial.get(id) || null;
       const inProgressAttempt = inProgressByMaterial.get(id) || null;
@@ -199,6 +209,7 @@ export class QuizView {
         questionCount,
         maxXp,
         isMaterialCompleted: Boolean(material.is_completed),
+        lives: subjectLives,
         attempt: submittedAttempt,
         inProgress: Boolean(inProgressAttempt)
       };
@@ -236,7 +247,10 @@ export class QuizView {
       const attempt = item.attempt;
       const dateText = formatDate(attempt.submitted_at || attempt.started_at);
       const correctCount = Number(attempt.correct_count || 0);
+      const totalCount = Number(attempt.total_questions || item.questionCount || 0);
       const xpGained = Number(attempt.xp_gained || 0);
+      const isPerfect = Math.round(Number(attempt.percent || 0)) >= 100
+        || (totalCount > 0 && correctCount >= totalCount);
       statusBox = `
         <div class="mt-4 flex-1 rounded-2xl border border-slate-100 bg-slate-50/90 p-4">
           <p class="text-xs font-extrabold text-emerald-700">Selesai</p>
@@ -244,12 +258,28 @@ export class QuizView {
           <p class="mt-0.5 text-xs text-slate-600">XP diraih: +${formatNumber(xpGained)} XP</p>
         </div>
       `;
-      actionButton = `
-        <button type="button" disabled
-          class="mt-4 w-full cursor-default rounded-2xl border border-slate-200 bg-slate-50 py-2.5 font-display text-sm font-extrabold text-slate-500">
-          Selesai
-        </button>
-      `;
+      if (isPerfect) {
+        actionButton = `
+          <button type="button" data-action="open-attempt-review" data-attempt="${Number(attempt.id)}" data-material="${item.id}"
+            class="mt-4 w-full cursor-pointer rounded-2xl border-2 border-brand-700 py-2.5 font-display text-sm font-extrabold text-brand-700 transition hover:bg-brand-50">
+            Lihat Pembahasan
+          </button>
+        `;
+      } else if (Number(item.lives || 0) > 0) {
+        actionButton = `
+          <button type="button" data-action="preview-quiz" data-material="${item.id}"
+            class="mt-4 w-full cursor-pointer rounded-2xl bg-brand-700 py-2.5 font-display text-sm font-extrabold text-white shadow-btn transition hover:bg-brand-600">
+            Ulangi Kuis
+          </button>
+        `;
+      } else {
+        actionButton = `
+          <button type="button" disabled
+            class="mt-4 w-full cursor-not-allowed rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2.5 font-display text-xs font-extrabold text-slate-500">
+            Tunggu hingga memiliki nyawa untuk melanjutkan
+          </button>
+        `;
+      }
     } else if (item.status === 'ready') {
       const prereqText = item.inProgress
         ? 'Sesi kuis sedang berjalan, siap dilanjutkan'
@@ -981,6 +1011,9 @@ export class QuizView {
     const summary = quiz.summary || {};
     const score = summary.score || {};
     const reward = summary.reward || {};
+    if (reward.ended_early) {
+      return this.renderOutOfLivesSummary(state);
+    }
     const percent = Math.round(Number(score.percent || 0));
     const total = Math.max(1, Number(score.total || quiz.totalQuestions || 5));
     const correct = Number(score.correct || 0);
@@ -1176,7 +1209,7 @@ export class QuizView {
               </div>
 
               <div class="mt-5 flex flex-wrap items-center gap-3">
-                <button type="button" data-action="toggle-quiz-review"
+                <button type="button" data-action="open-quiz-review"
                   class="cursor-pointer rounded-2xl bg-brand-700 px-5 py-2.5 font-display text-sm font-extrabold text-white shadow-btn transition hover:bg-brand-600">
                   Lihat Pembahasan
                 </button>
@@ -1185,13 +1218,6 @@ export class QuizView {
                   Tanya AI Tutor
                 </button>
               </div>
-
-              ${answerRows ? `
-                <details id="quiz-review-section" class="mt-5 rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
-                  <summary class="cursor-pointer text-sm font-extrabold text-ink-900">Pembahasan & Rincian Jawaban (${answers.length} soal)</summary>
-                  <div class="mt-3 space-y-3">${answerRows}</div>
-                </details>
-              ` : ''}
 
               <div class="mt-5 border-t border-slate-100 pt-4">
                 <button type="button" data-action="quiz-back-to-list"
@@ -1258,6 +1284,588 @@ export class QuizView {
                   ? `${livesLost} nyawa ${escapeHtml(subjectName)} berkurang pada sesi ini. Jawaban benar tidak mengurangi nyawa.`
                   : `Tidak ada nyawa ${escapeHtml(subjectName)} yang berkurang pada sesi ini. Pertahankan ketelitianmu!`}
               </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderReview(state) {
+    const user = state.user || {};
+    const quiz = state.quiz || {};
+    const summary = quiz.summary || {};
+    const score = summary.score || {};
+    const reward = summary.reward || {};
+
+    const answers = Array.isArray(summary.answers) ? summary.answers : [];
+    if (!answers.length) return this.renderSummary(state);
+
+    const questions = Array.isArray(quiz.attempt?.questions) ? quiz.attempt.questions : [];
+    const questionMap = new Map(questions.map(q => [Number(q.id), q]));
+
+    const activeIndex = Math.max(0, Math.min(answers.length - 1, Number(quiz.reviewIndex || 0)));
+    const answer = answers[activeIndex];
+    const question = questionMap.get(Number(answer.question_id)) || {};
+
+    const total = Math.max(1, Number(score.total || answers.length));
+    const correct = Number(score.correct || 0);
+    const percent = Math.round(Number(score.percent || 0));
+    const xpGained = Number(reward.xp_gained || 0);
+    const totalXp = Number(user.totalXp || 0);
+    const levelAfter = Number(reward.level_after || user.level || 1);
+    const rankName = user.rank || 'Bronze';
+
+    const materialId = Number(quiz.material?.id || quiz.materialId || 0);
+    const materialObj = (state.quest?.materials || []).find(m => Number(m.id) === materialId) || null;
+    const subjectId = Number(quiz.subject?.id || materialObj?.subject_id || 0);
+    const subjectObj = (state.quest?.subjects || []).find(s => Number(s.id) === subjectId) || null;
+    const materialTitle = quiz.material?.title || materialObj?.title || 'Materi';
+    const subjectName = quiz.subject?.name || materialObj?.subject || subjectObj?.name || 'Kuis';
+    const subjectIcon = subjectObj?.icon || subjectEmoji(subjectName);
+    const isMaterialCompleted = Boolean(materialObj?.is_completed);
+
+    const pad2 = (n) => String(n).padStart(2, '0');
+
+    const selectorButtons = answers.map((item, idx) => {
+      const isSelected = idx === activeIndex;
+      const itemCorrect = item.is_correct === true;
+      const baseClass = itemCorrect
+        ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100/80'
+        : 'bg-rose-50 text-rose-700 hover:bg-rose-100/80';
+      const activeBorder = isSelected
+        ? (itemCorrect ? 'ring-2 ring-emerald-600' : 'ring-2 ring-rose-500')
+        : 'border border-transparent';
+
+      return `
+        <button type="button" data-action="select-review-question" data-index="${idx}"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 font-display text-xs font-extrabold transition ${baseClass} ${activeBorder}">
+          <span>${pad2(item.order || idx + 1)}</span>
+          <span>${itemCorrect ? '✓' : '✕'}</span>
+        </button>
+      `;
+    }).join('');
+
+    const isCorrect = answer.is_correct === true;
+    const isUnanswered = answer.is_correct === null || answer.is_correct === undefined;
+    const attempts = Number(answer.attempts || 0);
+    const questionXp = isCorrect ? 10 : 0;
+
+    const statusBadge = isCorrect
+      ? `<span class="rounded-full bg-emerald-50 px-3.5 py-1 text-[11px] font-extrabold text-emerald-700">SOAL ${pad2(answer.order || activeIndex + 1)} • Benar</span>`
+      : (isUnanswered
+        ? `<span class="rounded-full bg-slate-100 px-3.5 py-1 text-[11px] font-extrabold text-slate-600">SOAL ${pad2(answer.order || activeIndex + 1)} • Tidak dijawab</span>`
+        : `<span class="rounded-full bg-rose-50 px-3.5 py-1 text-[11px] font-extrabold text-rose-700">SOAL ${pad2(answer.order || activeIndex + 1)} • Selesai salah</span>`);
+
+    const options = Array.isArray(question.options) ? question.options : [];
+    const selectedKey = String(answer.selected_option || '').toUpperCase();
+    const correctKey = String(answer.correct_option || '').toUpperCase();
+
+    const findOptionText = (key) => {
+      const found = options.find((opt, idx) => String(opt.key || String.fromCharCode(65 + idx)).toUpperCase() === key);
+      return found ? (found.text || found.label || '') : '';
+    };
+
+    const optionsHtml = options.length > 0
+      ? options.map((opt, idx) => {
+        const key = String(opt.key || String.fromCharCode(65 + idx)).toUpperCase();
+        const text = opt.text || opt.label || String(opt);
+        const isKeyCorrect = key === correctKey;
+        const isKeySelected = key === selectedKey;
+
+        let cardCls = 'border-slate-200 bg-white';
+        let badgeCls = 'bg-slate-100 text-ink-900';
+        let rightLabel = '';
+
+        if (isKeyCorrect && isKeySelected) {
+          cardCls = 'border-2 border-emerald-500 bg-emerald-50/50';
+          badgeCls = 'bg-emerald-600 text-white';
+          rightLabel = '<span class="ml-auto shrink-0 text-xs font-extrabold text-emerald-700">✓ Jawabanmu benar</span>';
+        } else if (isKeyCorrect) {
+          cardCls = 'border-2 border-emerald-500 bg-emerald-50/50';
+          badgeCls = 'bg-emerald-600 text-white';
+          rightLabel = '<span class="ml-auto shrink-0 text-xs font-extrabold text-emerald-700">Kunci jawaban</span>';
+        } else if (isKeySelected) {
+          cardCls = 'border-2 border-rose-300 bg-rose-50/50';
+          badgeCls = 'bg-rose-600 text-white';
+          rightLabel = '<span class="ml-auto shrink-0 text-xs font-extrabold text-rose-700">Jawabanmu • Salah</span>';
+        }
+
+        return `
+          <div class="flex items-center gap-3.5 rounded-2xl border px-4 py-3.5 ${cardCls}">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-display text-xs font-extrabold ${badgeCls}">${escapeHtml(key)}</span>
+            <span class="text-sm font-bold text-ink-900">${escapeHtml(text)}</span>
+            ${rightLabel}
+          </div>
+        `;
+      }).join('')
+      : `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs font-bold text-slate-600">
+          Jawabanmu: <span class="text-ink-900">${escapeHtml(selectedKey || '—')}</span> · Kunci jawaban: <span class="text-emerald-700">${escapeHtml(correctKey || '—')}</span>
+        </div>
+      `;
+
+    const wrongNoteBox = !isCorrect
+      ? `
+        <div class="mt-4 rounded-2xl border border-amber-100 bg-amber-50/80 p-4">
+          <p class="text-xs font-extrabold text-amber-900">Letak kekeliruannya</p>
+          <p class="mt-1 text-xs leading-relaxed text-slate-700">
+            ${selectedKey
+              ? `Kamu memilih opsi ${escapeHtml(selectedKey)}${findOptionText(selectedKey) ? ` (${escapeHtml(findOptionText(selectedKey))})` : ''}, sedangkan kunci jawaban yang tepat adalah ${escapeHtml(correctKey)}${findOptionText(correctKey) ? ` (${escapeHtml(findOptionText(correctKey))})` : ''}.`
+              : `Soal ini belum sempat terjawab sebelum sesi berakhir. Kunci jawaban yang tepat adalah ${escapeHtml(correctKey)}${findOptionText(correctKey) ? ` (${escapeHtml(findOptionText(correctKey))})` : ''}.`}
+          </p>
+        </div>
+      `
+      : '';
+
+    const reportBox = answer.question_id
+      ? `
+        <div class="mt-4 border-t border-slate-100 pt-3" data-report-form>
+          <details>
+            <summary class="cursor-pointer text-[11px] font-extrabold text-rose-600">Laporkan soal ini</summary>
+            <div class="mt-2 flex flex-col gap-2 sm:flex-row">
+              <select data-report-reason class="rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-600">
+                <option value="wrong_key">Kunci jawaban diduga salah</option>
+                <option value="unclear">Soal/opsi tidak jelas</option>
+                <option value="typo">Salah ketik</option>
+                <option value="off_topic">Tidak sesuai materi</option>
+                <option value="other">Lainnya</option>
+              </select>
+              <input data-report-note type="text" maxlength="2000" placeholder="Catatan (opsional)"
+                class="min-w-0 flex-1 rounded-xl border border-slate-200 px-2 py-1.5 text-[11px] text-slate-700" />
+              <button type="button" data-action="report-question" data-question="${Number(answer.question_id)}"
+                class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-[11px] font-extrabold text-rose-700 transition hover:bg-rose-100">
+                Kirim laporan
+              </button>
+            </div>
+          </details>
+        </div>
+      `
+      : '';
+
+    const chatMessages = Array.isArray(quiz.reviewChat) ? quiz.reviewChat : [];
+    const defaultAiGreeting = `Tanyakan bagian yang masih membingungkan dari Soal ${pad2(answer.order || activeIndex + 1)}. Aku akan bantu menjelaskan langkahnya secara bertahap.`;
+    const chatHtml = chatMessages.length > 0
+      ? chatMessages.map(msg => (
+        msg.role === 'user'
+          ? `<div class="ml-auto max-w-[90%] rounded-2xl rounded-tr-sm bg-brand-700 px-3.5 py-2.5 text-xs leading-relaxed text-white">${escapeHtml(msg.text)}</div>`
+          : `<div class="max-w-[95%] rounded-2xl rounded-tl-sm border border-brand-100 bg-brand-50/50 px-3.5 py-2.5 text-xs leading-relaxed text-slate-700 whitespace-pre-line">${escapeHtml(msg.text)}</div>`
+      )).join('')
+      : `<div class="rounded-2xl border border-brand-100 bg-brand-50/50 px-3.5 py-3 text-xs leading-relaxed text-slate-700">${escapeHtml(defaultAiGreeting)}</div>`;
+
+    return `
+      <div class="mx-auto max-w-6xl space-y-5">
+        <div>
+          <div class="flex items-center gap-1.5 text-xs font-extrabold text-brand-700">
+            <button type="button" data-action="quiz-back-to-list" class="cursor-pointer hover:underline">Kuis</button>
+            <span class="text-slate-400">/</span>
+            <button type="button" data-action="quiz-back-to-summary" class="cursor-pointer hover:underline">Hasil Kuis</button>
+            <span class="text-slate-400">/</span>
+            <span>Pembahasan</span>
+          </div>
+          <div class="mt-2 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+            <div>
+              <h1 class="font-display text-2xl font-extrabold text-ink-900 sm:text-3xl">Pahami langkahnya, bukan hanya jawabannya</h1>
+              <p class="mt-1 text-sm text-slate-600">Pembahasan ${escapeHtml(materialTitle)} • Sesi selesai • Riwayat jawaban tidak bisa diubah</p>
+            </div>
+            <span class="inline-flex self-start rounded-full bg-brand-100 px-4 py-1.5 font-display text-xs font-extrabold text-brand-700">
+              ${escapeHtml(jenjangText(user))}
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between gap-3 rounded-2xl border border-brand-100 bg-white px-5 py-3.5 shadow-xs sm:flex-row sm:items-center">
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="rounded-full bg-emerald-50 px-3 py-1 font-extrabold text-emerald-700">${correct}/${total} benar • Skor ${percent}</span>
+            <span class="font-extrabold text-ink-900">+${formatNumber(xpGained)} XP sesi • Total ${formatNumber(totalXp)} XP • Level ${levelAfter} ${escapeHtml(rankName)}</span>
+          </div>
+          <span class="text-xs font-semibold text-slate-400">Pembahasan & AI: tanpa XP tambahan</span>
+        </div>
+
+        <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display text-base font-extrabold text-ink-900">Tinjau jawabanmu</h2>
+            <div class="flex items-center gap-3 text-xs font-bold text-slate-500">
+              <span>✕ Salah</span>
+              <span>✓ Benar</span>
+            </div>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            ${selectorButtons}
+          </div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+          <div class="lg:col-span-8">
+            <div class="rounded-3xl border border-brand-100 bg-white p-6 shadow-card">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                ${statusBadge}
+                <span class="text-xs font-bold text-slate-500">${attempts}/2 percobaan • ${questionXp} XP</span>
+              </div>
+
+              <h3 class="mt-4 font-display text-xl font-extrabold leading-snug text-ink-900">
+                ${escapeHtml(question.question_text || `Soal ${answer.order || activeIndex + 1}`)}
+              </h3>
+
+              <div class="mt-5 space-y-2.5">
+                ${optionsHtml}
+              </div>
+
+              <div class="mt-5 rounded-2xl border border-brand-100/70 bg-brand-50/60 p-5">
+                <p class="font-display text-base font-extrabold text-ink-900">Pembahasan</p>
+                <p class="mt-2 whitespace-pre-line text-xs leading-relaxed text-slate-700 sm:text-sm">
+                  ${escapeHtml(answer.explanation || 'Pembahasan untuk soal ini belum tersedia.')}
+                </p>
+                ${answer.hint ? `<p class="mt-3 text-xs text-slate-600"><span class="font-extrabold text-brand-700">Petunjuk soal:</span> ${escapeHtml(answer.hint)}</p>` : ''}
+              </div>
+
+              ${wrongNoteBox}
+              ${reportBox}
+
+              <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
+                <button type="button" data-action="quiz-back-to-summary"
+                  class="cursor-pointer text-xs font-extrabold text-brand-700 hover:underline">
+                  ← Kembali ke Hasil
+                </button>
+                <div class="flex items-center gap-2">
+                  ${activeIndex > 0 ? `
+                    <button type="button" data-action="select-review-question" data-index="${activeIndex - 1}"
+                      class="cursor-pointer rounded-2xl border border-slate-200 px-4 py-2 font-display text-xs font-extrabold text-slate-600 transition hover:bg-slate-50">
+                      ← Soal ${pad2(activeIndex)}
+                    </button>
+                  ` : ''}
+                  ${activeIndex < answers.length - 1 ? `
+                    <button type="button" data-action="select-review-question" data-index="${activeIndex + 1}"
+                      class="cursor-pointer rounded-2xl border-2 border-brand-700 px-4 py-2 font-display text-xs font-extrabold text-brand-700 transition hover:bg-brand-50">
+                      Pembahasan Soal ${pad2(activeIndex + 2)} →
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-5 lg:col-span-4">
+            <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-card">
+              <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-lg">🦉</span>
+                  <div>
+                    <p class="font-display text-sm font-extrabold text-ink-900">AI Tutor</p>
+                    <p class="text-[11px] font-bold text-emerald-700">Refleksi setelah kuis</p>
+                  </div>
+                </div>
+                <button type="button" data-action="go" data-route="/ai-tutor" title="Buka AI Tutor penuh"
+                  class="cursor-pointer text-xs font-bold text-slate-400 hover:text-brand-700">↗</button>
+              </div>
+
+              <div class="mt-4 max-h-64 space-y-2.5 overflow-y-auto pr-1">
+                ${chatHtml}
+                ${quiz.reviewChatLoading ? '<p class="text-[11px] font-bold text-brand-700">AI Tutor sedang mengetik...</p>' : ''}
+              </div>
+
+              <form data-review-chat-form class="mt-4 flex items-center gap-2">
+                <input type="text" data-review-chat-input placeholder="Tulis langkah yang kamu pahami..."
+                  class="min-w-0 flex-1 rounded-2xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-ink-900 outline-none focus:border-brand-400"
+                  ${quiz.reviewChatLoading ? 'disabled' : ''} />
+                <button type="submit"
+                  class="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-brand-700 text-sm font-extrabold text-white transition hover:bg-brand-600 disabled:opacity-50"
+                  ${quiz.reviewChatLoading ? 'disabled' : ''}>
+                  ↑
+                </button>
+              </form>
+            </div>
+
+            <p class="px-1 text-[11px] text-slate-400">AI bisa keliru. Cocokkan dengan materi atau tanyakan kepada guru.</p>
+
+            <div class="px-1">
+              <p class="text-xs font-extrabold text-brand-700">Refleksi, bukan mengulang kuis</p>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">Sesi sudah selesai. Bertanya ke AI tidak mengubah jawaban, skor, atau XP yang sudah tersimpan.</p>
+            </div>
+
+            <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-card">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-brand-100 bg-brand-50 text-xl">${escapeHtml(subjectIcon)}</span>
+                <div class="min-w-0">
+                  <p class="font-display text-sm font-extrabold text-ink-900">${escapeHtml(subjectName)}</p>
+                  <p class="truncate text-xs text-brand-700">${escapeHtml(materialTitle)}</p>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between text-xs font-extrabold">
+                <span class="${isMaterialCompleted ? 'text-brand-700' : 'text-slate-600'}">${isMaterialCompleted ? 'Materi terkait selesai' : 'Materi belum selesai'}</span>
+                <span class="text-brand-700">${isMaterialCompleted ? '100%' : '0%'}</span>
+              </div>
+              <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                <div class="h-full rounded-full ${isMaterialCompleted ? 'bg-emerald-600' : 'bg-slate-300'} transition-all duration-300" style="width:${isMaterialCompleted ? 100 : 0}%"></div>
+              </div>
+
+              <button type="button" data-action="open-material" data-subject="${subjectId}" data-material="${materialId}" data-step="1"
+                class="mt-4 w-full cursor-pointer rounded-2xl border-2 border-brand-700 py-2.5 font-display text-xs font-extrabold text-brand-700 transition hover:bg-brand-50 sm:text-sm">
+                ${isMaterialCompleted ? 'Baca Ulang Materi' : 'Buka Materi'}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderOutOfLivesSummary(state) {
+    const user = state.user || {};
+    const quiz = state.quiz || {};
+    const summary = quiz.summary || {};
+    const score = summary.score || {};
+    const reward = summary.reward || {};
+
+    const answers = Array.isArray(summary.answers) ? summary.answers : [];
+    const questions = Array.isArray(quiz.attempt?.questions) ? quiz.attempt.questions : [];
+    const questionMap = new Map(questions.map(q => [Number(q.id), q]));
+
+    const total = Math.max(1, Number(score.total || answers.length || quiz.totalQuestions || 5));
+    const correct = Number(score.correct || 0);
+    const unanswered = Number(score.unanswered || 0);
+    const encounteredAnswers = answers.filter(a => Number(a.attempts || 0) > 0);
+    const encounteredCount = encounteredAnswers.length || Math.max(0, total - unanswered);
+    const unattemptedAnswers = answers.filter(a => Number(a.attempts || 0) === 0);
+
+    const lastEncountered = encounteredAnswers[encounteredAnswers.length - 1] || null;
+    const stoppedOrder = Number(lastEncountered?.order || encounteredCount || 1);
+
+    const xpGained = Number(reward.xp_gained || 0);
+    const lives = Number(reward.lives ?? quiz.lives ?? 0);
+    const maxLives = Number(quiz.maxLives || 3);
+
+    const firstName = user.firstName || 'Petualang';
+    const fullName = user.fullName || firstName;
+    const levelAfter = Number(reward.level_after || user.level || 1);
+    const rankName = user.rank || 'Bronze';
+    const rankIcon = state.progressSummary?.rank?.icon || '🏅';
+    const totalXpAfter = Number(user.totalXp || 0);
+    const xpBefore = Math.max(0, totalXpAfter - xpGained);
+    const xpIntoLevel = Number(user.xp || 0);
+    const nextLevelXp = Number(user.nextLevelXp || 100);
+    const xpPct = xpPercent(user);
+    const xpRemaining = Math.max(0, nextLevelXp - xpIntoLevel);
+
+    const materialId = Number(quiz.material?.id || quiz.materialId || 0);
+    const materialObj = (state.quest?.materials || []).find(m => Number(m.id) === materialId) || null;
+    const subjectId = Number(quiz.subject?.id || materialObj?.subject_id || 0);
+    const subjectObj = (state.quest?.subjects || []).find(s => Number(s.id) === subjectId) || null;
+    const materialTitle = quiz.material?.title || materialObj?.title || 'Materi';
+    const subjectName = quiz.subject?.name || materialObj?.subject || subjectObj?.name || 'Kuis';
+    const subjectIcon = subjectObj?.icon || subjectEmoji(subjectName);
+    const isMaterialCompleted = Boolean(materialObj?.is_completed);
+
+    const progress = state.progressSummary || {};
+    const materialsCompleted = Number(
+      progress.materials_completed ?? (state.quest?.materials || []).filter(m => m.is_completed).length
+    );
+    const quizzesSubmitted = Number(progress.quizzes_submitted || 0);
+
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const correctOrders = answers.filter(a => a.is_correct === true).map(a => pad2(a.order || 0));
+    const formatOrderSummary = (orders, emptyText) => {
+      if (!orders.length) return emptyText;
+      if (orders.length === 1) return `Soal ${orders[0]}`;
+      if (orders.length <= 3) return `Soal ${orders.join(', ')}`;
+      return `Soal ${orders[0]}–${orders[orders.length - 1]}`;
+    };
+
+    const encounteredRows = encounteredAnswers.map((ans, idx) => {
+      const q = questionMap.get(Number(ans.question_id)) || {};
+      const order = Number(ans.order || idx + 1);
+      const isCorrect = ans.is_correct === true;
+      const attempts = Number(ans.attempts || 0);
+      const isStoppedRow = !isCorrect && idx === encounteredAnswers.length - 1 && !ans.is_resolved;
+
+      const badgeCls = isCorrect ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700';
+      const statusText = isCorrect
+        ? `Benar • ${attempts === 1 ? 'Percobaan pertama' : `${attempts} percobaan`}`
+        : (isStoppedRow
+          ? 'Terhenti saat nyawa habis • Tidak dilanjutkan'
+          : `Salah • ${attempts} percobaan`);
+      const titleText = isStoppedRow
+        ? 'Terhenti saat nyawa habis'
+        : (q.question_text || `Soal ${pad2(order)}`);
+      const xpText = isCorrect ? '+10 XP' : '0 XP';
+      const xpCls = isCorrect ? 'text-emerald-700' : 'text-slate-500';
+
+      return `
+        <div class="flex items-center justify-between gap-4 border-b border-slate-100 py-3.5 last:border-b-0">
+          <div class="flex min-w-0 items-center gap-3.5">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl font-display text-xs font-extrabold ${badgeCls}">${pad2(order)}</span>
+            <div class="min-w-0">
+              <p class="truncate font-display text-sm font-extrabold text-ink-900">${escapeHtml(titleText)}</p>
+              <p class="mt-0.5 text-xs text-slate-500">${escapeHtml(statusText)}</p>
+            </div>
+          </div>
+          <span class="shrink-0 font-display text-sm font-extrabold ${xpCls}">${xpText}</span>
+        </div>
+      `;
+    }).join('');
+
+    const unattemptedNote = unattemptedAnswers.length > 0
+      ? `<p class="mt-3 text-xs text-slate-500">Soal ${pad2(unattemptedAnswers[0].order || encounteredCount + 1)}–${pad2(total)} • ${unattemptedAnswers.length} soal belum dikerjakan.</p>`
+      : '';
+
+    return `
+      <div class="mx-auto max-w-6xl space-y-6">
+        <div>
+          <div class="flex items-center gap-1.5 text-xs font-extrabold text-brand-700">
+            <button type="button" data-action="quiz-back-to-list" class="cursor-pointer hover:underline">Kuis</button>
+            <span class="text-slate-400">/</span>
+            <span class="truncate">${escapeHtml(materialTitle)}</span>
+          </div>
+          <div class="mt-2 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+            <div>
+              <h1 class="font-display text-2xl font-extrabold text-ink-900 sm:text-3xl">Istirahat sebentar, ${escapeHtml(firstName)}</h1>
+              <p class="mt-1 text-sm text-slate-600">${escapeHtml(materialTitle)} • ${escapeHtml(subjectName)} • Ringkasan parsial, bukan hasil kuis lengkap</p>
+            </div>
+            <span class="inline-flex self-start rounded-full bg-brand-100 px-4 py-1.5 font-display text-xs font-extrabold text-brand-700">
+              ${escapeHtml(jenjangText(user))}
+            </span>
+          </div>
+        </div>
+
+        <div class="px-1">
+          <p class="text-xs font-extrabold text-brand-700">Ringkasan sesi • Terhenti di soal ${pad2(stoppedOrder)}</p>
+          <p class="mt-1 text-xs text-slate-600">Sesi berhenti di soal ${pad2(stoppedOrder)} setelah nyawa ${escapeHtml(subjectName)} habis. Hasil dan XP yang sudah kamu peroleh tetap tercatat.</p>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+          <div class="space-y-6 lg:col-span-8">
+            <div class="rounded-3xl border border-brand-100 bg-white p-6 shadow-card">
+              <div class="flex items-start gap-4">
+                <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-rose-50 text-rose-600">
+                  <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="inline-block rounded-full bg-rose-50 px-3 py-0.5 text-xs font-extrabold text-rose-700">Kuis Terhenti</span>
+                  <h2 class="mt-1.5 font-display text-2xl font-extrabold text-ink-900">Nyawa ${escapeHtml(subjectName)} kamu habis</h2>
+                  <p class="mt-1 text-xs text-slate-600">Kuis langsung berhenti saat nyawa habis pada soal ${pad2(stoppedOrder)}.</p>
+                </div>
+              </div>
+
+              <div class="mt-6 grid gap-3 sm:grid-cols-3">
+                <div class="rounded-2xl bg-brand-50/50 p-4">
+                  <p class="font-display text-xl font-extrabold text-ink-900">${encounteredCount} soal</p>
+                  <p class="mt-0.5 text-xs text-slate-500">Dijumpai dari ${total} soal</p>
+                </div>
+                <div class="rounded-2xl bg-brand-50/50 p-4">
+                  <p class="font-display text-xl font-extrabold text-emerald-700">${correct} benar</p>
+                  <p class="mt-0.5 text-xs text-slate-500">${escapeHtml(formatOrderSummary(correctOrders, 'Belum ada'))}</p>
+                </div>
+                <div class="rounded-2xl bg-brand-50/50 p-4">
+                  <p class="font-display text-xl font-extrabold text-brand-700">+${formatNumber(xpGained)} XP</p>
+                  <p class="mt-0.5 text-xs text-slate-500">XP sesi yang tersimpan</p>
+                </div>
+              </div>
+
+              <div class="mt-5 rounded-2xl border border-brand-100/70 bg-brand-50/60 p-4">
+                <p class="text-xs font-extrabold text-brand-700">Usahamu tetap tercatat</p>
+                <p class="mt-1 text-xs leading-relaxed text-slate-600">
+                  ${formatNumber(xpBefore)} XP sebelum sesi + ${formatNumber(xpGained)} XP sesi = ${formatNumber(totalXpAfter)} XP.
+                  Total ${formatNumber(quizzesSubmitted)} kuis dan ${formatNumber(materialsCompleted)} materi selesai.
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-3xl border border-brand-100 bg-white p-6 shadow-card">
+              <h2 class="font-display text-xl font-extrabold text-ink-900">Sampai di mana petualanganmu?</h2>
+              <div class="mt-3">
+                ${encounteredRows}
+              </div>
+              ${unattemptedNote}
+
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <button type="button" data-action="open-material" data-subject="${subjectId}" data-material="${materialId}" data-step="1"
+                  class="cursor-pointer rounded-2xl bg-brand-700 px-5 py-2.5 font-display text-sm font-extrabold text-white shadow-btn transition hover:bg-brand-600">
+                  Pelajari Materi
+                </button>
+              </div>
+
+              <div class="mt-5 border-t border-slate-100 pt-4">
+                <button type="button" data-action="quiz-back-to-list"
+                  class="cursor-pointer text-xs font-extrabold text-brand-700 hover:underline">
+                  ← Kembali ke Katalog
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-5 lg:col-span-4">
+            <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-card">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-sm font-extrabold text-ink-900">Nyawa ${escapeHtml(subjectName)}</span>
+                <span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-extrabold text-rose-700">${lives}/${maxLives}</span>
+              </div>
+              <div class="mt-2.5 flex items-center gap-1.5">
+                ${renderHeartsInline(lives, maxLives, 'h-6 w-6')}
+              </div>
+              <p class="mt-2.5 text-xs text-slate-600">1 nyawa pulih dalam 5 menit.</p>
+              <p class="mt-0.5 text-[11px] text-slate-400">Terpisah per mata pelajaran • Maks. ${maxLives}</p>
+
+              <div class="mt-4 rounded-2xl border border-amber-100 bg-amber-50/80 p-4">
+                <p class="text-xs font-extrabold text-amber-900">Materi tetap terbuka</p>
+                <p class="mt-1 text-xs leading-relaxed text-slate-600">
+                  Kuis belum bisa dimulai lagi saat nyawa ${escapeHtml(subjectName)} 0. Nyawa mata pelajaran lain tidak terpengaruh.
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-card">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-2xl ring-1 ring-amber-200/70">${escapeHtml(rankIcon)}</span>
+                <div class="min-w-0">
+                  <p class="truncate font-display text-base font-extrabold text-ink-900">${escapeHtml(fullName)}</p>
+                  <p class="text-xs text-slate-500">Level ${levelAfter} • Rank ${escapeHtml(rankName)}</p>
+                </div>
+              </div>
+
+              <div class="mt-4 rounded-2xl bg-brand-50/70 p-3.5">
+                <div class="flex items-center justify-between gap-2 text-[11px] font-extrabold">
+                  <span class="text-ink-900">Level ${levelAfter} • ${escapeHtml(rankName)}</span>
+                  <span class="text-brand-700">${formatNumber(totalXpAfter)} XP • ${formatNumber(xpIntoLevel)}/${formatNumber(nextLevelXp)} ke Lv. ${levelAfter + 1}</span>
+                </div>
+                <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-brand-100">
+                  <div class="h-full rounded-full bg-brand-700 transition-all duration-300" style="width:${xpPct}%"></div>
+                </div>
+                <div class="mt-2.5 flex items-center justify-between text-[11px] font-bold text-slate-600">
+                  <span class="inline-flex items-center gap-0.5">${renderHeartsInline(lives, maxLives, 'h-3.5 w-3.5')}</span>
+                  <span>Nyawa ${escapeHtml(subjectName)} ${lives}/${maxLives}</span>
+                </div>
+              </div>
+
+              <div class="mt-3 text-xs leading-relaxed text-slate-600">
+                <p>${formatNumber(xpIntoLevel)}/${formatNumber(nextLevelXp)} XP • ${xpPct}% ke Level ${levelAfter + 1}</p>
+                <p>Sisa ${formatNumber(xpRemaining)} XP menuju Level ${levelAfter + 1}.</p>
+              </div>
+            </div>
+
+            <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-card">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-brand-100 bg-brand-50 text-xl">${escapeHtml(subjectIcon)}</span>
+                <div class="min-w-0">
+                  <p class="font-display text-sm font-extrabold text-ink-900">${escapeHtml(subjectName)}</p>
+                  <p class="truncate text-xs text-brand-700">${escapeHtml(materialTitle)}</p>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between text-xs font-extrabold">
+                <span class="${isMaterialCompleted ? 'text-brand-700' : 'text-slate-600'}">${isMaterialCompleted ? 'Materi terkait selesai' : 'Materi belum selesai'}</span>
+                <span class="text-brand-700">${isMaterialCompleted ? '100%' : '0%'}</span>
+              </div>
+              <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                <div class="h-full rounded-full ${isMaterialCompleted ? 'bg-emerald-600' : 'bg-slate-300'} transition-all duration-300" style="width:${isMaterialCompleted ? 100 : 0}%"></div>
+              </div>
+
+              <button type="button" data-action="open-material" data-subject="${subjectId}" data-material="${materialId}" data-step="1"
+                class="mt-4 w-full cursor-pointer rounded-2xl border-2 border-brand-700 py-2.5 font-display text-xs font-extrabold text-brand-700 transition hover:bg-brand-50 sm:text-sm">
+                ${isMaterialCompleted ? 'Baca Ulang Materi' : 'Buka Materi'}
+              </button>
             </div>
           </div>
         </div>
