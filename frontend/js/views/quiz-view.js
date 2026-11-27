@@ -3,7 +3,8 @@
  * View hanya menggambar state; aturan kuis ada di QuizModel/backend.
  */
 import { escapeHtml } from '../core/dom.js';
-import { formatDate, formatNumber, jenjangText } from '../core/format.js';
+import { formatDate, formatNumber, jenjangText, xpPercent } from '../core/format.js';
+import { ASSETS } from '../assets/mascot-assets.js';
 import { renderHeartsInline } from './helpers.js';
 
 const DIFFICULTY_LABEL = {
@@ -56,6 +57,10 @@ export class QuizView {
     }
     if (quiz.phase === 'question') {
       this.root.innerHTML = this.renderQuestion(state);
+      return;
+    }
+    if (quiz.phase === 'preview') {
+      this.root.innerHTML = this.renderPreview(state);
       return;
     }
     this.root.innerHTML = this.renderIdle(state);
@@ -257,7 +262,7 @@ export class QuizView {
         </div>
       `;
       actionButton = `
-        <button type="button" data-action="start-quiz" data-material="${item.id}"
+        <button type="button" data-action="preview-quiz" data-material="${item.id}"
           class="mt-4 w-full cursor-pointer rounded-2xl bg-brand-700 py-2.5 font-display text-sm font-extrabold text-white shadow-btn transition hover:bg-brand-600">
           ${item.inProgress ? 'Lanjutkan Kuis' : 'Mulai Kuis'}
         </button>
@@ -407,7 +412,7 @@ export class QuizView {
               </div>
             </div>
             ${featured ? `
-              <button type="button" data-action="start-quiz" data-material="${featured.id}"
+              <button type="button" data-action="preview-quiz" data-material="${featured.id}"
                 class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-brand-700 px-5 py-2.5 font-display text-sm font-extrabold text-white shadow-btn transition hover:bg-brand-600">
                 Mulai Kuis
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -475,6 +480,233 @@ export class QuizView {
 
         <div id="quiz-cards-grid" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           ${this.renderQuizGridContent(items, filter)}
+        </div>
+      </div>
+    `;
+  }
+
+  renderPreview(state) {
+    const user = state.user || {};
+    const quiz = state.quiz || {};
+    const items = this.buildQuizItems(state);
+    const targetId = Number(quiz.materialId || 0);
+    const item = items.find(entry => entry.id === targetId) || items[0] || null;
+
+    if (!item) return this.renderIdle(state);
+
+    const subjects = state.quest?.subjects || [];
+    const subject = subjects.find(s => Number(s.id) === Number(item.subjectId)) || null;
+    const progressLives = Array.isArray(state.progressSummary?.subject_lives)
+      ? state.progressSummary.subject_lives.find(entry => Number(entry.subject_id) === Number(item.subjectId))
+      : null;
+
+    const lives = Number(progressLives?.lives ?? subject?.lives ?? quiz.lives ?? user.ipsLives ?? 3);
+    const maxLives = Number(progressLives?.max_lives ?? subject?.max_lives ?? subject?.maxLives ?? quiz.maxLives ?? user.ipsLivesMax ?? 3);
+
+    const firstName = user.firstName || 'Petualang';
+    const fullName = user.fullName || firstName;
+    const level = Number(user.level || 1);
+    const rankName = user.rank || 'Bronze';
+    const rankIcon = state.progressSummary?.rank?.icon || '🏅';
+    const xpIntoLevel = Number(user.xp || 0);
+    const nextLevelXp = Number(user.nextLevelXp || 100);
+    const totalXp = Number(user.totalXp || 0);
+    const xpPct = xpPercent(user);
+    const xpRemaining = Math.max(0, nextLevelXp - xpIntoLevel);
+
+    const prereqMet = item.isMaterialCompleted || item.inProgress;
+    const prereqBanner = prereqMet
+      ? `
+        <div class="mt-5 rounded-2xl border border-emerald-100 bg-emerald-50/90 p-4 text-emerald-900">
+          <p class="flex items-center gap-1.5 text-xs font-extrabold text-emerald-800">
+            <span>✓</span>
+            <span>Semua prasyarat terpenuhi</span>
+          </p>
+          <p class="mt-1 text-xs leading-relaxed text-emerald-800/90">
+            Materi ${escapeHtml(item.title)} sudah selesai. Rank ${escapeHtml(rankName)} kamu memenuhi minimum ${escapeHtml(item.minRank)}.
+          </p>
+        </div>
+      `
+      : `
+        <div class="mt-5 rounded-2xl border border-amber-200 bg-amber-50/90 p-4 text-amber-900">
+          <p class="text-xs font-extrabold">Prasyarat materi belum selesai</p>
+          <p class="mt-1 text-xs leading-relaxed">
+            Disarankan membaca materi ${escapeHtml(item.title)} terlebih dahulu, atau kamu tetap bisa langsung mencoba kuis.
+          </p>
+        </div>
+      `;
+
+    const livesStatusText = lives >= maxLives
+      ? 'Penuh. Siap untuk tantangan ini.'
+      : (lives > 0
+        ? `Tersisa ${lives} nyawa. Jawab dengan teliti.`
+        : 'Nyawa habis. Tunggu pemulihan atau baca materi.');
+
+    const ruleIcon = `
+      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+        </svg>
+      </span>
+    `;
+
+    const rules = [
+      ['2 percobaan per soal', 'Pilih jawaban, lalu periksa. Kesempatan kedua tersedia jika nyawa masih ada.'],
+      [`Salah mengurangi 1 nyawa ${item.subjectName}`, 'Nyawa berkurang setelah jawaban diperiksa. Saat habis, kuis berhenti.'],
+      ['1 nyawa pulih tiap 5 menit', `Maksimal ${maxLives} nyawa per mapel. Membaca materi tetap bisa saat nyawa habis.`],
+      ['10 XP per jawaban benar', `Maksimal ${item.maxXp} XP dari ${item.questionCount} soal. Tidak ada batas waktu pengerjaan.`]
+    ].map(([title, desc]) => `
+      <div class="flex items-start gap-3.5">
+        ${ruleIcon}
+        <div>
+          <p class="font-display text-sm font-extrabold text-ink-900">${escapeHtml(title)}</p>
+          <p class="mt-0.5 text-xs leading-relaxed text-slate-600">${escapeHtml(desc)}</p>
+        </div>
+      </div>
+    `).join('');
+
+    return `
+      <div class="mx-auto max-w-6xl space-y-6">
+        <div>
+          <div class="flex items-center gap-1.5 text-xs font-extrabold text-brand-700">
+            <button type="button" data-action="quiz-back-to-list" class="cursor-pointer hover:underline">Kuis</button>
+            <span class="text-slate-400">/</span>
+            <span class="truncate text-brand-700">${escapeHtml(item.title)}</span>
+          </div>
+          <div class="mt-2 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+            <div>
+              <h1 class="font-display text-2xl font-extrabold text-ink-900 sm:text-3xl">Siap melanjutkan petualangan, ${escapeHtml(firstName)}?</h1>
+              <p class="mt-1 text-sm text-slate-600">Uji pemahamanmu setelah menyelesaikan materi. Baca panduan singkat sebelum mulai.</p>
+            </div>
+            <span class="inline-flex self-start rounded-full bg-brand-100 px-4 py-1.5 font-display text-xs font-extrabold text-brand-700">
+              ${escapeHtml(jenjangText(user))}
+            </span>
+          </div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+          <div class="space-y-6 lg:col-span-8">
+            <div class="rounded-3xl border border-brand-100 bg-white p-6 shadow-card">
+              <div class="flex items-start gap-4">
+                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-brand-100 bg-brand-50 text-2xl">${escapeHtml(item.icon)}</span>
+                <div class="min-w-0">
+                  <span class="inline-block rounded-full bg-brand-100 px-3 py-0.5 text-xs font-extrabold text-brand-700">
+                    ${escapeHtml(item.subjectName)} • Tingkat ${escapeHtml(item.difficultyLabel)}
+                  </span>
+                  <h2 class="mt-2 font-display text-2xl font-extrabold leading-snug text-ink-900">${escapeHtml(item.title)}</h2>
+                  <p class="mt-0.5 text-xs text-slate-500">${escapeHtml(jenjangText(user))} • ${escapeHtml(item.topic)}</p>
+                </div>
+              </div>
+
+              <div class="mt-5 grid gap-3 sm:grid-cols-3">
+                <div class="rounded-2xl bg-brand-50/60 p-4">
+                  <p class="font-display text-xl font-extrabold text-ink-900">${item.questionCount} soal</p>
+                  <p class="mt-0.5 text-xs text-slate-500">Pilihan ganda</p>
+                </div>
+                <div class="rounded-2xl bg-brand-50/60 p-4">
+                  <p class="font-display text-xl font-extrabold text-brand-700">${item.maxXp} XP</p>
+                  <p class="mt-0.5 text-xs text-slate-500">Maksimal XP sesi</p>
+                </div>
+                <div class="rounded-2xl bg-brand-50/60 p-4">
+                  <p class="font-display text-xl font-extrabold text-ink-900">${escapeHtml(item.minRank)}</p>
+                  <p class="mt-0.5 text-xs text-slate-500">Rank minimum</p>
+                </div>
+              </div>
+
+              ${prereqBanner}
+            </div>
+
+            <div class="rounded-3xl border border-brand-100 bg-white p-6 shadow-card">
+              <h3 class="font-display text-xl font-extrabold text-ink-900">Kenali aturan tantangannya</h3>
+              <div class="mt-5 space-y-4">
+                ${rules}
+              </div>
+
+              <div class="mt-6 flex flex-col-reverse items-center justify-between gap-3 border-t border-slate-100 pt-5 sm:flex-row">
+                <button type="button" data-action="quiz-back-to-list"
+                  class="inline-flex cursor-pointer items-center gap-1.5 text-xs font-extrabold text-brand-700 hover:underline">
+                  ← Kembali ke Katalog
+                </button>
+                <button type="button" data-action="confirm-start-quiz" data-material="${item.id}"
+                  class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-brand-700 px-6 py-3 font-display text-sm font-extrabold text-white shadow-btn transition hover:bg-brand-600 sm:w-auto"
+                  ${lives <= 0 ? 'disabled style="opacity:0.6;cursor:not-allowed"' : ''}>
+                  ${item.inProgress ? 'Lanjutkan Kuis' : 'Mulai Kuis'}
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-5 lg:col-span-4">
+            <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-card">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-2xl ring-1 ring-amber-200/70">${escapeHtml(rankIcon)}</span>
+                <div class="min-w-0">
+                  <p class="truncate font-display text-base font-extrabold text-ink-900">${escapeHtml(fullName)}</p>
+                  <p class="text-xs text-slate-500">Level ${level} • Rank ${escapeHtml(rankName)}</p>
+                </div>
+              </div>
+
+              <div class="mt-4 rounded-2xl bg-brand-50/70 p-3.5">
+                <div class="flex items-center justify-between gap-2 text-[11px] font-extrabold">
+                  <span class="text-ink-900">Level ${level} • ${escapeHtml(rankName)}</span>
+                  <span class="text-brand-700">${formatNumber(totalXp)} XP • ${formatNumber(xpIntoLevel)}/${formatNumber(nextLevelXp)} ke Lv. ${level + 1}</span>
+                </div>
+                <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-brand-100">
+                  <div class="h-full rounded-full bg-brand-700 transition-all duration-300" style="width:${xpPct}%"></div>
+                </div>
+                <div class="mt-2.5 flex items-center justify-between text-[11px] font-bold text-slate-600">
+                  <span class="inline-flex items-center gap-0.5">${renderHeartsInline(lives, maxLives, 'h-3.5 w-3.5')}</span>
+                  <span>Nyawa ${escapeHtml(item.subjectName)} ${lives}/${maxLives}</span>
+                </div>
+              </div>
+
+              <div class="mt-3 text-xs leading-relaxed text-slate-600">
+                <p>${formatNumber(xpIntoLevel)}/${formatNumber(nextLevelXp)} XP • ${xpPct}% ke Level ${level + 1}</p>
+                <p>Sisa ${formatNumber(xpRemaining)} XP menuju Level ${level + 1}.</p>
+              </div>
+
+              <div class="mt-4 border-t border-slate-100 pt-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-display text-sm font-extrabold text-ink-900">Nyawa ${escapeHtml(item.subjectName)}</span>
+                  <span class="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-extrabold text-brand-700">${lives}/${maxLives}</span>
+                </div>
+                <div class="mt-2 flex items-center gap-1.5">
+                  ${renderHeartsInline(lives, maxLives, 'h-6 w-6')}
+                </div>
+                <p class="mt-2 text-xs text-slate-600">${escapeHtml(livesStatusText)}</p>
+                <p class="mt-0.5 text-[11px] text-slate-400">Terpisah per mata pelajaran • Maks. ${maxLives}</p>
+              </div>
+            </div>
+
+            <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-card">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-brand-100 bg-brand-50 text-xl">${escapeHtml(item.icon)}</span>
+                <div class="min-w-0">
+                  <p class="font-display text-sm font-extrabold text-ink-900">${escapeHtml(item.subjectName)}</p>
+                  <p class="truncate text-xs text-brand-700">${escapeHtml(item.title)}</p>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between text-xs font-extrabold">
+                <span class="${item.isMaterialCompleted ? 'text-brand-700' : 'text-slate-600'}">${item.isMaterialCompleted ? 'Materi terkait selesai' : 'Materi belum selesai'}</span>
+                <span class="text-brand-700">${item.isMaterialCompleted ? '100%' : '0%'}</span>
+              </div>
+              <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                <div class="h-full rounded-full ${item.isMaterialCompleted ? 'bg-emerald-600' : 'bg-slate-300'} transition-all duration-300" style="width:${item.isMaterialCompleted ? 100 : 0}%"></div>
+              </div>
+
+              <button type="button" data-action="open-material" data-subject="${item.subjectId}" data-material="${item.id}" data-step="1"
+                class="mt-4 w-full cursor-pointer rounded-2xl border-2 border-brand-700 py-2.5 font-display text-xs font-extrabold text-brand-700 transition hover:bg-brand-50 sm:text-sm">
+                ${item.isMaterialCompleted ? 'Baca Ulang Materi' : 'Buka Materi'}
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3 px-2">
+              <img src="${ASSETS.mascot}" alt="Maskot EduQuest" class="h-14 w-14 shrink-0 object-contain" />
+              <p class="text-xs leading-relaxed text-slate-600">Tidak perlu terburu-buru. Pahami soal, lalu tentukan jawabanmu.</p>
+            </div>
+          </div>
         </div>
       </div>
     `;

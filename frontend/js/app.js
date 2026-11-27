@@ -257,6 +257,15 @@ export class EduQuestApp {
           break;
         }
 
+        case 'preview-quiz': {
+          const materialId = Number(target.dataset.material || 0);
+          if (!materialId) break;
+          if (this.router?.currentPath !== ROUTES.quiz) {
+            this.startQuiz(materialId, this.router?.currentPath || null, null);
+          }
+          break;
+        }
+
         case 'open-subject':
         case 'select-subject': {
           const rawId = target.dataset.subject;

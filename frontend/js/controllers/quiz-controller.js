@@ -32,6 +32,35 @@ export class QuizController extends BaseController {
       this.render();
     });
 
+    this.bind('click', '[data-action="preview-quiz"]', (event, target) => {
+      const materialId = Number(target.dataset.material || 0);
+      if (!materialId) return;
+      const quiz = this.app.models.quiz;
+      quiz.state.materialId = materialId;
+      quiz.state.phase = 'preview';
+      quiz.state.error = null;
+      this.app.store.touch();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    this.bind('click', '[data-action="quiz-back-to-list"]', () => {
+      const quiz = this.app.models.quiz;
+      quiz.state.phase = 'idle';
+      quiz.state.materialId = null;
+      quiz.state.error = null;
+      this.app.store.touch();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    this.bind('click', '[data-action="confirm-start-quiz"]', async (event, target) => {
+      const state = this.app.store.state;
+      const quiz = this.app.models.quiz;
+      if (quiz.state.loading) return;
+      const materialId = Number(target.dataset.material || state.quiz.materialId || 0);
+      if (!materialId) return;
+      await quiz.start(materialId, state.quiz.requestedDifficulty ?? null);
+    });
+
     this.bind('click', '[data-action="select-option"]', (event, target) => {
       this.app.models.quiz.selectOption(target.dataset.option);
     });
@@ -143,7 +172,17 @@ export class QuizController extends BaseController {
       return;
     }
 
-    await quiz.start(materialId, state.quiz.requestedDifficulty ?? null);
+    const [historyResult] = await Promise.allSettled([
+      ApiClient.getQuizHistory(),
+      this.app.models.progress.refresh().catch(() => null)
+    ]);
+    if (historyResult.status === 'fulfilled' && Array.isArray(historyResult.value)) {
+      state.profileQuizHistory = historyResult.value;
+    }
+
+    quiz.state.materialId = materialId;
+    quiz.state.phase = 'preview';
+    this.app.store.touch();
   }
 
   showAnswerToast(result) {
