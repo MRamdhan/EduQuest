@@ -8,6 +8,154 @@ import { ApiClient } from '../models/api-client.js';
 import { ROUTES } from '../config/constants.js';
 
 const OPTION_KEYS = ['a', 'b', 'c', 'd', 'e'];
+const CSV_MAX_ROWS = 500;
+const CSV_MAX_BYTES = 1_000_000;
+
+function parseCsvMatrix(text) {
+  const clean = String(text || '').replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (clean[i + 1] === '"') {
+          cell += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        cell += ch;
+      }
+      continue;
+    }
+    if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(cell);
+      cell = '';
+    } else if (ch === '\r' || ch === '\n') {
+      if (ch === '\r' && clean[i + 1] === '\n') i++;
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+    } else {
+      cell += ch;
+    }
+  }
+  if (cell.length > 0 || row.length > 0) {
+    row.push(cell);
+    rows.push(row);
+  }
+  return rows.filter(r => r.some(v => v.trim() !== ''));
+}
+
+function buildCsvPreview(text, { fileName, fileSize, hasMaterial }) {
+  const globalErrors = [];
+  if (!String(text || '').trim()) {
+    globalErrors.push('File CSV kosong.');
+    return { fileName, fileSize, globalErrors, rows: [], validCount: 0, errorCount: 0 };
+  }
+
+  const matrix = parseCsvMatrix(text);
+  if (!matrix.length) {
+    globalErrors.push('File tidak berisi soal.');
+    return { fileName, fileSize, globalErrors, rows: [], validCount: 0, errorCount: 0 };
+  }
+
+  const headers = matrix[0].map(h => h.trim());
+  const required = hasMaterial
+    ? ['question_text', 'correct', 'option_a', 'option_b']
+    : ['jenjang', 'mapel', 'question_text', 'correct', 'option_a', 'option_b'];
+  const missing = required.filter(col => !headers.includes(col));
+  if (missing.length) {
+    globalErrors.push(`Kolom wajib tidak ada: ${missing.join(', ')}.`);
+    return { fileName, fileSize, globalErrors, rows: [], validCount: 0, errorCount: 0 };
+  }
+
+  const dataRows = matrix.slice(1);
+  if (!dataRows.length) {
+    globalErrors.push('File tidak berisi soal.');
+    return { fileName, fileSize, globalErrors, rows: [], validCount: 0, errorCount: 0 };
+  }
+  if (dataRows.length > CSV_MAX_ROWS) {
+    globalErrors.push(`Maksimal ${CSV_MAX_ROWS} soal per file (ditemukan ${dataRows.length} baris).`);
+  }
+
+  const rows = dataRows.slice(0, CSV_MAX_ROWS).map((cells, idx) => {
+    const record = {};
+    headers.forEach((h, colIdx) => {
+      record[h] = (cells[colIdx] ?? '').trim();
+    });
+
+    const errors = [];
+    if (!hasMaterial) {
+      if (!record.jenjang) errors.push('jenjang tidak boleh kosong.');
+      if (!record.mapel) errors.push('mapel tidak boleh kosong.');
+    }
+
+    const kelasRaw = record.kelas || '';
+    if (kelasRaw && !/^-?\d+$/.test(kelasRaw)) {
+      errors.push(`kelas harus berupa angka (isi: '${kelasRaw}').`);
+    }
+
+    const diffRaw = record.difficulty || '';
+    let difficulty = null;
+    if (diffRaw) {
+      if (!/^[123]$/.test(diffRaw)) {
+        errors.push('difficulty harus 1, 2, atau 3 (atau kosong).');
+      } else {
+        difficulty = Number(diffRaw);
+      }
+    }
+
+    const questionText = record.question_text || '';
+    if (!questionText) errors.push('question_text tidak boleh kosong.');
+
+    const options = OPTION_KEYS
+      .map(key => ({ key: key.toUpperCase(), text: record[`option_${key}`] || '' }))
+      .filter(opt => opt.text !== '');
+
+    if (!record.option_a) errors.push('option_a tidak boleh kosong.');
+    if (!record.option_b) errors.push('option_b tidak boleh kosong.');
+
+    const correct = (record.correct || '').toUpperCase();
+    const validKeys = options.map(opt => opt.key);
+    if (!correct) {
+      errors.push('correct tidak boleh kosong.');
+    } else if (!['A', 'B', 'C', 'D', 'E'].includes(correct)) {
+      errors.push(`correct harus A, B, C, D, atau E (isi: '${correct}').`);
+    } else if (!validKeys.includes(correct)) {
+      errors.push(`Opsi untuk kunci '${correct}' kosong.`);
+    }
+
+    return {
+      lineNumber: idx + 2,
+      questionText,
+      options,
+      correct,
+      difficulty,
+      topic: record.topic || '',
+      explanation: record.explanation || '',
+      errors
+    };
+  });
+
+  const errorCount = rows.filter(r => r.errors.length > 0).length;
+  return {
+    fileName,
+    fileSize,
+    globalErrors,
+    rows,
+    validCount: rows.length - errorCount,
+    errorCount
+  };
+}
 
 function errorText(error) {
   const data = error?.data;
@@ -63,6 +211,9 @@ export class AdminController extends BaseController {
     this.loading = true;
     this.questionsLoading = false;
     this.error = null;
+    this.csvFileMeta = null;
+    this.csvRawText = '';
+    this.csvPreview = null;
     this.notice = query.imported ? `${Number(query.imported)} soal berhasil diimpor ke materi.` : null;
   }
 
@@ -145,6 +296,11 @@ export class AdminController extends BaseController {
 
     this.bind('change', '#admin-csv-material', (event, select) => {
       this.setMaterial(select.value, { refreshQuestions: false });
+      this.updateCsvPreview();
+    });
+
+    this.bind('change', '#admin-csv-form input[name="csv_file"]', async (event, input) => {
+      await this.loadCsvPreview(input.files?.[0] || null);
     });
 
     this.bind('click', '[data-action="csv-template"]', () => this.downloadTemplate());
@@ -826,6 +982,49 @@ export class AdminController extends BaseController {
 
     this.view.render(this);
     await this.loadQuestions();
+  }
+
+  async loadCsvPreview(file) {
+    if (!file) {
+      this.csvFileMeta = null;
+      this.csvRawText = '';
+      this.csvPreview = null;
+      this.view.renderCsvPreview(this);
+      return;
+    }
+
+    this.csvFileMeta = { name: file.name, size: file.size };
+    if (file.size > CSV_MAX_BYTES) {
+      this.csvRawText = '';
+      this.csvPreview = {
+        fileName: file.name,
+        fileSize: file.size,
+        globalErrors: ['File terlalu besar (maksimal 1 MB).'],
+        rows: [],
+        validCount: 0,
+        errorCount: 0
+      };
+      this.view.renderCsvPreview(this);
+      return;
+    }
+
+    this.csvRawText = await file.text();
+    this.updateCsvPreview();
+  }
+
+  updateCsvPreview() {
+    if (!this.csvFileMeta) {
+      this.csvPreview = null;
+      this.view.renderCsvPreview(this);
+      return;
+    }
+    if (this.csvFileMeta.size > CSV_MAX_BYTES) return;
+    this.csvPreview = buildCsvPreview(this.csvRawText, {
+      fileName: this.csvFileMeta.name,
+      fileSize: this.csvFileMeta.size,
+      hasMaterial: Boolean(this.materialId)
+    });
+    this.view.renderCsvPreview(this);
   }
 
   async importCsv(form) {
