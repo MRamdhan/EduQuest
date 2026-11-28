@@ -19,6 +19,8 @@ const DIFFICULTY_MIN_RANK = {
   3: 'Gold'
 };
 
+const QUIZ_PAGE_SIZE = 9;
+
 const SUBJECT_EMOJI = [
   ['biologi', '🧬'], ['fisika', '⚛️'], ['kimia', '🧪'], ['ipa', '🔬'],
   ['matematika', '📐'], ['bahasa indonesia', '📖'], ['bahasa inggris', '🗣️'],
@@ -58,6 +60,7 @@ export class QuizView {
     }
     if (quiz.phase === 'review') {
       this.root.innerHTML = this.renderReview(state);
+      renderMath(this.root);
       return;
     }
     if (quiz.phase === 'question') {
@@ -368,7 +371,38 @@ export class QuizView {
         </div>
       `;
     }
-    return filtered.map(item => this.renderQuizCard(item)).join('');
+
+    const totalPages = Math.ceil(filtered.length / QUIZ_PAGE_SIZE);
+    const currentPage = Math.min(
+      Math.max(1, Number(filter.page) || 1),
+      totalPages
+    );
+    const firstIndex = (currentPage - 1) * QUIZ_PAGE_SIZE;
+    const visibleItems = filtered.slice(firstIndex, firstIndex + QUIZ_PAGE_SIZE);
+    const lastIndex = firstIndex + visibleItems.length;
+    const pagination = totalPages > 1
+      ? `
+        <nav class="col-span-full flex flex-col items-center justify-between gap-3 border-t border-brand-100 pt-4 sm:flex-row" aria-label="Paginasi daftar kuis">
+          <p class="text-xs font-semibold text-slate-500">Menampilkan ${firstIndex + 1}–${lastIndex} dari ${filtered.length} kuis</p>
+          <div class="flex items-center gap-1">
+            <button type="button" data-action="quiz-page" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''}
+              class="rounded-xl border border-brand-100 px-3 py-1.5 text-xs font-extrabold text-brand-700 transition hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40">‹</button>
+            ${Array.from({ length: totalPages }, (_, index) => index + 1).map(page => `
+              <button type="button" data-action="quiz-page" data-page="${page}" aria-current="${page === currentPage ? 'page' : 'false'}"
+                class="rounded-xl px-3 py-1.5 text-xs font-extrabold transition ${page === currentPage
+                  ? 'bg-brand-700 text-white'
+                  : 'border border-brand-100 text-brand-700 hover:bg-brand-50'}">${page}</button>
+            `).join('')}
+            <button type="button" data-action="quiz-page" data-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''}
+              class="rounded-xl border border-brand-100 px-3 py-1.5 text-xs font-extrabold text-brand-700 transition hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40">›</button>
+          </div>
+        </nav>
+      `
+      : `
+        <p class="col-span-full pt-1 text-center text-xs font-semibold text-slate-500">Menampilkan ${firstIndex + 1}–${lastIndex} dari ${filtered.length} kuis</p>
+      `;
+
+    return `${visibleItems.map(item => this.renderQuizCard(item)).join('')}${pagination}`;
   }
 
   updateQuizList(data) {

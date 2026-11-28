@@ -16,20 +16,36 @@ export class QuizController extends BaseController {
 
     this.bind('input', '[data-quiz-search]', (event, target) => {
       const filter = this.app.store.state.quiz.filter;
-      if (filter) filter.search = target.value || '';
+      if (filter) {
+        filter.search = target.value || '';
+        filter.page = 1;
+      }
       this.view.updateQuizList(this.viewData());
     });
 
     this.bind('change', '[data-quiz-subject]', (event, target) => {
       const filter = this.app.store.state.quiz.filter;
-      if (filter) filter.subjectId = target.value || 'all';
+      if (filter) {
+        filter.subjectId = target.value || 'all';
+        filter.page = 1;
+      }
       this.view.updateQuizList(this.viewData());
     });
 
     this.bind('click', '[data-action="quiz-filter-status"]', (event, target) => {
       const filter = this.app.store.state.quiz.filter;
-      if (filter) filter.status = target.dataset.status || 'all';
+      if (filter) {
+        filter.status = target.dataset.status || 'all';
+        filter.page = 1;
+      }
       this.render();
+    });
+
+    this.bind('click', '[data-action="quiz-page"]', (event, target) => {
+      const filter = this.app.store.state.quiz.filter;
+      if (!filter || target.disabled) return;
+      filter.page = Number(target.dataset.page) || 1;
+      this.view.updateQuizList(this.viewData());
     });
 
     this.bind('click', '[data-action="preview-quiz"]', (event, target) => {

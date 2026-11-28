@@ -794,19 +794,17 @@ function questionFormMarkup(data) {
             </label>
           `).join('')}
         </div>
-        <div class="grid gap-3 sm:grid-cols-2">
-          <label class="block text-xs font-extrabold text-ink-900">Kunci Jawaban
-            <select name="correct" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
-              ${optionsHtml(OPTION_KEYS.map(key => [key.toUpperCase(), key.toUpperCase()]), 'A')}
-            </select>
-          </label>
-          <label class="block text-xs font-extrabold text-ink-900">Petunjuk (opsional)
-            <input type="text" name="hint"
-              class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs outline-none focus:border-brand-600">
-          </label>
-        </div>
+        <label class="block text-xs font-extrabold text-ink-900">Kunci Jawaban
+          <select name="correct" class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-600">
+            ${optionsHtml(OPTION_KEYS.map(key => [key.toUpperCase(), key.toUpperCase()]), 'A')}
+          </select>
+        </label>
+        <label class="block text-xs font-extrabold text-ink-900">Petunjuk (opsional)
+          <textarea name="hint" rows="3"
+            class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600"></textarea>
+        </label>
         <label class="block text-xs font-extrabold text-ink-900">Pembahasan (opsional)
-          <textarea name="explanation" rows="2"
+          <textarea name="explanation" rows="5"
             class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600"></textarea>
         </label>
         <button type="submit" class="btn-primary btn-sm w-full sm:w-auto">Simpan Soal</button>
@@ -1208,7 +1206,7 @@ function editQuestionModalMarkup(data) {
   }
   return `
     <div class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ink-950/60 p-4 backdrop-blur-xs">
-      <div class="relative my-auto max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-brand-100 bg-white p-6 shadow-2xl">
+      <div class="relative my-auto max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-brand-100 bg-white p-6 shadow-2xl">
         <div class="flex items-center justify-between border-b border-brand-100 pb-3">
           <div>
             <h3 class="font-display text-lg font-extrabold text-ink-900">Edit Soal #${q.id}</h3>
@@ -1250,16 +1248,14 @@ function editQuestionModalMarkup(data) {
             <input type="checkbox" name="is_active" ${q.is_active !== false ? 'checked' : ''} class="h-4 w-4 accent-brand-700">
             <span>Soal aktif (dapat dipilih untuk kuis)</span>
           </label>
-          <div class="grid gap-3 sm:grid-cols-2">
-            <label class="block text-xs font-extrabold text-ink-900">Petunjuk (opsional)
-              <input type="text" name="hint" value="${escapeHtml(q.hint || '')}"
-                class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
-            </label>
-            <label class="block text-xs font-extrabold text-ink-900">Pembahasan (opsional)
-              <input type="text" name="explanation" value="${escapeHtml(q.explanation || '')}"
-                class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
-            </label>
-          </div>
+          <label class="block text-xs font-extrabold text-ink-900">Petunjuk (opsional)
+            <textarea name="hint" rows="3"
+              class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">${escapeHtml(q.hint || '')}</textarea>
+          </label>
+          <label class="block text-xs font-extrabold text-ink-900">Pembahasan (opsional)
+            <textarea name="explanation" rows="6"
+              class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">${escapeHtml(q.explanation || '')}</textarea>
+          </label>
           <div class="flex items-center justify-end gap-2 border-t border-brand-50 pt-3">
             <button type="button" data-action="close-modal" class="cursor-pointer rounded-2xl border border-slate-200 px-4 py-2 text-xs font-extrabold text-slate-600 hover:bg-slate-50">Batal</button>
             <button type="submit" class="btn-primary btn-sm">Simpan Perubahan</button>

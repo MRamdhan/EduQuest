@@ -77,7 +77,8 @@ export function createQuizState() {
     filter: {
       search: '',
       subjectId: 'all',
-      status: 'all'
+      status: 'all',
+      page: 1
     }
   };
 }
