@@ -15,7 +15,12 @@ export class NavbarView {
     const desktopNav = this.root.querySelector('#nav-desktop');
     const mobileUserCard = this.root.querySelector('#mobile-user-card');
     const mobileMenu = this.root.querySelector('#mobile-menu');
+    const menuBtn = this.root.querySelector('#menu-btn');
     if (!container) return;
+
+    if (menuBtn) {
+      menuBtn.classList.toggle('hidden', !state.isLoggedIn);
+    }
 
     if (!state.isLoggedIn) {
       if (desktopNav) {
@@ -23,6 +28,7 @@ export class NavbarView {
         desktopNav.classList.remove('md:flex');
       }
       if (mobileMenu) {
+        mobileMenu.classList.add('hidden');
         mobileMenu.querySelectorAll('[data-nav]').forEach(button => button.classList.add('hidden'));
       }
       if (mobileUserCard) {
@@ -31,10 +37,10 @@ export class NavbarView {
       }
       container.innerHTML = `
         <button type="button" data-action="open-auth" data-view="login"
-          class="cursor-pointer rounded-xl border-2 border-brand-200 bg-white px-4 py-2 font-display text-sm font-bold text-brand-700 transition hover:bg-brand-50">
+          class="cursor-pointer rounded-xl border-2 border-brand-200 bg-white px-3 py-1.5 font-display text-xs font-bold text-brand-700 transition hover:bg-brand-50 sm:px-4 sm:py-2 sm:text-sm">
           Masuk
         </button>
-        <button type="button" data-action="open-auth" data-view="choice" class="btn-primary btn-sm">
+        <button type="button" data-action="open-auth" data-view="choice" class="btn-primary btn-sm whitespace-nowrap px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm">
           Mulai Quest
         </button>
       `;
@@ -44,7 +50,8 @@ export class NavbarView {
     const isAdminRoute = Boolean(state.route && state.route.startsWith('/admin'));
     const isStaff = Boolean(state.user?.isStaff);
     if (desktopNav) {
-      desktopNav.classList.toggle('hidden', isAdminRoute);
+      // Tetap sembunyikan di mobile (< md); tampilkan hanya di desktop saat bukan halaman admin.
+      desktopNav.classList.add('hidden');
       desktopNav.classList.toggle('md:flex', !isAdminRoute);
       desktopNav.querySelectorAll('button[data-nav]').forEach(button => {
         const isAdminNav = button.dataset.nav === 'admin';
@@ -84,17 +91,17 @@ export class NavbarView {
 
         <div class="relative" id="profile-dropdown-wrapper">
           <button type="button" id="profile-menu-btn" data-action="toggle-profile" aria-expanded="false" aria-haspopup="true"
-            class="group inline-flex cursor-pointer select-none items-center gap-2.5 rounded-full py-1 pl-1 pr-2.5 transition hover:bg-brand-50/80 focus:outline-none">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brand-200 bg-brand-100 font-display text-sm font-extrabold text-brand-700 shadow-xs">
+            class="group inline-flex cursor-pointer select-none items-center gap-2 rounded-full py-1 pl-1 pr-1.5 transition hover:bg-brand-50/80 focus:outline-none sm:gap-2.5 sm:pr-2.5">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-brand-200 bg-brand-100 font-display text-xs font-extrabold text-brand-700 shadow-xs sm:h-10 sm:w-10 sm:text-sm">
               ${initial}
             </span>
-            <span class="font-display text-base font-extrabold tracking-tight text-ink-900">${shortName}</span>
-            <svg id="profile-chevron-icon" class="h-4 w-4 text-ink-900 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <span class="max-w-[84px] truncate font-display text-sm font-extrabold tracking-tight text-ink-900 sm:max-w-[140px] sm:text-base">${shortName}</span>
+            <svg id="profile-chevron-icon" class="h-4 w-4 shrink-0 text-ink-900 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
 
-          <div id="profile-dropdown-menu" class="absolute right-0 z-50 mt-3 hidden w-72 origin-top-right overflow-hidden rounded-[1.75rem] border border-brand-100 bg-white shadow-[0_18px_40px_-10px_rgba(76,29,149,0.22)]">
+          <div id="profile-dropdown-menu" class="absolute -right-10 z-50 mt-3 hidden w-72 max-w-[calc(100vw-1.5rem)] origin-top-right overflow-hidden rounded-[1.75rem] border border-brand-100 bg-white shadow-[0_18px_40px_-10px_rgba(76,29,149,0.22)] sm:right-0">
             <div class="flex items-start gap-3.5 px-5 pb-4 pt-5">
               <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brand-200 bg-brand-100 font-display text-base font-extrabold text-brand-700">
                 ${initial}
