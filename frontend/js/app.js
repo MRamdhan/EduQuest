@@ -165,7 +165,8 @@ export class EduQuestApp {
     }
 
     if (loggedIn && path === '/') {
-      await this.router.navigate(ROUTES.beranda, { replace: true });
+      const defaultRoute = this.store.state.user?.isStaff ? ROUTES.admin : ROUTES.beranda;
+      await this.router.navigate(defaultRoute, { replace: true });
       return false;
     }
 

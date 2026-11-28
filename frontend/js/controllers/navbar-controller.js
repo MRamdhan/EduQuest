@@ -83,6 +83,10 @@ export class NavbarController {
       this.app.auth.logout();
       return;
     }
+    if (action === 'admin') {
+      this.app.go('/admin');
+      return;
+    }
     if (action === 'profil') {
       this.app.go('/profil');
       return;

@@ -42,18 +42,19 @@ export class NavbarView {
     }
 
     const isAdminRoute = Boolean(state.route && state.route.startsWith('/admin'));
+    const isStaff = Boolean(state.user?.isStaff);
     if (desktopNav) {
-      desktopNav.classList.remove('hidden');
-      desktopNav.classList.add('md:flex');
+      desktopNav.classList.toggle('hidden', isAdminRoute);
+      desktopNav.classList.toggle('md:flex', !isAdminRoute);
       desktopNav.querySelectorAll('button[data-nav]').forEach(button => {
         const isAdminNav = button.dataset.nav === 'admin';
-        button.classList.toggle('hidden', isAdminNav ? !state.user.isStaff : isAdminRoute);
+        button.classList.toggle('hidden', isAdminNav ? !isStaff : (isAdminRoute || isStaff));
       });
     }
     if (mobileMenu) {
       mobileMenu.querySelectorAll('button[data-nav]').forEach(button => {
         const isAdminNav = button.dataset.nav === 'admin';
-        button.classList.toggle('hidden', isAdminNav ? !state.user.isStaff : isAdminRoute);
+        button.classList.toggle('hidden', isAdminNav ? !isStaff : (isAdminRoute || isStaff));
       });
     }
     this.root.querySelectorAll('[data-staff-only]').forEach(element => {
@@ -69,6 +70,7 @@ export class NavbarView {
 
     container.innerHTML = `
       <div class="flex items-center gap-3 sm:gap-4">
+        ${isStaff || isAdminRoute ? '' : `
         <div class="hidden min-w-[155px] flex-col items-end lg:flex">
           <div class="flex items-center gap-2 font-display text-[11px] font-extrabold">
             <span class="text-ink-900">${levelBadgeText}</span>
@@ -78,6 +80,7 @@ export class NavbarView {
             <div class="h-full rounded-full bg-brand-700 transition-all duration-300" style="width: ${percent}%"></div>
           </div>
         </div>
+        `}
 
         <div class="relative" id="profile-dropdown-wrapper">
           <button type="button" id="profile-menu-btn" data-action="toggle-profile" aria-expanded="false" aria-haspopup="true"
@@ -98,10 +101,10 @@ export class NavbarView {
               </div>
               <div class="min-w-0 flex-1">
                 <p class="truncate font-display text-[17px] font-extrabold leading-snug text-ink-900">${user.fullName}</p>
-                <p class="mt-0.5 text-[13px] font-semibold text-slate-600">${jenjangText(user)}</p>
+                <p class="mt-0.5 text-[13px] font-semibold text-slate-600">${isStaff ? 'Administrator · EduQuest' : jenjangText(user)}</p>
                 <span class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-brand-100/90 px-3 py-0.5 font-display text-xs font-extrabold text-brand-700">
-                  ${rankAsset ? `<img src="${rankAsset}" alt="${user.rank}" class="h-4 w-4 object-contain" />` : ''}
-                  <span>${levelBadgeText}</span>
+                  ${!isStaff && rankAsset ? `<img src="${rankAsset}" alt="${user.rank}" class="h-4 w-4 object-contain" />` : ''}
+                  <span>${isStaff ? 'Staf / Admin' : levelBadgeText}</span>
                 </span>
               </div>
             </div>
@@ -109,10 +112,17 @@ export class NavbarView {
             <div class="mx-4 border-t border-brand-100"></div>
 
             <div class="space-y-0.5 p-2">
+              ${isStaff ? `
+              <button type="button" data-profile-action="admin" class="group flex w-full cursor-pointer items-center gap-3.5 rounded-2xl px-4 py-2.5 text-left transition hover:bg-brand-50">
+                <svg class="h-5 w-5 shrink-0 text-brand-600 transition group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                <span class="font-display text-[15px] font-extrabold text-ink-900">Dashboard Admin</span>
+              </button>
+              ` : ''}
               <button type="button" data-profile-action="profil" class="group flex w-full cursor-pointer items-center gap-3.5 rounded-2xl px-4 py-2.5 text-left transition hover:bg-brand-50">
                 <svg class="h-5 w-5 shrink-0 text-brand-600 transition group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                 <span class="font-display text-[15px] font-extrabold text-ink-900">Profil Saya</span>
               </button>
+              ${isStaff ? '' : `
               <button type="button" data-profile-action="achievement" class="group flex w-full cursor-pointer items-center gap-3.5 rounded-2xl px-4 py-2.5 text-left transition hover:bg-brand-50">
                 <svg class="h-5 w-5 shrink-0 text-brand-600 transition group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V4H7v8zM7 6H4v2a3 3 0 003 3m10-5h3v2a3 3 0 01-3 3" /></svg>
                 <span class="font-display text-[15px] font-extrabold text-ink-900">Achievement</span>
@@ -121,6 +131,7 @@ export class NavbarView {
                 <svg class="h-5 w-5 shrink-0 text-brand-600 transition group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" /></svg>
                 <span class="font-display text-[15px] font-extrabold text-ink-900">Ubah Jenjang &amp; Kelas</span>
               </button>
+              `}
               <button type="button" data-profile-action="pengaturan" class="group flex w-full cursor-pointer items-center gap-3.5 rounded-2xl px-4 py-2.5 text-left transition hover:bg-brand-50">
                 <svg class="h-5 w-5 shrink-0 text-brand-600 transition group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                 <span class="font-display text-[15px] font-extrabold text-ink-900">Pengaturan</span>

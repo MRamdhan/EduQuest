@@ -17,6 +17,11 @@ export class ProfileView {
     const container = this.root.querySelector('#profile-root') || this.root;
     const user = state.user;
     const initial = getInitials(user.fullName);
+
+    if (user.isStaff) {
+      container.innerHTML = this.renderAdminProfile(user, initial);
+      return;
+    }
     const displayTotalXp = user.totalXp || 0;
     const displayCurrXp = user.xp || 0;
     const displayNextXp = user.nextLevelXp || 100;
@@ -348,6 +353,63 @@ export class ProfileView {
               </button>
             </div>
           `}
+        </div>
+      </div>
+    `;
+  }
+
+  renderAdminProfile(user, initial) {
+    return `
+      <div class="space-y-8">
+        <div>
+          <h1 class="font-display text-3xl font-extrabold text-ink-900 sm:text-4xl">Profil Admin</h1>
+          <p class="mt-1 text-xs text-slate-600 sm:text-sm">Kelola informasi akun dan akses cepat ke panel administrasi EduQuest.</p>
+        </div>
+
+        <div class="rounded-3xl border border-brand-100 bg-white p-6 shadow-xs sm:p-8">
+          <div class="grid items-center gap-8 lg:grid-cols-[1fr_340px]">
+            <div>
+              <div class="flex items-center gap-5">
+                <div class="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 border-brand-200 bg-brand-100 font-display text-3xl font-extrabold text-brand-700">
+                  ${initial}
+                </div>
+                <div>
+                  <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">ADMINISTRATOR · EDUQUEST</p>
+                  <h2 class="mt-0.5 font-display text-2xl font-extrabold text-ink-900 sm:text-3xl">${escapeHtml(user.fullName)}</h2>
+                  <p class="mt-1 text-sm font-semibold text-slate-600">
+                    @${escapeHtml(user.username || 'admin')}
+                    ${user.email ? ` · ${escapeHtml(user.email)}` : ''}
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <button type="button" data-action="open-feature" data-modal="profil"
+                  class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-brand-700 px-4 py-2.5 font-display text-xs font-extrabold text-white shadow-btn transition hover:bg-brand-600">
+                  ✏️ Edit Profil
+                </button>
+                <button type="button" data-action="open-feature" data-modal="pengaturan"
+                  class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-brand-200 bg-white px-4 py-2.5 font-display text-xs font-extrabold text-brand-700 transition hover:bg-brand-50">
+                  Pengaturan
+                </button>
+                <button type="button" data-action="go" data-route="/admin"
+                  class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 py-2.5 font-display text-xs font-extrabold text-brand-700 transition hover:bg-brand-100">
+                  &larr; Kembali ke Panel Admin
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-brand-100 bg-brand-50/50 p-5">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">Akses Cepat Admin</p>
+              <p class="mt-1 text-xs text-slate-600">Kelola materi pembelajaran, bank soal, dan data siswa.</p>
+              <div class="mt-4 grid grid-cols-2 gap-2">
+                <button type="button" data-action="go" data-route="/admin" class="cursor-pointer rounded-xl bg-white px-3 py-2 text-left text-xs font-extrabold text-ink-900 ring-1 ring-brand-100 transition hover:bg-brand-50">Dashboard</button>
+                <button type="button" data-action="go" data-route="/admin/materi" class="cursor-pointer rounded-xl bg-white px-3 py-2 text-left text-xs font-extrabold text-ink-900 ring-1 ring-brand-100 transition hover:bg-brand-50">Materi</button>
+                <button type="button" data-action="go" data-route="/admin/tinjauan" class="cursor-pointer rounded-xl bg-white px-3 py-2 text-left text-xs font-extrabold text-ink-900 ring-1 ring-brand-100 transition hover:bg-brand-50">Tinjauan Soal</button>
+                <button type="button" data-action="go" data-route="/admin/siswa" class="cursor-pointer rounded-xl bg-white px-3 py-2 text-left text-xs font-extrabold text-ink-900 ring-1 ring-brand-100 transition hover:bg-brand-50">Data Siswa</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     `;

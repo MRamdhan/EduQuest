@@ -164,7 +164,7 @@ export class AuthController {
       const displayName = user.fullName || user.firstName || user.username || values.username;
       this.app.toast.show(`Selamat datang, ${displayName}!`, 'Petualanganmu siap dilanjutkan.', '👋');
       await this.app.afterLogin().catch(() => {});
-      this.app.go('/beranda');
+      this.app.go(user.isStaff ? '/admin' : '/beranda');
     } catch (error) {
       const msg = this.view.loginErrorMessage(error);
       this.view.setLoginError(msg);
