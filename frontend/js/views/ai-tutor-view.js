@@ -54,21 +54,14 @@ export class AiTutorView {
     }
 
     const allMaterials = state.quest?.materials || [];
-    const subjectListHtml = subjects.map(subject => {
+    const subjectOptionsHtml = subjects.map(subject => {
       const isActive = Number(subject.id) === Number(activeSubject?.id);
       const materialCount = allMaterials.filter(material => Number(material.subject_id) === Number(subject.id)).length
         || Number(subject.material_count || 0);
       return `
-        <button type="button" data-action="select-ai-subject" data-subject="${subject.id}"
-          class="flex w-full cursor-pointer items-center gap-3.5 rounded-2xl p-3.5 text-left transition ${
-            isActive ? 'border-2 border-brand-700 bg-brand-50/90 shadow-2xs' : 'border border-brand-100 bg-white hover:bg-brand-50/40'
-          }">
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-100 bg-brand-50 text-lg">${escapeHtml(subject.icon || '📚')}</span>
-          <div class="min-w-0">
-            <p class="font-display text-sm font-extrabold text-ink-900">${escapeHtml(subject.name)}</p>
-            <p class="truncate text-xs text-slate-500">${materialCount} materi · ${Number(subject.lives ?? 3)}/${Number(subject.max_lives ?? 3)} nyawa</p>
-          </div>
-        </button>
+        <option value="${subject.id}" ${isActive ? 'selected' : ''}>
+          ${escapeHtml(subject.icon || '📚')} ${escapeHtml(subject.name)} (${materialCount} materi · ${Number(subject.lives ?? 3)}/${Number(subject.max_lives ?? 3)} nyawa)
+        </option>
       `;
     }).join('');
 
@@ -79,15 +72,18 @@ export class AiTutorView {
     const starters = this.startersFor(activeMaterial);
     const startersHtml = starters.map((starter, index) => `
       <button type="button" data-action="ask-ai-starter" data-index="${index}"
-        class="group flex cursor-pointer flex-col justify-between rounded-2xl border border-brand-100 bg-white p-4 text-left transition hover:border-brand-300 hover:bg-brand-50/30">
-        <div>
+        class="group flex cursor-pointer items-center justify-between gap-2 rounded-xl border border-brand-100 bg-white px-3 py-2 text-left transition hover:border-brand-300 hover:bg-brand-50/30 md:flex-col md:items-stretch md:justify-between md:rounded-2xl md:p-4">
+        <div class="min-w-0">
           <div class="flex items-center gap-2 font-display text-xs font-extrabold text-brand-700 sm:text-sm">
             ${starterIconSvg(starter.type)}
-            <span>${escapeHtml(starter.title)}</span>
+            <span class="truncate">${escapeHtml(starter.title)}</span>
           </div>
-          <p class="mt-2.5 text-xs leading-relaxed text-slate-600">${escapeHtml(starter.prompt)}</p>
+          <p class="mt-2.5 hidden text-xs leading-relaxed text-slate-600 md:block">${escapeHtml(starter.prompt)}</p>
         </div>
-        <span class="mt-4 inline-block font-display text-xs font-extrabold text-brand-700 transition group-hover:translate-x-0.5">Tanyakan ini &rarr;</span>
+        <span class="shrink-0 font-display text-[11px] font-extrabold text-brand-700 transition group-hover:translate-x-0.5 md:mt-4 md:inline-block md:text-xs">
+          <span class="md:hidden">Tanya &rarr;</span>
+          <span class="hidden md:inline">Tanyakan ini &rarr;</span>
+        </span>
       </button>
     `).join('');
 
@@ -145,12 +141,15 @@ export class AiTutorView {
         <span class="inline-flex items-center self-start rounded-full bg-brand-100/90 px-4 py-1.5 font-display text-xs font-extrabold text-brand-700">${escapeHtml(jenjangText(user))}</span>
       </div>
 
-      <div class="grid items-start gap-6 lg:grid-cols-[290px_1fr]">
-        <div class="space-y-4">
-          <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
-            <h2 class="font-display text-lg font-extrabold text-ink-900">Mau belajar apa?</h2>
+      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[290px_1fr]">
+        <div class="min-w-0 space-y-4">
+          <div class="rounded-3xl border border-brand-100 bg-white p-4 shadow-xs sm:p-5">
+            <label for="ai-subject-select" class="block font-display text-base font-extrabold text-ink-900 sm:text-lg">Mau belajar apa?</label>
             <p class="mt-0.5 text-xs text-slate-500">Mapel dengan materi tersedia untuk jenjangmu.</p>
-            <div class="mt-4 space-y-2.5">${subjectListHtml}</div>
+            <select id="ai-subject-select" data-field="ai-subject"
+              class="mt-3 w-full cursor-pointer rounded-2xl border border-brand-100 bg-white px-3.5 py-2.5 font-display text-xs font-extrabold text-ink-900 outline-none transition focus:border-brand-600 sm:text-sm">
+              ${subjectOptionsHtml}
+            </select>
           </div>
 
           <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
@@ -220,10 +219,10 @@ export class AiTutorView {
 
             ${chatHistoryHtml}
 
-            <div class="mt-6">
-              <h4 class="font-display text-base font-extrabold text-ink-900">Bingung mulai dari mana?</h4>
-              <p class="mt-0.5 text-xs text-slate-500">Pilih contoh pertanyaan, atau tulis pertanyaanmu sendiri.</p>
-              <div class="mt-3.5 grid gap-4 md:grid-cols-3">${startersHtml}</div>
+            <div class="mt-5 md:mt-6">
+              <h4 class="font-display text-sm font-extrabold text-ink-900 md:text-base">Bingung mulai dari mana?</h4>
+              <p class="mt-0.5 text-[11px] text-slate-500 md:text-xs">Pilih contoh pertanyaan, atau tulis pertanyaanmu sendiri.</p>
+              <div class="mt-2.5 grid grid-cols-1 gap-2 md:mt-3.5 md:grid-cols-3 md:gap-4">${startersHtml}</div>
             </div>
 
             <form data-form="ai-tutor" class="mt-6">

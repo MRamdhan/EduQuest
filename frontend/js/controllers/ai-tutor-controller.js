@@ -9,8 +9,8 @@ export class AiTutorController extends BaseController {
     this.view = new AiTutorView(this.root);
     this.subscribe();
 
-    this.bind('click', '[data-action="select-ai-subject"]', (event, target) => {
-      if (this.app.models.aiTutor.selectSubject(target.dataset.subject)) {
+    this.bind('change', '[data-field="ai-subject"]', (event, target) => {
+      if (this.app.models.aiTutor.selectSubject(target.value)) {
         this.app.toast.show('Mapel Dipilih', 'Topik AI Tutor berhasil diperbarui.', '📚');
       }
     });
