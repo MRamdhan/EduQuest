@@ -73,7 +73,7 @@ def _shift_month(year: int, month: int, delta: int) -> tuple[int, int]:
 
 def _activity(months: int) -> dict:
     now = timezone.localtime()
-    start_year, start_month = _shift_month(now.year, now.month, months - 1)
+    start_year, start_month = _shift_month(now.year, now.month, -(months - 1))
     rows = (
         QuizAttempt.objects.filter(started_at__gte=_month_start(start_year, start_month))
         .annotate(month=TruncMonth("started_at"))

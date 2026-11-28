@@ -1,0 +1,166 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_xii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Peluang",
+    "slug": "sma-12-matematika-peluang",
+    "kelas": 12,
+    "topic": "Peluang",
+    "topic_code": "MTK12-BAB4",
+    "summary": "Mempelajari ruang sampel, peluang suatu kejadian, frekuensi harapan, serta peluang kejadian majemuk (saling lepas, saling bebas, dan bersyarat).",
+    "source": "Matematika untuk SMA/MA/SMK/MAK Kelas XII (Edisi Revisi, Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 4,
+    "status": "published",
+    "content": "# Peluang\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menentukan **ruang sampel** dan **peluang suatu kejadian**.\n- Menghitung **frekuensi harapan** dan **peluang kejadian majemuk** (saling lepas, saling bebas, dan bersyarat).\n\n---\n\n## 1. Peluang Suatu Kejadian\nJika $S$ adalah ruang sampel dan $A$ adalah suatu kejadian, maka peluang kejadian $A$ adalah:\n$$P(A) = \\frac{n(A)}{n(S)}, \\quad 0 \\le P(A) \\le 1$$\n\n- **Peluang Komplemen ($A^c$):** $P(A^c) = 1 - P(A)$\n- **Frekuensi Harapan ($F_h$):** $F_h(A) = P(A) \\times N$ (dengan $N$ = banyak percobaan).\n\n---\n\n## 2. Peluang Kejadian Majemuk\n- **Aturan Penjumlahan (Gabungan):**\n  $$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$$\n\n- **Kejadian Saling Lepas ($A \\cap B = \\emptyset$):**\n  $$P(A \\cup B) = P(A) + P(B)$$\n\n- **Kejadian Saling Bebas:** Kejadian $A$ tidak memengaruhi kejadian $B$:\n  $$P(A \\cap B) = P(A) \\times P(B)$$\n\n- **Peluang Bersyarat:** Peluang $A$ terjadi dengan syarat $B$ telah terjadi:\n  $$P(A | B) = \\frac{P(A \\cap B)}{P(B)}$$\n\n---\n\n## Ringkasan\nMempelajari ruang sampel, peluang suatu kejadian, frekuensi harapan, serta peluang kejadian majemuk (saling lepas, saling bebas, dan bersyarat).\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk12-bab4-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "peluang kejadian"
+      ],
+      "question_text": "Sebuah dadu bersisi enam dilempar satu kali. Peluang munculnya mata dadu bilangan prima adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/6"
+        },
+        {
+          "key": "B",
+          "text": "1/3"
+        },
+        {
+          "key": "C",
+          "text": "1/2"
+        },
+        {
+          "key": "D",
+          "text": "2/3"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Bilangan prima pada dadu adalah {2, 3, 5}.",
+      "explanation": "n(A) = 3 (yaitu 2, 3, 5) dan n(S) = 6. Maka P(A) = 3/6 = 1/2."
+    },
+    {
+      "source_id": "mtk12-bab4-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "frekuensi harapan"
+      ],
+      "question_text": "Dua buah koin dilempar bersama-sama sebanyak 120 kali. Frekuensi harapan munculnya dua sisi gambar adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "20"
+        },
+        {
+          "key": "B",
+          "text": "30"
+        },
+        {
+          "key": "C",
+          "text": "40"
+        },
+        {
+          "key": "D",
+          "text": "60"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Ruang sampel 2 koin ada 4: {AA, AG, GA, GG}.",
+      "explanation": "P(GG) = 1/4. Frekuensi harapan = 1/4 × 120 = 30 kali."
+    },
+    {
+      "source_id": "mtk12-bab4-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "peluang saling lepas"
+      ],
+      "question_text": "Dari satu set kartu bridge (52 kartu), diambil satu kartu secara acak. Peluang terambil kartu As atau kartu King adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/13"
+        },
+        {
+          "key": "B",
+          "text": "2/13"
+        },
+        {
+          "key": "C",
+          "text": "4/13"
+        },
+        {
+          "key": "D",
+          "text": "1/26"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Kartu As ada 4 dan kartu King ada 4 (saling lepas).",
+      "explanation": "P(As ∪ King) = 4/52 + 4/52 = 8/52 = 2/13."
+    },
+    {
+      "source_id": "mtk12-bab4-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "peluang saling bebas"
+      ],
+      "question_text": "Peluang Andi lulus ujian adalah 0,8 dan peluang Budi lulus ujian adalah 0,7. Jika keduanya saling bebas, peluang keduanya lulus ujian adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "0,15"
+        },
+        {
+          "key": "B",
+          "text": "0,56"
+        },
+        {
+          "key": "C",
+          "text": "0,75"
+        },
+        {
+          "key": "D",
+          "text": "0,94"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Untuk kejadian saling bebas, P(A ∩ B) = P(A) × P(B).",
+      "explanation": "P(A ∩ B) = 0,8 × 0,7 = 0,56."
+    },
+    {
+      "source_id": "mtk12-bab4-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "peluang bersyarat"
+      ],
+      "question_text": "Dalam sebuah kotak terdapat 5 bola merah dan 3 bola biru. Diambil 2 bola satu per satu tanpa pengembalian. Peluang terambil bola pertama merah dan bola kedua biru adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "15/64"
+        },
+        {
+          "key": "B",
+          "text": "15/56"
+        },
+        {
+          "key": "C",
+          "text": "3/14"
+        },
+        {
+          "key": "D",
+          "text": "5/28"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Setelah bola merah diambil, sisa bola di kotak tinggal 7.",
+      "explanation": "P(M1) = 5/8. P(B2 | M1) = 3/7. Maka P(M1 ∩ B2) = (5/8) × (3/7) = 15/56."
+    }
+  ]
+}

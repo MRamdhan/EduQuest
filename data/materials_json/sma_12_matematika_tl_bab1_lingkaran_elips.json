@@ -1,0 +1,173 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Matematika Tingkat Lanjut",
+  "source_dataset": "kemendikbud_bs_xii_tl_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Lingkaran, Elips, dan Garis Singgung Lingkaran",
+    "slug": "sma-12-matematika-tl-lingkaran-elips",
+    "kelas": 12,
+    "topic": "Lingkaran, Elips, dan Garis Singgung Lingkaran",
+    "topic_code": "MTL12-BAB1",
+    "summary": "Mempelajari persamaan lingkaran bentuk standar dan umum, definisi serta unsur dan persamaan standar elips, kedudukan titik dan garis terhadap lingkaran, serta persamaan garis singgung lingkaran.",
+    "source": "Matematika Tingkat Lanjut untuk SMA/MA Kelas XII (Edisi Revisi, Kemendikbudristek 2025)",
+    "estimated_minutes": 25,
+    "order": 1,
+    "status": "published",
+    "content": "# Lingkaran, Elips, dan Garis Singgung Lingkaran\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menentukan **persamaan lingkaran** dalam bentuk standar maupun bentuk umum beserta pusat dan jari-jarinya.\n- Memahami definisi, unsur-unsur, dan **persamaan standar elips**.\n- Menentukan **kedudukan titik dan garis terhadap lingkaran**.\n- Menentukan **persamaan garis singgung lingkaran** baik melalui titik pada lingkaran, bergradien tertentu, maupun dari titik di luar lingkaran.\n\n---\n\n## 1. Persamaan Lingkaran (Bentuk Standar & Umum)\n**Lingkaran** adalah tempat kedudukan titik-titik $(x, y)$ pada bidang datar yang berjarak sama terhadap sebuah titik tetap. Titik tetap tersebut disebut **pusat lingkaran** dan jarak yang tetap disebut **jari-jari** ($r > 0$).\n\n### a. Bentuk Standar Persamaan Lingkaran\n1. **Pusat di $O(0, 0)$ dan jari-jari $r$:**\n   $$x^2 + y^2 = r^2$$\n\n2. **Pusat di $P(a, b)$ dan jari-jari $r$:**\n   $$(x - a)^2 + (y - b)^2 = r^2$$\n\n### b. Bentuk Umum Persamaan Lingkaran\nDengan menjabarkan $(x - a)^2 + (y - b)^2 = r^2$, diperoleh **bentuk umum persamaan lingkaran**:\n\n$$x^2 + y^2 + Ax + By + C = 0$$\n\ndengan hubungan:\n\n- **Koordinat pusat:** $P\\left(-\\frac{A}{2}, -\\frac{B}{2}\\right)$\n- **Panjang jari-jari:**\n  $$r = \\sqrt{\\left(-\\frac{A}{2}\\right)^2 + \\left(-\\frac{B}{2}\\right)^2 - C} = \\sqrt{\\frac{A^2}{4} + \\frac{B^2}{4} - C}$$\n  *(Lingkaran nyata terbentuk jika $\\frac{A^2}{4} + \\frac{B^2}{4} - C > 0$.)*\n\n**Contoh:** Tentukan pusat dan jari-jari lingkaran $x^2 + y^2 - 6x + 8y - 11 = 0$.\n\n- Diperoleh $A = -6$, $B = 8$, dan $C = -11$.\n- Pusat: $P\\left(-\\frac{-6}{2}, -\\frac{8}{2}\\right) = (3, -4)$.\n- Jari-jari: $r = \\sqrt{3^2 + (-4)^2 - (-11)} = \\sqrt{9 + 16 + 11} = \\sqrt{36} = 6$.\n\n---\n\n## 2. Elips: Definisi, Unsur-Unsur, dan Persamaan Standar\n**Elips** adalah tempat kedudukan titik-titik pada bidang datar yang **jumlah jaraknya terhadap dua titik tetap selalu konstan**. Kedua titik tetap tersebut disebut **titik fokus** ($F_1$ dan $F_2$), dan jumlah jarak yang konstan tersebut sama dengan panjang sumbu mayor ($2a$).\n\n### a. Unsur-Unsur Elips\nMisalkan $a > b > 0$:\n\n- **Sumbu mayor (sumbu utama):** segmen garis terpanjang yang melalui kedua fokus, panjangnya $2a$ ($a$ = setengah sumbu mayor).\n- **Sumbu minor (sumbu sekawan):** segmen garis yang tegak lurus sumbu mayor di pusat elips, panjangnya $2b$ ($b$ = setengah sumbu minor).\n- **Titik fokus ($F_1, F_2$):** berjarak $c$ dari pusat elips, dengan hubungan:\n  $$c^2 = a^2 - b^2$$\n\n- **Puncak mayor dan minor:** ujung-ujung sumbu mayor dan sumbu minor.\n- **Eksentrisitas ($e$):** ukuran kelonjongan elips ($0 < e < 1$):\n  $$e = \\frac{c}{a}$$\n  Semakin kecil $e$ (mendekati $0$), elips semakin menyerupai lingkaran.\n\n### b. Persamaan Standar Elips\n1. **Pusat di $O(0, 0)$:**\n   - **Elips Horizontal** (sumbu mayor sejajar sumbu-$x$, penyebut $x^2$ lebih besar):\n     $$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1 \\quad (a > b > 0)$$\n     Fokus: $(\\pm c, 0)$, puncak mayor: $(\\pm a, 0)$, puncak minor: $(0, \\pm b)$.\n\n   - **Elips Vertikal** (sumbu mayor sejajar sumbu-$y$, penyebut $y^2$ lebih besar):\n     $$\\frac{x^2}{b^2} + \\frac{y^2}{a^2} = 1 \\quad (a > b > 0)$$\n     Fokus: $(0, \\pm c)$, puncak mayor: $(0, \\pm a)$, puncak minor: $(\\pm b, 0)$.\n\n2. **Pusat di $P(h, k)$:**\n   - **Elips Horizontal:** $\\frac{(x - h)^2}{a^2} + \\frac{(y - k)^2}{b^2} = 1$, fokus $(h \\pm c, k)$.\n   - **Elips Vertikal:** $\\frac{(x - h)^2}{b^2} + \\frac{(y - k)^2}{a^2} = 1$, fokus $(h, k \\pm c)$.\n\n**Contoh:** Diketahui elips $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$.\n\n- Karena $25 > 16$, elips bersifat horizontal dengan $a^2 = 25 \\implies a = 5$ dan $b^2 = 16 \\implies b = 4$.\n- $c = \\sqrt{a^2 - b^2} = \\sqrt{25 - 16} = 3$.\n- Titik fokus berada di $(-3, 0)$ dan $(3, 0)$, serta eksentrisitasnya $e = \\frac{c}{a} = \\frac{3}{5}$.\n\n---\n\n## 3. Kedudukan Titik dan Garis Terhadap Lingkaran\n\n### a. Kedudukan Titik $T(x_1, y_1)$ Terhadap Lingkaran\nKedudukan titik ditentukan dengan mensubstitusikan $(x_1, y_1)$ ke ruas kiri persamaan lingkaran (**kuasa titik** $K$):\n\n1. Untuk lingkaran $(x - a)^2 + (y - b)^2 = r^2$, hitung $K = (x_1 - a)^2 + (y_1 - b)^2$:\n   - $K < r^2 \\implies$ titik berada **di dalam** lingkaran.\n   - $K = r^2 \\implies$ titik terletak **pada** lingkaran.\n   - $K > r^2 \\implies$ titik berada **di luar** lingkaran.\n2. Untuk bentuk umum $x^2 + y^2 + Ax + By + C = 0$, hitung $K = x_1^2 + y_1^2 + Ax_1 + By_1 + C$:\n   - $K < 0 \\implies$ **di dalam** lingkaran.\n   - $K = 0 \\implies$ **pada** lingkaran.\n   - $K > 0 \\implies$ **di luar** lingkaran.\n\n### b. Kedudukan Garis Terhadap Lingkaran\nUntuk menentukan kedudukan garis terhadap lingkaran, terdapat dua cara utama:\n\n1. **Metode Diskriminan ($D$):** Substitusikan persamaan garis $y = mx + n$ ke persamaan lingkaran hingga membentuk persamaan kuadrat $px^2 + qx + s = 0$, lalu hitung $D = q^2 - 4ps$:\n   - $D > 0 \\implies$ garis **memotong** lingkaran di dua titik berbeda.\n   - $D = 0 \\implies$ garis **menyinggung** lingkaran di satu titik.\n   - $D < 0 \\implies$ garis **tidak memotong** maupun menyinggung lingkaran.\n2. **Metode Jarak Pusat ke Garis ($d$):** Jarak pusat $P(a, b)$ ke garis $px + qy + s = 0$ adalah $d = \\frac{|pa + qb + s|}{\\sqrt{p^2 + q^2}}$:\n   - $d < r \\implies$ memotong di dua titik.\n   - $d = r \\implies$ menyinggung lingkaran.\n   - $d > r \\implies$ tidak memotong lingkaran.\n\n---\n\n## 4. Garis Singgung Lingkaran\n\n### a. Garis Singgung Melalui Titik $T(x_1, y_1)$ pada Lingkaran\nGunakan aturan **bagi adil** pada persamaan lingkaran:\n\n- **Lingkaran $x^2 + y^2 = r^2$:**\n  $$x_1 x + y_1 y = r^2$$\n\n- **Lingkaran $(x - a)^2 + (y - b)^2 = r^2$:**\n  $$(x_1 - a)(x - a) + (y_1 - b)(y - b) = r^2$$\n\n- **Lingkaran $x^2 + y^2 + Ax + By + C = 0$:**\n  $$x_1 x + y_1 y + \\frac{A}{2}(x + x_1) + \\frac{B}{2}(y + y_1) + C = 0$$\n\n### b. Garis Singgung Lingkaran dengan Gradien $m$\nJika diketahui gradien garis singgung $m$ (misalnya sejajar atau tegak lurus garis lain):\n\n- **Lingkaran $x^2 + y^2 = r^2$:**\n  $$y = mx \\pm r\\sqrt{1 + m^2}$$\n\n- **Lingkaran $(x - a)^2 + (y - b)^2 = r^2$:**\n  $$y - b = m(x - a) \\pm r\\sqrt{1 + m^2}$$\n\n### c. Garis Singgung dari Titik $Q(x_1, y_1)$ di Luar Lingkaran\nDari satu titik di luar lingkaran dapat ditarik **dua garis singgung**. Langkah menentukannya:\n\n1. **Cara Garis Kutub (Polar):** Bentuk persamaan garis kutub menggunakan rumus bagi adil dengan $(x_1, y_1)$, lalu potongkan garis kutub dengan lingkaran untuk memperoleh kedua titik singgungnya, kemudian susun persamaan garis singgung melalui masing-masing titik singgung.\n2. **Cara Gradien:** Misalkan persamaan garis melalui $Q(x_1, y_1)$ adalah $y - y_1 = m(x - x_1)$, lalu gunakan syarat menyinggung $d = r$ (jarak pusat ke garis sama dengan jari-jari) atau $D = 0$ untuk menentukan dua nilai $m$.\n\n---\n\n## Ringkasan\nMempelajari persamaan lingkaran bentuk standar dan umum, definisi serta unsur dan persamaan standar elips, kedudukan titik dan garis terhadap lingkaran, serta persamaan garis singgung lingkaran.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtl12-bab1-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "persamaan umum lingkaran",
+        "pusat dan jari-jari"
+      ],
+      "question_text": "Diketahui persamaan umum lingkaran x² + y² - 6x + 8y - 11 = 0. Koordinat pusat dan panjang jari-jari lingkaran tersebut berturut-turut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pusat (-3, 4) dan r = 6"
+        },
+        {
+          "key": "B",
+          "text": "Pusat (3, -4) dan r = 6"
+        },
+        {
+          "key": "C",
+          "text": "Pusat (3, -4) dan r = 36"
+        },
+        {
+          "key": "D",
+          "text": "Pusat (-6, 8) dan r = 5"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan rumus pusat (-A/2, -B/2) dan r = √((-A/2)² + (-B/2)² - C) dengan A = -6, B = 8, dan C = -11.",
+      "explanation": "Dari x² + y² - 6x + 8y - 11 = 0 diperoleh A = -6, B = 8, C = -11. Pusat = (-(-6)/2, -8/2) = (3, -4). Jari-jari r = √(3² + (-4)² - (-11)) = √(9 + 16 + 11) = √36 = 6."
+    },
+    {
+      "source_id": "mtl12-bab1-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "kedudukan titik terhadap lingkaran",
+        "persamaan standar lingkaran"
+      ],
+      "question_text": "Diketahui lingkaran L ≡ (x - 2)² + (y + 1)² = 25. Kedudukan titik A(5, 3) terhadap lingkaran L adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Di dalam lingkaran"
+        },
+        {
+          "key": "B",
+          "text": "Pada lingkaran"
+        },
+        {
+          "key": "C",
+          "text": "Di luar lingkaran"
+        },
+        {
+          "key": "D",
+          "text": "Merupakan titik pusat lingkaran"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Substitusikan titik A(5, 3) ke ruas kiri persamaan lingkaran, lalu bandingkan hasilnya dengan r² = 25.",
+      "explanation": "Substitusi (5, 3) ke (x - 2)² + (y + 1)² menghasilkan (5 - 2)² + (3 + 1)² = 3² + 4² = 9 + 16 = 25. Karena hasilnya sama dengan r² = 25, titik A(5, 3) terletak pada lingkaran."
+    },
+    {
+      "source_id": "mtl12-bab1-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "elips",
+        "titik fokus",
+        "eksentrisitas"
+      ],
+      "question_text": "Diketahui persamaan elips x²/25 + y²/16 = 1. Koordinat titik fokus dan nilai eksentrisitas elips tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fokus (±3, 0) dan e = 3/5"
+        },
+        {
+          "key": "B",
+          "text": "Fokus (0, ±3) dan e = 3/5"
+        },
+        {
+          "key": "C",
+          "text": "Fokus (±4, 0) dan e = 4/5"
+        },
+        {
+          "key": "D",
+          "text": "Fokus (±3, 0) dan e = 3/4"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Karena 25 > 16, elips bersifat horizontal dengan a² = 25 dan b² = 16. Hitung c = √(a² - b²) dan e = c/a.",
+      "explanation": "Pada elips x²/25 + y²/16 = 1, penyebut terbesar ada di bawah x² sehingga sumbu mayor horizontal dengan a = 5 dan b = 4. Maka c = √(25 - 16) = √9 = 3. Koordinat fokusnya (±c, 0) = (±3, 0) dan eksentrisitas e = c/a = 3/5."
+    },
+    {
+      "source_id": "mtl12-bab1-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "garis singgung lingkaran",
+        "titik pada lingkaran"
+      ],
+      "question_text": "Persamaan garis singgung lingkaran x² + y² = 25 yang melalui titik P(3, -4) adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "3x + 4y = 25"
+        },
+        {
+          "key": "B",
+          "text": "3x - 4y = 25"
+        },
+        {
+          "key": "C",
+          "text": "4x - 3y = 25"
+        },
+        {
+          "key": "D",
+          "text": "3x - 4y = 5"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Periksa bahwa P(3, -4) terletak pada lingkaran, lalu gunakan rumus bagi adil x₁x + y₁y = r².",
+      "explanation": "Titik P(3, -4) memenuhi 3² + (-4)² = 25 sehingga terletak pada lingkaran. Persamaan garis singgung melalui (x₁, y₁) pada x² + y² = r² adalah x₁x + y₁y = r², sehingga diperoleh 3x + (-4)y = 25 atau 3x - 4y = 25."
+    },
+    {
+      "source_id": "mtl12-bab1-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "garis singgung lingkaran",
+        "gradien",
+        "kedudukan garis"
+      ],
+      "question_text": "Salah satu persamaan garis singgung pada lingkaran (x - 1)² + (y + 2)² = 20 yang sejajar dengan garis 2x - y + 5 = 0 adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "y = 2x + 6"
+        },
+        {
+          "key": "B",
+          "text": "y = 2x + 10"
+        },
+        {
+          "key": "C",
+          "text": "y = 2x - 6"
+        },
+        {
+          "key": "D",
+          "text": "y = -2x + 6"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Garis sejajar memiliki gradien sama (m = 2). Gunakan rumus y - b = m(x - a) ± r√(1 + m²) dengan pusat (1, -2) dan r = √20.",
+      "explanation": "Dari garis 2x - y + 5 = 0 atau y = 2x + 5, diperoleh gradien m = 2. Lingkaran memiliki pusat (a, b) = (1, -2) dan r = √20. Persamaan garis singgungnya: y + 2 = 2(x - 1) ± √20 · √(1 + 2²) → y + 2 = 2x - 2 ± √100 → y = 2x - 4 ± 10. Dua garis singgungnya adalah y = 2x + 6 dan y = 2x - 14. Jadi, salah satunya adalah y = 2x + 6."
+    }
+  ]
+}

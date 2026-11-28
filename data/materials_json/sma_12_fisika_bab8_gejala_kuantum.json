@@ -1,0 +1,170 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Fisika",
+  "source_dataset": "kemendikbud_bs_xii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Gejala Kuantum",
+    "slug": "sma-12-fisika-gejala-kuantum",
+    "kelas": 12,
+    "topic": "Gejala Kuantum",
+    "topic_code": "FIS12-BAB8",
+    "summary": "Mempelajari efek fotolistrik secara mendalam, efek Compton, model atom Bohr, spektrum atom hidrogen, dan prinsip ketidakpastian Heisenberg.",
+    "source": "Fisika untuk SMA/MA Kelas XII (Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 8,
+    "status": "published",
+    "content": "# Gejala Kuantum\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menjelaskan **efek fotolistrik** dan menghitung energi kinetik fotoelektron.\n- Menganalisis **efek Compton** dan perubahan panjang gelombang foton setelah hamburan.\n- Mendeskripsikan **model atom Bohr** dan menghitung jari-jari serta energi orbit.\n- Menjelaskan **spektrum atom hidrogen** (deret Lyman, Balmer, Paschen, dsb.).\n- Menerapkan **prinsip ketidakpastian Heisenberg**.\n\n---\n\n## 1. Efek Fotolistrik\n**Efek fotolistrik** adalah pelepasan elektron dari permukaan logam ketika disinari cahaya dengan frekuensi cukup tinggi.\n\n- **Persamaan Einstein untuk efek fotolistrik:**\n  $$E_k = h f - W_0$$\n  dengan $E_k$ = energi kinetik fotoelektron, $h$ = konstanta Planck ($6{,}63 \\times 10^{-34}$ J·s), $f$ = frekuensi cahaya, dan $W_0 = h f_0$ = fungsi kerja logam.\n\n- **Frekuensi ambang ($f_0$):** frekuensi minimum agar elektron dapat terlepas ($E_k = 0$).\n- Efek fotolistrik **tidak bergantung pada intensitas** cahaya tetapi pada **frekuensinya**.\n\n---\n\n## 2. Efek Compton\n**Efek Compton** adalah perubahan panjang gelombang foton setelah bertumbukan dengan elektron bebas.\n\n$$\\Delta \\lambda = \\frac{h}{m_e c}(1 - \\cos \\theta)$$\n\ndengan $m_e$ = massa elektron, $c$ = kecepatan cahaya, dan $\\theta$ = sudut hamburan foton.\n\n---\n\n## 3. Model Atom Bohr\n**Postulat Bohr** untuk atom hidrogen:\n\n1. Elektron mengorbit inti pada lintasan stasioner tanpa memancarkan energi.\n2. Elektron berpindah orbit dengan menyerap atau memancarkan foton: $\\Delta E = h f$.\n\n- **Jari-jari orbit ke-$n$:** $r_n = n^2 \\cdot a_0$ dengan $a_0 = 0{,}53$ Å (jari-jari Bohr).\n- **Energi orbit ke-$n$:** $E_n = -\\frac{13{,}6}{n^2}$ eV.\n\n---\n\n## 4. Spektrum Atom Hidrogen\nTransisi elektron antar-orbit menghasilkan deret spektrum:\n\n- **Lyman** (ke $n = 1$): ultraviolet\n- **Balmer** (ke $n = 2$): cahaya tampak\n- **Paschen** (ke $n = 3$): inframerah\n\n---\n\n## 5. Prinsip Ketidakpastian Heisenberg\nTidak mungkin menentukan posisi ($\\Delta x$) dan momentum ($\\Delta p$) suatu partikel secara bersamaan dengan presisi tak terbatas:\n\n$$\\Delta x \\cdot \\Delta p \\ge \\frac{h}{4\\pi}$$\n\n---\n\n## Ringkasan\nMempelajari efek fotolistrik secara mendalam, efek Compton, model atom Bohr, spektrum atom hidrogen, dan prinsip ketidakpastian Heisenberg.\n"
+  },
+  "questions": [
+    {
+      "source_id": "fis12-bab8-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "efek fotolistrik",
+        "fungsi kerja"
+      ],
+      "question_text": "Fungsi kerja suatu logam adalah 3,0 eV. Jika logam tersebut disinari foton dengan energi 5,0 eV, maka energi kinetik maksimum fotoelektron yang terlepas adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "1,0 eV"
+        },
+        {
+          "key": "B",
+          "text": "2,0 eV"
+        },
+        {
+          "key": "C",
+          "text": "3,0 eV"
+        },
+        {
+          "key": "D",
+          "text": "5,0 eV"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan E_k = E_foton - W_0.",
+      "explanation": "E_k = 5,0 - 3,0 = 2,0 eV."
+    },
+    {
+      "source_id": "fis12-bab8-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "model atom Bohr",
+        "energi orbit"
+      ],
+      "question_text": "Energi elektron pada orbit ke-2 atom hidrogen menurut model Bohr adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "-13,6 eV"
+        },
+        {
+          "key": "B",
+          "text": "-6,8 eV"
+        },
+        {
+          "key": "C",
+          "text": "-3,4 eV"
+        },
+        {
+          "key": "D",
+          "text": "-1,51 eV"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Gunakan E_n = -13,6 / n² eV.",
+      "explanation": "E_2 = -13,6 / 2² = -13,6 / 4 = -3,4 eV."
+    },
+    {
+      "source_id": "fis12-bab8-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "efek fotolistrik",
+        "frekuensi ambang"
+      ],
+      "question_text": "Fungsi kerja suatu logam adalah 4,14 eV. Jika h = 6,63 × 10⁻³⁴ J·s dan 1 eV = 1,6 × 10⁻¹⁹ J, frekuensi ambang logam tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 × 10¹⁴ Hz"
+        },
+        {
+          "key": "B",
+          "text": "1 × 10¹⁵ Hz"
+        },
+        {
+          "key": "C",
+          "text": "2 × 10¹⁵ Hz"
+        },
+        {
+          "key": "D",
+          "text": "5 × 10¹⁵ Hz"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "W_0 = h × f_0, maka f_0 = W_0 / h. Konversi eV ke Joule terlebih dahulu.",
+      "explanation": "W_0 = 4,14 × 1,6 × 10⁻¹⁹ = 6,624 × 10⁻¹⁹ J. f_0 = 6,624 × 10⁻¹⁹ / 6,63 × 10⁻³⁴ ≈ 1 × 10¹⁵ Hz."
+    },
+    {
+      "source_id": "fis12-bab8-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "spektrum hidrogen",
+        "transisi orbit"
+      ],
+      "question_text": "Energi foton yang dipancarkan ketika elektron atom hidrogen bertransisi dari orbit n = 3 ke n = 2 adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "1,51 eV"
+        },
+        {
+          "key": "B",
+          "text": "1,89 eV"
+        },
+        {
+          "key": "C",
+          "text": "2,55 eV"
+        },
+        {
+          "key": "D",
+          "text": "10,2 eV"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Hitung E_3 dan E_2, lalu selisihnya.",
+      "explanation": "E_3 = -13,6/9 = -1,51 eV. E_2 = -13,6/4 = -3,4 eV. ΔE = E_3 - E_2 = -1,51 - (-3,4) = 1,89 eV."
+    },
+    {
+      "source_id": "fis12-bab8-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "prinsip ketidakpastian Heisenberg"
+      ],
+      "question_text": "Sebuah elektron memiliki ketidakpastian posisi Δx = 1,0 × 10⁻¹⁰ m. Jika h = 6,63 × 10⁻³⁴ J·s, ketidakpastian minimum momentumnya adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "5,3 × 10⁻²⁵ kg·m/s"
+        },
+        {
+          "key": "B",
+          "text": "5,3 × 10⁻²⁴ kg·m/s"
+        },
+        {
+          "key": "C",
+          "text": "6,6 × 10⁻²⁴ kg·m/s"
+        },
+        {
+          "key": "D",
+          "text": "6,6 × 10⁻²⁵ kg·m/s"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Gunakan Δp ≥ h / (4π Δx).",
+      "explanation": "Δp = h / (4π Δx) = 6,63 × 10⁻³⁴ / (4 × 3,14 × 1,0 × 10⁻¹⁰) = 6,63 × 10⁻³⁴ / (12,56 × 10⁻¹⁰) ≈ 5,3 × 10⁻²⁵ kg·m/s."
+    }
+  ]
+}

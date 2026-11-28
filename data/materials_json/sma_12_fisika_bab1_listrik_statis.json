@@ -1,0 +1,172 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Fisika",
+  "source_dataset": "kemendikbud_bs_xii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Listrik Statis",
+    "slug": "sma-12-fisika-listrik-statis",
+    "kelas": 12,
+    "topic": "Listrik Statis",
+    "topic_code": "FIS12-BAB1",
+    "summary": "Mempelajari interaksi muatan listrik melalui Hukum Coulomb, medan listrik pada muatan titik dan pelat paralel, prinsip kerja serta kapasitas kapasitor keping sejajar, dan analisis rangkaian kapasitor seri, paralel, maupun gabungan.",
+    "source": "Fisika untuk SMA/MA Kelas XII (Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 1,
+    "status": "published",
+    "content": "# Listrik Statis\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menganalisis besar dan arah gaya elektrostatis antara dua atau lebih muatan titik menggunakan **Hukum Coulomb**.\n- Menentukan kuat **medan listrik** yang dihasilkan oleh **muatan titik** maupun **pelat paralel**.\n- Menghitung kapasitas dan energi yang tersimpan pada **kapasitor keping sejajar**.\n- Menentukan kapasitas pengganti, muatan, beda potensial, dan energi pada **rangkaian kapasitor seri dan paralel**.\n\n---\n\n## 1. Hukum Coulomb\n**Listrik statis** mempelajari muatan listrik dalam keadaan diam serta interaksi gaya di antara muatan-muatan tersebut. Muatan sejenis (positif dengan positif, atau negatif dengan negatif) akan **tolak-menolak**, sedangkan muatan berlawanan jenis (positif dengan negatif) akan **tarik-menarik**.\n\nMenurut **Hukum Coulomb**, besar gaya tarik-menarik atau tolak-menolak ($F$) antara dua muatan titik sebanding dengan hasil kali besar kedua muatan ($|q_1|$ dan $|q_2|$) dan berbanding terbalik dengan kuadrat jarak ($r$) di antara keduanya:\n\n$$F = k \\frac{|q_1 q_2|}{r^2}$$\n\ndengan:\n\n- $F$ = gaya Coulomb ($\\text{N}$)\n- $q_1, q_2$ = besar muatan listrik ($\\text{C}$)\n- $r$ = jarak pisah antar kedua muatan ($\\text{m}$)\n- $k = \\frac{1}{4\\pi\\varepsilon_0} \\approx 9 \\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$ (konstanta Coulomb di ruang hampa/udara)\n- $\\varepsilon_0 = 8{,}85 \\times 10^{-12}\\ \\text{C}^2/(\\text{N}\\cdot\\text{m}^2)$ (permitivitas listrik vakum)\n\n### Pengaruh Medium Dielektrik\nJika kedua muatan berada di dalam suatu medium dielektrik dengan permitivitas relatif $\\varepsilon_r$ (di mana $\\varepsilon = \\varepsilon_r \\varepsilon_0$), gaya Coulomb melemah menjadi:\n\n$$F_{\\text{medium}} = \\frac{1}{4\\pi \\varepsilon_r \\varepsilon_0} \\frac{|q_1 q_2|}{r^2} = \\frac{F_{\\text{vakum}}}{\\varepsilon_r}$$\n\n### Sifat Vektor dan Prinsip Superposisi\nGaya Coulomb adalah **besaran vektor**. Jika suatu muatan dipengaruhi oleh beberapa muatan lain, gaya totalnya adalah penjumlahan vektor dari masing-masing gaya:\n\n$$\\vec{F}_{\\text{total}} = \\vec{F}_1 + \\vec{F}_2 + \\dots + \\vec{F}_n$$\n\nUntuk dua gaya $\\vec{F}_1$ dan $\\vec{F}_2$ yang membentuk sudut $\\theta$, besar resultan gayanya adalah:\n\n$$F_{\\text{resultan}} = \\sqrt{F_1^2 + F_2^2 + 2 F_1 F_2 \\cos\\theta}$$\n\n**Contoh 1:**\nDua muatan titik $q_1 = +3 \\times 10^{-6}\\ \\text{C}$ dan $q_2 = -2 \\times 10^{-6}\\ \\text{C}$ terpisah sejauh $0{,}3\\ \\text{m}$ di udara. Tentukan besar dan sifat gaya Coulombnya!\n\n*Penyelesaian:*\n$$F = (9 \\times 10^9) \\frac{(3 \\times 10^{-6})(2 \\times 10^{-6})}{(0{,}3)^2} = (9 \\times 10^9) \\frac{6 \\times 10^{-12}}{0{,}09} = 0{,}6\\ \\text{N}$$\nKarena kedua muatan berlawanan tanda, gaya yang bekerja bersifat **tarik-menarik** sebesar $0{,}6\\ \\text{N}$.\n\n---\n\n## 2. Medan Listrik\n**Medan listrik** adalah daerah di sekitar benda bermuatan listrik di mana muatan lain masih mengalami gaya elektrostatis. **Kuat medan listrik ($\\vec{E}$)** didefinisikan sebagai gaya elektrostatis yang dialami oleh setiap satuan muatan uji positif ($q_0$):\n\n$$\\vec{E} = \\frac{\\vec{F}}{q_0}$$\n\nSatuan kuat medan listrik dalam SI adalah $\\text{N/C}$ atau $\\text{V/m}$ ($1\\ \\text{N/C} = 1\\ \\text{V/m}$). Arah medan listrik selalu **menjauhi muatan positif** dan **menuju muatan negatif**.\n\n### A. Medan Listrik oleh Muatan Titik\nDengan mensubstitusikan hukum Coulomb $F = k \\frac{|q \\cdot q_0|}{r^2}$ ke persamaan medan listrik, diperoleh besar kuat medan listrik pada jarak $r$ dari sebuah muatan titik $q$:\n\n$$E = k \\frac{|q|}{r^2}$$\n\nSama seperti gaya Coulomb, medan listrik merupakan **besaran vektor**. Jika terdapat lebih dari satu muatan sumber, kuat medan total di suatu titik ditentukan dengan penjumlahan vektor:\n\n$$\\vec{E}_{\\text{total}} = \\vec{E}_1 + \\vec{E}_2 + \\dots + \\vec{E}_n$$\n\nTitik di mana kuat medan listrik bernilai nol ($\\vec{E}_{\\text{total}} = 0$) terjadi ketika dua vektor medan memiliki besar sama tetapi arahnya berlawanan.\n\n### B. Medan Listrik oleh Pelat Paralel\nDua pelat konduktor sejajar yang luas dan bermuatan sama besar tetapi berlawanan jenis ($+Q$ dan $-Q$) akan menghasilkan medan listrik yang **homogen (seragam)** di ruang di antara kedua pelat, dengan arah tegak lurus dari pelat positif menuju pelat negatif.\n\nJika masing-masing pelat memiliki luas penampang $A$, maka rapat muatan permukaannya adalah $\\sigma = \\frac{Q}{A}$ ($\\text{C/m}^2$). Menggunakan Hukum Gauss, besar kuat medan listrik di antara dua pelat paralel di ruang hampa adalah:\n\n$$E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{Q}{\\varepsilon_0 A}$$\n\nJika kedua pelat terpisah sejauh $d$ dan memiliki beda potensial $V$, hubungan antara kuat medan homogen dan beda potensial dinyatakan sebagai:\n\n$$E = \\frac{V}{d}$$\n\n**Contoh 2:**\nDua pelat konduktor sejajar terpisah pada jarak $0{,}05\\ \\text{m}$ dan dihubungkan ke sumber tegangan $200\\ \\text{V}$. Berapakah kuat medan listrik di antara kedua pelat?\n\n*Penyelesaian:*\n$$E = \\frac{V}{d} = \\frac{200\\ \\text{V}}{0{,}05\\ \\text{m}} = 4.000\\ \\text{V/m} = 4 \\times 10^3\\ \\text{N/C}$$\n\n---\n\n## 3. Kapasitor Keping Sejajar\n**Kapasitor** adalah komponen elektronika yang berfungsi menyimpan muatan dan energi listrik dalam bentuk medan listrik. Kemampuan kapasitor menyimpan muatan disebut **kapasitansi ($C$)**, yang didefinisikan sebagai perbandingan antara muatan ($Q$) yang tersimpan dan beda potensial ($V$) antarkeping:\n\n$$C = \\frac{Q}{V}$$\n\nSatuan SI untuk kapasitansi adalah **Farad ($\\text{F}$)**, di mana $1\\ \\text{F} = 1\\ \\text{C/V}$.\n\n### Kapasitansi Kapasitor Keping Sejajar\nUntuk kapasitor yang tersusun atas dua keping konduktor sejajar dengan luas penampang tiap keping $A$ ($\\text{m}^2$) dan jarak antarkeping $d$ ($\\text{m}$), kita ketahui $E = \\frac{Q}{\\varepsilon_0 A}$ dan $V = E \\cdot d = \\frac{Q d}{\\varepsilon_0 A}$. Dengan demikian, kapasitansi di ruang hampa/udara adalah:\n\n$$C_0 = \\frac{\\varepsilon_0 A}{d}$$\n\nApabila ruang di antara kedua keping diisi bahan isolator (**dielektrik**) dengan permitivitas relatif $\\varepsilon_r$ (konstanta dielektrik $\\kappa = \\varepsilon_r > 1$), kapasitas kapasitor meningkat sebesar $\\varepsilon_r$ kali:\n\n$$C = \\varepsilon_r \\frac{\\varepsilon_0 A}{d} = \\varepsilon_r C_0$$\n\nDari persamaan tersebut terlihat bahwa kapasitas kapasitor keping sejajar:\n\n1. Berbanding lurus dengan luas penampang keping ($A$).\n2. Berbanding terbalik dengan jarak antarkeping ($d$).\n3. Berbanding lurus dengan konstanta dielektrik medium ($\\varepsilon_r$).\n\n### Energi Listrik pada Kapasitor\nUsaha yang dilakukan untuk memindahkan muatan hingga kapasitor bermuatan $Q$ pada tegangan $V$ tersimpan sebagai energi potensial listrik ($W$) dalam satuan Joule ($\\text{J}$):\n\n$$W = \\frac{1}{2} Q V = \\frac{1}{2} C V^2 = \\frac{Q^2}{2C}$$\n\n**Contoh 3:**\nSebuah kapasitor keping sejajar memiliki luas keping $0{,}02\\ \\text{m}^2$ dan jarak antarkeping $0{,}001\\ \\text{m}$ di udara ($\\varepsilon_0 = 8{,}85 \\times 10^{-12}\\ \\text{C}^2/(\\text{N}\\cdot\\text{m}^2)$). Hitung kapasitasnya!\n\n*Penyelesaian:*\n$$C_0 = \\frac{(8{,}85 \\times 10^{-12})(0{,}02)}{0{,}001} = 8{,}85 \\times 10^{-12} \\times 20 = 1{,}77 \\times 10^{-10}\\ \\text{F}$$\n\n---\n\n## 4. Rangkaian Kapasitor Seri & Paralel\nBeberapa kapasitor dapat dirangkai untuk memperoleh nilai kapasitas pengganti ($C_{\\text{total}}$) sesuai kebutuhan rangkaian.\n\n### A. Rangkaian Seri\nPada susunan **seri**, kapasitor dihubungkan berurutan dalam satu lintasan:\n\n- **Muatan pada setiap kapasitor sama besar:**\n  $$Q_{\\text{total}} = Q_1 = Q_2 = \\dots = Q_n$$\n\n- **Tegangan total merupakan jumlah tegangan masing-masing kapasitor:**\n  $$V_{\\text{total}} = V_1 + V_2 + \\dots + V_n$$\n\n- **Kapasitas pengganti seri ($C_s$):**\n  $$\\frac{1}{C_s} = \\frac{1}{C_1} + \\frac{1}{C_2} + \\dots + \\frac{1}{C_n}$$\n  Susunan seri menghasilkan kapasitas pengganti yang **lebih kecil** daripada kapasitas terkecil dalam rangkaian.\n\n### B. Rangkaian Paralel\nPada susunan **paralel**, kapasitor dihubungkan secara bercabang pada dua titik simpul yang sama:\n\n- **Tegangan pada setiap kapasitor sama besar:**\n  $$V_{\\text{total}} = V_1 = V_2 = \\dots = V_n$$\n\n- **Muatan total merupakan jumlah muatan pada masing-masing kapasitor:**\n  $$Q_{\\text{total}} = Q_1 + Q_2 + \\dots + Q_n$$\n\n- **Kapasitas pengganti paralel ($C_p$):**\n  $$C_p = C_1 + C_2 + \\dots + C_n$$\n  Susunan paralel menghasilkan kapasitas pengganti yang **lebih besar** daripada kapasitas terbesar dalam rangkaian.\n\n**Contoh 4:**\nDua kapasitor $C_1 = 4 \\times 10^{-6}\\ \\text{F}$ dan $C_2 = 12 \\times 10^{-6}\\ \\text{F}$ disusun seri, kemudian dihubungkan ke tegangan $V = 20\\ \\text{V}$. Tentukan kapasitas pengganti dan muatan totalnya!\n\n*Penyelesaian:*\n$$\\frac{1}{C_s} = \\frac{1}{4 \\times 10^{-6}} + \\frac{1}{12 \\times 10^{-6}} = \\frac{3 + 1}{12 \\times 10^{-6}} = \\frac{4}{12 \\times 10^{-6}} \\implies C_s = 3 \\times 10^{-6}\\ \\text{F}$$\nMuatan totalnya adalah:\n$$Q_{\\text{total}} = C_s \\cdot V = (3 \\times 10^{-6}\\ \\text{F})(20\\ \\text{V}) = 6 \\times 10^{-5}\\ \\text{C}$$\nKarena dirangkai seri, maka $Q_1 = Q_2 = 6 \\times 10^{-5}\\ \\text{C}$.\n\n---\n\n## Ringkasan Rumus Penting (Satuan SI)\n\n| Konsep | Persamaan | Satuan SI |\n|---|---|---|\n| Gaya Coulomb | $F = k\\frac{|q_1 q_2|}{r^2}$ | $\\text{N}$ |\n| Medan Listrik Muatan Titik | $E = k\\frac{|q|}{r^2}$ | $\\text{N/C}$ atau $\\text{V/m}$ |\n| Medan Listrik Pelat Paralel | $E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{V}{d}$ | $\\text{N/C}$ atau $\\text{V/m}$ |\n| Kapasitor Keping Sejajar | $C = \\varepsilon_r \\frac{\\varepsilon_0 A}{d}$ | $\\text{F}$ |\n| Energi Kapasitor | $W = \\frac{1}{2}CV^2 = \\frac{1}{2}QV = \\frac{Q^2}{2C}$ | $\\text{J}$ |\n| Rangkaian Seri | $\\frac{1}{C_s} = \\sum \\frac{1}{C_i}$ | $\\text{F}$ |\n| Rangkaian Paralel | $C_p = \\sum C_i$ | $\\text{F}$ |"
+  },
+  "questions": [
+    {
+      "source_id": "fis12-bab1-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "hukum coulomb",
+        "gaya elektrostatis"
+      ],
+      "question_text": "Dua muatan titik masing-masing q₁ = +2 × 10⁻⁶ C dan q₂ = -4 × 10⁻⁶ C terpisah pada jarak 0,2 m di udara (k = 9 × 10⁹ N·m²/C²). Besar gaya Coulomb yang bekerja di antara kedua muatan tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "0,90 N"
+        },
+        {
+          "key": "B",
+          "text": "1,80 N"
+        },
+        {
+          "key": "C",
+          "text": "3,60 N"
+        },
+        {
+          "key": "D",
+          "text": "7,20 N"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan rumus Hukum Coulomb F = k · |q₁ · q₂| / r² dalam satuan SI.",
+      "explanation": "F = (9 × 10⁹) × (2 × 10⁻⁶ × 4 × 10⁻⁶) / (0,2)² = (9 × 10⁹ × 8 × 10⁻¹²) / 0,04 = (72 × 10⁻³) / (4 × 10⁻²) = 1,80 N."
+    },
+    {
+      "source_id": "fis12-bab1-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "medan listrik",
+        "muatan titik"
+      ],
+      "question_text": "Sebuah muatan titik q = +5 × 10⁻⁹ C berada di ruang hampa (k = 9 × 10⁹ N·m²/C²). Besar kuat medan listrik pada jarak 0,3 m dari muatan tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "150 N/C"
+        },
+        {
+          "key": "B",
+          "text": "450 N/C"
+        },
+        {
+          "key": "C",
+          "text": "500 N/C"
+        },
+        {
+          "key": "D",
+          "text": "900 N/C"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Gunakan persamaan kuat medan listrik muatan titik E = k · |q| / r².",
+      "explanation": "E = (9 × 10⁹) × (5 × 10⁻⁹) / (0,3)² = 45 / 0,09 = 500 N/C."
+    },
+    {
+      "source_id": "fis12-bab1-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "medan listrik",
+        "pelat paralel"
+      ],
+      "question_text": "Dua pelat konduktor sejajar terpisah pada jarak 0,02 m di udara dan dihubungkan dengan beda potensial 120 V. Besar kuat medan listrik homogen di antara kedua pelat tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "2,4 V/m"
+        },
+        {
+          "key": "B",
+          "text": "600 V/m"
+        },
+        {
+          "key": "C",
+          "text": "2.400 V/m"
+        },
+        {
+          "key": "D",
+          "text": "6.000 V/m"
+        }
+      ],
+      "correct_option": "D",
+      "hint": "Pada pelat paralel dengan medan homogen, kuat medan listrik memenuhi E = V / d.",
+      "explanation": "E = V / d = 120 V / 0,02 m = 6.000 V/m (atau 6.000 N/C)."
+    },
+    {
+      "source_id": "fis12-bab1-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "kapasitor keping sejajar",
+        "dielektrik"
+      ],
+      "question_text": "Sebuah kapasitor keping sejajar di udara (ε₀ = 8,85 × 10⁻¹² C²/(N·m²)) memiliki luas tiap keping 0,04 m² dan jarak antarkeping 0,002 m. Jika di antara kedua keping disisipkan bahan dielektrik dengan permitivitas relatif εᵣ = 4, kapasitas kapasitor tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "7,08 × 10⁻¹⁰ F"
+        },
+        {
+          "key": "B",
+          "text": "3,54 × 10⁻¹⁰ F"
+        },
+        {
+          "key": "C",
+          "text": "1,77 × 10⁻¹⁰ F"
+        },
+        {
+          "key": "D",
+          "text": "7,08 × 10⁻¹¹ F"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Gunakan rumus kapasitas kapasitor keping sejajar dengan bahan dielektrik: C = εᵣ · ε₀ · A / d.",
+      "explanation": "C = εᵣ · (ε₀ · A / d) = 4 × (8,85 × 10⁻¹² × 0,04 / 0,002) = 4 × (8,85 × 10⁻¹² × 20) = 80 × 8,85 × 10⁻¹² = 708 × 10⁻¹² F = 7,08 × 10⁻¹⁰ F."
+    },
+    {
+      "source_id": "fis12-bab1-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "rangkaian kapasitor",
+        "seri dan paralel",
+        "energi kapasitor"
+      ],
+      "question_text": "Dua kapasitor C₁ = 3 × 10⁻⁶ F dan C₂ = 6 × 10⁻⁶ F dirangkai secara seri, kemudian rangkaian tersebut diparalelkan dengan kapasitor C₃ = 4 × 10⁻⁶ F. Jika rangkaian gabungan dihubungkan pada sumber tegangan 10 V, energi listrik total yang tersimpan adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "1,0 × 10⁻⁴ J"
+        },
+        {
+          "key": "B",
+          "text": "2,0 × 10⁻⁴ J"
+        },
+        {
+          "key": "C",
+          "text": "3,0 × 10⁻⁴ J"
+        },
+        {
+          "key": "D",
+          "text": "6,5 × 10⁻⁴ J"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Hitung kapasitas pengganti seri C₁ dan C₂ terlebih dahulu, lalu jumlahkan secara paralel dengan C₃ sebelum menghitung W = ½ · C_total · V².",
+      "explanation": "Pertama, kapasitas seri C₁ dan C₂: 1/C_s = 1/(3×10⁻⁶) + 1/(6×10⁻⁶) = 3/(6×10⁻⁶), sehingga C_s = 2 × 10⁻⁶ F. Selanjutnya diparalelkan dengan C₃: C_total = C_s + C₃ = 2 × 10⁻⁶ + 4 × 10⁻⁶ = 6 × 10⁻⁶ F. Energi totalnya: W = ½ × C_total × V² = ½ × (6 × 10⁻⁶) × 10² = 3,0 × 10⁻⁴ J."
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_xii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Kaidah Pencacahan",
+    "slug": "sma-12-matematika-kaidah-pencacahan",
+    "kelas": 12,
+    "topic": "Kaidah Pencacahan",
+    "topic_code": "MTK12-BAB3",
+    "summary": "Mempelajari aturan pengisian tempat (penjumlahan & perkalian), permutasi (biasa, unsur sama, siklis), dan kombinasi beserta penerapannya.",
+    "source": "Matematika untuk SMA/MA/SMK/MAK Kelas XII (Edisi Revisi, Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 3,
+    "status": "published",
+    "content": "# Kaidah Pencacahan\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menggunakan **aturan pengisian tempat** (aturan penjumlahan dan perkalian) untuk menghitung banyak kemungkinan.\n- Membedakan dan menghitung **permutasi** (memperhatikan urutan) dan **kombinasi** (tidak memperhatikan urutan).\n\n---\n\n## 1. Aturan Pengisian Tempat\n- **Aturan Penjumlahan:** Jika kejadian $A$ dapat terjadi dalam $m$ cara dan kejadian $B$ dalam $n$ cara (keduanya tidak terjadi bersamaan), maka ada $m + n$ cara.\n- **Aturan Perkalian:** Jika kejadian $A$ dapat terjadi dalam $m$ cara dan diikuti kejadian $B$ dalam $n$ cara, maka ada $m \\times n$ cara.\n\n---\n\n## 2. Permutasi\n**Permutasi** adalah susunan objek yang **memperhatikan urutan** ($AB \\neq BA$).\n\n- **Permutasi $r$ objek dari $n$ objek berbeda:**\n  $$P(n, r) = \\frac{n!}{(n - r)!}$$\n\n- **Permutasi dengan $k_1, k_2, \\dots$ objek yang sama:**\n  $$P = \\frac{n!}{k_1! \\cdot k_2! \\cdots}$$\n\n- **Permutasi Siklis (melingkar):**\n  $$P_{\\text{siklis}} = (n - 1)!$$\n\n---\n\n## 3. Kombinasi\n**Kombinasi** adalah pemilihan objek yang **tidak memperhatikan urutan** ($AB = BA$).\n\n$$C(n, r) = \\binom{n}{r} = \\frac{n!}{r!(n - r)!}$$\n\n**Contoh:** Banyak cara memilih 2 siswa dari 5 siswa untuk menjadi perwakilan adalah:\n$$C(5, 2) = \\frac{5!}{2!3!} = \\frac{5 \\times 4}{2 \\times 1} = 10\\text{ cara.}$$\n\n---\n\n## Ringkasan\nMempelajari aturan pengisian tempat (penjumlahan & perkalian), permutasi (biasa, unsur sama, siklis), dan kombinasi beserta penerapannya.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk12-bab3-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "aturan perkalian"
+      ],
+      "question_text": "Budi memiliki 4 kemeja dan 3 celana. Banyak pasangan kemeja dan celana berbeda yang dapat dipakai Budi adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "7"
+        },
+        {
+          "key": "B",
+          "text": "12"
+        },
+        {
+          "key": "C",
+          "text": "16"
+        },
+        {
+          "key": "D",
+          "text": "24"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan aturan perkalian: banyak kemeja × banyak celana.",
+      "explanation": "4 × 3 = 12 pasangan."
+    },
+    {
+      "source_id": "mtk12-bab3-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "permutasi"
+      ],
+      "question_text": "Banyak susunan berbeda yang dapat dibentuk dari 4 huruf berbeda A, B, C, D adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "12"
+        },
+        {
+          "key": "B",
+          "text": "16"
+        },
+        {
+          "key": "C",
+          "text": "24"
+        },
+        {
+          "key": "D",
+          "text": "32"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Banyak susunan n objek berbeda adalah n!.",
+      "explanation": "4! = 4 × 3 × 2 × 1 = 24."
+    },
+    {
+      "source_id": "mtk12-bab3-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "kombinasi"
+      ],
+      "question_text": "Dari 6 orang calon pengurus OSIS, akan dipilih 3 orang untuk membentuk tim panitia. Banyak cara pemilihan tim tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "15"
+        },
+        {
+          "key": "B",
+          "text": "18"
+        },
+        {
+          "key": "C",
+          "text": "20"
+        },
+        {
+          "key": "D",
+          "text": "120"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Pemilihan tim tidak memperhatikan urutan, gunakan kombinasi C(6, 3).",
+      "explanation": "C(6, 3) = 6! / (3! × 3!) = (6 × 5 × 4) / (3 × 2 × 1) = 20."
+    },
+    {
+      "source_id": "mtk12-bab3-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "permutasi unsur sama"
+      ],
+      "question_text": "Banyak susunan huruf berbeda yang dapat dibentuk dari kata \"MATEMATIKA\" yang terdiri dari 10 huruf (M=2, A=3, T=2) adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "151.200"
+        },
+        {
+          "key": "B",
+          "text": "302.400"
+        },
+        {
+          "key": "C",
+          "text": "75.600"
+        },
+        {
+          "key": "D",
+          "text": "604.800"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Gunakan permutasi dengan unsur sama: 10! / (2! × 3! × 2!).",
+      "explanation": "10! / (2! × 3! × 2!) = 3.628.800 / (2 × 6 × 2) = 3.628.800 / 24 = 151.200."
+    },
+    {
+      "source_id": "mtk12-bab3-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "permutasi siklis"
+      ],
+      "question_text": "Enam orang duduk mengelilingi meja bundar. Jika 2 orang tertentu harus selalu duduk berdampingan, banyak susunan duduk yang mungkin adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "24"
+        },
+        {
+          "key": "B",
+          "text": "48"
+        },
+        {
+          "key": "C",
+          "text": "120"
+        },
+        {
+          "key": "D",
+          "text": "240"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Anggap 2 orang yang berdampingan sebagai 1 kelompok, sehingga ada 5 kelompok dalam permutasi siklis, lalu kalikan 2!.",
+      "explanation": "Permutasi siklis 5 kelompok = (5 - 1)! = 4! = 24. Kedua orang tersebut dapat bertukar posisi sebanyak 2! = 2 cara. Total = 24 × 2 = 48."
+    }
+  ]
+}

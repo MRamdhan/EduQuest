@@ -1,0 +1,172 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Matematika Tingkat Lanjut",
+  "source_dataset": "kemendikbud_bs_xii_tl_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Turunan Fungsi",
+    "slug": "sma-12-matematika-tl-turunan-fungsi",
+    "kelas": 12,
+    "topic": "Turunan Fungsi",
+    "topic_code": "MTL12-BAB2",
+    "summary": "Mempelajari konsep limit sebagai fondasi turunan, definisi turunan fungsi, aturan dasar turunan (pangkat, perkalian, pembagian, dan rantai), turunan fungsi trigonometri, fungsi naik dan turun, titik stasioner dan ekstrem, serta aplikasi turunan pada garis singgung dan optimasi.",
+    "source": "Matematika Tingkat Lanjut untuk SMA/MA Kelas XII (Edisi Revisi, Kemendikbudristek 2025)",
+    "estimated_minutes": 25,
+    "order": 2,
+    "status": "published",
+    "content": "# Turunan Fungsi\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Memahami **konsep limit** sebagai dasar pembentukan turunan fungsi.\n- Menentukan turunan fungsi menggunakan **definisi limit** maupun **aturan turunan** (pangkat, perkalian, pembagian, dan rantai).\n- Menentukan **turunan fungsi trigonometri** beserta komposisinya.\n- Menentukan interval **fungsi naik dan fungsi turun**, serta **titik stasioner dan nilai ekstrem**.\n- Menyelesaikan masalah kontekstual menggunakan **aplikasi turunan** (garis singgung, laju perubahan, dan optimasi).\n\n---\n\n## 1. Konsep Limit Fungsi\nSebelum mendefinisikan turunan, kita perlu memahami perilaku suatu fungsi saat peubahnya mendekati suatu nilai tertentu.\n\nSecara intuitif, $\\lim_{x \\to c} f(x) = L$ berarti nilai $f(x)$ semakin mendekati $L$ ketika $x$ mendekati $c$ dari sisi kiri maupun kanan (tanpa harus $x = c$).\n\n### Sifat-Sifat Dasar Limit\nJika $\\lim_{x \\to c} f(x) = L$ dan $\\lim_{x \\to c} g(x) = M$, maka:\n\n- $\\lim_{x \\to c} k = k$ (untuk konstanta $k$)\n- $\\lim_{x \\to c} [f(x) \\pm g(x)] = L \\pm M$\n- $\\lim_{x \\to c} [f(x) \\cdot g(x)] = L \\cdot M$\n- $\\lim_{x \\to c} \\frac{f(x)}{g(x)} = \\frac{L}{M}$, dengan syarat $M \\neq 0$\n\nJika substitusi langsung menghasilkan bentuk tak tentu $\\frac{0}{0}$, kita dapat menyederhanakan bentuk aljabarnya terlebih dahulu (misalnya dengan pemfaktoran atau merasionalkan penyebut).\n\n**Contoh:**\n$$\\lim_{h \\to 0} \\frac{(x + h)^2 - x^2}{h} = \\lim_{h \\to 0} \\frac{x^2 + 2xh + h^2 - x^2}{h} = \\lim_{h \\to 0} (2x + h) = 2x$$\n\n---\n\n## 2. Definisi Turunan\n**Turunan pertama** dari fungsi $y = f(x)$ terhadap $x$ didefinisikan sebagai limit laju perubahan rata-rata saat selang perubahan $h$ mendekati nol:\n\n$$f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h}$$\n\njika limit tersebut ada.\n\n### Notasi Turunan\nTurunan pertama suatu fungsi dapat dituliskan dengan beberapa notasi:\n\n- **Notasi Lagrange:** $f'(x)$ atau $y'$\n- **Notasi Leibniz:** $\\frac{df}{dx}$ atau $\\frac{dy}{dx}$\n\n### Makna Geometris dan Fisis\n- **Secara geometris**, nilai $f'(a)$ menyatakan **gradien garis singgung** kurva $y = f(x)$ di titik $(a, f(a))$.\n- **Secara fisis**, turunan menyatakan **laju perubahan sesaat** (misalnya kecepatan sesaat adalah turunan posisi terhadap waktu, $v(t) = s'(t)$).\n\n---\n\n## 3. Aturan Dasar Turunan\nMenghitung turunan dengan definisi limit untuk setiap fungsi cukup panjang. Oleh karena itu, digunakan aturan-aturan turunan berikut.\n\n### a. Turunan Konstanta dan Aturan Pangkat\n- Jika $f(x) = k$ (konstanta), maka $f'(x) = 0$.\n- **Aturan Pangkat:** Jika $f(x) = x^n$ untuk $n \\in \\mathbb{R}$, maka:\n  $$f'(x) = n x^{n-1}$$\n\n- **Kelipatan Skalar & Penjumlahan/Pengurangan:**\n  - $(k \\cdot u(x))' = k \\cdot u'(x)$\n  - $(u(x) \\pm v(x))' = u'(x) \\pm v'(x)$\n\n**Contoh:** Jika $f(x) = 3x^4 - 5x^2 + 7x - 9$, maka:\n$$f'(x) = 12x^3 - 10x + 7$$\n\n### b. Aturan Perkalian\nJika $f(x) = u(x) \\cdot v(x)$, maka:\n$$f'(x) = u'(x)v(x) + u(x)v'(x)$$\n\n**Contoh:** Jika $f(x) = (x^2 + 1)(2x - 3)$, misalkan $u = x^2 + 1 \\Rightarrow u' = 2x$ dan $v = 2x - 3 \\Rightarrow v' = 2$.\n$$f'(x) = 2x(2x - 3) + (x^2 + 1)(2) = 4x^2 - 6x + 2x^2 + 2 = 6x^2 - 6x + 2$$\n\n### c. Aturan Pembagian\nJika $f(x) = \\frac{u(x)}{v(x)}$ dengan $v(x) \\neq 0$, maka:\n$$f'(x) = \\frac{u'(x)v(x) - u(x)v'(x)}{[v(x)]^2}$$\n\n**Contoh:** Jika $f(x) = \\frac{x + 1}{x - 2}$, maka:\n$$f'(x) = \\frac{1(x - 2) - (x + 1)(1)}{(x - 2)^2} = \\frac{-3}{(x - 2)^2}$$\n\n### d. Aturan Rantai (Turunan Fungsi Komposisi)\nJika $y = f(u)$ dan $u = g(x)$, maka turunan $y$ terhadap $x$ adalah:\n$$\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx} \\quad \\text{atau} \\quad (f(g(x)))' = f'(g(x)) \\cdot g'(x)$$\n\nKhususnya, jika $y = [u(x)]^n$, maka:\n$$y' = n[u(x)]^{n-1} \\cdot u'(x)$$\n\n**Contoh:** Tentukan turunan dari $f(x) = (4x^2 - 1)^5$.\n\n- Misalkan $u = 4x^2 - 1$, sehingga $u' = 8x$.\n- $f'(x) = 5(4x^2 - 1)^4 \\cdot 8x = 40x(4x^2 - 1)^4$.\n\n---\n\n## 4. Turunan Fungsi Trigonometri\nUntuk sudut $x$ dalam satuan **radian**, turunan fungsi trigonometri dasar adalah:\n\n| Fungsi $f(x)$ | Turunan $f'(x)$ |\n|---|---|\n| $\\sin x$ | $\\cos x$ |\n| $\\cos x$ | $-\\sin x$ |\n| $\\tan x$ | $\\sec^2 x$ |\n| $\\cot x$ | $-\\csc^2 x$ |\n| $\\sec x$ | $\\sec x \\tan x$ |\n| $\\csc x$ | $-\\csc x \\cot x$ |\n\nJika digabungkan dengan **aturan rantai** untuk $u = u(x)$:\n\n- $\\frac{d}{dx}[\\sin(u)] = \\cos(u) \\cdot u'$\n- $\\frac{d}{dx}[\\cos(u)] = -\\sin(u) \\cdot u'$\n- $\\frac{d}{dx}[\\tan(u)] = \\sec^2(u) \\cdot u'$\n\n**Contoh:** Jika $f(x) = \\sin(3x - \\pi)$, maka:\n$$f'(x) = \\cos(3x - \\pi) \\cdot 3 = 3\\cos(3x - \\pi)$$\n\n---\n\n## 5. Fungsi Naik, Fungsi Turun, dan Titik Ekstrem\n\n### a. Interval Fungsi Naik dan Turun\nMisalkan $f$ kontinu dan terdiferensialkan pada suatu interval:\n\n- **Fungsi naik** pada interval jika $f'(x) > 0$.\n- **Fungsi turun** pada interval jika $f'(x) < 0$.\n\n### b. Titik Stasioner dan Jenis Titik Ekstrem\nTitik $(c, f(c))$ disebut **titik stasioner** jika $f'(c) = 0$. Untuk menentukan jenisnya, dapat digunakan:\n\n1. **Uji Turunan Pertama** (perubahan tanda $f'(x)$ di sekitar $x = c$):\n   - Berubah dari $+$ ke $-$ $\\Rightarrow$ **maksimum lokal**.\n   - Berubah dari $-$ ke $+$ $\\Rightarrow$ **minimum lokal**.\n   - Tidak berubah tanda ($+$ ke $+$ atau $-$ ke $-$) $\\Rightarrow$ **titik belok horizontal**.\n\n2. **Uji Turunan Kedua** (jika $f''(c)$ ada dan $f'(c) = 0$):\n   - $f''(c) < 0$ $\\Rightarrow$ $f(c)$ adalah **nilai maksimum lokal**.\n   - $f''(c) > 0$ $\\Rightarrow$ $f(c)$ adalah **nilai minimum lokal**.\n   - $f''(c) = 0$ $\\Rightarrow$ uji belum dapat menyimpulkan (kembali ke uji turunan pertama).\n\n**Contoh:** Tentukan titik stasioner dan jenisnya untuk $f(x) = x^3 - 3x$.\n\n- $f'(x) = 3x^2 - 3 = 0 \\Rightarrow x^2 = 1 \\Rightarrow x = -1$ atau $x = 1$.\n- $f''(x) = 6x$.\n- Untuk $x = -1$: $f''(-1) = -6 < 0 \\Rightarrow$ maksimum lokal di $(-1, 2)$.\n- Untuk $x = 1$: $f''(1) = 6 > 0 \\Rightarrow$ minimum lokal di $(1, -2)$.\n\n---\n\n## 6. Aplikasi Turunan\n\n### a. Persamaan Garis Singgung dan Garis Normal\nPada kurva $y = f(x)$ di titik $(x_1, y_1)$ dengan $y_1 = f(x_1)$:\n\n- Gradien garis singgung: $m_s = f'(x_1)$\n- Persamaan garis singgung: $y - y_1 = m_s(x - x_1)$\n- Gradien garis normal (tegak lurus garis singgung): $m_n = -\\frac{1}{m_s}$ (jika $m_s \\neq 0$)\n\n### b. Laju Perubahan (Gerak Lurus)\nJika posisi benda dinyatakan oleh $s(t)$:\n\n- Kecepatan sesaat: $v(t) = s'(t)$\n- Percepatan sesaat: $a(t) = v'(t) = s''(t)$\n\n### c. Masalah Optimasi\nLangkah menyelesaikan masalah nilai maksimum/minimum:\n\n1. Nyatakan besaran yang akan dioptimalkan sebagai fungsi satu variabel, misalnya $L(x)$.\n2. Tentukan domain (syarat batas) variabel $x$.\n3. Cari titik kritis dari $L'(x) = 0$ dan periksa juga titik ujung interval jika ada.\n4. Pastikan jenis ekstremnya (maksimum atau minimum) menggunakan uji turunan pertama atau kedua.\n\n---\n\n## Ringkasan\nMempelajari konsep limit sebagai fondasi turunan, definisi turunan fungsi, aturan dasar turunan (pangkat, perkalian, pembagian, dan rantai), turunan fungsi trigonometri, fungsi naik dan turun, titik stasioner dan ekstrem, serta aplikasi turunan pada garis singgung dan optimasi.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtl12-bab2-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "aturan pangkat",
+        "turunan fungsi aljabar"
+      ],
+      "question_text": "Diketahui fungsi f(x) = 2x^3 - 5x^2 + 4x - 7. Turunan pertama dari f(x) adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "6x^2 - 10x + 4"
+        },
+        {
+          "key": "B",
+          "text": "6x^2 - 5x + 4"
+        },
+        {
+          "key": "C",
+          "text": "2x^2 - 10x + 4"
+        },
+        {
+          "key": "D",
+          "text": "6x^2 - 10x - 7"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Gunakan aturan pangkat (x^n)' = n·x^(n-1) untuk setiap suku, dan ingat turunan konstanta adalah 0.",
+      "explanation": "Dengan aturan pangkat: f'(x) = 2(3x^2) - 5(2x) + 4(1) - 0 = 6x^2 - 10x + 4."
+    },
+    {
+      "source_id": "mtl12-bab2-q02",
+      "difficulty": 2,
+      "concept_tags": [
+        "aturan rantai",
+        "turunan fungsi komposisi"
+      ],
+      "question_text": "Turunan pertama dari fungsi f(x) = (3x - 2)^4 adalah f'(x) = ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "4(3x - 2)^3"
+        },
+        {
+          "key": "B",
+          "text": "12(3x - 2)^3"
+        },
+        {
+          "key": "C",
+          "text": "12(3x - 2)^4"
+        },
+        {
+          "key": "D",
+          "text": "3(3x - 2)^3"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan aturan rantai: jika f(x) = [u(x)]^n, maka f'(x) = n[u(x)]^(n-1) · u'(x).",
+      "explanation": "Misalkan u(x) = 3x - 2, sehingga u'(x) = 3. Maka f'(x) = 4(3x - 2)^3 · 3 = 12(3x - 2)^3."
+    },
+    {
+      "source_id": "mtl12-bab2-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "turunan trigonometri",
+        "aturan perkalian"
+      ],
+      "question_text": "Jika f(x) = x · sin(x), maka nilai dari f'(π/2) adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "0"
+        },
+        {
+          "key": "B",
+          "text": "1"
+        },
+        {
+          "key": "C",
+          "text": "π/2"
+        },
+        {
+          "key": "D",
+          "text": "1 + π/2"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan aturan perkalian (u·v)' = u'v + uv' dengan u = x dan v = sin(x), lalu substitusikan x = π/2.",
+      "explanation": "Dengan u = x (u' = 1) dan v = sin(x) (v' = cos(x)), diperoleh f'(x) = 1·sin(x) + x·cos(x). Untuk x = π/2: f'(π/2) = sin(π/2) + (π/2)·cos(π/2) = 1 + (π/2)·0 = 1."
+    },
+    {
+      "source_id": "mtl12-bab2-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "fungsi naik dan turun",
+        "interval kemonotonan"
+      ],
+      "question_text": "Fungsi f(x) = x^3 - 3x^2 - 9x + 5 turun pada interval ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "x < -1 atau x > 3"
+        },
+        {
+          "key": "B",
+          "text": "-3 < x < 1"
+        },
+        {
+          "key": "C",
+          "text": "-1 < x < 3"
+        },
+        {
+          "key": "D",
+          "text": "x < -3 atau x > 1"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Fungsi turun saat f'(x) < 0. Cari turunan f'(x) lalu selesaikan pertidaksamaan kuadratnya.",
+      "explanation": "f'(x) = 3x^2 - 6x - 9. Fungsi turun ketika 3x^2 - 6x - 9 < 0, atau x^2 - 2x - 3 < 0, yaitu (x - 3)(x + 1) < 0. Pembuat nolnya adalah x = -1 dan x = 3, sehingga f'(x) < 0 dipenuhi pada interval -1 < x < 3."
+    },
+    {
+      "source_id": "mtl12-bab2-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "aplikasi turunan",
+        "nilai maksimum",
+        "optimasi"
+      ],
+      "question_text": "Jumlah dua bilangan positif adalah 24. Jika hasil kali kedua bilangan tersebut dibuat maksimum, maka nilai maksimum hasil kali tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "108"
+        },
+        {
+          "key": "B",
+          "text": "120"
+        },
+        {
+          "key": "C",
+          "text": "140"
+        },
+        {
+          "key": "D",
+          "text": "144"
+        }
+      ],
+      "correct_option": "D",
+      "hint": "Nyatakan bilangan kedua sebagai (24 - x), bentuk fungsi hasil kali P(x) = x(24 - x), lalu cari nilai x saat P'(x) = 0.",
+      "explanation": "Misalkan kedua bilangan adalah x dan y dengan x + y = 24, sehingga y = 24 - x. Hasil kalinya adalah P(x) = x(24 - x) = 24x - x^2. Syarat stasioner: P'(x) = 24 - 2x = 0, diperoleh x = 12 (dengan P''(x) = -2 < 0, sehingga maksimum). Nilai maksimumnya adalah P(12) = 12 × (24 - 12) = 144."
+    }
+  ]
+}

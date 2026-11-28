@@ -1,0 +1,175 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Kimia",
+  "source_dataset": "kemendikbud_bs_xii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Gugus Fungsi dalam Senyawa Karbon",
+    "slug": "sma-12-kimia-gugus-fungsi-senyawa-karbon",
+    "kelas": 12,
+    "topic": "Gugus Fungsi dalam Senyawa Karbon",
+    "topic_code": "KIM12-BAB3",
+    "summary": "Mempelajari kekhasan atom karbon, golongan hidrokarbon (alkana, alkena, alkuna), serta struktur, tata nama IUPAC/trivial, sifat, isomer fungsi, dan reaksi khas berbagai gugus fungsi senyawa karbon (alkohol, eter, aldehida, keton, asam karboksilat, dan ester).",
+    "source": "Kimia untuk SMA/MA Kelas XII (Kemendikbudristek 2025)",
+    "estimated_minutes": 25,
+    "order": 3,
+    "status": "published",
+    "content": "# Gugus Fungsi dalam Senyawa Karbon\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menjelaskan **kekhasan atom karbon** yang memungkinkan terbentuknya jutaan senyawa organik.\n- Mengidentifikasi dan membedakan golongan **hidrokarbon** (alkana, alkena, dan alkuna).\n- Mengenali struktur, tata nama, sifat fisik/kimia, isomer fungsi, dan reaksi khas senyawa turunan hidrokarbon: **alkohol**, **eter**, **aldehida**, **keton**, **asam karboksilat**, dan **ester**.\n\n---\n\n## 1. Kekhasan Atom Karbon\nAtom karbon ($_{6}\\text{C}$) memiliki konfigurasi elektron $1s^2\\,2s^2\\,2p^2$ sehingga mempunyai **$4$ elektron valensi**. Posisi karbon pada golongan IVA dan periode $2$ memberikan beberapa kekhasan utama:\n\n1. **Membentuk $4$ ikatan kovalen (tetravalen):** Untuk mencapai kestabilan oktet ($8$ elektron valensi), satu atom karbon dapat membentuk empat pasangan elektron ikatan dengan atom karbon lain maupun atom nonlogam lain seperti $\\text{H}$, $\\text{O}$, $\\text{N}$, dan halogen ($\\text{X}$).\n2. **Membentuk rantai karbon panjang dan beragam:** Atom karbon dapat berikatan sesamanya membentuk rantai terbuka (*alifatik*), rantai tertutup (*siklik* atau *aromatik*), lurus, maupun bercabang.\n3. **Variasi jenis ikatan:** Antara dua atom karbon dapat terbentuk ikatan tunggal ($\\text{C}-\\text{C}$), ikatan rangkap dua ($\\text{C}=\\text{C}$), atau ikatan rangkap tiga ($\\text{C}\\equiv\\text{C}$).\n4. **Ukuran atom relatif kecil:** Jari-jari atom karbon yang kecil menghasilkan ikatan kovalen yang kuat dan stabil.\n\nBerdasarkan jumlah atom karbon lain yang diikat langsung, atom karbon dalam rantai dibedakan menjadi:\n\n- **Karbon primer ($1^\\circ$):** mengikat $1$ atom $\\text{C}$ lain.\n- **Karbon sekunder ($2^\\circ$):** mengikat $2$ atom $\\text{C}$ lain.\n- **Karbon tersier ($3^\\circ$):** mengikat $3$ atom $\\text{C}$ lain.\n- **Karbon kuarterner ($4^\\circ$):** mengikat $4$ atom $\\text{C}$ lain.\n\n---\n\n## 2. Hidrokarbon (Alkana, Alkena, Alkuna)\n**Hidrokarbon** adalah senyawa karbon paling sederhana yang hanya tersusun atas atom karbon ($\\text{C}$) dan hidrogen ($\\text{H}$).\n\n| Golongan | Jenis Ikatan $\\text{C}-\\text{C}$ | Rumus Umum | Akhiran IUPAC | Contoh |\n|---|---|---|---|---|\n| **Alkana** | Tunggal (jenuh) | $C_nH_{2n+2}$ | *-ana* | Etana ($\\text{C}_2\\text{H}_6$) |\n| **Alkena** | Satu rangkap dua (tak jenuh) | $C_nH_{2n}$ | *-ena* | Etena ($\\text{C}_2\\text{H}_4$) |\n| **Alkuna** | Satu rangkap tiga (tak jenuh) | $C_nH_{2n-2}$ | *-una* | Etuna ($\\text{C}_2\\text{H}_2$) |\n\n- **Alkana** relatif kurang reaktif (parafin) dan umumnya mengalami **reaksi substitusi** (misalnya halogenasi dengan $\\text{Cl}_2$ berbantuan sinar UV) serta pembakaran sempurna menghasilkan $\\text{CO}_2$ dan $\\text{H}_2\\text{O}$.\n- **Alkena dan alkuna** lebih reaktif karena memiliki ikatan $\\pi$ pada ikatan rangkapnya sehingga mudah mengalami **reaksi adisi** (penambahan atom pada ikatan rangkap menjadi ikatan yang lebih jenuh), mengikuti aturan Markovnikov pada alkena asimetris.\n\n---\n\n## 3. Konsep Gugus Fungsi dan Isomer Fungsi\n**Gugus fungsi** adalah atom atau kelompok atom yang terikat pada rantai karbon (gugus alkil, $R-$) dan menjadi pusat kereaktifan serta penentu sifat kimia dan fisik suatu senyawa karbon.\n\nPasangan golongan senyawa karbon dengan rumus molekul sama tetapi gugus fungsi berbeda disebut **isomer fungsi**:\n\n- $C_nH_{2n+2}O$ $\\rightarrow$ **Alkohol** dan **Eter**\n- $C_nH_{2n}O$ $\\rightarrow$ **Aldehida** dan **Keton**\n- $C_nH_{2n}O_2$ $\\rightarrow$ **Asam Karboksilat** dan **Ester**\n\n---\n\n## 4. Alkohol (Alkanol) dan Eter (Alkoksi Alkana)\n\n### A. Alkohol ($R-\\text{OH}$)\n- **Rumus umum:** $C_nH_{2n+2}O$ dengan gugus fungsi hidroksil ($-\\text{OH}$).\n- **Klasifikasi:**\n  - *Alkohol primer ($1^\\circ$):* gugus $-\\text{OH}$ terikat pada atom $\\text{C}$ primer ($R-\\text{CH}_2\\text{OH}$), contoh: $1$-propanol.\n  - *Alkohol sekunder ($2^\\circ$):* gugus $-\\text{OH}$ terikat pada atom $\\text{C}$ sekunder ($R_2\\text{CH}-\\text{OH}$), contoh: $2$-propanol.\n  - *Alkohol tersier ($3^\\circ$):* gugus $-\\text{OH}$ terikat pada atom $\\text{C}$ tersier ($R_3\\text{C}-\\text{OH}$), contoh: $2$-metil-$2$-propanol.\n- **Tata nama:** IUPAC mengganti akhiran *-a* pada alkana dengan *-ol* (misalnya etanol, $\\text{CH}_3\\text{CH}_2\\text{OH}$); trivial disebut *alkil alkohol* (etil alkohol).\n- **Sifat dan reaksi khas:**\n  - Memiliki **ikatan hidrogen** antarmolekul sehingga titik didihnya jauh lebih tinggi dibandingkan eter yang bermassa molekul relatif ($M_r$) sama, serta alkohol rantai pendek mudah larut dalam air.\n  - Bereaksi dengan logam aktif seperti natrium ($\\text{Na}$) menghasilkan alkoksida dan gas hidrogen:\n    $$2\\,R-\\text{OH} + 2\\,\\text{Na} \\longrightarrow 2\\,R-\\text{ONa} + \\text{H}_2(g)$$\n\n  - **Reaksi oksidasi** (dengan oksidator seperti $\\text{K}_2\\text{Cr}_2\\text{O}_7 / \\text{H}^+$):\n    - Alkohol $1^\\circ \\xrightarrow{[\\text{O}]}$ **aldehida** $\\xrightarrow{[\\text{O}]}$ **asam karboksilat**\n    - Alkohol $2^\\circ \\xrightarrow{[\\text{O}]}$ **keton**\n    - Alkohol $3^\\circ$ tidak teroksidasi dalam kondisi biasa.\n\n### B. Eter ($R-\\text{O}-R'$)\n- **Rumus umum:** $C_nH_{2n+2}O$ dengan gugus fungsi alkoksi ($-\\text{O}-$).\n- **Tata nama:**\n  - *IUPAC (alkoksi alkana):* rantai karbon yang lebih pendek menjadi gugus *alkoksi* ($R-\\text{O}-$), sedangkan rantai terpanjang menjadi *alkana* induk. Contoh: $\\text{CH}_3-\\text{O}-\\text{C}_2\\text{H}_5$ bernama **metoksietana**.\n  - *Trivial:* menyebut kedua nama alkil sesuai abjad diikuti kata *eter* (contoh: etil metil eter; dietil eter untuk $\\text{C}_2\\text{H}_5-\\text{O}-\\text{C}_2\\text{H}_5$).\n- **Sifat dan reaksi khas:**\n  - Tidak dapat membentuk ikatan hidrogen antar sesama molekul eter sehingga titik didihnya rendah dan mudah menguap.\n  - **Tidak bereaksi dengan logam $\\text{Na}$**, sehingga reaksi dengan $\\text{Na}$ digunakan untuk membedakan alkohol dan eter.\n  - Banyak digunakan sebagai pelarut senyawa organik nonpolar (contoh: dietil eter).\n\n---\n\n## 5. Aldehida (Alkanal) dan Keton (Alkanon)\nKeduanya memiliki gugus **karbonil** ($-\\text{C}(=\\text{O})-$) dan rumus umum yang sama, yaitu $C_nH_{2n}O$.\n\n### A. Aldehida ($R-\\text{CHO}$)\n- Gugus karbonil berada di **ujung rantai** (mengikat minimal satu atom $\\text{H}$).\n- **Tata nama:** IUPAC berakhiran *-al* (metanal $\\text{HCHO}$, etanal $\\text{CH}_3\\text{CHO}$, propanal $\\text{CH}_3\\text{CH}_2\\text{CHO}$). Secara trivial dikenal sebagai formaldehida (bahan formalin), asetaldehida, dan seterusnya.\n- **Sifat dan reaksi identifikasi:**\n  - Mudah dioksidasi menjadi asam karboksilat.\n  - Bereaksi positif dengan **pereaksi Fehling** menghasilkan endapan merah bata $\\text{Cu}_2\\text{O}$:\n    $$R-\\text{CHO} + 2\\,\\text{Cu}^{2+} + 5\\,\\text{OH}^- \\longrightarrow R-\\text{COO}^- + \\text{Cu}_2\\text{O}(s) + 3\\,\\text{H}_2\\text{O}$$\n\n  - Bereaksi positif dengan **pereaksi Tollens** ($[\\text{Ag(NH}_3)_2]^+$) menghasilkan endapan **cermin perak** ($\\text{Ag}$).\n  - Reduksi dengan $\\text{H}_2$ menghasilkan **alkohol primer**.\n\n### B. Keton ($R-\\text{CO}-R'$)\n- Gugus karbonil berada di **tengah rantai** (mengapit dua gugus alkil $R$ dan $R'$).\n- **Tata nama:** IUPAC berakhiran *-on* dengan nomor posisi gugus karbonil serendah mungkin (propanon $\\text{CH}_3\\text{COCH}_3$, $2$-butanon $\\text{CH}_3\\text{COCH}_2\\text{CH}_3$). Nama trivialnya *alkil alkil keton* (misalnya dimetil keton atau **aseton**).\n- **Sifat dan reaksi identifikasi:**\n  - **Tidak bereaksi** dengan pereaksi Fehling maupun Tollens (menjadi uji pembeda utama terhadap aldehida).\n  - Reduksi dengan $\\text{H}_2$ menghasilkan **alkohol sekunder**.\n  - Aseton ($\\text{CH}_3\\text{COCH}_3$) merupakan pelarut organik penting (misalnya pembersih cat kuku).\n\n---\n\n## 6. Asam Karboksilat (Asam Alkanoat) dan Ester (Alkil Alkanoat)\nKeduanya berisomer fungsi dengan rumus umum $C_nH_{2n}O_2$.\n\n### A. Asam Karboksilat ($R-\\text{COOH}$)\n- Memiliki gugus **karboksil** ($-\\text{COOH}$), gabungan gugus karbonil dan hidroksil pada atom $\\text{C}$ ujung.\n- **Tata nama:** IUPAC diawali kata *asam* dan diakhiri *-oat*, seperti asam metanoat ($\\text{HCOOH}$, trivial: asam format/semut) dan asam etanoat ($\\text{CH}_3\\text{COOH}$, trivial: asam asetat/cuka).\n- **Sifat dan reaksi khas:**\n  - Bersifat **asam lemah** di dalam air ($R-\\text{COOH} \\rightleftharpoons R-\\text{COO}^- + \\text{H}^+$) dan dapat dinetralkan basa membentuk garam karboksilat.\n  - Membentuk ikatan hidrogen antar molekul yang kuat (membentuk dimer) sehingga titik didihnya sangat tinggi.\n  - **Reaksi esterifikasi:** bereaksi dengan alkohol menggunakan katalis asam kuat ($\\text{H}_2\\text{SO}_4$ pekat) menghasilkan ester dan air.\n\n### B. Ester ($R-\\text{COOR}'$)\n- Turunan asam karboksilat dengan atom $\\text{H}$ pada gugus $-\\text{COOH}$ digantikan oleh gugus alkil $R'$.\n- **Tata nama:** IUPAC disebut **alkil alkanoat** ($R'$ sebagai *alkil* dari alkohol asal, dan $R-\\text{COO}-$ sebagai *alkanoat* dari asam karboksilat asal). Contoh: $\\text{CH}_3\\text{COOC}_2\\text{H}_5$ bernama **etil etanoat**.\n- **Sifat dan reaksi khas:**\n  - Tidak memiliki ikatan hidrogen antarmolekul sehingga titik didihnya lebih rendah daripada asam karboksilat dengan $M_r$ sama.\n  - Berbau harum khas buah-buahan atau bunga sehingga banyak digunakan sebagai esens makanan dan parfum (misalnya etil butanoat beraroma nanas, oktil etanoat beraroma jeruk).\n  - Mengalami **hidrolisis** dalam suasana asam kembali menjadi asam karboksilat dan alkohol.\n  - Mengalami **saponifikasi (penyabunan)** jika dipanaskan dengan basa kuat (seperti $\\text{NaOH}$ atau $\\text{KOH}$), menghasilkan garam karboksilat (sabun pada trigliserida/lemak) dan alkohol:\n    $$R-\\text{COOR}' + \\text{NaOH} \\longrightarrow R-\\text{COONa} + R'-\\text{OH}$$\n\n---\n\n## Ringkasan\nMempelajari kekhasan atom karbon, golongan hidrokarbon (alkana, alkena, alkuna), serta struktur, tata nama IUPAC/trivial, sifat, isomer fungsi, dan reaksi khas berbagai gugus fungsi senyawa karbon (alkohol, eter, aldehida, keton, asam karboksilat, dan ester).\n"
+  },
+  "questions": [
+    {
+      "source_id": "kim12-bab3-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "kekhasan atom karbon",
+        "hidrokarbon"
+      ],
+      "question_text": "Atom karbon memiliki nomor atom $6$ dengan $4$ elektron valensi. Manakah pernyataan yang tepat mengenai kekhasan atom karbon dan golongan hidrokarbon?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atom karbon dapat membentuk maksimal dua ikatan kovalen dengan atom lain."
+        },
+        {
+          "key": "B",
+          "text": "Alkana merupakan hidrokarbon jenuh dengan rumus umum $C_nH_{2n+2}$."
+        },
+        {
+          "key": "C",
+          "text": "Alkena hanya memiliki ikatan kovalen tunggal antaratom karbon."
+        },
+        {
+          "key": "D",
+          "text": "Alkuna memiliki rumus umum $C_nH_{2n}$ dengan satu ikatan rangkap tiga."
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Ingat rumus umum alkana ($C_nH_{2n+2}$), alkena ($C_nH_{2n}$), dan alkuna ($C_nH_{2n-2}$) serta sifat ikatan jenuh dan tak jenuh.",
+      "explanation": "Alkana adalah hidrokarbon jenuh karena seluruh ikatan antaratom karbonnya berupa ikatan kovalen tunggal dengan rumus umum $C_nH_{2n+2}$. Atom karbon mampu membentuk $4$ ikatan kovalen (bukan maksimal dua), alkena memiliki ikatan rangkap dua ($C_nH_{2n}$), dan alkuna memiliki rumus umum $C_nH_{2n-2}$."
+    },
+    {
+      "source_id": "kim12-bab3-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "alkohol",
+        "eter",
+        "gugus fungsi"
+      ],
+      "question_text": "Suatu senyawa karbon dengan rumus molekul $C_3H_8O$ bereaksi dengan logam natrium ($\\text{Na}$) menghasilkan gas hidrogen ($\\text{H}_2$). Senyawa tersebut termasuk ke dalam golongan ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Alkohol (alkanol)"
+        },
+        {
+          "key": "B",
+          "text": "Eter (alkoksi alkana)"
+        },
+        {
+          "key": "C",
+          "text": "Aldehida (alkanal)"
+        },
+        {
+          "key": "D",
+          "text": "Keton (alkanon)"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Rumus molekul $C_3H_8O$ memenuhi $C_nH_{2n+2}O$ (alkohol atau eter). Perhatikan mana yang bereaksi dengan logam natrium.",
+      "explanation": "Rumus $C_3H_8O$ mengikuti pola $C_nH_{2n+2}O$, yaitu pasangan isomer fungsi alkohol dan eter. Alkohol memiliki gugus $-\\text{OH}$ yang dapat bereaksi dengan logam $\\text{Na}$ membebaskan gas $\\text{H}_2$ ($2\\,R\\text{OH} + 2\\,\\text{Na} \\rightarrow 2\\,R\\text{ONa} + \\text{H}_2$), sedangkan eter tidak bereaksi dengan logam $\\text{Na}$."
+    },
+    {
+      "source_id": "kim12-bab3-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "aldehida",
+        "keton",
+        "uji fehling tollens"
+      ],
+      "question_text": "Suatu senyawa karbon berumus molekul $C_3H_6O$ tidak menghasilkan endapan merah bata ketika diuji dengan pereaksi Fehling dan tidak membentuk cermin perak dengan pereaksi Tollens. Nama IUPAC yang paling tepat untuk senyawa tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Propanal"
+        },
+        {
+          "key": "B",
+          "text": "Propanon"
+        },
+        {
+          "key": "C",
+          "text": "$1$-propanol"
+        },
+        {
+          "key": "D",
+          "text": "Metoksietana"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Senyawa $C_3H_6O$ memenuhi $C_nH_{2n}O$ (aldehida atau keton). Golongan manakah yang tidak bereaksi dengan Fehling dan Tollens?",
+      "explanation": "Rumus molekul $C_3H_6O$ memenuhi $C_nH_{2n}O$, yang merupakan aldehida (propanal) atau keton (propanon). Karena hasil uji Fehling dan Tollens negatif, senyawa tersebut bukan aldehida melainkan keton, yaitu propanon ($\\text{CH}_3\\text{COCH}_3$). Pilihan $1$-propanol dan metoksietana memiliki rumus molekul $C_3H_8O$."
+    },
+    {
+      "source_id": "kim12-bab3-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "asam karboksilat",
+        "ester",
+        "esterifikasi"
+      ],
+      "question_text": "Reaksi antara asam etanoat ($\\text{CH}_3\\text{COOH}$) dan etanol ($\\text{C}_2\\text{H}_5\\text{OH}$) dengan katalis asam sulfat pekat menghasilkan senyawa ester beraroma harum dan air. Nama IUPAC senyawa ester yang terbentuk adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Metil etanoat"
+        },
+        {
+          "key": "B",
+          "text": "Etil metanoat"
+        },
+        {
+          "key": "C",
+          "text": "Etil etanoat"
+        },
+        {
+          "key": "D",
+          "text": "Propil etanoat"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Pada penamaan ester (*alkil alkanoat*), bagian *alkil* berasal dari alkohol dan bagian *alkanoat* berasal dari asam karboksilat.",
+      "explanation": "Reaksi esterifikasi berlangsung menurut persamaan $\\text{CH}_3\\text{COOH} + \\text{C}_2\\text{H}_5\\text{OH} \\rightleftharpoons \\text{CH}_3\\text{COOC}_2\\text{H}_5 + \\text{H}_2\\text{O}$. Gugus alkil berasal dari etanol (etil) dan gugus alkanoat berasal dari asam etanoat (etanoat), sehingga nama IUPAC ester yang terbentuk adalah etil etanoat."
+    },
+    {
+      "source_id": "kim12-bab3-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "alkohol",
+        "reaksi oksidasi",
+        "isomer"
+      ],
+      "question_text": "Sebuah senyawa alkohol dengan rumus molekul $C_4H_{10}O$ dioksidasi dengan larutan kalium dikromat ($\\text{K}_2\\text{Cr}_2\\text{O}_7$) dalam suasana asam menghasilkan suatu keton ($C_4H_8O$). Jika alkohol awal tersebut berantai lurus (tidak bercabang), nama IUPAC alkohol yang dimaksud adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$-butanol"
+        },
+        {
+          "key": "B",
+          "text": "$2$-butanol"
+        },
+        {
+          "key": "C",
+          "text": "$2$-metil-$1$-propanol"
+        },
+        {
+          "key": "D",
+          "text": "$2$-metil-$2$-propanol"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Alkohol yang dapat dioksidasi menjadi keton adalah alkohol sekunder ($2^\\circ$).",
+      "explanation": "Hanya alkohol sekunder yang teroksidasi menjadi keton (alkohol primer menghasilkan aldehida lalu asam karboksilat, sedangkan alkohol tersier tidak teroksidasi). Di antara isomer $C_4H_{10}O$ berantai lurus, $1$-butanol adalah alkohol primer dan $2$-butanol adalah alkohol sekunder yang teroksidasi menjadi $2$-butanon ($C_4H_8O$)."
+    }
+  ]
+}

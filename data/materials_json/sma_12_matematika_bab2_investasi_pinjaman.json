@@ -1,0 +1,170 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_xii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Investasi dan Pinjaman",
+    "slug": "sma-12-matematika-investasi-dan-pinjaman",
+    "kelas": 12,
+    "topic": "Investasi dan Pinjaman",
+    "topic_code": "MTK12-BAB2",
+    "summary": "Mempelajari suku bunga tunggal, bunga majemuk, anuitas pada investasi dan pinjaman, serta parameter evaluasi investasi dan pinjaman.",
+    "source": "Matematika untuk SMA/MA/SMK/MAK Kelas XII (Edisi Revisi, Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 2,
+    "status": "published",
+    "content": "# Investasi dan Pinjaman\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Membedakan **bunga tunggal** dan **bunga majemuk** dalam konteks investasi maupun pinjaman.\n- Menghitung nilai akhir investasi dan cicilan pinjaman menggunakan konsep **anuitas**.\n\n---\n\n## 1. Bunga Majemuk\nBerbeda dengan bunga tunggal, pada **bunga majemuk**, bunga yang diperoleh pada setiap periode akan ditambahkan ke modal untuk menghasilkan bunga pada periode berikutnya.\n\n- **Rumus Nilai Akhir ($M_n$):**\n  $$M_n = M_0 (1 + i)^n$$\n  dengan $M_0$ = modal awal, $i$ = suku bunga per periode (dalam desimal), dan $n$ = jumlah periode.\n\n**Contoh:** Modal Rp10.000.000 diinvestasikan dengan bunga majemuk $10\\%$ per tahun selama 2 tahun:\n$$M_2 = 10.000.000 \\times (1 + 0{,}1)^2 = 10.000.000 \\times 1{,}21 = \\text{Rp}12.100.000$$\n\n---\n\n## 2. Anuitas\n**Anuitas ($A$)** adalah pembayaran atau penerimaan uang secara berkala dengan jumlah yang sama setiap periode.\n\n- **Anuitas Pinjaman:** Setiap cicilan terdiri dari **angsuran pokok ($a_k$)** dan **bunga ($b_k$)**, dengan $A = a_k + b_k$.\n- **Rumus Besar Anuitas Pinjaman:**\n  $$A = \\frac{M \\cdot i}{1 - (1 + i)^{-n}}$$\n  dengan $M$ = besar pinjaman, $i$ = suku bunga per periode, $n$ = banyak periode.\n\n---\n\n## 3. Nilai Tunai & Nilai Akhir Anuitas\n- **Nilai Akhir Anuitas Biasa:**\n  $$F = A \\cdot \\frac{(1 + i)^n - 1}{i}$$\n\n- Konsep ini digunakan untuk menghitung total tabungan rutin (investasi berkala) setelah $n$ periode.\n\n---\n\n## Ringkasan\nMempelajari suku bunga tunggal, bunga majemuk, anuitas pada investasi dan pinjaman, serta parameter evaluasi investasi dan pinjaman.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk12-bab2-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "bunga majemuk"
+      ],
+      "question_text": "Modal sebesar Rp4.000.000 disimpan di bank dengan bunga majemuk 5% per tahun. Besar modal setelah 2 tahun adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rp4.400.000"
+        },
+        {
+          "key": "B",
+          "text": "Rp4.410.000"
+        },
+        {
+          "key": "C",
+          "text": "Rp4.420.000"
+        },
+        {
+          "key": "D",
+          "text": "Rp4.500.000"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan M_n = M_0 (1 + i)^n dengan i = 0,05 dan n = 2.",
+      "explanation": "M_2 = 4.000.000 × (1,05)^2 = 4.000.000 × 1,1025 = Rp4.410.000."
+    },
+    {
+      "source_id": "mtk12-bab2-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "anuitas",
+        "angsuran"
+      ],
+      "question_text": "Suatu pinjaman dilunasi dengan sistem anuitas sebesar Rp1.500.000 per bulan. Jika pada bulan pertama besar bunganya Rp450.000, maka besar angsuran pokok pada bulan pertama adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rp950.000"
+        },
+        {
+          "key": "B",
+          "text": "Rp1.000.000"
+        },
+        {
+          "key": "C",
+          "text": "Rp1.050.000"
+        },
+        {
+          "key": "D",
+          "text": "Rp1.150.000"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Anuitas A = angsuran pokok + bunga.",
+      "explanation": "Angsuran pokok = A - bunga = 1.500.000 - 450.000 = Rp1.050.000."
+    },
+    {
+      "source_id": "mtk12-bab2-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "bunga majemuk",
+        "perbandingan"
+      ],
+      "question_text": "Jika modal Rp10.000.000 diinvestasikan selama 2 tahun dengan suku bunga 10% per tahun, selisih hasil bunga majemuk dan bunga tunggalnya adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rp50.000"
+        },
+        {
+          "key": "B",
+          "text": "Rp100.000"
+        },
+        {
+          "key": "C",
+          "text": "Rp150.000"
+        },
+        {
+          "key": "D",
+          "text": "Rp200.000"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Hitung M_2 untuk bunga tunggal dan M_2 untuk bunga majemuk, lalu kurangkan.",
+      "explanation": "Bunga tunggal: 10.000.000(1 + 2×0,1) = 12.000.000. Bunga majemuk: 10.000.000(1,1)^2 = 12.100.000. Selisih = Rp100.000."
+    },
+    {
+      "source_id": "mtk12-bab2-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "anuitas",
+        "nilai akhir"
+      ],
+      "question_text": "Seseorang menabung secara rutin Rp1.000.000 setiap akhir tahun selama 3 tahun dengan bunga majemuk 10% per tahun. Total tabungan pada akhir tahun ke-3 adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rp3.100.000"
+        },
+        {
+          "key": "B",
+          "text": "Rp3.300.000"
+        },
+        {
+          "key": "C",
+          "text": "Rp3.310.000"
+        },
+        {
+          "key": "D",
+          "text": "Rp3.641.000"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Gunakan F = A × ((1 + i)^n - 1) / i dengan A = 1.000.000, i = 0,1, n = 3.",
+      "explanation": "F = 1.000.000 × ((1,1)^3 - 1) / 0,1 = 1.000.000 × (1,331 - 1) / 0,1 = Rp3.310.000."
+    },
+    {
+      "source_id": "mtk12-bab2-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "bunga majemuk",
+        "periode"
+      ],
+      "question_text": "Modal Rp2.000.000 disimpan dengan bunga majemuk 4% per semester. Nilai akhir modal tersebut setelah 1 tahun adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rp2.080.000"
+        },
+        {
+          "key": "B",
+          "text": "Rp2.160.000"
+        },
+        {
+          "key": "C",
+          "text": "Rp2.163.200"
+        },
+        {
+          "key": "D",
+          "text": "Rp2.240.000"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "1 tahun = 2 semester, sehingga n = 2 dan i = 0,04.",
+      "explanation": "M_2 = 2.000.000 × (1,04)^2 = 2.000.000 × 1,0816 = Rp2.163.200."
+    }
+  ]
+}

@@ -41,3 +41,15 @@ export function escapeHtml(text) {
 export function combineDisposers(...disposers) {
   return () => disposers.forEach(dispose => dispose());
 }
+
+/** Merender notasi LaTeX ($...$ dan $$...$$) menggunakan KaTeX jika tersedia. */
+export function renderMath(root) {
+  if (!root || typeof window.renderMathInElement !== 'function') return;
+  window.renderMathInElement(root, {
+    delimiters: [
+      { left: '$$', right: '$$', display: true },
+      { left: '$', right: '$', display: false }
+    ],
+    throwOnError: false
+  });
+}

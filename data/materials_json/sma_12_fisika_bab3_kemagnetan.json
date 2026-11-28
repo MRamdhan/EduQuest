@@ -1,0 +1,172 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Fisika",
+  "source_dataset": "kemendikbud_bs_xii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Kemagnetan",
+    "slug": "sma-12-fisika-kemagnetan",
+    "kelas": 12,
+    "topic": "Kemagnetan",
+    "topic_code": "FIS12-BAB3",
+    "summary": "Mempelajari konsep medan magnet, medan magnet induksi di sekitar kawat berarus (lurus, melingkar, dan solenoida), gaya Lorentz serta penerapannya pada motor listrik, dan induksi elektromagnetik Faraday pada generator.",
+    "source": "Fisika untuk SMA/MA Kelas XII (Kemendikbudristek 2025)",
+    "estimated_minutes": 25,
+    "order": 3,
+    "status": "published",
+    "content": "# Kemagnetan\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Memahami konsep **medan magnet** ($\\vec{B}$) dan **fluks magnetik** ($\\Phi_B$).\n- Menghitung **medan magnet induksi** di sekitar kawat lurus, kawat melingkar, dan solenoida berarus.\n- Menganalisis **gaya Lorentz** pada muatan bergerak, kawat berarus, serta penerapannya pada **motor listrik**.\n- Menerapkan **hukum Faraday dan hukum Lenz** untuk menentukan **GGL induksi** serta memahami prinsip kerja **generator**.\n\n---\n\n## 1. Medan Magnet dan Fluks Magnetik\n**Medan magnet** adalah daerah di sekitar magnet atau penghantar berarus listrik yang masih dipengaruhi oleh gaya magnet. Medan magnet merupakan besaran vektor yang disimbolkan dengan $\\vec{B}$ dengan satuan SI **tesla** ($\text{T}$) atau $\text{Wb/m}^2$.\n\n### Sifat Garis Gaya Magnet\n- Di luar magnet, garis gaya magnet keluar dari **kutub utara (U)** menuju **kutub selatan (S)**, dan di dalam magnet berlanjut dari kutub selatan ke kutub utara membentuk kurva tertutup.\n- Garis-garis gaya magnet tidak pernah saling berpotongan.\n- Kerapatan garis gaya menunjukkan besar kuat medan magnet di daerah tersebut.\n\n### Fluks Magnetik\n**Fluks magnetik** ($\\Phi_B$) menyatakan jumlah garis gaya magnet yang menembus suatu luas penampang tertentu secara tegak lurus:\n\n$$\\Phi_B = B A \\cos\theta$$\n\ndengan:\n\n- $\\Phi_B$ = fluks magnetik ($\text{weber}$ atau $\text{Wb}$)\n- $B$ = induksi magnetik ($\text{T}$)\n- $A$ = luas bidang penampang ($\text{m}^2$)\n- $\theta$ = sudut antara arah medan magnet $\\vec{B}$ dan garis normal bidang luas $A$\n\nJika medan magnet tegak lurus bidang penampang ($\theta = 0^\\circ$), maka $\\Phi_B = B A$.\n\n---\n\n## 2. Medan Magnet Induksi di Sekitar Arus Listrik\nBerdasarkan percobaan **Hans Christian Oersted**, kawat yang dialiri arus listrik menghasilkan medan magnet di sekitarnya. Arah medan magnet dapat ditentukan menggunakan **kaidah tangan kanan**: ibu jari menunjukkan arah arus listrik ($I$), sedangkan lipatan keempat jari lainnya menunjukkan arah putaran medan magnet ($\\vec{B}$).\n\nKonstanta permeabilitas vakum bernilai:\n\n$$\\mu_0 = 4\\pi \times 10^{-7}\\ \text{T}\\cdot\text{m/A}$$\n\n### a. Kawat Lurus Panjang\nBesar induksi magnetik pada jarak tegak lurus $a$ dari kawat lurus sangat panjang berarus $I$ adalah:\n\n$$B = \nrac{\\mu_0 I}{2\\pi a}$$\n\n### b. Kawat Melingkar Berarus\nUntuk kawat melingkar berjari-jari $R$ dengan $N$ lilitan dan berarus $I$:\n\n- **Di pusat lingkaran:**\n  $$B = \nrac{\\mu_0 I N}{2R}$$\n\n- **Di titik pada sumbu lingkaran berjarak $x$ dari pusat:**\n  $$B = \nrac{\\mu_0 I N R^2}{2(R^2 + x^2)^{3/2}}$$\n\n### c. Solenoida\n**Solenoida** adalah kumparan kawat berbentuk spiral panjang yang memiliki panjang $L$ dan jumlah lilitan $N$.\n\n- **Di pusat (tengah) solenoida:**\n  $$B = \nrac{\\mu_0 N I}{L} = \\mu_0 n I$$\n  dengan $n = \nrac{N}{L}$ adalah kerapatan lilitan per satuan panjang.\n\n- **Di ujung solenoida:**\n  $$B = \nrac{\\mu_0 N I}{2L}$$\n\n### d. Toroida\nJika solenoida dilengkungkan membentuk lingkaran tertutup dengan jari-jari efektif $R$, diperoleh **toroida** dengan medan magnet di sumbunya:\n\n$$B = \nrac{\\mu_0 N I}{2\\pi R}$$\n\n---\n\n## 3. Gaya Lorentz (Gaya Magnetik)\n**Gaya Lorentz** adalah gaya yang dialami oleh muatan listrik yang bergerak atau kawat berarus listrik ketika berada di dalam medan magnet.\n\n### a. Gaya Lorentz pada Muatan Bergerak\nMuatan $q$ yang bergerak dengan kecepatan $v$ membentuk sudut $\theta$ terhadap medan magnet $B$ mengalami gaya sebesar:\n\n$$F = q v B \\sin\theta$$\n\nSecara vektor, $\\vec{F} = q(\\vec{v} \times \\vec{B})$. Jika muatan bergerak tegak lurus terhadap medan magnet homogen ($\theta = 90^\\circ$), gaya Lorentz berfungsi sebagai gaya sentripetal sehingga muatan bergerak melingkar dengan jari-jari lintasan:\n\n$$R = \nrac{m v}{q B}$$\n\n### b. Gaya Lorentz pada Kawat Berarus\nKawat sepanjang $L$ berarus $I$ yang berada dalam medan magnet $B$ dengan sudut $\theta$ mengalami gaya sebesar:\n\n$$F = B I L \\sin\theta$$\n\nArah gaya ditentukan dengan kaidah tangan kanan: ibu jari = arah arus ($I$), empat jari lurus = arah medan magnet ($B$), dan arah dorong telapak tangan = arah gaya Lorentz ($F$).\n\n### c. Gaya Antar Dua Kawat Sejajar Berarus\nDua kawat lurus sejajar berjarak $a$ yang dialiri arus $I_1$ dan $I_2$ saling mengerjakan gaya persatuan panjang sebesar:\n\n$$\nrac{F}{L} = \nrac{\\mu_0 I_1 I_2}{2\\pi a}$$\n\n- Jika arah kedua arus **searah**, kedua kawat **tarik-menarik**.\n- Jika arah kedua arus **berlawanan**, kedua kawat **tolak-menolak**.\n\n---\n\n## 4. Aplikasi Gaya Lorentz: Motor Listrik\n**Motor listrik** adalah alat yang mengubah **energi listrik menjadi energi mekanik (gerak rotasi)** berdasarkan prinsip gaya Lorentz pada kumparan berarus.\n\n### Prinsip Kerja\n- Sebuah kumparan dengan $N$ lilitan dan luas $A$ dialiri arus $I$ serta ditempatkan di dalam medan magnet homogen $B$.\n- Kedua sisi kumparan yang berhadapan mengalami gaya Lorentz yang sama besar namun berlawanan arah, membentuk **kopel** sehingga menimbulkan **momen gaya (torsi)**:\n  $$\tau = N B I A \\sin\theta$$\n  dengan $\theta$ adalah sudut antara garis normal bidang kumparan dan arah medan magnet $\\vec{B}$.\n\n- Agar kumparan berputar terus-menerus dalam satu arah, motor listrik DC dilengkapi **komutator (cincin belah)** dan **sikat karbon** yang berfungsi membalik arah arus dalam kumparan setiap setengah putaran.\n\n---\n\n## 5. GGL Induksi Faraday dan Hukum Lenz\n**Induksi elektromagnetik** adalah timbulnya gaya gerak listrik (GGL) pada suatu penghantar akibat terjadinya **perubahan fluks magnetik** yang dilingkupi oleh penghantar tersebut.\n\n### Hukum Faraday\nBesar GGL induksi ($\\varepsilon$) sebanding dengan laju perubahan fluks magnetik dan jumlah lilitan $N$:\n\n$$\\varepsilon = -N \nrac{\\Delta \\Phi_B}{\\Delta t} \\quad \text{atau} \\quad \\varepsilon = -N \nrac{d\\Phi_B}{dt}$$\n\nPerubahan fluks magnetik $\\Delta \\Phi_B$ dapat terjadi karena perubahan kuat medan magnet ($B$), perubahan luas penampang ($A$), maupun perubahan sudut orientasi ($\theta$).\n\n### Hukum Lenz\nTanda negatif pada persamaan Faraday dijelaskan oleh **Hukum Lenz**: *arah arus induksi selalu menghasilkan medan magnet yang menentang perubahan fluks magnetik yang menyebabkannya.*\n\n### GGL Induksi pada Kawat Bergerak\nJika sebatang penghantar sepanjang $L$ digerakkan dengan kecepatan $v$ memotong medan magnet $B$ pada sudut $\theta$, timbul GGL induksi sebesar:\n\n$$\\varepsilon = B L v \\sin\theta$$\n\n---\n\n## 6. Aplikasi Induksi Faraday: Generator\n**Generator** adalah mesin yang mengubah **energi mekanik (gerak putar) menjadi energi listrik** berdasarkan hukum induksi Faraday.\n\n### Prinsip Kerja dan Persamaan GGL\nKetika kumparan dengan $N$ lilitan dan luas $A$ diputar dengan kecepatan sudut tetap $\\omega = 2\\pi f$ di dalam medan magnet homogen $B$, sudut antara normal kumparan dan medan magnet berubah sebagai $\theta = \\omega t$, sehingga fluks magnetik menjadi:\n\n$$\\Phi_B(t) = B A \\cos(\\omega t)$$\n\nMelalui turunan terhadap waktu ($\\varepsilon = -N \nrac{d\\Phi_B}{dt}$), diperoleh GGL induksi sesaat:\n\n$$\\varepsilon(t) = N B A \\omega \\sin(\\omega t) = \\varepsilon_{\text{maks}} \\sin(\\omega t)$$\n\ndengan nilai **GGL induksi maksimum**:\n\n$$\\varepsilon_{\text{maks}} = N B A \\omega = N B A (2\\pi f)$$\n\n### Jenis Generator\n- **Generator AC (Alternator):** Menggunakan dua **cincin luncur (*slip ring*)** sehingga menghasilkan arus listrik bolak-balik (sinusoidal).\n- **Generator DC:** Menggunakan **cincin belah (komutator)** untuk menyearahkan keluaran sehingga arus mengalir dalam satu arah.\n\n---\n\n## Ringkasan\nMempelajari konsep medan magnet, medan magnet induksi di sekitar kawat berarus (lurus, melingkar, dan solenoida), gaya Lorentz serta penerapannya pada motor listrik, dan induksi elektromagnetik Faraday pada generator.\n"
+  },
+  "questions": [
+    {
+      "source_id": "fis12-bab3-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "medan magnet induksi",
+        "kawat lurus"
+      ],
+      "question_text": "Sebuah kawat lurus sangat panjang dialiri arus listrik sebesar 4 A. Jika μ₀ = 4π × 10⁻⁷ T·m/A, besar induksi magnetik pada titik yang berjarak 2 cm dari kawat tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 × 10⁻⁵ T"
+        },
+        {
+          "key": "B",
+          "text": "4 × 10⁻⁵ T"
+        },
+        {
+          "key": "C",
+          "text": "8 × 10⁻⁵ T"
+        },
+        {
+          "key": "D",
+          "text": "4 × 10⁻⁷ T"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Ubah jarak a ke meter (2 cm = 2 × 10⁻² m), lalu gunakan B = μ₀I / (2πa).",
+      "explanation": "Diketahui I = 4 A dan a = 2 cm = 2 × 10⁻² m. Maka B = (4π × 10⁻⁷ × 4) / (2π × 2 × 10⁻²) = (16π × 10⁻⁷) / (4π × 10⁻²) = 4 × 10⁻⁵ T."
+    },
+    {
+      "source_id": "fis12-bab3-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "gaya lorentz",
+        "kawat berarus"
+      ],
+      "question_text": "Sepotong kawat konduktor sepanjang 50 cm dialiri arus listrik 3 A dan berada dalam medan magnet homogen 0,4 T. Jika arah arus tegak lurus terhadap arah medan magnet, besar gaya Lorentz yang dialami kawat tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "0,15 N"
+        },
+        {
+          "key": "B",
+          "text": "0,30 N"
+        },
+        {
+          "key": "C",
+          "text": "0,60 N"
+        },
+        {
+          "key": "D",
+          "text": "1,20 N"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Gunakan rumus F = B I L sin θ dengan L = 0,5 m dan θ = 90°.",
+      "explanation": "Diketahui B = 0,4 T, I = 3 A, L = 50 cm = 0,5 m, dan θ = 90° (sin 90° = 1). Maka F = 0,4 × 3 × 0,5 × 1 = 0,60 N."
+    },
+    {
+      "source_id": "fis12-bab3-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "medan magnet induksi",
+        "solenoida"
+      ],
+      "question_text": "Sebuah solenoida dengan panjang 40 cm memiliki 800 lilitan dan dialiri arus listrik sebesar 2 A. Jika μ₀ = 4π × 10⁻⁷ T·m/A, besar induksi magnetik di pusat solenoida adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "1,6π × 10⁻³ T"
+        },
+        {
+          "key": "B",
+          "text": "8,0π × 10⁻⁴ T"
+        },
+        {
+          "key": "C",
+          "text": "3,2π × 10⁻³ T"
+        },
+        {
+          "key": "D",
+          "text": "4,0π × 10⁻⁴ T"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Di pusat solenoida berlaku B = μ₀ N I / L dengan L = 0,4 m.",
+      "explanation": "Diketahui N = 800, I = 2 A, dan L = 40 cm = 0,4 m. Maka B = (4π × 10⁻⁷ × 800 × 2) / 0,4 = (6,4π × 10⁻⁴) / 0,4 = 1,6π × 10⁻³ T."
+    },
+    {
+      "source_id": "fis12-bab3-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "ggl induksi",
+        "hukum faraday"
+      ],
+      "question_text": "Sebuah kumparan terdiri atas 200 lilitan dengan luas penampang 50 cm² diletakkan tegak lurus terhadap medan magnet homogen. Apabila besar medan magnet berkurang secara beraturan dari 0,6 T menjadi 0,2 T dalam selang waktu 0,04 s, besar GGL induksi rata-rata yang timbul pada kumparan adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 V"
+        },
+        {
+          "key": "B",
+          "text": "5 V"
+        },
+        {
+          "key": "C",
+          "text": "8 V"
+        },
+        {
+          "key": "D",
+          "text": "10 V"
+        }
+      ],
+      "correct_option": "D",
+      "hint": "Ubah luas A ke m² (50 cm² = 5 × 10⁻³ m²), lalu hitung |ε| = N A |ΔB / Δt|.",
+      "explanation": "Diketahui N = 200, A = 50 cm² = 5 × 10⁻³ m², ΔB = 0,2 - 0,6 = -0,4 T, dan Δt = 0,04 s. Karena bidang kumparan tegak lurus medan magnet (θ = 0°), maka |ε| = N A |ΔB / Δt| = 200 × (5 × 10⁻³) × (0,4 / 0,04) = 1 × 10 = 10 V."
+    },
+    {
+      "source_id": "fis12-bab3-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "generator",
+        "ggl maksimum",
+        "induksi faraday"
+      ],
+      "question_text": "Sebuah generator arus bolak-balik (AC) memiliki kumparan dengan 100 lilitan dan luas penampang 0,02 m². Kumparan tersebut diputar dalam medan magnet homogen 0,5 T dengan frekuensi putaran 50/π Hz. Besar GGL induksi maksimum yang dihasilkan generator tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "50 V"
+        },
+        {
+          "key": "B",
+          "text": "100 V"
+        },
+        {
+          "key": "C",
+          "text": "150 V"
+        },
+        {
+          "key": "D",
+          "text": "200 V"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Hitung kecepatan sudut ω = 2πf terlebih dahulu, lalu gunakan ε_maks = N B A ω.",
+      "explanation": "Kecepatan sudut ω = 2πf = 2π × (50/π) = 100 rad/s. Maka GGL maksimum ε_maks = N B A ω = 100 × 0,5 × 0,02 × 100 = 100 V."
+    }
+  ]
+}

@@ -41,12 +41,20 @@ export class NavbarView {
       return;
     }
 
+    const isAdminRoute = Boolean(state.route && state.route.startsWith('/admin'));
     if (desktopNav) {
       desktopNav.classList.remove('hidden');
       desktopNav.classList.add('md:flex');
+      desktopNav.querySelectorAll('button[data-nav]').forEach(button => {
+        const isAdminNav = button.dataset.nav === 'admin';
+        button.classList.toggle('hidden', isAdminNav ? !state.user.isStaff : isAdminRoute);
+      });
     }
     if (mobileMenu) {
-      mobileMenu.querySelectorAll('[data-nav]').forEach(button => button.classList.remove('hidden'));
+      mobileMenu.querySelectorAll('button[data-nav]').forEach(button => {
+        const isAdminNav = button.dataset.nav === 'admin';
+        button.classList.toggle('hidden', isAdminNav ? !state.user.isStaff : isAdminRoute);
+      });
     }
     this.root.querySelectorAll('[data-staff-only]').forEach(element => {
       element.classList.toggle('hidden', !state.user.isStaff);

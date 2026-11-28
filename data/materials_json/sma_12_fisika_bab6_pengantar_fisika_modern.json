@@ -1,0 +1,173 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Fisika",
+  "source_dataset": "kemendikbud_bs_xii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Pengantar Fisika Modern",
+    "slug": "sma-12-fisika-pengantar-fisika-modern",
+    "kelas": 12,
+    "topic": "Pengantar Fisika Modern",
+    "topic_code": "FIS12-BAB6",
+    "summary": "Mempelajari keterbatasan fisika klasik dalam menjelaskan fenomena mikroskopis, radiasi benda hitam, hipotesis kuantum Planck ($E = hf$), efek fotolistrik, dualisme gelombang-partikel, dan postulat gelombang materi de Broglie.",
+    "source": "Fisika untuk SMA/MA Kelas XII (Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 6,
+    "status": "published",
+    "content": "# Pengantar Fisika Modern\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menjelaskan **keterbatasan fisika klasik** dalam menganalisis fenomena radiasi termal dan interaksi cahaya dengan materi.\n- Menganalisis konsep **radiasi benda hitam** menggunakan Hukum Stefan-Boltzmann dan Hukum Pergeseran Wien.\n- Memahami **hipotesis kuantum Planck** ($E = hf$) sebagai awal lahirnya fisika kuantum.\n- Menganalisis gejala **efek fotolistrik** beserta besaran-besaran fisis yang memengaruhinya.\n- Menjelaskan konsep **dualisme gelombang-partikel** dan menghitung panjang gelombang materi berdasarkan **postulat de Broglie**.\n\n---\n\n## 1. Keterbatasan Fisika Klasik\nMenjelang akhir abad ke-19, **fisika klasik** (mekanika Newton dan elektromagnetisme Maxwell) dianggap telah mampu menjelaskan hampir seluruh gejala alam makroskopis. Namun, ketika para ilmuwan menyelidiki fenomena pada skala atomik dan radiasi elektromagnetik berenergi tinggi, muncul beberapa penyimpangan tajam antara teori klasik dan hasil eksperimen:\n\n1. **Spektrum Radiasi Benda Hitam (*Bencana Ultraviolet*):** Teori klasik Rayleigh-Jeans memprediksi bahwa intensitas radiasi yang dipancarkan benda hitam akan terus meningkat menuju tak hingga pada panjang gelombang pendek (daerah ultraviolet). Kenyataannya, intensitas radiasi turun menuju nol pada panjang gelombang sangat pendek.\n2. **Efek Fotolistrik:** Menurut teori gelombang klasik, energi gelombang bergantung pada intensitasnya. Seharusnya cahaya redup tetap dapat melepaskan elektron jika disinarkan cukup lama, dan energi kinetik elektron bergantung pada intensitas cahaya. Eksperimen justru menunjukkan adanya **frekuensi ambang** ($f_0$) dan energi kinetik elektron yang hanya bergantung pada frekuensi cahaya.\n3. **Kestabilan Atom dan Spektrum Garis:** Menurut elektromagnetisme klasik, elektron yang mengorbit inti mengalami percepatan sentripetal sehingga seharusnya terus memancarkan radiasi dan akhirnya jatuh ke inti. Kenyataannya, atom stabil dan memancarkan spektrum garis diskret.\n\nKegagalan-kegagalan inilah yang mendorong lahirnya **fisika modern** yang bertumpu pada teori kuantum.\n\n---\n\n## 2. Radiasi Benda Hitam\n**Benda hitam (*blackbody*)** adalah benda ideal yang mampu menyerap seluruh radiasi elektromagnetik yang datang padanya (tidak ada yang dipantulkan atau diteruskan) dan juga merupakan pemancar radiasi termal paling sempurna pada suhu tertentu.\n\n### a. Hukum Stefan-Boltzmann\nLaju energi radiasi (daya radiasi $P$) yang dipancarkan oleh suatu permukaan benda sebanding dengan pangkat empat suhu mutlaknya ($T$):\n\n$$P = \\frac{Q}{t} = e \\sigma A T^4$$\n\ndan intensitas total radiasinya memenuhi:\n\n$$I = \\frac{P}{A} = e \\sigma T^4$$\n\ndengan:\n\n- $P$ = daya radiasi ($\text{W}$)\n- $e$ = emisivitas permukaan ($0 \\le e \\le 1$; untuk benda hitam sempurna $e = 1$)\n- $\\sigma = 5{,}67 \\times 10^{-8}\\text{ W}\\cdot\\text{m}^{-2}\\cdot\\text{K}^{-4}$ (tetapan Stefan-Boltzmann)\n- $A$ = luas permukaan benda ($\text{m}^2$)\n- $T$ = suhu mutlak benda ($\text{K}$)\n\n### b. Hukum Pergeseran Wien\nWilhelm Wien menemukan bahwa panjang gelombang radiasi yang memiliki intensitas maksimum ($\\lambda_{\\text{maks}}$) berbanding terbalik dengan suhu mutlak benda ($T$):\n\n$$\\lambda_{\\text{maks}} \\cdot T = C$$\n\ndengan $C \\approx 2{,}898 \\times 10^{-3}\\text{ m}\\cdot\\text{K}$ (sering dibulatkan menjadi $2{,}9 \\times 10^{-3}\\text{ m}\\cdot\\text{K}$) sebagai tetapan pergeseran Wien. Semakin tinggi suhu benda, puncak spektrum radiasinya bergeser ke panjang gelombang yang lebih pendek (misalnya dari merah ke putih kebiruan).\n\n---\n\n## 3. Hipotesis Kuantum Planck ($E = hf$)\nPada tahun 1900, **Max Planck** berhasil menjelaskan kurva spektrum radiasi benda hitam secara tepat dengan mengajukan asumsi revolusioner: **energi osilator atomik dalam dinding benda hitam tidak bersifat kontinu, melainkan terkuantisasi** (berupa paket-paket energi diskret).\n\nBesar energi satu kuanta (paket energi) sebanding dengan frekuensi radiasinya ($f$):\n\n$$E = h f = \\frac{h c}{\\lambda}$$\n\ndan energi total untuk $n$ kuanta adalah:\n\n$$E_n = n h f, \\qquad n = 1, 2, 3, \\dots$$\n\ndengan:\n\n- $E$ = energi satu kuanta/foton ($\text{J}$)\n- $h = 6{,}626 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$ (tetapan Planck)\n- $f$ = frekuensi radiasi ($\text{Hz}$)\n- $c = 3 \\times 10^8\\text{ m/s}$ (laju cahaya di ruang hampa)\n- $\\lambda$ = panjang gelombang ($\text{m}$)\n\nGagasan kuantisasi energi oleh Planck ini menghilangkan anomali *bencana ultraviolet* karena pada frekuensi tinggi (panjang gelombang pendek), energi satu kuanta $hf$ jauh lebih besar daripada energi termal rata-rata $k_B T$, sehingga mode getaran berfrekuensi sangat tinggi hampir tidak tereksitasi.\n\n---\n\n## 4. Efek Fotolistrik\n**Efek fotolistrik** adalah peristiwa terlepasnya elektron dari permukaan suatu logam ketika disinari gelombang elektromagnetik (cahaya) dengan frekuensi tertentu. Elektron yang terlepas disebut **fotoelektron**.\n\nPada tahun 1905, **Albert Einstein** mengembangkan gagasan Planck dengan menyatakan bahwa cahaya itu sendiri terdiri atas partikel-partikel energi tak bermassa yang disebut **foton**, masing-masing membawa energi $E = hf$. Ketika satu foton menumbuk satu elektron di permukaan logam, seluruh energi foton diserap secara seketika:\n\n- Sebagian energi digunakan untuk melepaskan elektron dari ikatan logam, sebesar **fungsi kerja** atau **energi ambang** ($W_0 = h f_0 = \\frac{hc}{\\lambda_0}$).\n- Sisa energi menjadi **energi kinetik maksimum** fotoelektron ($E_{k,\\text{maks}}$).\n\nPersamaan efek fotolistrik Einstein:\n\n$$E_{k,\\text{maks}} = h f - W_0 = h(f - f_0)$$\n\nJika dipasang tegangan penghambat untuk menghentikan fotoelektron paling energik hingga arus listrik tepat nol, tegangan tersebut disebut **potensial henti** ($V_0$):\n\n$$E_{k,\\text{maks}} = e V_0$$\n\ndengan $e = 1{,}6 \\times 10^{-19}\\text{ C}$ adalah muatan elektron.\n\n### Fakta Penting Efek Fotolistrik\n1. **Syarat Terjadi Efek Fotolistrik:** Frekuensi cahaya datang harus melebihi atau minimal sama dengan frekuensi ambang logam ($f \\ge f_0$), atau panjang gelombangnya memenuhi $\\lambda \\le \\lambda_0$. Jika $f < f_0$, berapa pun besar intensitas cahayanya, tidak ada elektron yang terlepas.\n2. **Pengaruh Frekuensi ($f$):** Menaikkan frekuensi cahaya memperbesar energi tiap foton ($hf$), sehingga **memperbesar $E_{k,\\text{maks}}$ dan potensial henti $V_0$**.\n3. **Pengaruh Intensitas Cahaya ($I$):** Pada frekuensi tetap ($f > f_0$), menaikkan intensitas berarti memperbanyak jumlah foton yang tiba tiap detik. Akibatnya **jumlah fotoelektron (kuat arus fotolistrik) bertambah**, sedangkan **$E_{k,\\text{maks}}$ tetap tidak berubah**.\n4. **Tanpa Waktu Tunda:** Pelepasan elektron terjadi hampir seketika begitu foton berfrekuensi cukup menumbuk logam.\n\n---\n\n## 5. Dualisme Gelombang-Partikel\nKeberhasilan teori gelombang dalam menjelaskan **interferensi, difraksi, dan polarisasi** di satu sisi, serta keberhasilan teori foton dalam menjelaskan **radiasi benda hitam, efek fotolistrik, dan efek Compton** di sisi lain, menunjukkan bahwa cahaya memiliki sifat ganda yang dikenal sebagai **dualisme gelombang-partikel**.\n\nSebagai partikel (foton), cahaya memiliki energi $E = hf$ dan meskipun bermassa diam nol ($m_0 = 0$), foton tetap membawa **momentum**:\n\n$$p = \\frac{E}{c} = \\frac{hf}{c} = \\frac{h}{\\lambda}$$\n\nBukti kuat sifat partikel cahaya lainnya adalah **efek Compton** (1923), ketika sinar-X menumbuk elektron bebas dan mengalami pergeseran panjang gelombang seperti tumbukan elastis dua partikel:\n\n$$\\Delta \\lambda = \\lambda' - \\lambda = \\frac{h}{m_e c}(1 - \\cos\\theta)$$\n\ndengan $\\theta$ adalah sudut hamburan foton dan $\\frac{h}{m_e c} \\approx 2{,}43 \\times 10^{-12}\\text{ m}$ disebut panjang gelombang Compton elektron.\n\n---\n\n## 6. Postulat de Broglie (Gelombang Materi)\nPada tahun 1924, **Louis de Broglie** mengajukan gagasan simetri alam: *jika gelombang elektromagnetik dapat berperilaku seperti partikel, maka partikel materi yang bergerak (seperti elektron, proton, atau benda bermassa lainnya) juga harus memiliki sifat gelombang*.\n\nPanjang gelombang materi yang berasosiasi dengan partikel bermassa $m$ dan bergerak dengan kelajuan $v$ (momentum $p = mv$) dirumuskan sebagai:\n\n$$\\lambda = \\frac{h}{p} = \\frac{h}{m v}$$\n\nJika partikel bermuatan $q$ (misalnya elektron dengan $q = e$) dipercepat dari keadaan diam oleh beda potensial listrik $V$, energi kinetiknya menjadi $E_k = qV = \\frac{p^2}{2m}$, sehingga $p = \\sqrt{2 m q V}$ dan panjang gelombang de Broglie-nya adalah:\n\n$$\\lambda = \\frac{h}{\\sqrt{2 m q V}}$$\n\n### Pembuktian Eksperimental\nPostulat de Broglie terbukti secara eksperimental pada tahun 1927 melalui percobaan **Davisson dan Germer** (serta percobaan G.P. Thomson), yang mengamati pola **difraksi berkas elektron** saat ditembakkan ke kristal nikel—pola yang hanya mungkin dihasilkan oleh fenomena gelombang. Konsep gelombang materi ini menjadi landasan perkembangan **mikroskop elektron** dan mekanika kuantum modern.\n\n---\n\n## Ringkasan\nMempelajari keterbatasan fisika klasik dalam menjelaskan fenomena mikroskopis, radiasi benda hitam, hipotesis kuantum Planck ($E = hf$), efek fotolistrik, dualisme gelombang-partikel, dan postulat gelombang materi de Broglie.\n"
+  },
+  "questions": [
+    {
+      "source_id": "fis12-bab6-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "radiasi benda hitam",
+        "hukum pergeseran wien"
+      ],
+      "question_text": "Sebuah benda hitam bersuhu mutlak $2.900\\text{ K}$ memancarkan radiasi termal. Jika tetapan pergeseran Wien $C = 2{,}9 \\times 10^{-3}\\text{ m}\\cdot\\text{K}$, panjang gelombang radiasi dengan intensitas maksimum yang dipancarkan benda tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$100\\text{ nm}$"
+        },
+        {
+          "key": "B",
+          "text": "$500\\text{ nm}$"
+        },
+        {
+          "key": "C",
+          "text": "$1.000\\text{ nm}$"
+        },
+        {
+          "key": "D",
+          "text": "$2.900\\text{ nm}$"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Gunakan Hukum Pergeseran Wien: $\\lambda_{\\text{maks}} \\cdot T = C$, lalu ubah hasilnya dari meter ke nanometer ($1\\text{ m} = 10^9\\text{ nm}$).",
+      "explanation": "Berdasarkan Hukum Pergeseran Wien, $\\lambda_{\\text{maks}} = \\frac{C}{T} = \\frac{2{,}9 \\times 10^{-3}\\text{ m}\\cdot\\text{K}}{2.900\\text{ K}} = 1 \\times 10^{-6}\\text{ m} = 1.000\\text{ nm}$."
+    },
+    {
+      "source_id": "fis12-bab6-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "hipotesis planck",
+        "energi foton"
+      ],
+      "question_text": "Seberkas cahaya monokromatik memiliki frekuensi $5 \\times 10^{14}\\text{ Hz}$. Jika tetapan Planck $h = 6{,}6 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$, energi satu foton cahaya tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1{,}32 \\times 10^{-19}\\text{ J}$"
+        },
+        {
+          "key": "B",
+          "text": "$3{,}3 \\times 10^{-19}\\text{ J}$"
+        },
+        {
+          "key": "C",
+          "text": "$6{,}6 \\times 10^{-19}\\text{ J}$"
+        },
+        {
+          "key": "D",
+          "text": "$3{,}3 \\times 10^{-20}\\text{ J}$"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan persamaan energi kuanta Planck $E = h f$.",
+      "explanation": "Energi satu foton dihitung dengan $E = h f = (6{,}6 \\times 10^{-34}\\text{ J}\\cdot\\text{s})(5 \\times 10^{14}\\text{ Hz}) = 33 \\times 10^{-20}\\text{ J} = 3{,}3 \\times 10^{-19}\\text{ J}$."
+    },
+    {
+      "source_id": "fis12-bab6-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "efek fotolistrik",
+        "potensial henti",
+        "fungsi kerja"
+      ],
+      "question_text": "Permukaan suatu logam dengan fungsi kerja $2{,}2\\text{ eV}$ disinari cahaya yang memiliki energi foton $3{,}7\\text{ eV}$. Besar potensial henti yang diperlukan untuk menghentikan fotoelektron yang terpancar dari logam tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1{,}5\\text{ V}$"
+        },
+        {
+          "key": "B",
+          "text": "$2{,}2\\text{ V}$"
+        },
+        {
+          "key": "C",
+          "text": "$3{,}7\\text{ V}$"
+        },
+        {
+          "key": "D",
+          "text": "$5{,}9\\text{ V}$"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Hitung dahulu energi kinetik maksimum elektron dengan $E_{k,\\text{maks}} = E - W_0$, lalu hubungkan dengan $E_{k,\\text{maks}} = e V_0$.",
+      "explanation": "Energi kinetik maksimum fotoelektron adalah $E_{k,\\text{maks}} = E - W_0 = 3{,}7\\text{ eV} - 2{,}2\\text{ eV} = 1{,}5\\text{ eV}$. Karena $E_{k,\\text{maks}} = e V_0$, diperoleh potensial henti $V_0 = \\frac{1{,}5\\text{ eV}}{e} = 1{,}5\\text{ V}$."
+    },
+    {
+      "source_id": "fis12-bab6-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "efek fotolistrik",
+        "intensitas dan frekuensi",
+        "keterbatasan fisika klasik"
+      ],
+      "question_text": "Pada percobaan efek fotolistrik, digunakan cahaya monokromatik dengan frekuensi $f$ yang lebih besar daripada frekuensi ambang logam ($f > f_0$). Jika intensitas cahaya dinaikkan menjadi dua kali semula tanpa mengubah frekuensinya, akibat yang terjadi adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Energi kinetik maksimum fotoelektron menjadi dua kali semula, sedangkan jumlah fotoelektron tetap"
+        },
+        {
+          "key": "B",
+          "text": "Jumlah fotoelektron yang terlepas bertambah, sedangkan energi kinetik maksimum fotoelektron tetap"
+        },
+        {
+          "key": "C",
+          "text": "Frekuensi ambang logam turun menjadi setengahnya sehingga elektron lebih mudah terlepas"
+        },
+        {
+          "key": "D",
+          "text": "Jumlah fotoelektron dan energi kinetik maksimumnya sama-sama menjadi dua kali semula"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Ingat bahwa dalam model foton Einstein, intensitas menentukan banyaknya foton tiap detik, sedangkan frekuensi menentukan energi tiap foton.",
+      "explanation": "Karena frekuensi cahaya tetap ($f > f_0$), energi tiap foton $hf$ dan fungsi kerja logam $W_0$ tidak berubah, sehingga $E_{k,\\text{maks}} = hf - W_0$ tetap. Kenaikan intensitas berarti jumlah foton yang menumbuk logam per satuan waktu meningkat, sehingga jumlah fotoelektron yang terlepas (arus fotolistrik) bertambah."
+    },
+    {
+      "source_id": "fis12-bab6-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "postulat de broglie",
+        "dualisme gelombang-partikel"
+      ],
+      "question_text": "Sebuah elektron bermassa $9 \\times 10^{-31}\\text{ kg}$ bergerak dengan kelajuan $2 \\times 10^6\\text{ m/s}$. Jika tetapan Planck $h = 6{,}6 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$, panjang gelombang de Broglie elektron tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1{,}83 \\times 10^{-10}\\text{ m}$"
+        },
+        {
+          "key": "B",
+          "text": "$3{,}67 \\times 10^{-10}\\text{ m}$"
+        },
+        {
+          "key": "C",
+          "text": "$7{,}33 \\times 10^{-10}\\text{ m}$"
+        },
+        {
+          "key": "D",
+          "text": "$1{,}19 \\times 10^{-9}\\text{ m}$"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan postulat de Broglie $\\lambda = \\frac{h}{p} = \\frac{h}{m v}$.",
+      "explanation": "Momentum elektron adalah $p = m v = (9 \\times 10^{-31}\\text{ kg})(2 \\times 10^6\\text{ m/s}) = 1{,}8 \\times 10^{-24}\\text{ kg}\\cdot\\text{m/s}$. Maka panjang gelombang de Broglie-nya adalah $\\lambda = \\frac{h}{p} = \\frac{6{,}6 \\times 10^{-34}}{1{,}8 \\times 10^{-24}} = \\frac{11}{3} \\times 10^{-10}\\text{ m} \\approx 3{,}67 \\times 10^{-10}\\text{ m}$."
+    }
+  ]
+}

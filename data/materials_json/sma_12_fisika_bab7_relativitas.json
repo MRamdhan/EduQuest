@@ -1,0 +1,172 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Fisika",
+  "source_dataset": "kemendikbud_bs_xii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Relativitas",
+    "slug": "sma-12-fisika-relativitas",
+    "kelas": 12,
+    "topic": "Relativitas",
+    "topic_code": "FIS12-BAB7",
+    "summary": "Mempelajari teori relativitas khusus Einstein beserta konsekuensinya pada kelajuan mendekati cahaya, meliputi postulat Einstein, faktor Lorentz, dilatasi waktu, kontraksi panjang, massa relativistik, kesetaraan massa-energi (E = mc²), dan momentum relativistik.",
+    "source": "Fisika untuk SMA/MA Kelas XII (Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 7,
+    "status": "published",
+    "content": "# Relativitas\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menjelaskan **dua postulat teori relativitas khusus Einstein**.\n- Menghitung efek **dilatasi waktu** dan **kontraksi panjang** pada benda yang bergerak dengan kelajuan mendekati kelajuan cahaya.\n- Menentukan **massa relativistik**, **momentum relativistik**, serta **kesetaraan massa dan energi ($E = mc^2$)**.\n\n---\n\n## 1. Postulat Relativitas Khusus Einstein\nPada tahun 1905, **Albert Einstein** mengemukakan teori relativitas khusus untuk menjelaskan fenomena gerak benda dengan kelajuan sangat tinggi (mendekati kelajuan cahaya $c \\approx 3 \\times 10^8\\text{ m/s}$), di mana mekanika klasik Newton tidak lagi akurat.\n\nTeori ini bertumpu pada **dua postulat utama**:\n\n1. **Postulat Pertama (Prinsip Relativitas):** Hukum-hukum fisika berlaku sama di semua **kerangka acuan inersia** (kerangka acuan yang diam atau bergerak lurus beraturan terhadap kerangka lain). Tidak ada kerangka acuan yang diam mutlak.\n2. **Postulat Kedua (Ketidakvarianan Kelajuan Cahaya):** Kelajuan cahaya di ruang hampa ($c$) bernilai **sama untuk semua pengamat inersia**, tidak bergantung pada gerak sumber cahaya maupun gerak pengamat.\n\n### Faktor Lorentz ($\\gamma$)\nKonsekuensi dari kedua postulat tersebut memunculkan **faktor Lorentz ($\\gamma$)** yang menghubungkan pengukuran besaran fisika antar kerangka acuan inersia dengan kelajuan relatif $v$:\n\n$$\\gamma = \\frac{1}{\\sqrt{1 - \\frac{v^2}{c^2}}}$$\n\nKarena $v < c$ untuk partikel bermassa, nilai $\\gamma \\ge 1$. Pada kelajuan sehari-hari ($v \\ll c$), nilai $\\gamma \\approx 1$ sehingga rumus-rumus relativistik kembali ke bentuk mekanika klasik.\n\n---\n\n## 2. Dilatasi Waktu\nMenurut teori relativitas khusus, waktu tidak bersifat mutlak. Jam yang bergerak relatif terhadap seorang pengamat akan teramati berdetak **lebih lambat** dibandingkan jam yang diam terhadap pengamat tersebut. Fenomena ini disebut **dilatasi waktu** (pemekaran waktu).\n\n$$\\Delta t = \\gamma \\Delta t_0 = \\frac{\\Delta t_0}{\\sqrt{1 - \\frac{v^2}{c^2}}}$$\n\ndengan:\n\n- $\\Delta t_0$ = **waktu sejati** (*proper time*), yaitu selang waktu antara dua kejadian yang diukur oleh pengamat yang **diam relatif terhadap kejadian** (kedua kejadian terjadi di posisi yang sama).\n- $\\Delta t$ = selang waktu yang diukur oleh pengamat yang **bergerak** relatif terhadap kejadian dengan kelajuan $v$ (selalu memenuhi $\\Delta t \\ge \\Delta t_0$).\n\n**Contoh:** Sebuah pesawat bergerak dengan kelajuan $v = 0,6c$ terhadap Bumi. Jika jam di pesawat mencatat waktu $\\Delta t_0 = 4\\text{ jam}$, maka:\n$$\\gamma = \\frac{1}{\\sqrt{1 - (0,6)^2}} = \\frac{1}{\\sqrt{0,64}} = \\frac{1}{0,8} = 1,25$$\nSelang waktu menurut pengamat di Bumi adalah $\\Delta t = 1,25 \\times 4\\text{ jam} = 5\\text{ jam}$.\n\n---\n\n## 3. Kontraksi Panjang\nPanjang suatu benda yang diukur oleh pengamat yang bergerak sejajar dengan panjang benda tersebut akan tampak **lebih pendek** dibandingkan panjangnya saat diukur dalam keadaan diam. Fenomena ini disebut **kontraksi panjang** (penyusutan Lorentz).\n\n$$L = \\frac{L_0}{\\gamma} = L_0 \\sqrt{1 - \\frac{v^2}{c^2}}$$\n\ndengan:\n\n- $L_0$ = **panjang sejati** (*proper length*), yaitu panjang benda yang diukur oleh pengamat yang **diam relatif terhadap benda**.\n- $L$ = panjang benda yang terukur oleh pengamat yang bergerak dengan kelajuan $v$ sejajar arah panjang benda ($L \\le L_0$).\n\n> **Catatan:** Penyusutan panjang hanya terjadi pada arah yang **sejajar** dengan arah gerak. Dimensi yang tegak lurus terhadap arah gerak tidak mengalami perubahan.\n\n**Contoh:** Sebuah batang dengan panjang diam $L_0 = 10\\text{ m}$ bergerak dengan kelajuan $v = 0,8c$ sejajar arah panjangnya. Panjang yang terukur pengamat diam adalah:\n$$L = 10\\sqrt{1 - (0,8)^2} = 10 \\times 0,6 = 6\\text{ m}$$\n\n---\n\n## 4. Massa Relativistik\nDalam dinamika relativistik, kelembaman benda meningkat seiring bertambahnya kelajuan mendekati $c$. Jika massa benda saat diam adalah $m_0$ (**massa diam**), maka **massa relativistik** $m$ pada kelajuan $v$ sering dinyatakan sebagai:\n\n$$m = \\gamma m_0 = \\frac{m_0}{\\sqrt{1 - \\frac{v^2}{c^2}}}$$\n\ndengan:\n\n- $m_0$ = massa diam benda (kg), yang bersifat invarian (tetap).\n- $m$ = massa relativistik (kg) yang bergantung pada kelajuan $v$.\n\nSaat $v \\to c$, nilai $\\gamma \\to \\infty$, sehingga diperlukan energi yang tak hingga besar untuk mempercepat benda bermassa hingga mencapai kelajuan cahaya $c$.\n\n---\n\n## 5. Kesetaraan Massa dan Energi ($E = mc^2$)\nSalah satu hasil paling terkenal dari teori relativitas Einstein adalah **kesetaraan massa dan energi**: massa merupakan bentuk energi yang sangat padat.\n\n- **Energi Diam ($E_0$):** Energi yang dimiliki benda bermassa diam $m_0$ meskipun dalam keadaan diam:\n  $$E_0 = m_0 c^2$$\n\n- **Energi Total Relativistik ($E$):** Energi total benda yang bergerak dengan kelajuan $v$:\n  $$E = mc^2 = \\gamma m_0 c^2 = \\frac{m_0 c^2}{\\sqrt{1 - \\frac{v^2}{c^2}}}$$\n\n- **Energi Kinetik Relativistik ($E_k$):** Selisih antara energi total dan energi diam:\n  $$E_k = E - E_0 = (\\gamma - 1) m_0 c^2$$\n\nPada kelajuan rendah ($v \\ll c$), pendekatan deret binomial memberikan $\\gamma \\approx 1 + \\frac{1}{2}\\frac{v^2}{c^2}$, sehingga $E_k \\approx \\frac{1}{2}m_0 v^2$ (sesuai rumus energi kinetik klasik).\n\n---\n\n## 6. Momentum Relativistik\nAgar hukum kekekalan momentum tetap berlaku di semua kerangka acuan inersia pada kelajuan tinggi, definisi momentum linear harus menyertakan faktor Lorentz:\n\n$$p = \\gamma m_0 v = \\frac{m_0 v}{\\sqrt{1 - \\frac{v^2}{c^2}}}$$\n\nDengan menggunakan definisi $m = \\gamma m_0$, persamaan ini dapat ditulis pula sebagai $p = mv$.\n\n### Hubungan Energi dan Momentum Relativistik\nEnergi total $E$, momentum $p$, dan massa diam $m_0$ dihubungkan oleh persamaan invarian:\n\n$$E^2 = (pc)^2 + (m_0 c^2)^2$$\n\nUntuk partikel tak bermassa seperti **foton** ($m_0 = 0$), hubungan tersebut menjadi $E = pc$.\n\n---\n\n## Ringkasan Rumus\n- **Faktor Lorentz:** $\\gamma = \\dfrac{1}{\\sqrt{1 - v^2/c^2}}$\n- **Dilatasi Waktu:** $\\Delta t = \\gamma \\Delta t_0$\n- **Kontraksi Panjang:** $L = \\dfrac{L_0}{\\gamma}$\n- **Massa Relativistik:** $m = \\gamma m_0$\n- **Energi Diam & Total:** $E_0 = m_0 c^2$, $E = mc^2 = \\gamma m_0 c^2$, dan $E_k = (\\gamma - 1) m_0 c^2$\n- **Momentum Relativistik:** $p = \\gamma m_0 v$ dengan $E^2 = (pc)^2 + (m_0 c^2)^2$"
+  },
+  "questions": [
+    {
+      "source_id": "fis12-bab7-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "postulat einstein",
+        "relativitas khusus"
+      ],
+      "question_text": "Pernyataan berikut yang merupakan salah satu postulat teori relativitas khusus Einstein adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kelajuan cahaya di ruang hampa bergantung pada gerak pengamat"
+        },
+        {
+          "key": "B",
+          "text": "Hukum-hukum fisika hanya berlaku pada kerangka acuan yang diam mutlak"
+        },
+        {
+          "key": "C",
+          "text": "Kelajuan cahaya di ruang hampa bernilai sama untuk semua pengamat inersia, tidak bergantung pada gerak sumber maupun pengamat"
+        },
+        {
+          "key": "D",
+          "text": "Selang waktu dan panjang benda bersifat mutlak di semua kerangka acuan"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Ingat dua postulat utama Einstein: prinsip relativitas di kerangka inersia dan sifat kelajuan cahaya c di ruang hampa.",
+      "explanation": "Dua postulat relativitas khusus Einstein adalah: (1) hukum fisika berlaku sama di semua kerangka acuan inersia, dan (2) kelajuan cahaya di ruang hampa (c) sama untuk semua pengamat inersia tanpa bergantung pada gerak sumber atau pengamat."
+    },
+    {
+      "source_id": "fis12-bab7-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "dilatasi waktu",
+        "faktor lorentz"
+      ],
+      "question_text": "Sebuah pesawat antariksa bergerak dengan kelajuan 0,6c terhadap Bumi. Jika menurut jam di dalam pesawat suatu kejadian berlangsung selama 4 jam, selang waktu kejadian tersebut menurut pengamat di Bumi adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "3,2 jam"
+        },
+        {
+          "key": "B",
+          "text": "4,8 jam"
+        },
+        {
+          "key": "C",
+          "text": "5,0 jam"
+        },
+        {
+          "key": "D",
+          "text": "6,4 jam"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Hitung faktor Lorentz γ = 1 / √(1 - (v/c)²) terlebih dahulu, lalu gunakan Δt = γ · Δt₀.",
+      "explanation": "Untuk v = 0,6c, diperoleh γ = 1 / √(1 - 0,6²) = 1 / √0,64 = 1 / 0,8 = 1,25. Karena Δt₀ = 4 jam, maka Δt = γ · Δt₀ = 1,25 × 4 jam = 5,0 jam."
+    },
+    {
+      "source_id": "fis12-bab7-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "kontraksi panjang",
+        "relativitas khusus"
+      ],
+      "question_text": "Sebuah batang memiliki panjang diam L₀ = 10 m. Jika batang bergerak sejajar dengan arah panjangnya pada kelajuan v = 0,8c terhadap seorang pengamat, panjang batang yang terukur oleh pengamat tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "4 m"
+        },
+        {
+          "key": "B",
+          "text": "6 m"
+        },
+        {
+          "key": "C",
+          "text": "8 m"
+        },
+        {
+          "key": "D",
+          "text": "16,7 m"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan rumus kontraksi panjang L = L₀ √(1 - v²/c²); panjang benda yang bergerak tampak lebih pendek.",
+      "explanation": "Dengan v = 0,8c, faktor √(1 - v²/c²) = √(1 - 0,64) = √0,36 = 0,6. Maka L = L₀ × 0,6 = 10 m × 0,6 = 6 m."
+    },
+    {
+      "source_id": "fis12-bab7-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "massa relativistik",
+        "energi relativistik",
+        "kesetaraan massa-energi"
+      ],
+      "question_text": "Sebuah partikel bermassa diam m₀ bergerak dengan kelajuan v = 0,6c. Energi kinetik relativistik partikel tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "0,18 m₀c²"
+        },
+        {
+          "key": "B",
+          "text": "0,25 m₀c²"
+        },
+        {
+          "key": "C",
+          "text": "0,80 m₀c²"
+        },
+        {
+          "key": "D",
+          "text": "1,25 m₀c²"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Energi kinetik relativistik adalah selisih energi total dan energi diam: E_k = (γ - 1) m₀c².",
+      "explanation": "Untuk v = 0,6c, faktor Lorentz γ = 1 / √(1 - 0,6²) = 1 / 0,8 = 1,25. Energi total E = γ m₀c² = 1,25 m₀c², sedangkan energi diam E₀ = m₀c². Jadi energi kinetiknya E_k = (γ - 1) m₀c² = (1,25 - 1) m₀c² = 0,25 m₀c²."
+    },
+    {
+      "source_id": "fis12-bab7-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "momentum relativistik",
+        "faktor lorentz"
+      ],
+      "question_text": "Sebuah partikel memiliki massa diam m₀ dan bergerak dengan kelajuan v = 0,8c. Besar momentum relativistik partikel tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "3/5 m₀c"
+        },
+        {
+          "key": "B",
+          "text": "4/5 m₀c"
+        },
+        {
+          "key": "C",
+          "text": "4/3 m₀c"
+        },
+        {
+          "key": "D",
+          "text": "5/3 m₀c"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Gunakan rumus momentum relativistik p = γ m₀ v dengan v = 0,8c = 4/5 c.",
+      "explanation": "Untuk v = 0,8c, γ = 1 / √(1 - 0,8²) = 1 / 0,6 = 5/3. Sehingga p = γ m₀ v = (5/3) · m₀ · (4/5 c) = 4/3 m₀c."
+    }
+  ]
+}

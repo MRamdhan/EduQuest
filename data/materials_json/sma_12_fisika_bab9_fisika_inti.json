@@ -1,0 +1,173 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Fisika",
+  "source_dataset": "kemendikbud_bs_xii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Fisika Inti dan Radioaktivitas",
+    "slug": "sma-12-fisika-inti-dan-radioaktivitas",
+    "kelas": 12,
+    "topic": "Fisika Inti dan Radioaktivitas",
+    "topic_code": "FIS12-BAB9",
+    "summary": "Mempelajari struktur inti atom, gaya nuklir, defek massa dan energi ikat inti, peluruhan radioaktif alfa/beta/gamma, waktu paruh, reaksi fisi dan fusi, serta penerapan radioisotop dalam berbagai bidang.",
+    "source": "Fisika untuk SMA/MA Kelas XII (Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 9,
+    "status": "published",
+    "content": "# Fisika Inti dan Radioaktivitas\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menjelaskan **struktur inti atom**, sifat **gaya nuklir**, serta membedakan isotop, isobar, dan isoton.\n- Menghitung **defek massa** dan **energi ikat inti** menggunakan kesetaraan massa-energi.\n- Menganalisis proses **peluruhan radioaktif** ($\\alpha$, $\\beta$, dan $\\gamma$) beserta hukum peluruhan dan **waktu paruh**.\n- Membedakan **reaksi fisi** dan **reaksi fusi** serta menghitung energi reaksi inti ($Q$).\n- Menjelaskan **penerapan radioisotop** dalam bidang kedokteran, arkeologi, pertanian, industri, dan energi.\n\n---\n\n## 1. Struktur Inti Atom\nInti atom (*nukleus*) tersusun atas dua jenis partikel penyusun inti yang disebut **nukleon**, yaitu:\n\n- **Proton ($p$):** bermuatan listrik positif ($+e = +1{,}6 \\times 10^{-19}\\text{ C}$) dengan massa $m_p \\approx 1{,}0073\\text{ sma}$.\n- **Neutron ($n$):** tidak bermuatan listrik (netral) dengan massa $m_n \\approx 1{,}0087\\text{ sma}$.\n\nSuatu nuklida (jenis inti atom tertentu) dilambangkan dengan notasi:\n\n$${}^{A}_{Z}\\text{X}$$\n\ndengan:\n\n- $\\text{X}$ = lambang unsur kimia\n- $Z$ = **nomor atom** (jumlah proton dalam inti)\n- $A$ = **nomor massa** (jumlah total nukleon, yaitu proton $+$ neutron)\n- $N = A - Z$ = **jumlah neutron** dalam inti\n\n### Klasifikasi Nuklida\n- **Isotop:** nuklida dengan jumlah proton ($Z$) sama, tetapi nomor massa ($A$) berbeda. Contoh: ${}^{12}_{6}\\text{C}$ dan ${}^{14}_{6}\\text{C}$.\n- **Isobar:** nuklida dengan nomor massa ($A$) sama, tetapi nomor atom ($Z$) berbeda. Contoh: ${}^{14}_{6}\\text{C}$ dan ${}^{14}_{7}\\text{N}$.\n- **Isoton:** nuklida dengan jumlah neutron ($N = A - Z$) sama. Contoh: ${}^{13}_{6}\\text{C}$ ($N=7$) dan ${}^{14}_{7}\\text{N}$ ($N=7$).\n\n### Ukuran Inti Atom\nSecara eksperimental, jari-jari inti atom $R$ bergantung pada nomor massa $A$ menurut persamaan:\n\n$$R = R_0 A^{1/3}$$\n\ndengan $R_0 \\approx 1{,}2 \\times 10^{-15}\\text{ m} = 1{,}2\\text{ fm}$ (femtometer). Karena volume inti $V = \\frac{4}{3}\\pi R^3 = \\frac{4}{3}\\pi R_0^3 A$ berbanding lurus dengan $A$, kerapatan materi inti atom hampir konstan untuk semua unsur.\n\n---\n\n## 2. Gaya Nuklir\nDi dalam inti atom yang berukuran sangat kecil ($\\sim 10^{-15}\\text{ m}$), proton-proton yang bermuatan positif saling tolak-menolak melalui **gaya elektrostatik (Coulomb)**. Inti atom tidak tercerai-berai karena adanya **gaya nuklir kuat** (*strong nuclear force*) yang mengikat proton dan neutron.\n\nSifat-sifat utama gaya nuklir kuat antara lain:\n\n1. **Sangat kuat:** jauh lebih besar daripada gaya tolak Coulomb pada jarak antar-nukleon ($\\sim 1\\text{ fm}$).\n2. **Jangkauan sangat pendek:** hanya bekerja efektif pada jarak sangat dekat ($r \\le 2 \\times 10^{-15}\\text{ m}$), lalu melemah drastis hingga nol pada jarak lebih jauh.\n3. **Tidak bergantung muatan (*charge-independent*):** gaya tarik antara proton–proton ($p\\text{-}p$), neutron–neutron ($n\\text{-}n$), dan proton–neutron ($p\\text{-}n$) sama kuatnya.\n4. **Bersifat jenuh (*saturation*):** setiap nukleon hanya berinteraksi dengan sejumlah kecil nukleon tetangga terdekatnya.\n\nPada inti atom ringan yang stabil, perbandingan jumlah neutron dan proton mendekati $N/Z \\approx 1$. Pada inti yang lebih berat, jumlah neutron harus lebih banyak daripada proton ($N > Z$) agar gaya nuklir tetap mampu mengimbangi tolakan Coulomb antarproton. Inti dengan $Z > 83$ umumnya tidak stabil dan bersifat radioaktif.\n\n---\n\n## 3. Defek Massa dan Energi Ikat Inti\nHasil pengukuran presisi menunjukkan bahwa **massa sebuah inti atom selalu lebih kecil daripada jumlah massa proton dan neutron penyusunnya** dalam keadaan bebas. Selisih massa tersebut dinamakan **defek massa ($\\Delta m$)**:\n\n$$\\Delta m = \\big[Z m_p + (A - Z) m_n\\big] - m_{\\text{inti}}$$\n\nJika perhitungan menggunakan massa atom netral $m_{\\text{atom}}$ dan massa atom hidrogen $m_{\\text{H}}$, maka:\n\n$$\\Delta m = \\big[Z m_{\\text{H}} + (A - Z) m_n\\big] - m_{\\text{atom}}$$\n\nMenurut prinsip kesetaraan massa-energi Einstein ($E = \\Delta m c^2$), massa yang hilang ini berubah menjadi energi yang mengikat nukleon-nukleon di dalam inti, yang disebut **energi ikat inti ($E_b$)**:\n\n$$E_b = \\Delta m \\cdot c^2$$\n\nDalam satuan massa atom ($\\text{sma}$) dan elektronvolt ($\\text{MeV}$), nilai kesetaraannya adalah $1\\text{ sma} \\equiv 931{,}5\\text{ MeV}$, sehingga:\n\n$$E_b = \\Delta m \\times 931{,}5\\text{ MeV}$$\n\n### Energi Ikat per Nukleon\nTingkat kestabilan suatu inti atom ditentukan oleh **energi ikat per nukleon**, yaitu $\\frac{E_b}{A}$. Semakin besar nilai $\\frac{E_b}{A}$, semakin stabil inti tersebut. Unsur-unsur di sekitar besi (${}^{56}_{26}\\text{Fe}$) memiliki energi ikat per nukleon tertinggi (sekitar $8{,}8\\text{ MeV/nukleon}$).\n\n---\n\n## 4. Radioaktivitas: Peluruhan Alfa, Beta, dan Gamma\n**Radioaktivitas** adalah peristiwa peluruhan spontan inti atom yang tidak stabil menjadi inti lain yang lebih stabil disertai pemancaran radiasi partikel atau gelombang elektromagnetik.\n\n### a. Peluruhan Alfa ($\\alpha$)\nPartikel alfa adalah inti helium (${}^{4}_{2}\\text{He}$) yang terdiri atas $2$ proton dan $2$ neutron. Saat inti induk memancarkan partikel $\\alpha$, nomor massa berkurang $4$ dan nomor atom berkurang $2$:\n\n$${}^{A}_{Z}\\text{X} \\rightarrow {}^{A-4}_{Z-2}\\text{Y} + {}^{4}_{2}\\text{He}$$\n\n- **Daya ionisasi:** paling kuat.\n- **Daya tembus:** paling lemah (dapat dihentikan oleh selembar kertas atau beberapa sentimeter udara).\n\n### b. Peluruhan Beta ($\\beta$)\nPeluruhan beta terjadi karena ketidakseimbangan rasio neutron-proton di dalam inti:\n\n- **Peluruhan beta negatif ($\\beta^-$):** sebuah neutron berubah menjadi proton sambil memancarkan elektron (${}^{0}_{-1}e$) dan antineutrino ($\\bar{\\nu}_e$). Nomor massa tetap, nomor atom bertambah $1$:\n  $${}^{A}_{Z}\\text{X} \\rightarrow {}^{A}_{Z+1}\\text{Y} + {}^{0}_{-1}e + \\bar{\\nu}_e$$\n\n- **Peluruhan beta positif ($\\beta^+$):** sebuah proton berubah menjadi neutron sambil memancarkan positron (${}^{0}_{+1}e$) dan neutrino ($\\nu_e$). Nomor massa tetap, nomor atom berkurang $1$:\n  $${}^{A}_{Z}\\text{X} \\rightarrow {}^{A}_{Z-1}\\text{Y} + {}^{0}_{+1}e + \\nu_e$$\n\n- **Daya ionisasi:** sedang (lebih lemah dari $\\alpha$).\n- **Daya tembus:** sedang (dapat menembus kertas, tetapi tertahan oleh pelat aluminium setebal beberapa milimeter).\n\n### c. Peluruhan Gamma ($\\gamma$)\nSinar gamma adalah gelombang elektromagnetik (foton berenergi sangat tinggi) yang dipancarkan ketika inti anak yang masih berada pada tingkat energi tereksitasi ($\\text{X}^*$) kembali ke keadaan dasar. Peluruhan $\\gamma$ **tidak mengubah nomor massa ($A$) maupun nomor atom ($Z$)**:\n\n$${}^{A}_{Z}\\text{X}^* \\rightarrow {}^{A}_{Z}\\text{X} + \\gamma$$\n\n- **Daya ionisasi:** paling lemah.\n- **Daya tembus:** paling besar (memerlukan timbal tebal atau dinding beton untuk menahannya).\n\n---\n\n## 5. Aktivitas Radioaktif dan Waktu Paruh\n**Aktivitas radioaktif ($A$)** menyatakan laju peluruhan inti per satuan waktu. Besar aktivitas sebanding dengan jumlah inti radioaktif yang tersisa ($N$):\n\n$$A = \\left|\\frac{dN}{dt}\\right| = \\lambda N$$\n\ndengan $\\lambda$ adalah **konstanta peluruhan** ($\\text{s}^{-1}$). Satuan SI untuk aktivitas adalah **becquerel** ($1\\text{ Bq} = 1\\text{ peluruhan/sekon}$), selain satuan klasik curie ($1\\text{ Ci} = 3{,}7 \\times 10^{10}\\text{ Bq}$).\n\n### Hukum Peluruhan Radioaktif\nJumlah inti radioaktif $N(t)$ dan aktivitas $A(t)$ yang tersisa setelah selang waktu $t$ memenuhi:\n\n$$N(t) = N_0 e^{-\\lambda t} = N_0 \\left(\\frac{1}{2}\\right)^{t / T_{1/2}}$$\n\n$$A(t) = A_0 e^{-\\lambda t} = A_0 \\left(\\frac{1}{2}\\right)^{t / T_{1/2}}$$\n\ndengan $N_0$ = jumlah inti mula-mula, $A_0$ = aktivitas mula-mula, dan $T_{1/2}$ = **waktu paruh**.\n\n### Waktu Paruh ($T_{1/2}$)\n**Waktu paruh** adalah waktu yang diperlukan agar jumlah inti radioaktif meluruh menjadi setengah dari jumlah awalnya. Hubungan antara $T_{1/2}$ dan konstanta peluruhan $\\lambda$ adalah:\n\n$$T_{1/2} = \\frac{\\ln 2}{\\lambda} \\approx \\frac{0{,}693}{\\lambda}$$\n\nJika suatu sampel meluruh selama $n = \\frac{t}{T_{1/2}}$ kali waktu paruh, maka fraksi inti yang tersisa adalah $\\left(\\frac{1}{2}\\right)^n$, sedangkan fraksi inti yang telah meluruh adalah $1 - \\left(\\frac{1}{2}\\right)^n$.\n\n---\n\n## 6. Reaksi Inti: Fisi dan Fusi\nPada reaksi inti $a + X \\rightarrow Y + b$, selalu berlaku hukum kekekalan nomor massa ($\\sum A$), hukum kekekalan nomor atom ($\\sum Z$), serta hukum kekekalan energi dan momentum.\n\nEnergi reaksi inti ($Q$) dihitung dari selisih massa total sebelum dan sesudah reaksi:\n\n$$Q = \\left(\\sum m_{\\text{reaktan}} - \\sum m_{\\text{produk}}\\right) \\times 931{,}5\\text{ MeV}$$\n\n- Jika $Q > 0$, reaksi bersifat **eksotermik** (melepaskan energi).\n- Jika $Q < 0$, reaksi bersifat **endotermik** (membutuhkan energi).\n\n### a. Reaksi Fisi\n**Reaksi fisi** adalah pembelahan inti atom berat (seperti uranium-${235}$) ketika ditembak oleh neutron termal menjadi dua inti yang lebih ringan, disertai pemancaran beberapa neutron baru dan pelepasan energi sangat besar (sekitar $200\\text{ MeV}$ per reaksi):\n\n$${}^{1}_{0}\\text{n} + {}^{235}_{92}\\text{U} \\rightarrow {}^{141}_{56}\\text{Ba} + {}^{92}_{36}\\text{Kr} + 3\\,{}^{1}_{0}\\text{n} + Q$$\n\nNeutron-neutron yang dihasilkan dapat menumbuk inti ${}^{235}_{92}\\text{U}$ lainnya dan memicu **reaksi berantai** (*chain reaction*). Di dalam **reaktor nuklir**, reaksi berantai dikendalikan secara aman menggunakan **moderator** (untuk memperlambat neutron, misalnya air atau grafit) dan **batang kendali** (penyerap neutron berlebih, misalnya kadmium atau boron).\n\n### b. Reaksi Fusi\n**Reaksi fusi** adalah penggabungan dua inti atom ringan menjadi satu inti yang lebih berat disertai pelepasan energi yang sangat besar. Reaksi fusi merupakan sumber energi utama Matahari dan bintang-bintang. Contoh reaksi fusi deuterium–tritium adalah:\n\n$${}^{2}_{1}\\text{H} + {}^{3}_{1}\\text{H} \\rightarrow {}^{4}_{2}\\text{He} + {}^{1}_{0}\\text{n} + 17{,}6\\text{ MeV}$$\n\nAgar dua inti bermuatan positif dapat bergabung, keduanya harus mengatasi gaya tolak Coulomb sehingga reaksi fusi memerlukan suhu ekstrem ($\\sim 10^7\\text{–}10^8\\text{ K}$, dikenal sebagai reaksi termonuklir). Energi per satuan massa dari fusi jauh lebih besar daripada fisi dan menghasilkan limbah radioaktif yang jauh lebih sedikit.\n\n---\n\n## 7. Penerapan Radioisotop dan Teknologi Nuklir\nMeskipun radiasi dosis tinggi berbahaya bagi jaringan hidup, pemanfaatan **radioisotop** secara terkendali memberikan manfaat luas di berbagai bidang:\n\n1. **Bidang Kedokteran:**\n   - **Iodium-131 (${}^{131}\\text{I}$):** mendeteksi gangguan dan terapi kanker kelenjar tiroid.\n   - **Kobalt-60 (${}^{60}\\text{Co}$):** sumber sinar gamma untuk radioterapi penghancuran sel kanker.\n   - **Teknesium-99m (${}^{99\\text{m}}\\text{Tc}$):** perunut medis (*tracer*) untuk pencitraan organ dalam seperti jantung, tulang, dan ginjal.\n2. **Bidang Arkeologi dan Geologi:**\n   - **Karbon-14 (${}^{14}\\text{C}$, $T_{1/2} \\approx 5.730\\text{ tahun}$):** menentukan usia fosil atau artefak organik (*radiocarbon dating*).\n   - **Uranium-238 (${}^{238}\\text{U}$):** memperkirakan umur batuan dan lapisan bumi purba.\n3. **Bidang Pertanian:**\n   - Radiasi sinar gamma digunakan untuk pemuliaan tanaman (menghasilkan bibit unggul tahan hama dan cepat panen), teknik serangga mandul untuk pengendalian hama, serta iradiasi pengawetan bahan makanan agar bebas mikroba.\n4. **Bidang Industri:**\n   - Mendeteksi kebocoran pipa bawah tanah menggunakan radioisotop perunut (misalnya ${}^{24}\\text{Na}$).\n   - Mengukur ketebalan kertas, plastik, atau pelat logam secara otomatis di jalur produksi.\n5. **Bidang Energi:**\n   - **Pembangkit Listrik Tenaga Nuklir (PLTN)** memanfaatkan panas hasil reaksi fisi terkendali untuk menghasilkan uap bertekanan tinggi guna memutar turbin generator listrik tanpa menghasilkan emisi gas rumah kaca langsung.\n\n---\n\n## Ringkasan\nMempelajari struktur inti atom, gaya nuklir, defek massa dan energi ikat inti, peluruhan radioaktif alfa/beta/gamma, waktu paruh, reaksi fisi dan fusi, serta penerapan radioisotop dalam berbagai bidang.\n"
+  },
+  "questions": [
+    {
+      "source_id": "fis12-bab9-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "struktur inti atom",
+        "notasi nuklida",
+        "proton neutron"
+      ],
+      "question_text": "Suatu inti atom uranium dilambangkan dengan ²³⁸₉₂U. Jumlah proton, neutron, dan nukleon dalam inti atom tersebut berturut-turut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "92 proton, 146 neutron, dan 238 nukleon"
+        },
+        {
+          "key": "B",
+          "text": "92 proton, 238 neutron, dan 146 nukleon"
+        },
+        {
+          "key": "C",
+          "text": "146 proton, 92 neutron, dan 238 nukleon"
+        },
+        {
+          "key": "D",
+          "text": "92 proton, 238 neutron, dan 330 nukleon"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Pada notasi ᴬ_Z X, Z menyatakan jumlah proton, A menyatakan jumlah nukleon, dan jumlah neutron adalah N = A - Z.",
+      "explanation": "Dari notasi ²³⁸₉₂U diperoleh nomor atom Z = 92 (jumlah proton = 92) dan nomor massa A = 238 (jumlah nukleon = 238). Jumlah neutron N = A - Z = 238 - 92 = 146. Jadi, terdapat 92 proton, 146 neutron, dan 238 nukleon."
+    },
+    {
+      "source_id": "fis12-bab9-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "gaya nuklir",
+        "sifat gaya nuklir"
+      ],
+      "question_text": "Pernyataan berikut yang paling tepat menjelaskan sifat gaya nuklir kuat di dalam inti atom adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bekerja pada jarak jauh dan hanya menarik partikel yang bermuatan positif"
+        },
+        {
+          "key": "B",
+          "text": "Jangkauannya sangat pendek dan besarnya tidak bergantung pada muatan nukleon"
+        },
+        {
+          "key": "C",
+          "text": "Lebih lemah daripada gaya tolak Coulomb antarproton sehingga inti selalu pecah"
+        },
+        {
+          "key": "D",
+          "text": "Hanya bekerja antara proton dan elektron di sekitar inti atom"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Ingat kembali sifat jangkauan dan ketergantungan muatan (charge-independent) dari gaya nuklir kuat.",
+      "explanation": "Gaya nuklir kuat bekerja mengikat sesama nukleon (proton dan neutron) pada jangkauan sangat pendek (≤ 2 × 10⁻¹⁵ m), jauh lebih kuat daripada gaya tolak Coulomb pada jarak tersebut, serta bersifat tidak bergantung muatan (charge-independent) karena gaya p-p, n-n, dan p-n sama kuat."
+    },
+    {
+      "source_id": "fis12-bab9-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "radioaktivitas",
+        "peluruhan alfa",
+        "peluruhan beta"
+      ],
+      "question_text": "Inti radioaktif radium ²²⁶₈₈Ra meluruh dengan memancarkan 1 partikel alfa (α) dan kemudian memancarkan 1 partikel beta negatif (β⁻). Nomor massa (A) dan nomor atom (Z) inti akhir yang terbentuk adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "A = 222 dan Z = 85"
+        },
+        {
+          "key": "B",
+          "text": "A = 222 dan Z = 86"
+        },
+        {
+          "key": "C",
+          "text": "A = 222 dan Z = 87"
+        },
+        {
+          "key": "D",
+          "text": "A = 224 dan Z = 87"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Peluruhan α (⁴₂He) mengurangi A sebesar 4 dan Z sebesar 2; peluruhan β⁻ (⁰₋₁e) tidak mengubah A dan menambah Z sebesar 1.",
+      "explanation": "Pada peluruhan α pertama: ²²⁶₈₈Ra → ²²²₈₆Rn + ⁴₂He (A = 226 - 4 = 222, Z = 88 - 2 = 86). Pada peluruhan β⁻ berikutnya: ²²²₈₆Rn → ²²²₈₇Fr + ⁰₋₁e + ν̄ₑ (A tetap 222, Z = 86 + 1 = 87). Jadi, inti akhir memiliki A = 222 dan Z = 87."
+    },
+    {
+      "source_id": "fis12-bab9-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "defek massa",
+        "energi ikat inti"
+      ],
+      "question_text": "Diketahui massa proton = 1,0078 sma, massa neutron = 1,0087 sma, dan massa inti helium (⁴₂He) = 4,0026 sma. Jika 1 sma setara dengan energi 931,5 MeV, energi ikat inti ⁴₂He adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "14,16 MeV"
+        },
+        {
+          "key": "B",
+          "text": "28,32 MeV"
+        },
+        {
+          "key": "C",
+          "text": "30,40 MeV"
+        },
+        {
+          "key": "D",
+          "text": "56,64 MeV"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Hitung defek massa Δm = (2·m_p + 2·m_n) - m_He, lalu kalikan dengan 931,5 MeV.",
+      "explanation": "Inti ⁴₂He terdiri dari 2 proton dan 2 neutron. Jumlah massa nukleon = 2(1,0078) + 2(1,0087) = 2,0156 + 2,0174 = 4,0330 sma. Defek massa Δm = 4,0330 - 4,0026 = 0,0304 sma. Energi ikat inti E_b = 0,0304 × 931,5 MeV = 28,3176 MeV ≈ 28,32 MeV."
+    },
+    {
+      "source_id": "fis12-bab9-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "waktu paruh",
+        "peluruhan radioaktif"
+      ],
+      "question_text": "Suatu sampel isotop radioaktif memiliki waktu paruh 6 jam. Waktu yang diperlukan agar 87,5% dari jumlah inti radioaktif mula-mula dalam sampel tersebut meluruh adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "12 jam"
+        },
+        {
+          "key": "B",
+          "text": "18 jam"
+        },
+        {
+          "key": "C",
+          "text": "24 jam"
+        },
+        {
+          "key": "D",
+          "text": "36 jam"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Jika 87,5% telah meluruh, tentukan terlebih dahulu persentase inti yang masih tersisa, lalu gunakan N/N₀ = (1/2)^(t / T₁/₂).",
+      "explanation": "Karena 87,5% inti telah meluruh, sisa inti yang belum meluruh adalah N = 100% - 87,5% = 12,5% = 1/8 dari N₀. Dari persamaan N/N₀ = (1/2)^n diperoleh 1/8 = (1/2)^3, sehingga n = 3 kali waktu paruh. Waktu yang diperlukan adalah t = n × T₁/₂ = 3 × 6 jam = 18 jam."
+    }
+  ]
+}

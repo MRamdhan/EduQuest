@@ -1,0 +1,171 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Kimia",
+  "source_dataset": "kemendikbud_bs_xii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Elektrokimia",
+    "slug": "sma-12-kimia-elektrokimia",
+    "kelas": 12,
+    "topic": "Elektrokimia",
+    "topic_code": "KIM12-BAB2",
+    "summary": "Mempelajari reaksi redoks dan penyetaraannya, sel Volta (Galvani), potensial elektrode standar, deret Volta, sel elektrolisis, serta penerapan Hukum Faraday I dan II dalam stoikiometri elektrokimia.",
+    "source": "Kimia untuk SMA/MA Kelas XII (Kemendikbudristek 2025)",
+    "estimated_minutes": 25,
+    "order": 2,
+    "status": "published",
+    "content": "# Elektrokimia\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menentukan bilangan oksidasi dan menyetarakan **reaksi redoks** dengan metode setengah reaksi maupun metode perubahan bilangan oksidasi.\n- Menjelaskan prinsip kerja **sel Volta (Galvani)**, menuliskan notasi sel, serta menghitung **potensial sel standar ($E^\\circ_{\\text{sel}}$)**.\n- Memprediksi kespontanan reaksi redoks menggunakan **potensial elektrode standar** dan **deret Volta**.\n- Menentukan reaksi yang berlangsung pada katode dan anode dalam **sel elektrolisis**.\n- Menghitung massa zat atau volume gas hasil elektrolisis menggunakan **Hukum Faraday I dan II**.\n\n---\n\n## 1. Reaksi Redoks dan Penyetaraannya\n**Elektrokimia** adalah cabang ilmu kimia yang mempelajari hubungan antara reaksi kimia (khususnya reaksi reduksi-oksidasi) dan energi listrik.\n\n### A. Konsep Redoks dan Bilangan Oksidasi\n- **Oksidasi:** pelepasan elektron, pengikatan oksigen, atau **kenaikan bilangan oksidasi (biloks)**.\n- **Reduksi:** penangkapan elektron, pelepasan oksigen, atau **penurunan bilangan oksidasi (biloks)**.\n- **Reduktor:** zat yang mengalami oksidasi (menyebabkan zat lain tereduksi).\n- **Oksidator:** zat yang mengalami reduksi (menyebabkan zat lain teroksidasi).\n\nAturan pokok penentuan bilangan oksidasi:\n\n1. Unsur bebas memiliki biloks $= 0$ (contoh: $\\text{Fe}, \\text{O}_2, \\text{Cl}_2$).\n2. Jumlah biloks seluruh atom dalam senyawa netral $= 0$, sedangkan dalam ion poliatomik $=$ muatan ionnya.\n3. Logam golongan IA selalu $+1$, golongan IIA selalu $+2$, dan $\\text{Al}$ selalu $+3$ dalam senyawanya.\n4. Atom $\\text{H}$ umumnya $+1$ (kecuali pada hidrida logam seperti $\\text{NaH}$, biloks $\\text{H} = -1$).\n5. Atom $\\text{O}$ umumnya $-2$ (kecuali pada peroksida seperti $\\text{H}_2\\text{O}_2$ bernilai $-1$, superoksida $-\\frac{1}{2}$, dan $\\text{OF}_2$ bernilai $+2$).\n\n**Contoh:** Menentukan biloks $\\text{Cr}$ dalam ion $\\text{Cr}_2\\text{O}_7^{2-}$:\n$$2(\\text{biloks Cr}) + 7(-2) = -2 \\implies 2(\\text{biloks Cr}) = +12 \\implies \\text{biloks Cr} = +6$$\n\n### B. Penyetaraan Reaksi Redoks\n1. **Metode Setengah Reaksi (Ion-Elektron):**\n   - Pisahkan reaksi menjadi setengah reaksi oksidasi dan setengah reaksi reduksi.\n   - Setarakan atom selain $\\text{O}$ dan $\\text{H}$.\n   - **Suasana asam:** tambahkan $\\text{H}_2\\text{O}$ pada sisi yang kekurangan $\\text{O}$, lalu tambahkan $\\text{H}^+$ pada sisi yang kekurangan $\\text{H}$.\n   - **Suasana basa:** tambahkan $\\text{H}_2\\text{O}$ pada sisi yang kelebihan $\\text{O}$ sebanyak selisih atom $\\text{O}$, lalu tambahkan $2\\text{OH}^-$ per $\\text{H}_2\\text{O}$ di sisi berlawanan (atau setarakan seperti suasana asam lalu netralkan $\\text{H}^+$ dengan $\\text{OH}^-$).\n   - Setarakan muatan dengan menambahkan elektron ($e^-$), samakan jumlah elektron kedua setengah reaksi, lalu jumlahkan.\n\n2. **Metode Perubahan Bilangan Oksidasi (PBO):**\n   - Tentukan unsur yang mengalami kenaikan dan penurunan biloks.\n   - Setarakan jumlah atom unsur yang berubah biloksnya.\n   - Samakan total kenaikan dan total penurunan biloks dengan mengalikan koefisien.\n   - Setarakan muatan dengan $\\text{H}^+$ (asam) atau $\\text{OH}^-$ (basa), lalu setarakan $\\text{H}$ dengan $\\text{H}_2\\text{O}$.\n\n---\n\n## 2. Sel Volta (Sel Galvani)\n**Sel Volta** (disebut juga **sel Galvani**) adalah sel elektrokimia yang mengubah **energi kimia menjadi energi listrik** melalui reaksi redoks yang berlangsung **spontan**.\n\n### A. Komponen dan Prinsip Kerja\n- **Anode (elektrode negatif):** tempat terjadinya reaksi **oksidasi** (melepas elektron).\n- **Katode (elektrode positif):** tempat terjadinya reaksi **reduksi** (menerima elektron).\n- Prinsip mudah diingat: **KPAN** (**K**atode **P**ositif, **A**node **N**egatif) dan **KRAO** (**K**atode **R**eduksi, **A**node **O**ksidasi).\n- **Aliran elektron:** mengalir melalui rangkaian luar dari **anode ke katode**.\n- **Jembatan garam** (berisi larutan elektrolit seperti $\\text{KNO}_3$ atau $\\text{KCl}$ dalam agar-agar): menjaga kenetralan muatan listrik pada kedua larutan setengah sel dengan mengalirkan anion ke anode dan kation ke katode.\n\n### B. Notasi Sel (Diagram Sel)\nNotasi sel dituliskan dengan menempatkan setengah sel oksidasi (anode) di sebelah kiri dan setengah sel reduksi (katode) di sebelah kanan, dipisahkan oleh jembatan garam ($\\parallel$):\n$$\\text{Anode} \\mid \\text{Ion anode} \\parallel \\text{Ion katode} \\mid \\text{Katode}$$\n\n**Contoh (Sel Daniell):**\n\n- Anode (oksidasi): $\\text{Zn}(s) \\rightarrow \\text{Zn}^{2+}(aq) + 2e^-$\n- Katode (reduksi): $\\text{Cu}^{2+}(aq) + 2e^- \\rightarrow \\text{Cu}(s)$\n- Reaksi sel: $\\text{Zn}(s) + \\text{Cu}^{2+}(aq) \\rightarrow \\text{Zn}^{2+}(aq) + \\text{Cu}(s)$\n- Notasi sel: $\\text{Zn}(s) \\mid \\text{Zn}^{2+}(aq) \\parallel \\text{Cu}^{2+}(aq) \\mid \\text{Cu}(s)$\n\n---\n\n## 3. Potensial Elektrode Standar ($E^\\circ$)\n**Potensial elektrode standar ($E^\\circ$)** adalah potensial listrik yang dihasilkan oleh suatu setengah sel reduksi pada kondisi standar ($25^\\circ\\text{C}$, konsentrasi ion $1\\text{ M}$, dan tekanan gas $1\\text{ atm}$), diukur relatif terhadap **Elektrode Hidrogen Standar (SHE)** yang ditetapkan bernilai $E^\\circ = 0{,}00\\text{ V}$:\n$$2\\text{H}^+(aq, 1\\text{ M}) + 2e^- \\rightarrow \\text{H}_2(g, 1\\text{ atm}) \\qquad E^\\circ = 0{,}00\\text{ V}$$\n\n- Semakin **positif (besar)** nilai $E^\\circ$, spesi semakin mudah mengalami **reduksi** (oksidator kuat).\n- Semakin **negatif (kecil)** nilai $E^\\circ$, spesi semakin mudah mengalami **oksidasi** (reduktor kuat).\n\n### Menghitung Potensial Sel Standar ($E^\\circ_{\\text{sel}}$)\n$$E^\\circ_{\\text{sel}} = E^\\circ_{\\text{katode}} - E^\\circ_{\\text{anode}} = E^\\circ_{\\text{reduksi}} - E^\\circ_{\\text{oksidasi}}$$\n\n**Kriteria Kespontanan Reaksi:**\n\n- Jika $E^\\circ_{\\text{sel}} > 0$: reaksi berlangsung **spontan** (dapat menghasilkan arus listrik pada sel Volta).\n- Jika $E^\\circ_{\\text{sel}} < 0$: reaksi **tidak spontan** pada arah yang ditulis (spontan pada arah kebalikannya).\n\n**Contoh:** Diketahui $E^\\circ(\\text{Zn}^{2+}/\\text{Zn}) = -0{,}76\\text{ V}$ dan $E^\\circ(\\text{Cu}^{2+}/\\text{Cu}) = +0{,}34\\text{ V}$.\n\n- Katode = $\\text{Cu}$ ($E^\\circ$ lebih besar), Anode = $\\text{Zn}$ ($E^\\circ$ lebih kecil).\n- $E^\\circ_{\\text{sel}} = +0{,}34 - (-0{,}76) = +1{,}10\\text{ V}$ (reaksi spontan).\n\n---\n\n## 4. Deret Volta\n**Deret Volta** (deret keaktifan logam) mengurutkan logam-logam berdasarkan kenaikan nilai potensial reduksi standar ($E^\\circ$) dari kiri ke kanan:\n\n$$\\text{Li} - \\text{K} - \\text{Ba} - \\text{Ca} - \\text{Na} - \\text{Mg} - \\text{Al} - \\text{Mn} - \\text{Zn} - \\text{Cr} - \\text{Fe} - \\text{Cd} - \\text{Co} - \\text{Ni} - \\text{Sn} - \\text{Pb} - (\\text{H}) - \\text{Cu} - \\text{Hg} - \\text{Ag} - \\text{Pt} - \\text{Au}$$\n\nSifat-sifat penting dalam Deret Volta:\n\n1. **Dari kiri ke kanan:** nilai $E^\\circ$ makin besar (makin positif), sifat oksidator ionnya makin kuat, dan sifat reduktor logamnya makin lemah.\n2. **Reaksi pendesakan:** logam di sebelah **kiri** mampu mereduksi (mendesak) ion logam di sebelah **kanannya** dari larutan garamnya. Sebaliknya, logam di sebelah kanan tidak dapat mendesak ion logam di sebelah kirinya.\n3. **Reaksi dengan asam encer ($\\text{H}^+$):** logam di sebelah kiri $(\\text{H})$ memiliki $E^\\circ < 0$ sehingga dapat bereaksi dengan asam encer menghasilkan gas $\\text{H}_2$, sedangkan logam di sebelah kanan $(\\text{H})$ ($\\text{Cu}, \\text{Hg}, \\text{Ag}, \\text{Pt}, \\text{Au}$) tidak bereaksi dengan asam encer non-oksidator seperti $\\text{HCl}$.\n\n---\n\n## 5. Sel Elektrolisis\n**Sel elektrolisis** adalah sel elektrokimia yang menggunakan **energi listrik** (arus searah/DC) untuk menggerakkan **reaksi redoks yang tidak spontan** ($E^\\circ_{\\text{sel}} < 0$).\n\nPada sel elektrolisis berlaku **KNAP** (**K**atode **N**egatif, **A**node **P**ositif), sedangkan reaksi tetap mengikuti **KRAO**:\n\n- **Katode (elektrode negatif):** tempat reaksi **reduksi**.\n- **Anode (elektrode positif):** tempat reaksi **oksidasi**.\n\n### A. Aturan Reaksi di Katode (Reduksi)\nReaksi bergantung pada wujud zat (lelehan/leburan vs larutan berair) dan jenis kation:\n\n1. **Pada lelehan/leburan** (tidak ada air): kation langsung tereduksi.\n   $$\\text{L}^{n+}(l) + ne^- \\rightarrow \\text{L}(s)$$\n\n2. **Pada larutan berair:**\n   - Jika kation berasal dari logam **golongan IA, IIA, $\\text{Al}^{3+}$, atau $\\text{Mn}^{2+}$** (memiliki $E^\\circ$ lebih negatif dari reduksi air): **air yang tereduksi** menghasilkan gas $\\text{H}_2$ dan sifat basa.\n     $$2\\text{H}_2\\text{O}(l) + 2e^- \\rightarrow \\text{H}_2(g) + 2\\text{OH}^-(aq)$$\n\n   - Jika kation adalah **$\\text{H}^+$ (asam)**:\n     $$2\\text{H}^+(aq) + 2e^- \\rightarrow \\text{H}_2(g)$$\n\n   - Jika kation logam lain (misalnya $\\text{Cu}^{2+}, \\text{Ag}^+, \\text{Fe}^{2+}, \\text{Ni}^{2+}, \\text{Zn}^{2+}$): **kation tereduksi** menjadi endapan logam.\n     $$\\text{L}^{n+}(aq) + ne^- \\rightarrow \\text{L}(s)$$\n\n### B. Aturan Reaksi di Anode (Oksidasi)\nReaksi bergantung pada jenis **elektrode** (inert vs non-inert) dan jenis **anion**:\n\n1. **Elektrode non-inert (aktif)**, seperti $\\text{Cu}, \\text{Ag}, \\text{Fe}, \\text{Zn}$ (selain $\\text{Pt}, \\text{C}, \\text{Au}$): **elektrode anode itu sendiri yang teroksidasi**.\n   $$\\text{M}(s) \\rightarrow \\text{M}^{n+}(aq) + ne^-$$\n\n2. **Elektrode inert** ($\\text{Pt}$, $\\text{C}$/grafit, atau $\\text{Au}$):\n   - Jika anion berupa **$\\text{OH}^-$ (basa)**:\n     $$4\\text{OH}^-(aq) \\rightarrow 2\\text{H}_2\\text{O}(l) + \\text{O}_2(g) + 4e^-$$\n\n   - Jika anion berupa **halida** ($\\text{Cl}^-, \\text{Br}^-, \\text{I}^-$, bukan $\\text{F}^-$):\n     $$2\\text{X}^-(aq) \\rightarrow \\text{X}_2 + 2e^-$$\n\n   - Jika anion berupa **sisa asam oksi** (seperti $\\text{SO}_4^{2-}, \\text{NO}_3^-, \\text{PO}_4^{3-}, \\text{CO}_3^{2-}$) atau $\\text{F}^-$: anion tidak teroksidasi; **air yang teroksidasi** menghasilkan gas $\\text{O}_2$ dan sifat asam.\n     $$2\\text{H}_2\\text{O}(l) \\rightarrow 4\\text{H}^+(aq) + \\text{O}_2(g) + 4e^-$$\n\n---\n\n## 6. Hukum Faraday\n**Michael Faraday** merumuskan hubungan kuantitatif antara jumlah muatan listrik yang mengalir dan massa zat yang dihasilkan pada elektrode. Konstanta Faraday adalah muatan $1\\text{ mol}$ elektron:\n$$1\\text{ F} = 96.500\\text{ C/mol}$$\n\n### A. Hukum Faraday I\n*Massa zat yang diendapkan atau dibebaskan pada elektrode berbanding lurus dengan jumlah muatan listrik ($Q$) yang melewati sel elektrolisis.*\n\n$$Q = i \\cdot t \\qquad \\text{dan} \\qquad n_{e^-} = \\frac{Q}{96.500} = \\frac{i \\cdot t}{96.500}$$\n\n$$w = \\frac{e \\cdot i \\cdot t}{96.500} = e \\cdot F$$\n\ndengan:\n\n- $w =$ massa zat hasil elektrolisis ($\\text{gram}$)\n- $i =$ kuat arus listrik ($\\text{ampere}$)\n- $t =$ waktu aliran arus ($\\text{detik}$)\n- $F = n_{e^-} =$ jumlah mol elektron ($\text{Faraday}$)\n- $e =$ **massa ekuivalen** zat $= \\dfrac{A_r}{\\text{valensi}}$ (atau $\\dfrac{M_r}{n_{e^-}}$)\n\n### B. Hukum Faraday II\n*Jika jumlah arus listrik yang sama dialirkan ke dalam beberapa sel elektrolisis yang disusun seri, maka massa zat yang dihasilkan pada masing-masing sel berbanding lurus dengan massa ekuivalennya.*\n\n$$\\frac{w_1}{w_2} = \\frac{e_1}{e_2}$$\n\n**Contoh:** Dua sel elektrolisis berisi larutan $\\text{CuSO}_4$ ($A_r\\text{ Cu} = 63{,}5$, valensi $= 2$) dan $\\text{AgNO}_3$ ($A_r\\text{ Ag} = 108$, valensi $= 1$) disusun seri. Jika mengendap $21{,}6\\text{ g}$ $\\text{Ag}$, maka:\n\n- $e_{\\text{Cu}} = \\frac{63{,}5}{2} = 31{,}75$ dan $e_{\\text{Ag}} = \\frac{108}{1} = 108$\n- $w_{\\text{Cu}} = \\frac{31{,}75}{108} \\times 21{,}6 = 6{,}35\\text{ gram}$\n\n---\n\n## Ringkasan\nMempelajari reaksi redoks dan penyetaraannya, sel Volta (Galvani), potensial elektrode standar, deret Volta, sel elektrolisis, serta penerapan Hukum Faraday I dan II dalam stoikiometri elektrokimia.\n"
+  },
+  "questions": [
+    {
+      "source_id": "kim12-bab2-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "reaksi redoks",
+        "bilangan oksidasi"
+      ],
+      "question_text": "Bilangan oksidasi atom kromium (Cr) dalam ion dikromat Cr₂O₇²⁻ adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "+3"
+        },
+        {
+          "key": "B",
+          "text": "+4"
+        },
+        {
+          "key": "C",
+          "text": "+6"
+        },
+        {
+          "key": "D",
+          "text": "+7"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Jumlah bilangan oksidasi semua atom dalam ion Cr₂O₇²⁻ sama dengan muatannya (−2), dan biloks O umumnya −2.",
+      "explanation": "2(biloks Cr) + 7(biloks O) = −2. Karena biloks O = −2, maka 2(biloks Cr) + 7(−2) = −2 → 2(biloks Cr) − 14 = −2 → 2(biloks Cr) = +12 → biloks Cr = +6."
+    },
+    {
+      "source_id": "kim12-bab2-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "sel volta",
+        "potensial elektrode standar"
+      ],
+      "question_text": "Diketahui data potensial elektrode standar: Zn²⁺(aq) + 2e⁻ → Zn(s) dengan E° = −0,76 V dan Cu²⁺(aq) + 2e⁻ → Cu(s) dengan E° = +0,34 V. Potensial sel standar (E°sel) dari sel Volta yang menggunakan elektrode Zn dan Cu adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "−1,10 V"
+        },
+        {
+          "key": "B",
+          "text": "−0,42 V"
+        },
+        {
+          "key": "C",
+          "text": "+0,42 V"
+        },
+        {
+          "key": "D",
+          "text": "+1,10 V"
+        }
+      ],
+      "correct_option": "D",
+      "hint": "Pada sel Volta, elektrode dengan E° lebih besar bertindak sebagai katode dan E° lebih kecil sebagai anode, lalu hitung E°sel = E°katode − E°anode.",
+      "explanation": "Karena E°(Cu²⁺/Cu) = +0,34 V lebih besar daripada E°(Zn²⁺/Zn) = −0,76 V, maka Cu menjadi katode dan Zn menjadi anode. E°sel = E°katode − E°anode = +0,34 − (−0,76) = +1,10 V."
+    },
+    {
+      "source_id": "kim12-bab2-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "deret volta",
+        "kespontanan reaksi"
+      ],
+      "question_text": "Diketahui potensial reduksi standar: Mg²⁺|Mg (E° = −2,37 V), Fe²⁺|Fe (E° = −0,44 V), Ni²⁺|Ni (E° = −0,25 V), dan Ag⁺|Ag (E° = +0,80 V). Berdasarkan deret Volta, reaksi berikut yang berlangsung secara spontan adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fe(s) + Mg²⁺(aq) → Fe²⁺(aq) + Mg(s)"
+        },
+        {
+          "key": "B",
+          "text": "2Ag(s) + Ni²⁺(aq) → 2Ag⁺(aq) + Ni(s)"
+        },
+        {
+          "key": "C",
+          "text": "Ni(s) + Fe²⁺(aq) → Ni²⁺(aq) + Fe(s)"
+        },
+        {
+          "key": "D",
+          "text": "Fe(s) + 2Ag⁺(aq) → Fe²⁺(aq) + 2Ag(s)"
+        }
+      ],
+      "correct_option": "D",
+      "hint": "Reaksi pendesakan logam berlangsung spontan (E°sel > 0) jika logam yang teroksidasi terletak di sebelah kiri ion logam yang tereduksi dalam deret Volta (memiliki E° lebih kecil).",
+      "explanation": "Pada reaksi Fe(s) + 2Ag⁺(aq) → Fe²⁺(aq) + 2Ag(s), Fe mengalami oksidasi (anode, E° = −0,44 V) dan Ag⁺ mengalami reduksi (katode, E° = +0,80 V). E°sel = +0,80 − (−0,44) = +1,24 V > 0, sehingga berlangsung spontan. Ketiga reaksi lainnya menghasilkan E°sel bernilai negatif."
+    },
+    {
+      "source_id": "kim12-bab2-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "sel elektrolisis",
+        "reaksi elektrode"
+      ],
+      "question_text": "Pada elektrolisis larutan CuSO₄ menggunakan elektrode karbon (inert), reaksi yang terjadi di katode dan anode berturut-turut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Katode: Cu²⁺(aq) + 2e⁻ → Cu(s); Anode: 2H₂O(l) → 4H⁺(aq) + O₂(g) + 4e⁻"
+        },
+        {
+          "key": "B",
+          "text": "Katode: 2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq); Anode: 2H₂O(l) → 4H⁺(aq) + O₂(g) + 4e⁻"
+        },
+        {
+          "key": "C",
+          "text": "Katode: Cu²⁺(aq) + 2e⁻ → Cu(s); Anode: Cu(s) → Cu²⁺(aq) + 2e⁻"
+        },
+        {
+          "key": "D",
+          "text": "Katode: 2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq); Anode: 2SO₄²⁻(aq) → S₂O₈²⁻(aq) + 2e⁻"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Ion Cu²⁺ bukan logam golongan IA/IIA/Al/Mn sehingga langsung tereduksi di katode, sedangkan ion sisa asam oksi SO₄²⁻ tidak teroksidasi pada elektrode inert.",
+      "explanation": "Larutan CuSO₄ terionisasi menjadi Cu²⁺ dan SO₄²⁻. Di katode, ion Cu²⁺ tereduksi langsung menjadi logam Cu: Cu²⁺(aq) + 2e⁻ → Cu(s). Di anode (elektrode inert karbon), anion sisa asam oksi SO₄²⁻ tidak teroksidasi melainkan air yang teroksidasi: 2H₂O(l) → 4H⁺(aq) + O₂(g) + 4e⁻."
+    },
+    {
+      "source_id": "kim12-bab2-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "hukum faraday",
+        "stoikiometri elektrolisis"
+      ],
+      "question_text": "Arus listrik yang sama dialirkan melalui dua sel elektrolisis yang disusun seri, masing-masing berisi larutan CuSO₄ (Ar Cu = 63,5) dan larutan AgNO₃ (Ar Ag = 108). Jika pada sel kedua mengendap 21,6 gram perak, massa tembaga yang mengendap pada sel pertama adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "3,175 gram"
+        },
+        {
+          "key": "B",
+          "text": "6,35 gram"
+        },
+        {
+          "key": "C",
+          "text": "12,70 gram"
+        },
+        {
+          "key": "D",
+          "text": "25,40 gram"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan Hukum Faraday II: w₁ / w₂ = e₁ / e₂, dengan massa ekuivalen e = Ar / valensi ion logam.",
+      "explanation": "Pada CuSO₄ terdapat ion Cu²⁺ (valensi = 2) sehingga e_Cu = 63,5 / 2 = 31,75. Pada AgNO₃ terdapat ion Ag⁺ (valensi = 1) sehingga e_Ag = 108 / 1 = 108. Menurut Hukum Faraday II: w_Cu / w_Ag = e_Cu / e_Ag → w_Cu = (31,75 / 108) × 21,6 = 31,75 × 0,2 = 6,35 gram."
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Fisika",
+  "source_dataset": "kemendikbud_bs_xii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Listrik Arus Searah",
+    "slug": "sma-12-fisika-listrik-arus-searah",
+    "kelas": 12,
+    "topic": "Listrik Arus Searah",
+    "topic_code": "FIS12-BAB2",
+    "summary": "Mempelajari arus listrik searah, Hukum Ohm dan hambatan penghantar, susunan hambatan seri, paralel, dan gabungan, Hukum Kirchhoff I dan II untuk analisis rangkaian tertutup, serta energi dan daya listrik.",
+    "source": "Fisika untuk SMA/MA Kelas XII (Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 2,
+    "status": "published",
+    "content": "# Listrik Arus Searah\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Memahami konsep kuat arus listrik dan menerapkan **Hukum Ohm** dalam rangkaian arus searah.\n- Menghitung **hambatan pengganti** pada susunan seri, paralel, dan gabungan.\n- Menganalisis arus dan beda potensial pada rangkaian majemuk menggunakan **Hukum I dan II Kirchhoff**.\n- Menghitung **energi listrik**, **daya listrik**, serta penerapannya dalam kehidupan sehari-hari.\n\n---\n\n## 1. Arus Listrik dan Hukum Ohm\n**Arus listrik searah** (*Direct Current* / DC) adalah aliran muatan listrik yang mengalir dalam satu arah tetap (dari potensial tinggi ke potensial rendah secara konvensional).\n\n- **Kuat Arus Listrik ($I$):** banyaknya muatan listrik ($Q$) yang melewati penampang penghantar setiap satuan waktu ($t$):\n  $$I = \\frac{Q}{t}$$\n  dengan $I$ dalam ampere ($\\text{A}$), $Q$ dalam coulomb ($\\text{C}$), dan $t$ dalam sekon ($\\text{s}$).\n\n- **Hukum Ohm:** Pada suhu tetap, kuat arus yang mengalir melalui suatu penghantar sebanding dengan beda potensial ($V$) di antara kedua ujungnya dan berbanding terbalik dengan hambatannya ($R$):\n  $$V = I \\cdot R \\qquad \\text{atau} \\qquad I = \\frac{V}{R}$$\n  dengan $V$ dalam volt ($\\text{V}$) dan $R$ dalam ohm ($\\Omega$).\n\n- **Hambatan Jenis Penghantar:** Nilai hambatan suatu kawat penghantar bergantung pada jenis bahan ($\\rho$), panjang kawat ($L$), dan luas penampang ($A$):\n  $$R = \\rho \\frac{L}{A}$$\n\n- **Gaya Gerak Listrik ($\\varepsilon$) dan Tegangan Jepit ($V$):** Sumber tegangan nyata memiliki hambatan dalam ($r$). Saat arus $I$ mengalir, tegangan jepit pada kutub sumber memenuhi:\n  $$V = \\varepsilon - I \\cdot r$$\n\n**Contoh:** Sebuah lampu memiliki hambatan $R = 20\\ \\Omega$ dan dihubungkan ke sumber tegangan $V = 10\\text{ V}$. Kuat arus yang mengalir adalah:\n$$I = \\frac{V}{R} = \\frac{10}{20} = 0{,}5\\text{ A}$$\n\n---\n\n## 2. Rangkaian Hambatan Seri, Paralel, dan Gabungan\n\n### a. Susunan Seri\nHambatan disusun berderet tanpa percabangan.\n\n- **Kuat arus sama** di setiap hambatan: $I_{\\text{total}} = I_1 = I_2 = I_3 = \\dots$\n- **Tegangan terbagi**: $V_{\\text{total}} = V_1 + V_2 + V_3 + \\dots$\n- **Hambatan pengganti seri ($R_s$):**\n  $$R_s = R_1 + R_2 + R_3 + \\dots$$\n\n### b. Susunan Paralel\nHambatan disusun sejajar dengan titik percabangan sehingga ujung-ujungnya bertemu pada dua titik yang sama.\n\n- **Tegangan sama** di setiap cabang: $V_{\\text{total}} = V_1 = V_2 = V_3 = \\dots$\n- **Kuat arus terbagi**: $I_{\\text{total}} = I_1 + I_2 + I_3 + \\dots$\n- **Hambatan pengganti paralel ($R_p$):**\n  $$\\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3} + \\dots$$\n  Khusus untuk dua hambatan paralel:\n  $$R_p = \\frac{R_1 \\cdot R_2}{R_1 + R_2}$$\n\n### c. Susunan Gabungan (Campuran)\nUntuk menyelesaikan rangkaian gabungan seri-paralel:\n\n1. Sederhanakan terlebih dahulu bagian yang murni seri atau murni paralel.\n2. Ulangi penyederhanaan hingga diperoleh hambatan total ($R_{\\text{total}}$).\n3. Hitung arus total $I_{\\text{total}} = \\frac{V}{R_{\\text{total}}}$, lalu telusuri balik tegangan dan arus pada tiap cabang.\n\n**Contoh:** Resistor $R_1 = 6\\ \\Omega$ dan $R_2 = 3\\ \\Omega$ dipasang paralel, lalu diseri dengan $R_3 = 8\\ \\Omega$.\n\n- $R_p = \\frac{6 \\times 3}{6 + 3} = \\frac{18}{9} = 2\\ \\Omega$\n- $R_{\\text{total}} = R_p + R_3 = 2 + 8 = 10\\ \\Omega$\n\n---\n\n## 3. Hukum Kirchhoff I dan II\n\n### a. Hukum I Kirchhoff (Aturan Simpul / Arus)\nBerdasarkan hukum kekekalan muatan listrik, jumlah kuat arus yang masuk ke suatu titik percabangan sama dengan jumlah kuat arus yang keluar dari titik percabangan tersebut:\n$$\\sum I_{\\text{masuk}} = \\sum I_{\\text{keluar}}$$\n\n### b. Hukum II Kirchhoff (Aturan Loop / Tegangan)\nBerdasarkan hukum kekekalan energi, jumlah aljabar gaya gerak listrik ($\\varepsilon$) dan penurunan potensial ($I \\cdot R$) dalam satu rangkaian tertutup (*loop*) sama dengan nol:\n$$\\sum \\varepsilon + \\sum (I \\cdot R) = 0$$\n\n**Aturan tanda saat menelusuri loop:**\n\n1. Tetapkan arah arus sementara dan arah penelusuran *loop* (searah atau berlawanan jarum jam).\n2. Untuk GGL ($\\varepsilon$): jika penelusuran *loop* bertemu kutub negatif ($-$) terlebih dahulu lalu ke positif ($+$), maka $\\varepsilon$ bertanda **negatif** ($-\\varepsilon$) atau bergantung konvensi tanda yang konsisten; cara paling umum dalam persamaan $\\sum \\varepsilon + \\sum (I \\cdot R) = 0$ adalah:\n   - Jika arah *loop* dari kutub panjang ($+$) ke pendek ($-$), $\\varepsilon$ bertanda **positif** ($+\\varepsilon$); jika dari pendek ($-$) ke panjang ($+$), $\\varepsilon$ bertanda **negatif** ($-\\varepsilon$).\n   - Jika arah arus $I$ searah dengan arah *loop*, suku $I \\cdot R$ bertanda **positif** ($+IR$); jika berlawanan arah, bertanda **negatif** ($-IR$).\n3. Jika hasil akhir $I$ bernilai negatif, besar arusnya tetap sama namun arah arus sesungguhnya berlawanan dengan arah permisalan awal.\n\n**Contoh (Satu Loop):** Suatu *loop* memiliki $\\varepsilon = 12\\text{ V}$ dengan hambatan dalam $r = 1\\ \\Omega$ serta resistor luar $R_1 = 2\\ \\Omega$ dan $R_2 = 3\\ \\Omega$. Dengan menelusuri *loop* searah arus (keluar dari kutub $+$ menuju kutub $-$ di luar baterai, melewati baterai dari $-$ ke $+$):\n$$-12 + I(1 + 2 + 3) = 0 \\implies 6I = 12 \\implies I = 2\\text{ A}$$\n\n---\n\n## 4. Energi dan Daya Listrik\n\n### a. Energi Listrik ($W$)\nEnergi listrik adalah usaha yang dilakukan oleh sumber tegangan untuk memindahkan muatan listrik melalui suatu komponen selama selang waktu $t$:\n$$W = V \\cdot I \\cdot t = I^2 \\cdot R \\cdot t = \\frac{V^2}{R} \\cdot t$$\ndengan $W$ dalam joule ($\\text{J}$).\n\nDalam pemakaian listrik rumah tangga, energi sering dinyatakan dalam **kilowatt-jam ($\\text{kWh}$)**:\n$$1\\text{ kWh} = 1000\\text{ W} \\times 3600\\text{ s} = 3{,}6 \\times 10^6\\text{ J}$$\n\n### b. Daya Listrik ($P$)\nDaya listrik adalah laju energi listrik yang diserap atau dihasilkan tiap satuan waktu:\n$$P = \\frac{W}{t} = V \\cdot I = I^2 \\cdot R = \\frac{V^2}{R}$$\ndengan $P$ dalam watt ($\\text{W}$).\n\n### c. Daya Alat Listrik pada Tegangan Berbeda\nJika sebuah alat listrik berspesifikasi $(P_1, V_1)$ dipasang pada tegangan $V_2$ (dengan hambatan alat $R = \\frac{V_1^2}{P_1}$ dianggap konstan), maka daya sesungguhnya adalah:\n$$P_2 = \\left(\\frac{V_2}{V_1}\\right)^2 P_1$$\n\n**Contoh:** Sebuah pemanas listrik $400\\text{ W}$ digunakan selama $5\\text{ jam}$. Energi yang terpakai adalah:\n$$W = 0{,}4\\text{ kW} \\times 5\\text{ jam} = 2\\text{ kWh}$$\n\n---\n\n## Ringkasan\nMempelajari arus listrik searah, Hukum Ohm dan hambatan penghantar, susunan hambatan seri, paralel, dan gabungan, Hukum Kirchhoff I dan II untuk analisis rangkaian tertutup, serta energi dan daya listrik.\n"
+  },
+  "questions": [
+    {
+      "source_id": "fis12-bab2-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "hukum ohm",
+        "arus listrik"
+      ],
+      "question_text": "Sebuah resistor dengan hambatan 12 Ω dihubungkan pada sumber tegangan searah 24 V. Besar kuat arus listrik yang mengalir melalui resistor tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "0,5 A"
+        },
+        {
+          "key": "B",
+          "text": "2 A"
+        },
+        {
+          "key": "C",
+          "text": "12 A"
+        },
+        {
+          "key": "D",
+          "text": "36 A"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan Hukum Ohm: I = V / R.",
+      "explanation": "Berdasarkan Hukum Ohm, I = V / R = 24 V / 12 Ω = 2 A."
+    },
+    {
+      "source_id": "fis12-bab2-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "hambatan seri",
+        "hambatan paralel",
+        "hambatan gabungan"
+      ],
+      "question_text": "Dua buah resistor masing-masing R_1 = 6 Ω dan R_2 = 12 Ω dirangkai secara paralel, kemudian disusun seri dengan resistor R_3 = 4 Ω. Hambatan pengganti total rangkaian tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "4 Ω"
+        },
+        {
+          "key": "B",
+          "text": "6 Ω"
+        },
+        {
+          "key": "C",
+          "text": "8 Ω"
+        },
+        {
+          "key": "D",
+          "text": "22 Ω"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Hitung hambatan paralel R_p terlebih dahulu menggunakan (R_1 × R_2) / (R_1 + R_2), lalu jumlahkan dengan R_3.",
+      "explanation": "Hambatan paralel R_p = (6 × 12) / (6 + 12) = 72 / 18 = 4 Ω. Selanjutnya diseri dengan R_3: R_total = R_p + R_3 = 4 Ω + 4 Ω = 8 Ω."
+    },
+    {
+      "source_id": "fis12-bab2-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "hukum kirchhoff I",
+        "percabangan"
+      ],
+      "question_text": "Pada suatu titik percabangan rangkaian listrik, terdapat arus masuk I_1 = 4,5 A dan I_2 = 2,5 A, sedangkan arus yang keluar adalah I_3 = 3,2 A dan I_4. Besar kuat arus I_4 adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "1,2 A"
+        },
+        {
+          "key": "B",
+          "text": "5,2 A"
+        },
+        {
+          "key": "C",
+          "text": "7,0 A"
+        },
+        {
+          "key": "D",
+          "text": "3,8 A"
+        }
+      ],
+      "correct_option": "D",
+      "hint": "Gunakan Hukum I Kirchhoff: jumlah arus masuk sama dengan jumlah arus keluar.",
+      "explanation": "Menurut Hukum I Kirchhoff, ΣI_masuk = ΣI_keluar, sehingga 4,5 + 2,5 = 3,2 + I_4. Diperoleh 7,0 = 3,2 + I_4, maka I_4 = 7,0 - 3,2 = 3,8 A."
+    },
+    {
+      "source_id": "fis12-bab2-q04",
+      "difficulty": 3,
+      "concept_tags": [
+        "hukum kirchhoff II",
+        "rangkaian satu loop",
+        "ggl"
+      ],
+      "question_text": "Sebuah rangkaian tertutup satu loop terdiri atas dua sumber GGL ε_1 = 12 V (r_1 = 0,5 Ω) dan ε_2 = 6 V (r_2 = 0,5 Ω) yang dipasang berlawanan kutub (kutub positif bertemu positif), serta dua resistor luar R_1 = 3 Ω dan R_2 = 2 Ω yang tersusun seri. Kuat arus yang mengalir pada rangkaian tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "1,0 A"
+        },
+        {
+          "key": "B",
+          "text": "2,0 A"
+        },
+        {
+          "key": "C",
+          "text": "3,0 A"
+        },
+        {
+          "key": "D",
+          "text": "3,6 A"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Karena kedua baterai dipasang berlawanan kutub, GGL total adalah selisih keduanya, lalu bagi dengan jumlah seluruh hambatan termasuk hambatan dalam.",
+      "explanation": "Dengan Hukum II Kirchhoff (ΣE + ΣIR = 0) searah arus dari ε_1: -12 + 6 + I(0,5 + 0,5 + 3 + 2) = 0, sehingga -6 + 6I = 0 dan diperoleh I = 1,0 A."
+    },
+    {
+      "source_id": "fis12-bab2-q05",
+      "difficulty": 2,
+      "concept_tags": [
+        "energi listrik",
+        "daya listrik",
+        "kwh"
+      ],
+      "question_text": "Sebuah setrika listrik memiliki spesifikasi 300 W / 220 V dan digunakan selama 2 jam setiap hari pada tegangan 220 V. Energi listrik yang dikonsumsi setrika tersebut selama 30 hari adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "0,6 kWh"
+        },
+        {
+          "key": "B",
+          "text": "9 kWh"
+        },
+        {
+          "key": "C",
+          "text": "18 kWh"
+        },
+        {
+          "key": "D",
+          "text": "60 kWh"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Ubah daya ke satuan kW (dibagi 1000), lalu kalikan dengan total waktu pemakaian dalam jam selama 30 hari.",
+      "explanation": "Daya P = 300 W = 0,3 kW. Total waktu selama 30 hari adalah t = 2 jam/hari × 30 hari = 60 jam. Energi listrik W = P × t = 0,3 kW × 60 jam = 18 kWh."
+    }
+  ]
+}

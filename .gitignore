@@ -42,11 +42,21 @@ ENV/
 Thumbs.db
 desktop.ini
 
-# --- Testing & coverage ---
+# --- Testing, cache & coverage ---
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
 .coverage
 htmlcov/
 .tox/
+
+# --- Django static/media lokal ---
+staticfiles/
+media/
+
+# --- Temporary / backup ---
+*.tmp
+*.bak
 
 # --- Logs ---
 *.log
@@ -68,6 +78,9 @@ build/
 *.env
 
 # --- Data besar (opsional, uncomment jika ingin mengecualikan dataset) ---
+data/materials_raw/
+data/materials_extracted/
+# data/materials_json/ → TIDAK di-gitignore (seed data kecil, harus di-track)
 # data/indommlu/
 # data/*.zip
 # data/*.csv

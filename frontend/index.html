@@ -19,6 +19,9 @@
   <!-- SweetAlert2 CSS via CDN -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
+  <!-- KaTeX CSS untuk render rumus matematika -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+
   <style type="text/tailwindcss">
     @layer components {
       .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 py-2.5 text-white font-display font-bold text-sm shadow-btn transition hover:bg-brand-600 hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 cursor-pointer; }
@@ -48,6 +51,7 @@
       .material-content pre { @apply overflow-x-auto rounded-2xl bg-ink-950 p-4 text-xs leading-relaxed text-slate-100; }
       .material-content img { @apply my-4 h-auto max-w-full rounded-2xl border border-brand-100; }
       .material-content hr { @apply my-6 border-brand-100; }
+      .material-content .katex-display { @apply my-3 overflow-x-auto overflow-y-hidden py-1; }
     }
   </style>
 </head>
@@ -80,6 +84,10 @@
 
   <!-- SweetAlert2 untuk notifikasi & konfirmasi interaktif -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- KaTeX JS + auto-render untuk rumus matematika di materi -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
 
   <!-- Aplikasi MVC (ES Modules) -->
   <script type="module" src="js/main.js"></script>

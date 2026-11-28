@@ -1,0 +1,171 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Matematika Tingkat Lanjut",
+  "source_dataset": "kemendikbud_bs_xii_tl_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Integral",
+    "slug": "sma-12-matematika-tl-integral",
+    "kelas": 12,
+    "topic": "Integral",
+    "topic_code": "MTL12-BAB3",
+    "summary": "Mempelajari integral tak tentu sebagai antiturunan, sifat-sifat integral, jumlahan Riemann, integral tentu, Teorema Dasar Kalkulus, serta penerapannya untuk menghitung luas daerah dan volume benda putar.",
+    "source": "Matematika Tingkat Lanjut untuk SMA/MA Kelas XII (Edisi Revisi, Kemendikbudristek 2025)",
+    "estimated_minutes": 25,
+    "order": 3,
+    "status": "published",
+    "content": "# Integral\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Memahami konsep **integral tak tentu** sebagai antiturunan dan menggunakannya untuk menentukan fungsi asal.\n- Menerapkan **sifat-sifat integral** dalam perhitungan integral tak tentu maupun integral tentu.\n- Memahami **jumlahan Riemann** sebagai dasar terbentuknya **integral tentu**.\n- Menggunakan **Teorema Dasar Kalkulus** untuk menghitung nilai integral tentu.\n- Menerapkan integral tentu untuk menghitung **luas daerah** dan **volume benda putar**.\n\n---\n\n## 1. Integral Tak Tentu (Antiturunan)\nJika $F'(x) = f(x)$, maka $F(x)$ disebut **antiturunan** dari $f(x)$. Karena turunan dari konstanta adalah $0$, semua antiturunan dari $f(x)$ berbentuk $F(x) + C$ dengan $C \\in \\mathbb{R}$ disebut **konstanta integrasi**.\n\n$$\n\\int f(x)\\,dx = F(x) + C \\iff F'(x) = f(x)\n$$\n\n### Rumus Dasar Integral Tak Tentu\n- $\\int k\\,dx = kx + C$, untuk konstanta $k$\n- $\\int x^n\\,dx = \\frac{1}{n+1}x^{n+1} + C$, untuk $n \\neq -1$\n- $\\int ax^n\\,dx = \\frac{a}{n+1}x^{n+1} + C$, untuk $n \\neq -1$\n\n**Contoh:**\nTentukan $\\int (6x^2 - 4x + 5)\\,dx$.\n$$\n\\int (6x^2 - 4x + 5)\\,dx = \\frac{6}{3}x^3 - \\frac{4}{2}x^2 + 5x + C = 2x^3 - 2x^2 + 5x + C\n$$\n\n### Menentukan Konstanta Integrasi $C$\nJika diketahui $f'(x)$ dan satu titik $(x_0, y_0)$ yang dilalui kurva $y = f(x)$, nilai $C$ dapat ditentukan dengan menyubstitusikan titik tersebut setelah mengintegralkan $f'(x)$.\n\n---\n\n## 2. Sifat-Sifat Integral\n\n### Sifat Integral Tak Tentu\nUntuk fungsi $f(x)$, $g(x)$ yang terintegralkan dan konstanta $k \\in \\mathbb{R}$:\n\n1. $\\int k\\,f(x)\\,dx = k \\int f(x)\\,dx$\n2. $\\int [f(x) + g(x)]\\,dx = \\int f(x)\\,dx + \\int g(x)\\,dx$\n3. $\\int [f(x) - g(x)]\\,dx = \\int f(x)\\,dx - \\int g(x)\\,dx$\n\n### Sifat Integral Tentu\nUntuk fungsi $f(x)$ dan $g(x)$ yang kontinu pada selang yang memuat $a, b, c$:\n\n1. $\\int_a^a f(x)\\,dx = 0$\n2. $\\int_a^b f(x)\\,dx = -\\int_b^a f(x)\\,dx$\n3. $\\int_a^b k\\,f(x)\\,dx = k\\int_a^b f(x)\\,dx$\n4. $\\int_a^b [f(x) \\pm g(x)]\\,dx = \\int_a^b f(x)\\,dx \\pm \\int_a^b g(x)\\,dx$\n5. **Aditivitas Selang:** $\\int_a^c f(x)\\,dx = \\int_a^b f(x)\\,dx + \\int_b^c f(x)\\,dx$\n\n---\n\n## 3. Jumlahan Riemann\nMisalkan fungsi $f$ terdefinisi pada selang tertutup $[a, b]$. Bagi selang $[a, b]$ menjadi $n$ subselang dengan lebar sama $\\Delta x = \\frac{b - a}{n}$ (atau lebar $\\Delta x_i = x_i - x_{i-1}$ untuk partisi umum), dan pilih titik sampel $x_i^*$ pada setiap subselang $[x_{i-1}, x_i]$.\n\n**Jumlahan Riemann** didefinisikan sebagai:\n$$\nR_n = \\sum_{i=1}^{n} f(x_i^*)\\,\\Delta x_i\n$$\n\nSecara geometris, $R_n$ merepresentasikan jumlah luas persegi panjang (bertanda) yang menghampiri daerah di bawah kurva $y = f(x)$ pada selang $[a, b]$. Semakin banyak partisi ($n \\to \\infty$ dan $\\Delta x_i \\to 0$), hampiran luasnya semakin akurat.\n\n**Contoh:** Hampirilah luas di bawah kurva $f(x) = x^2$ pada $[0, 2]$ menggunakan $n = 4$ subselang sama lebar dan titik sampel ujung kanan.\n\n- $\\Delta x = \\frac{2 - 0}{4} = 0{,}5$\n- Titik ujung kanan: $x_1^* = 0{,}5$, $x_2^* = 1{,}0$, $x_3^* = 1{,}5$, $x_4^* = 2{,}0$\n- $R_4 = [f(0{,}5) + f(1{,}0) + f(1{,}5) + f(2{,}0)] \\cdot 0{,}5 = (0{,}25 + 1 + 2{,}25 + 4) \\cdot 0{,}5 = 3{,}75$\n\n---\n\n## 4. Integral Tentu\n**Integral tentu** dari $f(x)$ pada selang $[a, b]$ adalah limit dari jumlahan Riemann ketika panjang partisi terbesar menuju nol:\n$$\n\\int_a^b f(x)\\,dx = \\lim_{n \\to \\infty} \\sum_{i=1}^{n} f(x_i^*)\\,\\Delta x_i\n$$\n\nDi sini $a$ disebut **batas bawah** dan $b$ disebut **batas atas** integrasi. Jika $f(x) \\ge 0$ pada $[a, b]$, maka $\\int_a^b f(x)\\,dx$ menyatakan luas daerah di atas sumbu-$x$ dan di bawah kurva $y = f(x)$ dari $x = a$ sampai $x = b$.\n\n---\n\n## 5. Teorema Dasar Kalkulus (TDK)\nTeorema Dasar Kalkulus menghubungkan konsep turunan dan integral:\n\n1. **Teorema Dasar Kalkulus I:** Jika $f$ kontinu pada $[a, b]$, maka fungsi $G(x) = \\int_a^x f(t)\\,dt$ dapat diturunkan pada $(a, b)$ dan berlaku:\n   $$\n   \\frac{d}{dx} \\int_a^x f(t)\\,dt = f(x)\n   $$\n\n2. **Teorema Dasar Kalkulus II:** Jika $f$ kontinu pada $[a, b]$ dan $F$ adalah sembarang antiturunan dari $f$ (yakni $F'(x) = f(x)$), maka:\n   $$\n   \\int_a^b f(x)\\,dx = \\Big[F(x)\\Big]_a^b = F(b) - F(a)\n   $$\n\n**Contoh:** Hitung nilai $\\int_1^3 (3x^2 + 2x)\\,dx$.\n$$\n\\int_1^3 (3x^2 + 2x)\\,dx = \\Big[x^3 + x^2\\Big]_1^3 = (3^3 + 3^2) - (1^3 + 1^2) = 36 - 2 = 34\n$$\n\n---\n\n## 6. Aplikasi Integral: Luas Daerah\n1. **Daerah antara kurva $y = f(x)$ dan sumbu-$x$ pada $[a, b]$:**\n   - Jika $f(x) \\ge 0$ pada $[a, b]$, maka $L = \\int_a^b f(x)\\,dx$.\n   - Jika $f(x) \\le 0$ pada $[a, b]$, maka $L = -\\int_a^b f(x)\\,dx = \\int_a^b |f(x)|\\,dx$.\n\n2. **Daerah antara dua kurva $y = f(x)$ dan $y = g(x)$ pada $[a, b]$** dengan $f(x) \\ge g(x)$:\n   $$\n   L = \\int_a^b \\big(f(x) - g(x)\\big)\\,dx\n   $$\n\n**Contoh:** Tentukan luas daerah yang dibatasi oleh $y = x^2$, sumbu-$x$, $x = 0$, dan $x = 3$.\n$$\nL = \\int_0^3 x^2\\,dx = \\left[\\frac{1}{3}x^3\\right]_0^3 = \\frac{27}{3} - 0 = 9\\text{ satuan luas}\n$$\n\n---\n\n## 7. Aplikasi Integral: Volume Benda Putar\n1. **Metode Cakram (mengelilingi sumbu-$x$ sejauh $360^\\circ$):**\n   Daerah yang dibatasi oleh $y = f(x)$, sumbu-$x$, $x = a$, dan $x = b$ diputar mengelilingi sumbu-$x$:\n   $$\n   V = \\pi \\int_a^b [f(x)]^2\\,dx\n   $$\n\n2. **Metode Cakram (mengelilingi sumbu-$y$ sejauh $360^\\circ$):**\n   Daerah yang dibatasi oleh $x = g(y)$, sumbu-$y$, $y = c$, dan $y = d$ diputar mengelilingi sumbu-$y$:\n   $$\n   V = \\pi \\int_c^d [g(y)]^2\\,dy\n   $$\n\n3. **Metode Cincin (antara dua kurva $y = f(x)$ dan $y = g(x)$ dengan $f(x) \\ge g(x) \\ge 0$ mengelilingi sumbu-$x$):**\n   $$\n   V = \\pi \\int_a^b \\Big([f(x)]^2 - [g(x)]^2\\Big)\\,dx\n   $$\n\n**Contoh:** Daerah yang dibatasi $y = 2x$, sumbu-$x$, $x = 0$, dan $x = 2$ diputar mengelilingi sumbu-$x$ sejauh $360^\\circ$.\n$$\nV = \\pi \\int_0^2 (2x)^2\\,dx = \\pi \\int_0^2 4x^2\\,dx = \\pi \\left[\\frac{4}{3}x^3\\right]_0^2 = \\frac{32}{3}\\pi\\text{ satuan volume}\n$$\n\n---\n\n## Ringkasan\nMempelajari integral tak tentu sebagai antiturunan, sifat-sifat integral, jumlahan Riemann, integral tentu, Teorema Dasar Kalkulus, serta penerapannya untuk menghitung luas daerah dan volume benda putar.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtl12-bab3-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "integral tak tentu",
+        "aturan pangkat"
+      ],
+      "question_text": "Hasil dari $\\int (6x^2 - 4x + 5)\\,dx$ adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2x^3 - 2x^2 + 5x + C$"
+        },
+        {
+          "key": "B",
+          "text": "$2x^3 - 4x^2 + 5x + C$"
+        },
+        {
+          "key": "C",
+          "text": "$3x^3 - 2x^2 + 5x + C$"
+        },
+        {
+          "key": "D",
+          "text": "$12x - 4 + C$"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Gunakan aturan pangkat $\\int ax^n\\,dx = \\frac{a}{n+1}x^{n+1} + C$ untuk $n \\neq -1$.",
+      "explanation": "$\\int (6x^2 - 4x + 5)\\,dx = \\frac{6}{3}x^3 - \\frac{4}{2}x^2 + 5x + C = 2x^3 - 2x^2 + 5x + C$."
+    },
+    {
+      "source_id": "mtl12-bab3-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "integral tentu",
+        "teorema dasar kalkulus"
+      ],
+      "question_text": "Nilai dari $\\int_1^3 (3x^2 + 2x)\\,dx$ adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "28"
+        },
+        {
+          "key": "B",
+          "text": "32"
+        },
+        {
+          "key": "C",
+          "text": "34"
+        },
+        {
+          "key": "D",
+          "text": "38"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Tentukan antiturunan $F(x)$ terlebih dahulu, lalu hitung $F(3) - F(1)$.",
+      "explanation": "Antiturunan dari $3x^2 + 2x$ adalah $F(x) = x^3 + x^2$. Dengan Teorema Dasar Kalkulus, $\\big[x^3 + x^2\\big]_1^3 = (3^3 + 3^2) - (1^3 + 1^2) = (27 + 9) - (1 + 1) = 36 - 2 = 34$."
+    },
+    {
+      "source_id": "mtl12-bab3-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "sifat integral tentu",
+        "aditivitas selang"
+      ],
+      "question_text": "Diketahui $\\int_0^2 f(x)\\,dx = 6$ dan $\\int_2^5 f(x)\\,dx = 4$. Nilai dari $\\int_0^5 (2f(x) + 1)\\,dx$ adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "21"
+        },
+        {
+          "key": "B",
+          "text": "23"
+        },
+        {
+          "key": "C",
+          "text": "25"
+        },
+        {
+          "key": "D",
+          "text": "27"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Gabungkan batas integral menggunakan $\\int_0^5 f(x)\\,dx = \\int_0^2 f(x)\\,dx + \\int_2^5 f(x)\\,dx$, lalu gunakan sifat linearitas.",
+      "explanation": "Pertama, $\\int_0^5 f(x)\\,dx = \\int_0^2 f(x)\\,dx + \\int_2^5 f(x)\\,dx = 6 + 4 = 10$. Selanjutnya, $\\int_0^5 (2f(x) + 1)\\,dx = 2\\int_0^5 f(x)\\,dx + \\int_0^5 1\\,dx = 2(10) + (5 - 0) = 20 + 5 = 25$."
+    },
+    {
+      "source_id": "mtl12-bab3-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "luas daerah",
+        "aplikasi integral"
+      ],
+      "question_text": "Luas daerah yang dibatasi oleh kurva $y = x^2$, sumbu-$x$, garis $x = 0$, dan garis $x = 3$ adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 satuan luas"
+        },
+        {
+          "key": "B",
+          "text": "6 satuan luas"
+        },
+        {
+          "key": "C",
+          "text": "9 satuan luas"
+        },
+        {
+          "key": "D",
+          "text": "27 satuan luas"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Karena $y = x^2 \\ge 0$ pada selang $[0, 3]$, luas daerah dapat dihitung langsung dengan $L = \\int_0^3 x^2\\,dx$.",
+      "explanation": "Pada selang $[0, 3]$, kurva $y = x^2$ berada di atas sumbu-$x$. Maka $L = \\int_0^3 x^2\\,dx = \\left[\\frac{1}{3}x^3\\right]_0^3 = \\frac{27}{3} - 0 = 9$ satuan luas."
+    },
+    {
+      "source_id": "mtl12-bab3-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "volume benda putar",
+        "metode cakram"
+      ],
+      "question_text": "Daerah yang dibatasi oleh kurva $y = 2x$, sumbu-$x$, garis $x = 0$, dan garis $x = 2$ diputar mengelilingi sumbu-$x$ sejauh $360^\\circ$. Volume benda putar yang terbentuk adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{16}{3}\\pi$ satuan volume"
+        },
+        {
+          "key": "B",
+          "text": "$8\\pi$ satuan volume"
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{32}{3}\\pi$ satuan volume"
+        },
+        {
+          "key": "D",
+          "text": "$16\\pi$ satuan volume"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Gunakan rumus metode cakram untuk pemutaran mengelilingi sumbu-$x$: $V = \\pi \\int_a^b [f(x)]^2\\,dx$.",
+      "explanation": "Volume benda putar mengelilingi sumbu-$x$ adalah $V = \\pi \\int_0^2 (2x)^2\\,dx = \\pi \\int_0^2 4x^2\\,dx = \\pi \\left[\\frac{4}{3}x^3\\right]_0^2 = \\pi \\left(\\frac{4}{3} \\cdot 8 - 0\\right) = \\frac{32}{3}\\pi$ satuan volume."
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Kimia",
+  "source_dataset": "kemendikbud_bs_xii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Larutan dan Koloid",
+    "slug": "sma-12-kimia-larutan-dan-koloid",
+    "kelas": 12,
+    "topic": "Larutan dan Koloid",
+    "topic_code": "KIM12-BAB1",
+    "summary": "Mempelajari teori asam-basa Arrhenius, Brønsted-Lowry, dan Lewis, perhitungan pH larutan asam-basa, larutan penyangga, hidrolisis garam, kelarutan dan hasil kali kelarutan (Ksp), sifat koligatif larutan elektrolit dan nonelektrolit, serta jenis, sifat, dan pembuatan koloid.",
+    "source": "Kimia untuk SMA/MA Kelas XII (Kemendikbudristek 2025)",
+    "estimated_minutes": 25,
+    "order": 1,
+    "status": "published",
+    "content": "# Larutan dan Koloid\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Membandingkan teori asam-basa **Arrhenius**, **Brønsted-Lowry**, dan **Lewis**.\n- Menghitung nilai $\\text{pH}$ larutan asam kuat, asam lemah, basa kuat, dan basa lemah.\n- Menentukan $\\text{pH}$ **larutan penyangga** serta **larutan garam terhidrolisis**.\n- Menentukan kelarutan ($s$), tetapan hasil kali kelarutan ($K_{sp}$), dan memprediksi pengendapan.\n- Menghitung **sifat koligatif larutan** nonelektrolit maupun elektrolit.\n- Mengklasifikasikan jenis, sifat khas, serta cara pembuatan **sistem koloid**.\n\n---\n\n## 1. Teori Asam-Basa\n\n### a. Teori Arrhenius\nMenurut Svante Arrhenius, zat diklasifikasikan berdasarkan ion yang dilepaskan saat dilarutkan dalam air:\n\n- **Asam:** zat yang melepaskan ion hidrogen ($\\text{H}^+$ atau $\\text{H}_3\\text{O}^+$) dalam air. Contoh: $\\text{HCl}(aq) \\rightarrow \\text{H}^+(aq) + \\text{Cl}^-(aq)$.\n- **Basa:** zat yang melepaskan ion hidroksida ($\\text{OH}^-$) dalam air. Contoh: $\\text{NaOH}(aq) \\rightarrow \\text{Na}^+(aq) + \\text{OH}^-(aq)$.\n\nKeterbatasan teori ini adalah hanya berlaku untuk pelarut air dan tidak menjelaskan sifat basa zat yang tidak memiliki gugus $\\text{OH}^-$ seperti $\\text{NH}_3$.\n\n### b. Teori Brønsted-Lowry\nTeori ini didasarkan pada serah-terima proton ($\\text{H}^+$):\n\n- **Asam:** spesi pendonor proton ($\\text{H}^+$).\n- **Basa:** spesi akseptor (penerima) proton ($\\text{H}^+$).\n\nSetiap asam yang melepas $\\text{H}^+$ membentuk **basa konjugasi**, sedangkan basa yang menerima $\\text{H}^+$ membentuk **asam konjugasi**:\n$$\\text{NH}_3(aq) + \\text{H}_2\\text{O}(l) \\rightleftharpoons \\text{NH}_4^+(aq) + \\text{OH}^-(aq)$$\n\n- Pasangan asam–basa konjugasi 1: $\\text{H}_2\\text{O}$ (asam) dan $\\text{OH}^-$ (basa konjugasi).\n- Pasangan basa–asam konjugasi 2: $\\text{NH}_3$ (basa) dan $\\text{NH}_4^+$ (asam konjugasi).\n- Spesi yang dapat bertindak sebagai asam maupun basa (seperti $\\text{H}_2\\text{O}$ dan $\\text{HCO}_3^-$) disebut **amfiprotik**.\n\n### c. Teori Lewis\nG.N. Lewis mendefinisikan asam-basa berdasarkan pasangan elektron bebas (PEB):\n\n- **Asam Lewis:** spesi akseptor pasangan elektron (memiliki orbital kosong atau bermuatan positif).\n- **Basa Lewis:** spesi donor pasangan elektron (memiliki pasangan elektron bebas).\n\n**Contoh:** Reaksi antara $\\text{BF}_3$ dan $\\text{NH}_3$:\n$$\\text{BF}_3 + \\text{:NH}_3 \\rightarrow \\text{F}_3\\text{B}\\leftarrow\\text{NH}_3$$\nDi sini $\\text{NH}_3$ mendonorkan PEB sehingga bertindak sebagai **basa Lewis**, sedangkan $\\text{BF}_3$ menerima PEB sebagai **asam Lewis**.\n\n---\n\n## 2. Kekuatan Asam-Basa dan Skala $\\text{pH}$\n\nAir murni mengalami autoionisasi: $\\text{H}_2\\text{O}(l) \\rightleftharpoons \\text{H}^+(aq) + \\text{OH}^-(aq)$ dengan tetapan kesetimbangan air pada suhu $25^\\circ\\text{C}$:\n$$K_w = [\\text{H}^+][\\text{OH}^-] = 10^{-14}$$\n\nDefinisi skala $\\text{pH}$ dan $\\text{pOH}$:\n$$\\text{pH} = -\\log[\\text{H}^+], \\qquad \\text{pOH} = -\\log[\\text{OH}^-], \\qquad \\text{pH} + \\text{pOH} = 14$$\n\n### a. Asam Kuat dan Basa Kuat\nTerionisasi sempurna ($\\alpha = 1$) dalam air:\n\n- **Asam kuat** bervalensi $a$ dengan konsentrasi $M_a$: $[\\text{H}^+] = a \\cdot M_a$\n- **Basa kuat** bervalensi $b$ dengan konsentrasi $M_b$: $[\\text{OH}^-] = b \\cdot M_b$\n\n### b. Asam Lemah dan Basa Lemah\nTerionisasi sebagian ($0 < \\alpha < 1$) dengan tetapan ionisasi asam ($K_a$) atau basa ($K_b$):\n\n- **Asam lemah:**\n  $$[\\text{H}^+] = \\sqrt{K_a \\cdot M_a} = \\alpha \\cdot M_a, \\qquad \\alpha = \\sqrt{\\frac{K_a}{M_a}}$$\n\n- **Basa lemah:**\n  $$[\\text{OH}^-] = \\sqrt{K_b \\cdot M_b} = \\alpha \\cdot M_b, \\qquad \\alpha = \\sqrt{\\frac{K_b}{M_b}}$$\n\n**Contoh:** Untuk $\\text{CH}_3\\text{COOH}$ $0{,}1\\text{ M}$ dengan $K_a = 10^{-5}$:\n$$[\\text{H}^+] = \\sqrt{10^{-5} \\times 10^{-1}} = \\sqrt{10^{-6}} = 10^{-3}\\text{ M} \\implies \\text{pH} = 3$$\n\n---\n\n## 3. Larutan Penyangga (Buffer)\n\n**Larutan penyangga** adalah larutan yang mampu mempertahankan nilai $\\text{pH}$ relatif tetap meskipun ditambah sedikit asam kuat, sedikit basa kuat, atau diencerkan.\n\n### a. Penyangga Asam\nTerdiri atas **asam lemah ($\\text{HA}$)** dan **basa konjugasinya ($\\text{A}^-$)** (misalnya $\\text{CH}_3\\text{COOH}$ dan $\\text{CH}_3\\text{COONa}$):\n$$[\\text{H}^+] = K_a \\cdot \\frac{n_{\\text{asam lemah}}}{n_{\\text{basa konjugasi}}} \\qquad \\text{atau} \\qquad \\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{A}^-]}{[\\text{HA}]}$$\n\n### b. Penyangga Basa\nTerdiri atas **basa lemah ($\\text{B}$)** dan **asam konjugasinya ($\\text{BH}^+$)** (misalnya $\\text{NH}_3$ dan $\\text{NH}_4\\text{Cl}$):\n$$[\\text{OH}^-] = K_b \\cdot \\frac{n_{\\text{basa lemah}}}{n_{\\text{asam konjugasi}}} \\qquad \\text{atau} \\qquad \\text{pOH} = \\text{p}K_b + \\log\\frac{[\\text{BH}^+]}{[\\text{B}]}$$\n\nLarutan penyangga juga dapat dibuat secara tidak langsung dengan mereaksikan asam lemah berlebih dengan basa kuat, atau basa lemah berlebih dengan asam kuat. Dalam tubuh manusia, sistem penyangga karbonat ($\\text{H}_2\\text{CO}_3 / \\text{HCO}_3^-$) menjaga $\\text{pH}$ darah berada pada kisaran $7{,}35 - 7{,}45$.\n\n---\n\n## 4. Hidrolisis Garam\n\n**Hidrolisis garam** adalah reaksi antara ion-ion garam (yang berasal dari asam lemah atau basa lemah) dengan air menghasilkan $\\text{H}^+$ atau $\\text{OH}^-$.\n\n| Jenis Garam | Contoh | Hidrolisis | Sifat & Rumus |\n|---|---|---|---|\n| Asam kuat + Basa kuat | $\\text{NaCl}$ | Tidak terhidrolisis | Netral ($\\text{pH} = 7$) |\n| Asam kuat + Basa lemah | $\\text{NH}_4\\text{Cl}$ | Parsial (kation) | Asam: $[\\text{H}^+] = \\sqrt{\\frac{K_w}{K_b} \\cdot M_{\\text{kation}}}$ |\n| Asam lemah + Basa kuat | $\\text{CH}_3\\text{COONa}$ | Parsial (anion) | Basa: $[\\text{OH}^-] = \\sqrt{\\frac{K_w}{K_a} \\cdot M_{\\text{anion}}}$ |\n| Asam lemah + Basa lemah | $\\text{CH}_3\\text{COONH}_4$ | Total (kation & anion) | $[\\text{H}^+] = \\sqrt{\\frac{K_w \\cdot K_a}{K_b}}$ |\n\nUntuk garam dari asam lemah dan basa lemah: jika $K_a > K_b$ larutan bersifat asam; jika $K_a < K_b$ bersifat basa; jika $K_a = K_b$ bersifat netral.\n\n---\n\n## 5. Kelarutan dan Hasil Kali Kelarutan ($K_{sp}$)\n\nUntuk garam sukar larut $A_xB_y$ dalam kesetimbangan jenuh:\n$$A_xB_y(s) \\rightleftharpoons xA^{y+}(aq) + yB^{x-}(aq)$$\nJika kelarutan molar garam adalah $s\\text{ mol/L}$, maka $[A^{y+}] = xs$ dan $[B^{x-}] = ys$, sehingga tetapan hasil kali kelarutan ($K_{sp}$) dinyatakan sebagai:\n$$K_{sp} = [A^{y+}]^x [B^{x-}]^y = (xs)^x (ys)^y = x^x y^y s^{x+y}$$\n\n- **Pengaruh Ion Senama:** Penambahan ion sejenis ke dalam larutan jenuh menggeser kesetimbangan ke arah pembentukan padatan ($A_xB_y$), sehingga **kelarutan ($s$) menurun**, sedangkan nilai $K_{sp}$ tetap pada suhu konstan.\n- **Prediksi Pengendapan ($Q_{sp}$ vs $K_{sp}$):**\n  - $Q_{sp} < K_{sp}$: larutan belum jenuh (tidak mengendap).\n  - $Q_{sp} = K_{sp}$: larutan tepat jenuh.\n  - $Q_{sp} > K_{sp}$: larutan lewat jenuh (terbentuk endapan).\n\n---\n\n## 6. Sifat Koligatif Larutan\n\n**Sifat koligatif larutan** adalah sifat fisis larutan yang hanya bergantung pada **jumlah partikel zat terlarut**, bukan pada jenis zatnya.\n\n### a. Larutan Nonelektrolit\n1. **Penurunan Tekanan Uap ($\\Delta P$):**\n   $$\\Delta P = X_{\\text{terlarut}} \\cdot P^\\circ, \\qquad P_{\\text{larutan}} = X_{\\text{pelarut}} \\cdot P^\\circ$$\n\n2. **Kenaikan Titik Didih ($\\Delta T_b$):**\n   $$\\Delta T_b = K_b \\cdot m, \\qquad T_b = T_b^\\circ + \\Delta T_b$$\n\n3. **Penurunan Titik Beku ($\\Delta T_f$):**\n   $$\\Delta T_f = K_f \\cdot m, \\qquad T_f = T_f^\\circ - \\Delta T_f$$\n\n4. **Tekanan Osmotik ($\\Pi$):**\n   $$\\Pi = M \\cdot R \\cdot T$$\n   dengan $m = \\frac{n_{\\text{terlarut}}}{\\text{massa pelarut (kg)}}$, $M = \\frac{n_{\\text{terlarut}}}{V_{\\text{larutan (L)}}}$, $R = 0{,}082\\text{ L}\\cdot\\text{atm}/(\\text{mol}\\cdot\\text{K})$, dan $T$ dalam Kelvin ($\\text{K} = ^\\circ\\text{C} + 273$).\n\n### b. Larutan Elektrolit (Faktor van 't Hoff)\nZat elektrolit terionisasi menjadi beberapa ion sehingga jumlah partikelnya bertambah sebesar **faktor van 't Hoff ($i$)**:\n$$i = 1 + (n - 1)\\alpha$$\ndengan $n$ = jumlah ion hasil ionisasi dan $\\alpha$ = derajat ionisasi ($\\alpha = 1$ untuk elektrolit kuat). Rumus sifat koligatif elektrolit menjadi:\n$$\\Delta P = X_{\\text{terlarut}} \\cdot P^\\circ \\cdot i, \\qquad \\Delta T_b = K_b \\cdot m \\cdot i, \\qquad \\Delta T_f = K_f \\cdot m \\cdot i, \\qquad \\Pi = M \\cdot R \\cdot T \\cdot i$$\n\n---\n\n## 7. Sistem Koloid\n\n**Koloid** merupakan campuran heterogen dengan ukuran partikel terdispersi antara $1\\text{ nm}$ hingga $100\\text{ nm}$ (berada di antara larutan sejati $< 1\\text{ nm}$ dan suspensi $> 100\\text{ nm}$). Secara makroskopis tampak homogen, tetapi secara mikroskopis terdiri atas dua fase.\n\n### a. Jenis-Jenis Koloid\n| Fase Terdispersi | Medium Pendispersi | Nama Koloid | Contoh |\n|---|---|---|---|\n| Padat | Gas | Aerosol padat | Asap, debu |\n| Cair | Gas | Aerosol cair | Kabut, awan |\n| Padat | Cair | Sol | Tinta, sol emas |\n| Cair | Cair | Emulsi | Susu, santan |\n| Gas | Cair | Buih | Buih sabun, krim kocok |\n| Padat | Padat | Sol padat | Kaca berwarna, paduan logam |\n| Cair | Padat | Emulsi padat | Mentega, keju, agar-agar |\n| Gas | Padat | Buih padat | Batu apung, spons |\n\n### b. Sifat-Sifat Khas Koloid\n- **Efek Tyndall:** Hamburan berkas cahaya oleh partikel koloid sehingga lintasan cahaya tampak jelas (misalnya sorot lampu mobil di kabut).\n- **Gerak Brown:** Gerak acak (zig-zag) partikel koloid akibat tumbukan dengan molekul medium pendispersi sehingga koloid stabil dan tidak mengendap.\n- **Adsorpsi:** Penyerapan ion atau molekul pada permukaan partikel koloid (dimanfaatkan pada penjernihan air dengan tawas atau norit).\n- **Elektroforesis:** Pergerakan partikel koloid bermuatan di dalam medan listrik menuju elektrode berlawanan muatan.\n- **Koagulasi:** Penggumpalan partikel koloid karena penetralan muatan (misalnya penambahan elektrolit atau pencampuran koloid berlawanan muatan).\n- **Koloid Pelindung & Dialisis:** Koloid pelindung menstabilkan koloid lain (seperti gelatin pada es krim), sedangkan dialisis memurnikan koloid dari ion pengganggu melalui membran semipermeabel (prinsip cuci darah).\n\n### c. Pembuatan Koloid\n- **Cara Kondensasi** (menggabungkan partikel larutan sejati menjadi partikel koloid): reaksi redoks, hidrolisis (misalnya pembuatan sol $\\text{Fe(OH)}_3$), dan dekomposisi rangkap.\n- **Cara Dispersi** (memecah partikel kasar menjadi partikel koloid): cara mekanik (penggerusan), peptisasi (penambahan zat pemecah/ion sejenis), dan busur Bredig (loncatan bunga api listrik untuk membuat sol logam).\n\n---\n\n## Ringkasan\nMempelajari teori asam-basa Arrhenius, Brønsted-Lowry, dan Lewis, perhitungan pH larutan asam-basa, larutan penyangga, hidrolisis garam, kelarutan dan hasil kali kelarutan (Ksp), sifat koligatif larutan elektrolit dan nonelektrolit, serta jenis, sifat, dan pembuatan koloid.\n"
+  },
+  "questions": [
+    {
+      "source_id": "kim12-bab1-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "asam-basa",
+        "bronsted-lowry",
+        "pasangan konjugasi"
+      ],
+      "question_text": "Perhatikan reaksi kesetimbangan asam-basa berikut: NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq). Menurut teori Brønsted-Lowry, pasangan yang bertindak sebagai asam dan basa konjugasinya secara berturut-turut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "NH₃ dan NH₄⁺"
+        },
+        {
+          "key": "B",
+          "text": "H₂O dan OH⁻"
+        },
+        {
+          "key": "C",
+          "text": "NH₃ dan OH⁻"
+        },
+        {
+          "key": "D",
+          "text": "H₂O dan NH₄⁺"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Asam Brønsted-Lowry adalah spesi yang mendonorkan proton (H⁺), sedangkan basa konjugasinya adalah spesi yang tersisa setelah melepas H⁺.",
+      "explanation": "Dalam reaksi tersebut, H₂O mendonorkan satu proton (H⁺) kepada NH₃ sehingga H₂O bertindak sebagai asam. Setelah melepaskan H⁺, H₂O berubah menjadi OH⁻ yang merupakan basa konjugasinya. Sementara itu, NH₃ adalah basa dengan asam konjugasi NH₄⁺."
+    },
+    {
+      "source_id": "kim12-bab1-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "ph",
+        "asam lemah"
+      ],
+      "question_text": "Nilai pH dari larutan asam asetat (CH₃COOH) 0,1 M dengan tetapan ionisasi asam Kₐ = 10⁻⁵ adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "1"
+        },
+        {
+          "key": "B",
+          "text": "2"
+        },
+        {
+          "key": "C",
+          "text": "3"
+        },
+        {
+          "key": "D",
+          "text": "5"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Gunakan rumus asam lemah [H⁺] = √(Kₐ × Mₐ), lalu hitung pH = -log [H⁺].",
+      "explanation": "CH₃COOH adalah asam lemah, sehingga [H⁺] = √(Kₐ × Mₐ) = √(10⁻⁵ × 0,1) = √(10⁻⁶) = 10⁻³ M. Maka pH = -log(10⁻³) = 3."
+    },
+    {
+      "source_id": "kim12-bab1-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "larutan penyangga",
+        "ph"
+      ],
+      "question_text": "Sebanyak 100 mL larutan CH₃COOH 0,2 M (Kₐ = 10⁻⁵) dicampurkan dengan 100 mL larutan NaOH 0,1 M. Nilai pH campuran yang terbentuk adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "3"
+        },
+        {
+          "key": "B",
+          "text": "4"
+        },
+        {
+          "key": "C",
+          "text": "5"
+        },
+        {
+          "key": "D",
+          "text": "6"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Hitung mol awal CH₃COOH dan NaOH, tentukan sisa asam lemah dan garam yang terbentuk dari reaksi, lalu gunakan rumus penyangga asam.",
+      "explanation": "Mol CH₃COOH awal = 100 × 0,2 = 20 mmol; mol NaOH awal = 100 × 0,1 = 10 mmol. Setelah reaksi CH₃COOH + NaOH → CH₃COONa + H₂O, tersisa 10 mmol CH₃COOH (asam lemah) dan terbentuk 10 mmol CH₃COO⁻ (basa konjugasi). Karena membentuk penyangga asam, [H⁺] = Kₐ × (mol sisa asam / mol basa konjugasi) = 10⁻⁵ × (10 / 10) = 10⁻⁵ M, sehingga pH = 5."
+    },
+    {
+      "source_id": "kim12-bab1-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "hidrolisis garam",
+        "ph"
+      ],
+      "question_text": "Diketahui K_b NH₃ = 10⁻⁵ dan K_w = 10⁻¹⁴. Nilai pH larutan garam NH₄Cl 0,1 M adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "5"
+        },
+        {
+          "key": "B",
+          "text": "6"
+        },
+        {
+          "key": "C",
+          "text": "8"
+        },
+        {
+          "key": "D",
+          "text": "9"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "NH₄Cl berasal dari asam kuat (HCl) dan basa lemah (NH₃), sehingga terhidrolisis parsial menghasilkan larutan asam. Gunakan [H⁺] = √((K_w / K_b) × [NH₄⁺]).",
+      "explanation": "Garam NH₄Cl 0,1 M terionisasi sempurna menghasilkan [NH₄⁺] = 0,1 M = 10⁻¹ M. Kation NH₄⁺ mengalami hidrolisis membentuk ion H⁺ dengan konsentrasi [H⁺] = √((K_w / K_b) × [NH₄⁺]) = √((10⁻¹⁴ / 10⁻⁵) × 10⁻¹) = √(10⁻¹⁰) = 10⁻⁵ M. Jadi, pH = -log(10⁻⁵) = 5."
+    },
+    {
+      "source_id": "kim12-bab1-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "sifat koligatif",
+        "kenaikan titik didih",
+        "faktor van t hoff"
+      ],
+      "question_text": "Sebanyak 5,85 gram NaCl (M_r = 58,5) dilarutkan ke dalam 500 gram air (K_b air = 0,52 °C/m). Jika NaCl terionisasi sempurna dalam air, titik didih larutan tersebut pada tekanan 1 atm adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "100,104 °C"
+        },
+        {
+          "key": "B",
+          "text": "100,208 °C"
+        },
+        {
+          "key": "C",
+          "text": "100,416 °C"
+        },
+        {
+          "key": "D",
+          "text": "100,520 °C"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Hitung molalitas larutan (m), tentukan faktor van 't Hoff (i) untuk NaCl yang terionisasi sempurna menjadi 2 ion, lalu gunakan ΔT_b = K_b × m × i.",
+      "explanation": "Mol NaCl = 5,85 / 58,5 = 0,1 mol. Massa pelarut air = 500 g = 0,5 kg, sehingga molalitas m = 0,1 / 0,5 = 0,2 m. Karena NaCl elektrolit kuat yang terionisasi sempurna (NaCl → Na⁺ + Cl⁻, n = 2, α = 1), maka i = 1 + (2 - 1)(1) = 2. Kenaikan titik didih ΔT_b = K_b × m × i = 0,52 × 0,2 × 2 = 0,208 °C. Titik didih larutan = 100 + 0,208 = 100,208 °C."
+    }
+  ]
+}

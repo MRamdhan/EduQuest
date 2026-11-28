@@ -901,7 +901,7 @@ function reviewSectionMarkup(data) {
         ${hasFilter ? `<button type="button" data-action="reset-question-filter" class="mt-auto cursor-pointer rounded-xl border border-slate-200 px-3 py-2 text-[11px] font-extrabold text-slate-600 hover:bg-slate-50" title="Reset filter">✕ Reset</button>` : ''}
       </div>
 
-      <p class="mb-2 text-[10px] font-bold text-slate-500"><span id="admin-selected-question-count">0</span> soal dipilih · ${data.questions.length} soal ditampilkan (maksimal 100 soal terbaru)</p>
+      <p class="mb-2 text-[10px] font-bold text-slate-500"><span id="admin-selected-question-count">0</span> soal dipilih · Menampilkan ${data.questions.length} dari ${Number(data.questionTotalCount || data.questions.length).toLocaleString('id-ID')} soal</p>
       <div class="overflow-x-auto">
         <table class="w-full min-w-[760px] text-left text-xs">
           <thead class="text-[10px] uppercase tracking-wide text-slate-500">
@@ -909,6 +909,9 @@ function reviewSectionMarkup(data) {
           </thead>
           <tbody id="admin-question-review-list">${questionReviewRows(data)}</tbody>
         </table>
+      </div>
+      <div id="admin-questions-pagination">
+        ${paginationMarkup(data, 'questions', 'soal')}
       </div>
     </section>
   `;

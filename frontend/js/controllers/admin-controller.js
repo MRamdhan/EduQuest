@@ -39,6 +39,10 @@ export class AdminController extends BaseController {
     this.editingQuestion = null;
     this.editingSubject = null;
     this.pagination = {};
+    this.questionPage = 1;
+    this.questionPageSize = 10;
+    this.questionTotalPages = 1;
+    this.questionTotalCount = 0;
     this.questions = [];
     this.dashboard = null;
     this.reports = [];
@@ -192,13 +196,15 @@ export class AdminController extends BaseController {
       }
     });
 
-    // Pagination for grouped materials
+    // Pagination for grouped materials & review questions
     this.bind('click', '[data-page-target]', (event, button) => {
       const target = button.dataset.pageTarget;
       const page = Number(button.dataset.page);
       if (!page || button.hasAttribute('disabled')) return;
       if (target === 'material-groups') {
         this.changeMaterialPage(page);
+      } else if (target === 'questions') {
+        this.changeQuestionPage(page);
       }
     });
 
@@ -206,20 +212,24 @@ export class AdminController extends BaseController {
     this.bind('change', '#admin-filter-level', (event, select) => {
       this.filterLevel = select.value;
       this.filterKelas = '';
+      this.questionPage = 1;
       this.loadFilteredQuestions();
     });
     this.bind('change', '#admin-filter-kelas', (event, select) => {
       this.filterKelas = select.value;
+      this.questionPage = 1;
       this.loadFilteredQuestions();
     });
     this.bind('change', '#admin-filter-review-status', (event, select) => {
       this.filterReviewStatus = select.value;
+      this.questionPage = 1;
       this.loadFilteredQuestions();
     });
     this.bind('click', '[data-action="reset-question-filter"]', () => {
       this.filterLevel = '';
       this.filterKelas = '';
       this.filterReviewStatus = '';
+      this.questionPage = 1;
       this.loadFilteredQuestions();
     });
   }
@@ -262,12 +272,7 @@ export class AdminController extends BaseController {
         await this.loadMaterialGroups();
         break;
       case 'tinjauan':
-        this.questions = await ApiClient.adminGetQuestions({
-          level: this.filterLevel || null,
-          kelas: this.filterKelas || null,
-          review_status: this.filterReviewStatus || null
-        }) || [];
-        this.selectedQuestionIds = [];
+        await this.loadReviewQuestions();
         break;
       case 'laporan':
         this.reports = await ApiClient.adminGetReports() || [];
@@ -312,6 +317,42 @@ export class AdminController extends BaseController {
     this.materialPage = page;
     await this.loadMaterialGroups();
     this.view.render(this);
+  }
+
+  async loadReviewQuestions() {
+    const response = await ApiClient.adminGetQuestions({
+      level: this.filterLevel || null,
+      kelas: this.filterKelas || null,
+      review_status: this.filterReviewStatus || null,
+      page: this.questionPage,
+      pageSize: this.questionPageSize
+    });
+    if (response && Array.isArray(response.results)) {
+      this.questions = response.results;
+      this.questionPage = response.page || 1;
+      this.questionTotalPages = response.total_pages || 1;
+      this.questionTotalCount = response.count ?? response.results.length;
+    } else if (Array.isArray(response)) {
+      this.questions = response;
+      this.questionTotalPages = 1;
+      this.questionTotalCount = response.length;
+    } else {
+      this.questions = [];
+      this.questionTotalPages = 1;
+      this.questionTotalCount = 0;
+    }
+    this.pagination.questions = {
+      page: this.questionPage,
+      totalPages: this.questionTotalPages,
+      count: this.questionTotalCount
+    };
+    this.selectedQuestionIds = [];
+  }
+
+  async changeQuestionPage(page) {
+    if (page < 1 || (this.questionTotalPages && page > this.questionTotalPages)) return;
+    this.questionPage = page;
+    await this.loadFilteredQuestions();
   }
 
   async loadFilteredQuestions() {

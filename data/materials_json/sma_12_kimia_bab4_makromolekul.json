@@ -1,0 +1,179 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Kimia",
+  "source_dataset": "kemendikbud_bs_xii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Makromolekul Organik",
+    "slug": "sma-12-kimia-makromolekul-organik",
+    "kelas": 12,
+    "topic": "Makromolekul Organik",
+    "topic_code": "KIM12-BAB4",
+    "summary": "Mempelajari struktur, penggolongan, reaksi pembentukan, sifat, serta uji identifikasi makromolekul organik meliputi polimer (adisi dan kondensasi), karbohidrat, protein, dan lemak/lipid.",
+    "source": "Kimia untuk SMA/MA Kelas XII (Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 4,
+    "status": "published",
+    "content": "# Makromolekul Organik\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menjelaskan pengertian **polimer**, penggolongannya, serta membedakan reaksi **polimerisasi adisi** dan **polimerisasi kondensasi**.\n- Mengidentifikasi struktur, penggolongan, sifat, dan uji identifikasi **karbohidrat**.\n- Menjelaskan struktur **asam amino**, pembentukan ikatan peptida pada **protein**, tingkat struktur, denaturasi, dan uji protein.\n- Memahami struktur **lemak dan lipid**, perbedaan asam lemak jenuh dan tak jenuh, reaksi saponifikasi, serta reaksi hidrogenasi minyak.\n\n---\n\n## 1. Polimer\n\n### 1.1 Pengertian Polimer\n**Polimer** adalah makromolekul berukuran sangat besar (massa molekul relatif $M_r$ mencapai ribuan hingga jutaan) yang tersusun atas pengulangan unit-unit molekul kecil yang disebut **monomer**. Proses penggabungan monomer-monomer menjadi polimer disebut **polimerisasi**, dengan jumlah unit berulang dinyatakan sebagai **derajat polimerisasi ($n$)**.\n\n### 1.2 Penggolongan Polimer\n1. **Berdasarkan Asalnya:**\n   - **Polimer alam:** terbentuk secara alami di dalam makhluk hidup, misalnya amilum, selulosa, protein, asam nukleat (DNA/RNA), dan karet alam (poliisoprena).\n   - **Polimer sintetik (buatan):** dibuat di industri/laboratorium, misalnya polietilena (PE), polipropilena (PP), polivinil klorida (PVC), teflon (PTFE), nilon-6,6, dan dakron (PET).\n2. **Berdasarkan Jenis Monomernya:**\n   - **Homopolimer:** tersusun atas satu jenis monomer ($-A-A-A-A-$), contoh: polietilena, PVC, amilum.\n   - **Kopolimer:** tersusun atas dua atau lebih jenis monomer berbeda ($-A-B-A-B-$), contoh: nilon-6,6, dakron, bakelit, karet SBR.\n3. **Berdasarkan Sifat Termalnya:**\n   - **Termoplastik:** rantai lurus atau bercabang tanpa ikatan silang; melunak saat dipanaskan dan dapat dicetak ulang/didaur ulang (contoh: PE, PP, PVC, polistirena).\n   - **Termoset:** memiliki jaringan ikatan silang (*cross-link*) kovalen yang kuat antar-rantai; tetap keras, tidak meleleh saat dipanaskan, dan hangus pada suhu tinggi sehingga sulit didaur ulang (contoh: bakelit, melamin, resin epoksi).\n\n### 1.3 Reaksi Polimerisasi\n1. **Polimerisasi Adisi**\n   Terjadi pada monomer **tak jenuh** (memiliki ikatan rangkap $\\text{C}=\\text{C}$ atau $\\text{C}\\equiv\\text{C}$) yang saling bergabung melalui pemutusan ikatan $\\pi$ tanpa disertai pelepasan molekul kecil.\n\n   - **Pembentukan polietilena (PE):**\n     $$n\\,\\text{CH}_2=\\text{CH}_2 \\xrightarrow{\\text{katalis, } P, T} -(\\text{CH}_2-\\text{CH}_2)_n-$$\n\n   - **Pembentukan PVC** dari vinil klorida ($\\text{CH}_2=\\text{CHCl}$):\n     $$n\\,\\text{CH}_2=\\text{CHCl} \\longrightarrow -(\\text{CH}_2-\\text{CHCl})_n-$$\n\n   - **Pembentukan Teflon (PTFE)** dari tetrafluoroetena ($\\text{CF}_2=\\text{CF}_2$):\n     $$n\\,\\text{CF}_2=\\text{CF}_2 \\longrightarrow -(\\text{CF}_2-\\text{CF}_2)_n-$$\n\n2. **Polimerisasi Kondensasi**\n   Terjadi pada monomer yang masing-masing memiliki minimal **dua gugus fungsi** reaktif (seperti $-\\text{OH}$, $-\\text{COOH}$, $-\\text{NH}_2$), disertai pelepasan molekul kecil seperti $\\text{H}_2\\text{O}$, $\\text{NH}_3$, atau $\\text{HCl}$.\n\n   - **Nilon-6,6 (poliamida):** hasil reaksi asam adipat ($\\text{HOOC}-(CH_2)_4-\\text{COOH}$) dan heksametilendiamina ($\\text{H}_2\\text{N}-(CH_2)_6-\\text{NH}_2$) dengan melepaskan $(2n-1)\\,\\text{H}_2\\text{O}$.\n   - **Dakron / PET (poliester):** hasil reaksi asam tereftalat dan etilen glikol ($\\text{HO}-\\text{CH}_2-\\text{CH}_2-\\text{OH}$) dengan melepaskan molekul $\\text{H}_2\\text{O}$.\n   - **Bakelit:** hasil kondensasi fenol ($\\text{C}_6\\text{H}_5\\text{OH}$) dan formaldehida ($\\text{HCHO}$).\n\n---\n\n## 2. Karbohidrat\n\n### 2.1 Pengertian dan Rumus Umum\n**Karbohidrat** merupakan senyawa organik polihidroksi aldehida (**aldosa**) atau polihidroksi keton (**ketosa**), serta senyawa yang menghasilkan unit-unit tersebut saat dihidrolisis. Banyak karbohidrat sederhana memiliki rumus empiris $\\text{C}_x(\\text{H}_2\\text{O})_y$.\n\n### 2.2 Penggolongan Karbohidrat\n1. **Monosakarida** (tidak dapat dihidrolisis menjadi gula lebih sederhana, rumus umum heksosa $\\text{C}_6\\text{H}_{12}\\text{O}_6$):\n   - **Glukosa** (aldoheksosa): sumber energi utama sel.\n   - **Fruktosa** (ketoheksosa): gula paling manis, banyak terdapat pada buah dan madu.\n   - **Galaktosa** (aldoheksosa): penyusun laktosa pada susu.\n2. **Disakarida** (terbentuk dari $2$ satuan monosakarida melalui **ikatan glikosidik** dengan melepas $1$ molekul $\\text{H}_2\\text{O}$, rumus molekul $\\text{C}_{12}\\text{H}_{22}\\text{O}_{11}$):\n   - **Maltosa** $= \\text{glukosa} + \\text{glukosa}$ (ikatan $\\alpha$-1,4-glikosidik).\n   - **Laktosa** $= \\text{galaktosa} + \\text{glukosa}$ (ikatan $\\beta$-1,4-glikosidik).\n   - **Sukrosa** $= \\text{glukosa} + \\text{fruktosa}$ (ikatan $\\alpha$-1,2-glikosidik).\n3. **Polisakarida** (polimer alam dari banyak satuan monosakarida, rumus umum $(\\text{C}_6\\text{H}_{10}\\text{O}_5)_n$):\n   - **Amilum (pati):** cadangan energi tumbuhan (terdiri atas amilosa yang lurus dan amilopektin yang bercabang dengan ikatan $\\alpha$-glikosidik).\n   - **Glikogen:** cadangan energi pada hewan/manusia (disimpan di hati dan otot, bercabang sangat rapat).\n   - **Selulosa:** penyusun dinding sel tumbuhan (rantai lurus berikatan $\\beta$-1,4-glikosidik yang membentuk serat kuat dan tidak tercerna oleh enzim amilase manusia).\n\n### 2.3 Sifat Kimia dan Uji Identifikasi Karbohidrat\n- **Gula Pereduksi:** Semua monosakarida serta disakarida **maltosa** dan **laktosa** memiliki gugus hemiasetal bebas sehingga dapat mereduksi pereaksi **Fehling** atau **Benedict** membentuk endapan merah bata $\\text{Cu}_2\\text{O}$, dan menghasilkan cermin perak pada uji **Tollens**. **Sukrosa** dan polisakarida **bukan** gula pereduksi.\n- **Uji Iodin ($\\text{I}_2$):** Mendeteksi polisakarida; amilum memberi warna **biru kehitaman**, sedangkan glikogen memberi warna **merah kecokelatan**.\n- **Uji Molisch:** Uji umum semua karbohidrat yang menghasilkan **cincin ungu** dengan $\\alpha$-naftol dan $\\text{H}_2\\text{SO}_4$ pekat.\n\n---\n\n## 3. Protein\n\n### 3.1 Asam Amino dan Ikatan Peptida\n**Protein** adalah polimer alam yang tersusun atas monomer **asam $\\alpha$-amino**. Setiap asam amino memiliki gugus amina ($-\\text{NH}_2$), gugus karboksil ($-\\text{COOH}$), atom $\\text{H}$, dan rantai samping ($-\\text{R}$) yang terikat pada atom $\\text{C}_\\alpha$.\n\n- **Sifat Amfoter dan Zwitterion:** Karena memiliki gugus asam ($-\\text{COOH}$) dan basa ($-\\text{NH}_2$), asam amino dapat bereaksi dengan asam maupun basa. Pada $\\text{pH}$ netral (titik isoelektrik), asam amino membentuk **ion zwitter**: $\\text{H}_3\\text{N}^+-\\text{CH}(R)-\\text{COO}^-$.\n- **Asam Amino Esensial vs Nonesensial:** Asam amino esensial tidak dapat disintesis tubuh manusia sehingga harus diperoleh dari makanan (misalnya valin, leusin, isoleusin, lisin, metionin, fenilalanin, treonin, triptofan, histidin).\n- **Ikatan Peptida:** Terbentuk melalui polimerisasi kondensasi antara gugus $-\\text{COOH}$ satu asam amino dengan gugus $-\\text{NH}_2$ asam amino lain membentuk ikatan amida ($-\\text{CO}-\\text{NH}-$) disertai pelepasan $\\text{H}_2\\text{O}$.\n\n### 3.2 Tingkat Struktur dan Denaturasi Protein\n- **Struktur primer:** urutan linier asam amino.\n- **Struktur sekunder:** pelipatan lokal akibat ikatan hidrogen pada tulang punggung peptida ($\\alpha$-heliks dan $\\beta$-lembaran berlipat).\n- **Struktur tersier:** pelipatan 3D keseluruhan rantai polipeptida akibat interaksi antar-rantai samping $-\\text{R}$ (ikatan hidrogen, interaksi hidrofobik, jembatan garam, dan jembatan disulfida $-\\text{S}-\\text{S}-$).\n- **Struktur kuartener:** gabungan beberapa subunit polipeptida (contoh: hemoglobin memiliki $4$ subunit).\n- **Denaturasi:** kerusakan struktur sekunder, tersier, atau kuartener protein akibat pemanasan, perubahan $\\text{pH}$ ekstrem, atau penambahan logam berat/pelarut organik sehingga protein kehilangan fungsi biologisnya (ikatan peptida primer tetap utuh).\n\n### 3.3 Uji Identifikasi Protein\n1. **Uji Biuret:** Menunjukkan adanya **ikatan peptida** (minimal $2$ ikatan peptida); menghasilkan warna **ungu/violet**.\n2. **Uji Xantoproteat:** Menunjukkan asam amino bercincin **benzena/aromatik** (tirosin, fenilalanin, triptofan) dengan $\\text{HNO}_3$ pekat menghasilkan warna kuning yang berubah menjadi **jingga** saat ditetesi basa.\n3. **Uji Timbal(II) Asetat:** Menunjukkan asam amino mengandung **belerang ($\\text{S}$)** (sistein, metionin) dalam suasana basa menghasilkan endapan hitam $\\text{PbS}$.\n\n---\n\n## 4. Lemak dan Lipid\n\n### 4.1 Pengertian dan Struktur Trigliserida\n**Lipid** adalah kelompok biomolekul nonpolar yang tidak larut dalam air, tetapi larut dalam pelarut organik nonpolar (seperti eter, kloroform, heksana). **Lemak** dan **minyak** merupakan jenis lipid paling umum berupa **trigliserida** (triasilgliserol), yaitu triester yang terbentuk dari $1$ molekul **gliserol** dan $3$ molekul **asam lemak** melalui reaksi esterifikasi dengan melepas $3$ molekul $\\text{H}_2\\text{O}$.\n\n### 4.2 Lemak vs Minyak dan Asam Lemak\n- **Asam lemak jenuh:** tidak memiliki ikatan rangkap $\\text{C}=\\text{C}$ pada rantai hidrokarbonnya (contoh: asam palmitat $\\text{C}_{15}\\text{H}_{31}\\text{COOH}$, asam stearat $\\text{C}_{17}\\text{H}_{35}\\text{COOH}$). Rantai dapat tersusun rapat sehingga umumnya berwujud **padat** pada suhu kamar (**lemak hewani**).\n- **Asam lemak tak jenuh:** memiliki satu atau lebih ikatan rangkap $\\text{C}=\\text{C}$ berkonfigurasi *cis* (contoh: asam oleat, asam linoleat). Adanya tekukan rantai menurunkan gaya antarmolekul sehingga umumnya berwujud **cair** pada suhu kamar (**minyak nabati**).\n- **Bilangan Iod:** Ukuran derajat ketidakjenuhan lemak/minyak berdasarkan jumlah gram $\\text{I}_2$ yang dapat mengadisi ikatan rangkap dalam $100\\text{ g}$ lemak/minyak.\n\n### 4.3 Reaksi Penting pada Lemak dan Minyak\n1. **Reaksi Hidrogenasi (Pengerasan Minyak):**\n   Adisi gas hidrogen ($\\text{H}_2$) pada ikatan rangkap $\\text{C}=\\text{C}$ asam lemak tak jenuh dengan katalis $\\text{Ni}$ mengubah minyak cair menjadi lemak semipadat (contoh: pembuatan margarin dari minyak nabati).\n\n2. **Reaksi Saponifikasi (Penyabunan):**\n   Hidrolisis trigliserida menggunakan basa kuat ($\\text{NaOH}$ atau $\\text{KOH}$) menghasilkan **gliserol** dan garam asam lemak (**sabun**):\n   $$\\text{Trigliserida} + 3\\,\\text{NaOH} \\longrightarrow \\text{Gliserol} + 3\\,\\text{RCOONa (sabun keras)}$$\n   Penggunaan $\\text{NaOH}$ menghasilkan sabun padat/keras, sedangkan $\\text{KOH}$ menghasilkan sabun cair/lunak.\n\n### 4.4 Lipid Kompleks dan Turunan Lainnya\n- **Fosfolipid:** lipid dengan kepala polar gugus fosfat dan dua ekor asam lemak nonpolar (amfipatik), merupakan penyusun utama membran sel (*lipid bilayer*).\n- **Steroid:** lipid non-ester dengan kerangka dasar $4$ cincin karbon menyatu (contoh: kolesterol, hormon testosteron, dan estrogen).\n\n---\n\n## Ringkasan\nMempelajari struktur, penggolongan, reaksi pembentukan, sifat, serta uji identifikasi makromolekul organik meliputi polimer (adisi dan kondensasi), karbohidrat, protein, dan lemak/lipid.\n"
+  },
+  "questions": [
+    {
+      "source_id": "kim12-bab4-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "polimer",
+        "polimerisasi adisi",
+        "monomer"
+      ],
+      "question_text": "Polimer sintetik berikut yang terbentuk melalui reaksi polimerisasi adisi adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nilon-6,6 dari asam adipat dan heksametilendiamina"
+        },
+        {
+          "key": "B",
+          "text": "Polietilena dari monomer etena (CH₂=CH₂)"
+        },
+        {
+          "key": "C",
+          "text": "Dakron (PET) dari asam tereftalat dan etilen glikol"
+        },
+        {
+          "key": "D",
+          "text": "Bakelit dari fenol dan formaldehida"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Polimerisasi adisi terjadi pada monomer yang memiliki ikatan rangkap tanpa melepaskan molekul kecil.",
+      "explanation": "Polietilena terbentuk melalui polimerisasi adisi dari monomer etena (CH₂=CH₂) yang memiliki ikatan rangkap C=C melalui pemutusan ikatan pi tanpa melepas molekul kecil. Sebaliknya, nilon-6,6, dakron, dan bakelit terbentuk melalui polimerisasi kondensasi yang melepaskan molekul H₂O."
+    },
+    {
+      "source_id": "kim12-bab4-q02",
+      "difficulty": 2,
+      "concept_tags": [
+        "polimer",
+        "termoplastik",
+        "termoset"
+      ],
+      "question_text": "Plastik termoset seperti bakelit berbeda dengan plastik termoplastik (misalnya polipropilena) karena plastik termoset ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "melunak ketika dipanaskan sehingga mudah dicetak ulang"
+        },
+        {
+          "key": "B",
+          "text": "tersusun atas rantai polimer lurus tanpa ikatan silang"
+        },
+        {
+          "key": "C",
+          "text": "memiliki ikatan silang (cross-link) antar-rantai sehingga tetap keras dan tidak meleleh saat dipanaskan"
+        },
+        {
+          "key": "D",
+          "text": "hanya dapat terbentuk melalui polimerisasi adisi kationik"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Bandingkan struktur ikatan antar-rantai pada polimer termoplastik dan termoset saat terkena panas.",
+      "explanation": "Polimer termoset memiliki struktur jaringan tiga dimensi dengan banyak ikatan silang (cross-link) kovalen antar-rantai. Ikatan silang ini membuat termoset tidak meleleh saat dipanaskan (akan hangus jika dipanaskan berlebihan) dan tidak bisa didaur ulang dengan pelelehan, berbeda dari termoplastik yang berantai lurus atau bercabang."
+    },
+    {
+      "source_id": "kim12-bab4-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "karbohidrat",
+        "disakarida",
+        "gula pereduksi",
+        "uji benedict"
+      ],
+      "question_text": "Pasangan karbohidrat berikut yang keduanya merupakan gula pereduksi sehingga menghasilkan endapan merah bata pada uji Benedict atau Fehling adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sukrosa dan amilum"
+        },
+        {
+          "key": "B",
+          "text": "Maltosa dan laktosa"
+        },
+        {
+          "key": "C",
+          "text": "Sukrosa dan selulosa"
+        },
+        {
+          "key": "D",
+          "text": "Glikogen dan sukrosa"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Hampir semua monosakarida dan disakarida bersifat mereduksi, kecuali satu disakarida yang sangat umum di dapur.",
+      "explanation": "Maltosa dan laktosa masih memiliki gugus hemiasetal bebas sehingga mampu mereduksi ion Cu²⁺ dalam pereaksi Benedict atau Fehling menjadi endapan merah bata Cu₂O. Sukrosa tidak memiliki gugus hemiasetal bebas (ikatan α-1,2-glikosidik), sedangkan amilum, selulosa, dan glikogen adalah polisakarida yang bukan gula pereduksi."
+    },
+    {
+      "source_id": "kim12-bab4-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "protein",
+        "uji biuret",
+        "uji xantoproteat",
+        "uji timbal asetat"
+      ],
+      "question_text": "Suatu larutan sampel diuji dengan hasil: (1) uji Biuret menghasilkan warna ungu, (2) uji Xantoproteat menghasilkan warna jingga setelah ditambah basa, dan (3) uji timbal(II) asetat menghasilkan endapan hitam. Sampel tersebut dipastikan mengandung ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "ikatan peptida, asam amino bercincin benzena, dan unsur belerang (S)"
+        },
+        {
+          "key": "B",
+          "text": "gula pereduksi, ikatan ester, dan asam lemak tak jenuh"
+        },
+        {
+          "key": "C",
+          "text": "ikatan peptida saja tanpa asam amino aromatik maupun belerang"
+        },
+        {
+          "key": "D",
+          "text": "asam amino bebas tanpa ikatan peptida maupun cincin benzena"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Cocokkan fungsi masing-masing uji: Biuret (ikatan peptida), Xantoproteat (cincin aromatik), dan Pb(CH₃COO)₂ (belerang).",
+      "explanation": "Hasil positif ungu pada uji Biuret membuktikan adanya ikatan peptida (minimal dua ikatan peptida). Warna jingga pada uji Xantoproteat setelah penambahan basa membuktikan adanya asam amino bercincin benzena seperti tirosin, fenilalanin, atau triptofan. Endapan hitam PbS pada uji timbal(II) asetat membuktikan adanya unsur belerang seperti pada sistein atau metionin."
+    },
+    {
+      "source_id": "kim12-bab4-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "lemak",
+        "minyak",
+        "hidrogenasi",
+        "saponifikasi"
+      ],
+      "question_text": "Minyak nabati berwujud cair pada suhu kamar dan dapat diolah menjadi margarin melalui hidrogenasi, sedangkan pereaksiannya dengan basa kuat NaOH menghasilkan gliserol dan sabun. Pernyataan yang tepat mengenai kedua proses tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hidrogenasi memutus ikatan ester trigliserida, sedangkan reaksi dengan NaOH menjenuhkan ikatan rangkap C=C"
+        },
+        {
+          "key": "B",
+          "text": "Minyak kaya asam lemak jenuh, sedangkan hidrogenasi menambahkan ikatan rangkap C=C dengan katalis Ni"
+        },
+        {
+          "key": "C",
+          "text": "Hidrogenasi mengadisi H₂ pada ikatan rangkap C=C asam lemak tak jenuh, sedangkan reaksi dengan NaOH disebut saponifikasi"
+        },
+        {
+          "key": "D",
+          "text": "Reaksi dengan NaOH menghasilkan sabun lunak (kalium karboksilat) dan glikogen sebagai hasil samping"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Bedakan reaksi adisi pada ikatan rangkap rantai karbon asam lemak dengan reaksi hidrolisis ester trigliserida oleh basa kuat.",
+      "explanation": "Minyak nabati mengandung banyak asam lemak tak jenuh (berikatan rangkap C=C) sehingga titik lelehnya rendah dan berwujud cair pada suhu kamar. Proses hidrogenasi mengadisi gas H₂ pada ikatan rangkap C=C dengan bantuan katalis Ni sehingga menjadi lebih jenuh dan berbentuk semipadat (margarin). Sementara itu, hidrolisis trigliserida oleh basa kuat NaOH disebut reaksi saponifikasi (penyabunan) yang menghasilkan sabun keras (natrium karboksilat) dan gliserol."
+    }
+  ]
+}

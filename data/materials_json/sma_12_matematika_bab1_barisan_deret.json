@@ -1,0 +1,316 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_xii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Barisan dan Deret",
+    "slug": "sma-12-matematika-barisan-dan-deret",
+    "kelas": 12,
+    "topic": "Barisan dan Deret",
+    "topic_code": "MTK12-BAB1",
+    "summary": "Mempelajari pola bilangan, barisan dan deret aritmetika, barisan dan deret geometri (termasuk tak hingga), serta penerapannya pada bunga tunggal.",
+    "source": "Matematika untuk SMA/MA/SMK/MAK Kelas XII (Edisi Revisi, Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 1,
+    "status": "published",
+    "content": "# Barisan dan Deret\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menentukan suku ke-$n$ dan jumlah $n$ suku pertama dari **barisan dan deret aritmetika**.\n- Menentukan suku ke-$n$ dan jumlah $n$ suku pertama dari **barisan dan deret geometri**, termasuk **deret geometri tak hingga**.\n- Menerapkan konsep barisan dan deret pada masalah sehari-hari, termasuk **bunga tunggal**.\n\n---\n\n## 1. Barisan Aritmetika\n**Barisan aritmetika** adalah barisan bilangan yang memiliki **selisih (beda)** tetap antara dua suku yang berurutan.\n\n- **Beda ($b$):** $b = U_n - U_{n-1}$\n- **Rumus Suku ke-$n$ ($U_n$):**\n  $$U_n = a + (n - 1)b$$\n  dengan $a = U_1$ (suku pertama) dan $b$ = beda.\n\n**Contoh:** Diketahui barisan $3, 7, 11, 15, \\dots$\n\n- $a = 3$, $b = 7 - 3 = 4$\n- Suku ke-10: $U_{10} = 3 + (10 - 1) \\times 4 = 3 + 36 = 39$.\n\n---\n\n## 2. Deret Aritmetika\n**Deret aritmetika** adalah penjumlahan berurutan dari suku-suku barisan aritmetika ($S_n = U_1 + U_2 + \\dots + U_n$).\n\n- **Rumus Jumlah $n$ Suku Pertama ($S_n$):**\n  $$S_n = \\frac{n}{2}(a + U_n) \\quad \\text{atau} \\quad S_n = \\frac{n}{2}\\big(2a + (n - 1)b\\big)$$\n\n---\n\n## 3. Barisan Geometri\n**Barisan geometri** adalah barisan bilangan yang memiliki **perbandingan (rasio)** tetap antara dua suku yang berurutan.\n\n- **Rasio ($r$):** $r = \\frac{U_n}{U_{n-1}}$\n- **Rumus Suku ke-$n$ ($U_n$):**\n  $$U_n = a \\cdot r^{n-1}$$\n\n**Contoh:** Diketahui barisan $2, 6, 18, 54, \\dots$\n\n- $a = 2$, $r = \\frac{6}{2} = 3$\n- Suku ke-5: $U_5 = 2 \\times 3^{5-1} = 2 \\times 81 = 162$.\n\n---\n\n## 4. Deret Geometri & Tak Hingga\n**Deret geometri** adalah jumlah $n$ suku pertama barisan geometri:\n\n$$S_n = \\frac{a(r^n - 1)}{r - 1} \\quad (r > 1) \\qquad \\text{atau} \\qquad S_n = \\frac{a(1 - r^n)}{1 - r} \\quad (r < 1)$$\n\nJika $-1 < r < 1$ ($|r| < 1$), deret geometri **konvergen** dan memiliki **jumlah tak hingga ($S_\\infty$)**:\n\n$$S_\\infty = \\frac{a}{1 - r}$$\n\n---\n\n## 5. Bunga Tunggal\n**Bunga tunggal** adalah bunga yang dihitung hanya berdasarkan **modal awal ($M$)** saja pada setiap periode.\n\n- **Besar bunga ($B$):** $B = M \\times p\\% \\times n$\n- **Modal akhir ($M_n$):** $M_n = M(1 + p\\% \\times n)$\n\ndengan $p\\%$ = suku bunga per periode dan $n$ = banyak periode.\n\n---\n\n## Ringkasan\nMempelajari pola bilangan, barisan dan deret aritmetika, barisan dan deret geometri (termasuk tak hingga), serta penerapannya pada bunga tunggal.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk12-bab1-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "barisan aritmetika",
+        "suku ke-n"
+      ],
+      "question_text": "Diketahui barisan aritmetika 5, 9, 13, 17, ... Suku ke-12 dari barisan tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "45"
+        },
+        {
+          "key": "B",
+          "text": "49"
+        },
+        {
+          "key": "C",
+          "text": "53"
+        },
+        {
+          "key": "D",
+          "text": "57"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan rumus U_n = a + (n - 1)b dengan a = 5 dan b = 4.",
+      "explanation": "a = 5, b = 9 - 5 = 4. Maka U_12 = 5 + (12 - 1) × 4 = 5 + 44 = 49."
+    },
+    {
+      "source_id": "mtk12-bab1-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "barisan geometri",
+        "rasio"
+      ],
+      "question_text": "Suku ke-6 dari barisan geometri 3, 6, 12, 24, ... adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "48"
+        },
+        {
+          "key": "B",
+          "text": "72"
+        },
+        {
+          "key": "C",
+          "text": "96"
+        },
+        {
+          "key": "D",
+          "text": "192"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Tentukan rasio r = U_2 / U_1 terlebih dahulu, lalu gunakan U_n = a · r^(n-1).",
+      "explanation": "a = 3, r = 6 / 3 = 2. Maka U_6 = 3 × 2^(6-1) = 3 × 32 = 96."
+    },
+    {
+      "source_id": "mtk12-bab1-q03",
+      "difficulty": 1,
+      "concept_tags": [
+        "deret aritmetika"
+      ],
+      "question_text": "Jumlah 10 suku pertama dari deret aritmetika 2 + 5 + 8 + 11 + ... adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "145"
+        },
+        {
+          "key": "B",
+          "text": "155"
+        },
+        {
+          "key": "C",
+          "text": "165"
+        },
+        {
+          "key": "D",
+          "text": "175"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan S_n = (n/2)(2a + (n - 1)b) dengan a = 2, b = 3, dan n = 10.",
+      "explanation": "S_10 = (10/2)(2(2) + 9(3)) = 5(4 + 27) = 5 × 31 = 155."
+    },
+    {
+      "source_id": "mtk12-bab1-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "barisan aritmetika",
+        "mencari beda"
+      ],
+      "question_text": "Suatu barisan aritmetika memiliki suku ke-3 = 14 dan suku ke-7 = 30. Suku ke-10 barisan tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "38"
+        },
+        {
+          "key": "B",
+          "text": "42"
+        },
+        {
+          "key": "C",
+          "text": "46"
+        },
+        {
+          "key": "D",
+          "text": "50"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Cari beda b dari (U_7 - U_3) / (7 - 3).",
+      "explanation": "4b = 30 - 14 = 16, sehingga b = 4. a = U_3 - 2b = 14 - 8 = 6. Maka U_10 = 6 + 9(4) = 42."
+    },
+    {
+      "source_id": "mtk12-bab1-q05",
+      "difficulty": 2,
+      "concept_tags": [
+        "deret geometri tak hingga"
+      ],
+      "question_text": "Jumlah tak hingga dari deret geometri 16 + 8 + 4 + 2 + ... adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "24"
+        },
+        {
+          "key": "B",
+          "text": "28"
+        },
+        {
+          "key": "C",
+          "text": "32"
+        },
+        {
+          "key": "D",
+          "text": "36"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Gunakan S_∞ = a / (1 - r) dengan a = 16 dan r = 1/2.",
+      "explanation": "a = 16, r = 8/16 = 1/2. S_∞ = 16 / (1 - 1/2) = 16 / (1/2) = 32."
+    },
+    {
+      "source_id": "mtk12-bab1-q06",
+      "difficulty": 2,
+      "concept_tags": [
+        "bunga tunggal"
+      ],
+      "question_text": "Dina menabung di koperasi sebesar Rp2.000.000 dengan bunga tunggal 6% per tahun. Besar bunga yang diperoleh Dina setelah 2 tahun adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rp120.000"
+        },
+        {
+          "key": "B",
+          "text": "Rp200.000"
+        },
+        {
+          "key": "C",
+          "text": "Rp240.000"
+        },
+        {
+          "key": "D",
+          "text": "Rp360.000"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Gunakan rumus B = M × p% × n.",
+      "explanation": "B = 2.000.000 × 6% × 2 = 2.000.000 × 0,06 × 2 = Rp240.000."
+    },
+    {
+      "source_id": "mtk12-bab1-q07",
+      "difficulty": 2,
+      "concept_tags": [
+        "deret geometri"
+      ],
+      "question_text": "Jumlah 5 suku pertama dari deret geometri 2 + 6 + 18 + ... adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "162"
+        },
+        {
+          "key": "B",
+          "text": "242"
+        },
+        {
+          "key": "C",
+          "text": "244"
+        },
+        {
+          "key": "D",
+          "text": "484"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan S_n = a(r^n - 1) / (r - 1) dengan a = 2 dan r = 3.",
+      "explanation": "S_5 = 2(3^5 - 1) / (3 - 1) = 2(243 - 1) / 2 = 242."
+    },
+    {
+      "source_id": "mtk12-bab1-q08",
+      "difficulty": 3,
+      "concept_tags": [
+        "aplikasi barisan aritmetika"
+      ],
+      "question_text": "Dalam sebuah gedung pertunjukan terdapat 15 baris kursi. Baris pertama berisi 20 kursi, baris kedua 24 kursi, baris ketiga 28 kursi, dan seterusnya. Total seluruh kursi di gedung tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "660"
+        },
+        {
+          "key": "B",
+          "text": "700"
+        },
+        {
+          "key": "C",
+          "text": "720"
+        },
+        {
+          "key": "D",
+          "text": "760"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Ini adalah deret aritmetika dengan a = 20, b = 4, dan n = 15.",
+      "explanation": "S_15 = (15/2)(2(20) + 14(4)) = (15/2)(40 + 56) = (15/2)(96) = 15 × 48 = 720."
+    },
+    {
+      "source_id": "mtk12-bab1-q09",
+      "difficulty": 3,
+      "concept_tags": [
+        "deret geometri tak hingga",
+        "aplikasi"
+      ],
+      "question_text": "Sebuah bola dijatuhkan dari ketinggian 12 meter dan memantul kembali setinggi 3/4 dari tinggi sebelumnya. Panjang lintasan total bola sampai berhenti adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "48 meter"
+        },
+        {
+          "key": "B",
+          "text": "60 meter"
+        },
+        {
+          "key": "C",
+          "text": "84 meter"
+        },
+        {
+          "key": "D",
+          "text": "96 meter"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Lintasan total = h_0 + 2 × S_∞ pantulan, dengan suku pertama pantulan a = (3/4) × 12.",
+      "explanation": "Tinggi awal = 12 m. Pantulan pertama a = 3/4 × 12 = 9 m. S_∞ pantulan = 9 / (1 - 3/4) = 36 m. Total lintasan = 12 + 2(36) = 84 meter."
+    },
+    {
+      "source_id": "mtk12-bab1-q10",
+      "difficulty": 3,
+      "concept_tags": [
+        "bunga tunggal",
+        "modal akhir"
+      ],
+      "question_text": "Modal sebesar Rp5.000.000 diinvestasikan dengan bunga tunggal sehingga setelah 4 tahun menjadi Rp6.600.000. Besar suku bunga tunggal per tahunnya adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "6%"
+        },
+        {
+          "key": "B",
+          "text": "7%"
+        },
+        {
+          "key": "C",
+          "text": "8%"
+        },
+        {
+          "key": "D",
+          "text": "9%"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Hitung total bunga B = M_n - M, lalu gunakan B = M × p% × n.",
+      "explanation": "B = 6.600.000 - 5.000.000 = 1.600.000. Maka p% = 1.600.000 / (5.000.000 × 4) = 1.600.000 / 20.000.000 = 0,08 = 8%."
+    }
+  ]
+}

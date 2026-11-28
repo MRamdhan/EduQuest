@@ -101,6 +101,9 @@ def test_dashboard_counts_come_from_models(admin_client, subject, material):
     assert stats["pending_questions"] == 2
     assert stats["open_reports"] == 1
     assert stats["reviewed_percent"] == 33
+    activity = response.context["activity"]
+    assert activity["total"] == 1
+    assert activity["points"][-1]["count"] == 1
     body = response.content.decode()
     assert "Total Materi" in body
     assert "Laporan soal terbaru" in body

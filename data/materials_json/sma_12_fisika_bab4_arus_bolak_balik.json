@@ -1,0 +1,174 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Fisika",
+  "source_dataset": "kemendikbud_bs_xii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Arus Bolak-Balik",
+    "slug": "sma-12-fisika-arus-bolak-balik",
+    "kelas": 12,
+    "topic": "Arus Bolak-Balik",
+    "topic_code": "FIS12-BAB4",
+    "summary": "Mempelajari karakteristik tegangan dan arus bolak-balik (nilai puncak, efektif, dan rata-rata), analisis rangkaian seri R-L-C dan diagram fasor, kondisi resonansi, daya serta faktor daya AC, hingga prinsip kerja dan efisiensi transformator.",
+    "source": "Fisika untuk SMA/MA Kelas XII (Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 4,
+    "status": "published",
+    "content": "# Arus Bolak-Balik\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Membedakan nilai **sesaat**, **puncak (maksimum)**, **rata-rata**, dan **efektif (RMS)** pada tegangan dan arus bolak-balik (AC).\n- Menganalisis sifat rangkaian **resistor ($R$)**, **induktor ($L$)**, **kapasitor ($C$)**, serta rangkaian **seri $R$-$L$-$C$** menggunakan konsep reaktansi, impedansi, dan diagram fasor.\n- Menentukan syarat dan frekuensi **resonansi** pada rangkaian seri $R$-$L$-$C$.\n- Menghitung **daya aktif**, **daya semu**, dan **faktor daya** pada rangkaian AC.\n- Menerapkan konsep **transformator** ideal dan efisiensi transformator dalam distribusi energi listrik.\n\n---\n\n## 1. Tegangan dan Arus Bolak-Balik (AC)\n**Arus bolak-balik (Alternating Current / AC)** adalah arus listrik yang besar dan arahnya berubah secara periodik terhadap waktu, umumnya berbentuk fungsi **sinusoidal**.\n\n### a. Persamaan Nilai Sesaat\nTegangan dan arus sesaat pada sumber AC dinyatakan sebagai:\n\n$$V(t) = V_{\\text{maks}} \\sin(\\omega t)$$\n$$I(t) = I_{\\text{maks}} \\sin(\\omega t + \\varphi)$$\n\ndengan:\n\n- $V_{\\text{maks}}, I_{\\text{maks}}$ = tegangan dan arus **puncak (maksimum)** ($\\text{V}$ dan $\\text{A}$),\n- $\\omega = 2\\pi f = \\frac{2\\pi}{T}$ = kecepatan sudut ($\\text{rad/s}$),\n- $f$ = frekuensi ($\\text{Hz}$) dan $T$ = periode ($\\text{s}$),\n- $\\varphi$ = beda sudut fase antara arus dan tegangan.\n\n### b. Nilai Puncak, Efektif (RMS), dan Rata-Rata\nAlat ukur AC seperti voltmeter dan amperemeter AC mengukur **nilai efektif** (setara dengan nilai arus/tegangan searah yang menghasilkan kalor yang sama pada resistor selama satu periode), sedangkan osiloskop menampilkan gelombang sehingga kita dapat membaca **nilai puncak ($V_{\\text{maks}}$)** atau **puncak-ke-puncak ($V_{pp} = 2V_{\\text{maks}}$)**.\n\n- **Nilai efektif (RMS):**\n  $$V_{\\text{ef}} = \\frac{V_{\\text{maks}}}{\\sqrt{2}} \\approx 0{,}707\\,V_{\\text{maks}}, \\qquad I_{\\text{ef}} = \\frac{I_{\\text{maks}}}{\\sqrt{2}} \\approx 0{,}707\\,I_{\\text{maks}}$$\n\n- **Nilai rata-rata (setengah siklus):**\n  $$V_{\\text{rata}} = \\frac{2V_{\\text{maks}}}{\\pi} \\approx 0{,}637\\,V_{\\text{maks}}, \\qquad I_{\\text{rata}} = \\frac{2I_{\\text{maks}}}{\\pi} \\approx 0{,}637\\,I_{\\text{maks}}$$\n\n**Contoh:** Tegangan listrik rumah tangga di Indonesia adalah $220\\text{ V}$ AC (nilai efektif). Tegangan puncaknya mencapai $V_{\\text{maks}} = 220\\sqrt{2} \\approx 311\\text{ V}$.\n\n---\n\n## 2. Komponen Dasar dan Rangkaian Seri $R$-$L$-$C$\n\n### a. Rangkaian Murni ($R$, $L$, dan $C$)\n1. **Resistor Murni ($R$):** Arus dan tegangan **sefase** ($\\varphi = 0^\\circ$). Berlaku $V_R = I \\cdot R$.\n2. **Induktor Murni ($L$):** Tegangan **mendahului** arus sebesar $90^\\circ$ ($\\frac{\\pi}{2}\\text{ rad}$). Hambatan semu induktor disebut **reaktansi induktif ($X_L$)**:\n   $$X_L = \\omega L = 2\\pi f L$$\n   dengan $L$ = induktansi diri ($\\text{H}$) dan $V_L = I \\cdot X_L$.\n\n3. **Kapasitor Murni ($C$):** Arus **mendahului** tegangan (tegangan tertinggal dari arus) sebesar $90^\\circ$ ($\\frac{\\pi}{2}\\text{ rad}$). Hambatan semu kapasitor disebut **reaktansi kapasitif ($X_C$)**:\n   $$X_C = \\frac{1}{\\omega C} = \\frac{1}{2\\pi f C}$$\n   dengan $C$ = kapasitansi ($\\text{F}$) dan $V_C = I \\cdot X_C$.\n\n### b. Rangkaian Seri $R$-$L$-$C$\nPada rangkaian seri, kuat arus yang mengalir pada setiap komponen sama besar. Karena $V_L$ dan $V_C$ berlawanan arah ($180^\\circ$) serta tegak lurus terhadap $V_R$ pada **diagram fasor**, diperoleh:\n\n- **Tegangan total:**\n  $$V = \\sqrt{V_R^2 + (V_L - V_C)^2}$$\n\n- **Impedansi ($Z$):** hambatan total rangkaian AC dalam satuan ohm ($\\Omega$):\n  $$Z = \\sqrt{R^2 + (X_L - X_C)^2}$$\n\n- **Hukum Ohm AC:**\n  $$I_{\\text{ef}} = \\frac{V_{\\text{ef}}}{Z} \\qquad \\text{dan} \\qquad I_{\\text{maks}} = \\frac{V_{\\text{maks}}}{Z}$$\n\n- **Sudut fase ($\\varphi$):**\n  $$\\tan\\varphi = \\frac{X_L - X_C}{R} = \\frac{V_L - V_C}{V_R}$$\n\nSifat rangkaian seri $R$-$L$-$C$ ditentukan oleh perbandingan $X_L$ dan $X_C$:\n\n- Jika $X_L > X_C$: rangkaian bersifat **induktif** (tegangan mendahului arus).\n- Jika $X_L < X_C$: rangkaian bersifat **kapasitif** (arus mendahului tegangan).\n- Jika $X_L = X_C$: rangkaian bersifat **resistif** (arus dan tegangan sefase).\n\n---\n\n## 3. Resonansi pada Rangkaian $R$-$L$-$C$\n**Resonansi** terjadi ketika reaktansi induktif sama dengan reaktansi kapasitif ($X_L = X_C$). Pada kondisi ini:\n\n1. Impedansi mencapai nilai **minimum**, yaitu $Z = R$.\n2. Kuat arus mencapai nilai **maksimum**, yaitu $I_{\\text{maks}} = \\frac{V}{R}$.\n3. Beda fase antara tegangan dan arus adalah nol ($\\varphi = 0^\\circ$).\n\nDari syarat $X_L = X_C$ diperoleh **frekuensi sudut resonansi ($\\omega_0$)** dan **frekuensi resonansi ($f_0$)**:\n\n$$\\omega_0 L = \\frac{1}{\\omega_0 C} \\implies \\omega_0 = \\frac{1}{\\sqrt{LC}}$$\n\n$$f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$$\n\nKonsep resonansi dimanfaatkan pada **rangkaian penala (tuner)** radio dan televisi untuk memilih sinyal stasiun tertentu sesuai frekuensi resonansinya.\n\n---\n\n## 4. Daya pada Rangkaian Arus Bolak-Balik\nPada rangkaian AC, hanya komponen resistif ($R$) yang mendisipasikan energi menjadi kalor atau usaha berguna, sedangkan $L$ dan $C$ menyimpan serta mengembalikan energi secara bergantian.\n\n- **Daya aktif / daya sesungguhnya ($P$)** dalam watt ($\\text{W}$):\n  $$P = V_{\\text{ef}} I_{\\text{ef}} \\cos\\varphi = I_{\\text{ef}}^2 R$$\n\n- **Daya semu ($S$)** dalam volt-ampere ($\\text{VA}$):\n  $$S = V_{\\text{ef}} I_{\\text{ef}}$$\n\n- **Faktor daya ($\\cos\\varphi$):** perbandingan antara daya aktif dan daya semu:\n  $$\\cos\\varphi = \\frac{P}{S} = \\frac{R}{Z} = \\frac{V_R}{V}$$\n\nNilai faktor daya berada pada rentang $0 \\le \\cos\\varphi \\le 1$. Pada kondisi resonansi, $\\cos\\varphi = 1$ sehingga penyerapan daya berlangsung paling efisien.\n\n---\n\n## 5. Transformator\n**Transformator (trafo)** adalah alat yang bekerja berdasarkan **induksi elektromagnetik** untuk menaikkan atau menurunkan tegangan AC. Transformator tidak dapat bekerja pada arus searah (DC) konstan karena tidak ada perubahan fluks magnetik.\n\n### a. Transformator Ideal\nPada trafo ideal, tidak ada energi yang hilang sehingga daya primer sama dengan daya sekunder ($P_p = P_s$):\n\n$$\\frac{V_p}{V_s} = \\frac{N_p}{N_s} = \\frac{I_s}{I_p}$$\n\ndengan $V$ = tegangan, $N$ = jumlah lilitan, $I$ = kuat arus, indeks $p$ = primer (masukan), dan indeks $s$ = sekunder (keluaran).\n\n- **Trafo *step-up* (penaik tegangan):** $N_s > N_p \\implies V_s > V_p$ dan $I_s < I_p$.\n- **Trafo *step-down* (penurun tegangan):** $N_s < N_p \\implies V_s < V_p$ dan $I_s > I_p$.\n\n### b. Efisiensi Transformator\nPada trafo nyata, sebagian energi hilang akibat hambatan kawat tembaga dan arus pusar (*eddy current*) pada inti besi. **Efisiensi transformator ($\\eta$)** dirumuskan:\n\n$$\\eta = \\frac{P_s}{P_p} \\times 100\\% = \\frac{V_s I_s}{V_p I_p} \\times 100\\%$$\n\nDalam sistem transmisi listrik jarak jauh, tegangan dinaikkan menggunakan trafo *step-up* agar arus $I$ menjadi kecil sehingga rugi daya pada kabel ($P_{\\text{hilang}} = I^2 R$) dapat ditekan seminimal mungkin.\n\n---\n\n## Ringkasan\nMempelajari karakteristik tegangan dan arus bolak-balik (nilai puncak, efektif, dan rata-rata), analisis rangkaian seri R-L-C dan diagram fasor, kondisi resonansi, daya serta faktor daya AC, hingga prinsip kerja dan efisiensi transformator.\n"
+  },
+  "questions": [
+    {
+      "source_id": "fis12-bab4-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "tegangan efektif",
+        "tegangan maksimum"
+      ],
+      "question_text": "Sebuah sumber tegangan bolak-balik memiliki persamaan V(t) = 220√2 sin(100πt) volt. Nilai tegangan efektif dari sumber tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "110 V"
+        },
+        {
+          "key": "B",
+          "text": "110√2 V"
+        },
+        {
+          "key": "C",
+          "text": "220 V"
+        },
+        {
+          "key": "D",
+          "text": "440 V"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Gunakan hubungan V_ef = V_maks / √2 dari bentuk umum V(t) = V_maks sin(ωt).",
+      "explanation": "Dari persamaan V(t) = 220√2 sin(100πt), diperoleh tegangan puncak V_maks = 220√2 V. Oleh karena itu, V_ef = V_maks / √2 = 220√2 / √2 = 220 V."
+    },
+    {
+      "source_id": "fis12-bab4-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "transformator",
+        "transformator ideal"
+      ],
+      "question_text": "Sebuah transformator ideal memiliki 500 lilitan primer dan 2.000 lilitan sekunder. Jika kumparan primer dihubungkan dengan sumber tegangan AC 110 V, tegangan keluaran pada kumparan sekunder adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "27,5 V"
+        },
+        {
+          "key": "B",
+          "text": "110 V"
+        },
+        {
+          "key": "C",
+          "text": "220 V"
+        },
+        {
+          "key": "D",
+          "text": "440 V"
+        }
+      ],
+      "correct_option": "D",
+      "hint": "Gunakan perbandingan transformator ideal V_p / V_s = N_p / N_s.",
+      "explanation": "Pada transformator ideal berlaku V_s / V_p = N_s / N_p. Maka V_s = (2.000 / 500) × 110 V = 4 × 110 V = 440 V."
+    },
+    {
+      "source_id": "fis12-bab4-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "rangkaian RLC",
+        "impedansi",
+        "hukum Ohm AC"
+      ],
+      "question_text": "Suatu rangkaian seri R-L-C terdiri atas resistor R = 30 Ω, induktor dengan reaktansi induktif X_L = 80 Ω, dan kapasitor dengan reaktansi kapasitif X_C = 40 Ω. Jika rangkaian dihubungkan ke sumber tegangan AC efektif 150 V, kuat arus efektif yang mengalir adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "1,5 A"
+        },
+        {
+          "key": "B",
+          "text": "3 A"
+        },
+        {
+          "key": "C",
+          "text": "5 A"
+        },
+        {
+          "key": "D",
+          "text": "7,5 A"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Hitung dahulu impedansi total Z = √(R² + (X_L - X_C)²), lalu hitung I_ef = V_ef / Z.",
+      "explanation": "Impedansi Z = √(30² + (80 - 40)²) = √(900 + 1.600) = √2.500 = 50 Ω. Kuat arus efektifnya adalah I_ef = V_ef / Z = 150 / 50 = 3 A."
+    },
+    {
+      "source_id": "fis12-bab4-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "resonansi",
+        "frekuensi resonansi",
+        "rangkaian RLC"
+      ],
+      "question_text": "Sebuah rangkaian seri R-L-C memiliki induktansi L = 0,4 H dan kapasitansi C = 10 μF. Frekuensi sudut resonansi (ω₀) rangkaian tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "500 rad/s"
+        },
+        {
+          "key": "B",
+          "text": "250 rad/s"
+        },
+        {
+          "key": "C",
+          "text": "1.000 rad/s"
+        },
+        {
+          "key": "D",
+          "text": "2.000 rad/s"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Pada kondisi resonansi berlaku ω₀ = 1 / √(LC). Ubah satuan μF ke farad (1 μF = 10⁻⁶ F).",
+      "explanation": "Diketahui L = 0,4 H dan C = 10 μF = 10⁻⁵ F, sehingga LC = 0,4 × 10⁻⁵ = 4 × 10⁻⁶ s² dan √(LC) = 2 × 10⁻³ s. Frekuensi sudut resonansi ω₀ = 1 / √(LC) = 1 / (2 × 10⁻³) = 500 rad/s."
+    },
+    {
+      "source_id": "fis12-bab4-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "daya AC",
+        "faktor daya",
+        "rangkaian RLC"
+      ],
+      "question_text": "Rangkaian seri R-L-C dengan R = 60 Ω, X_L = 120 Ω, dan X_C = 40 Ω dihubungkan dengan sumber tegangan AC 200 V efektif. Daya aktif (sesungguhnya) yang diserap oleh rangkaian tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "160 W"
+        },
+        {
+          "key": "B",
+          "text": "240 W"
+        },
+        {
+          "key": "C",
+          "text": "320 W"
+        },
+        {
+          "key": "D",
+          "text": "400 W"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Tentukan Z = √(R² + (X_L - X_C)²) dan I_ef = V_ef / Z, lalu gunakan P = V_ef × I_ef × cos φ dengan cos φ = R / Z (atau P = I_ef² × R).",
+      "explanation": "Impedansi Z = √(60² + (120 - 40)²) = √(3.600 + 6.400) = 100 Ω. Arus efektif I_ef = 200 / 100 = 2 A dan faktor daya cos φ = R / Z = 60 / 100 = 0,6. Daya aktif P = V_ef × I_ef × cos φ = 200 × 2 × 0,6 = 240 W."
+    }
+  ]
+}

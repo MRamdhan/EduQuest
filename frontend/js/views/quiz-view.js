@@ -2,7 +2,7 @@
  * QuizView — tampilan kuis berbasis data backend.
  * View hanya menggambar state; aturan kuis ada di QuizModel/backend.
  */
-import { escapeHtml } from '../core/dom.js';
+import { escapeHtml, renderMath } from '../core/dom.js';
 import { formatDate, formatNumber, jenjangText, xpPercent } from '../core/format.js';
 import { ASSETS } from '../assets/mascot-assets.js';
 import { renderHeartsInline } from './helpers.js';
@@ -53,6 +53,7 @@ export class QuizView {
     }
     if (quiz.phase === 'summary') {
       this.root.innerHTML = this.renderSummary(state);
+      renderMath(this.root);
       return;
     }
     if (quiz.phase === 'review') {
@@ -61,6 +62,7 @@ export class QuizView {
     }
     if (quiz.phase === 'question') {
       this.root.innerHTML = this.renderQuestion(state);
+      renderMath(this.root);
       return;
     }
     if (quiz.phase === 'preview') {

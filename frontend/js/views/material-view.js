@@ -1,7 +1,7 @@
 /**
  * MaterialView — halaman baca materi dari backend (content_html).
  */
-import { escapeHtml } from '../core/dom.js';
+import { escapeHtml, renderMath } from '../core/dom.js';
 import { renderHeartsInline } from './helpers.js';
 
 const DIFFICULTY_OPTIONS = [
@@ -147,6 +147,7 @@ export class MaterialView {
         </div>
       </div>
     `;
+    renderMath(this.root);
   }
 
   renderLoading() {

@@ -1,0 +1,172 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Fisika",
+  "source_dataset": "kemendikbud_bs_xii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Gelombang Elektromagnetik",
+    "slug": "sma-12-fisika-gelombang-elektromagnetik",
+    "kelas": 12,
+    "topic": "Gelombang Elektromagnetik",
+    "topic_code": "FIS12-BAB5",
+    "summary": "Mempelajari teori Maxwell tentang terbentuknya gelombang elektromagnetik, sifat-sifat perambatannya, urutan spektrum gelombang elektromagnetik dari gelombang radio hingga sinar gamma, serta ciri khas dan aplikasinya dalam kehidupan sehari-hari.",
+    "source": "Fisika untuk SMA/MA Kelas XII (Kemendikbudristek 2025)",
+    "estimated_minutes": 15,
+    "order": 5,
+    "status": "published",
+    "content": "# Gelombang Elektromagnetik\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menjelaskan **teori dan hipotesis Maxwell** mengenai terbentuknya gelombang elektromagnetik serta sifat-sifatnya.\n- Menghitung hubungan besaran gelombang elektromagnetik ($c$, $\\lambda$, $f$, $E$, dan $B$).\n- Mengurutkan **spektrum gelombang elektromagnetik** berdasarkan panjang gelombang, frekuensi, dan energinya.\n- Mengidentifikasi **ciri khas, sumber, aplikasi, dan dampak** masing-masing jenis gelombang elektromagnetik dari gelombang radio hingga sinar gamma.\n\n---\n\n## 1. Teori Maxwell tentang Gelombang Elektromagnetik\n\nPada tahun 1864, **James Clerk Maxwell** menyatukan hukum-hukum kelistrikan dan kemagnetan menjadi empat persamaan dasar elektromagnetisme. Sebelumnya, **Michael Faraday** telah menunjukkan bahwa perubahan fluks magnetik menghasilkan medan listrik induksi (GGL induksi).\n\n### Hipotesis Maxwell\nMaxwell mengajukan gagasan simetris (*arus pergeseran*): **perubahan medan listrik ($\\vec{E}$) terhadap waktu dapat menghasilkan medan magnet ($\\vec{B}$) di sekitarnya**, sama seperti perubahan medan magnet menghasilkan medan listrik.\n\nAkibat interaksi timbal balik ini:\n\n1. Muatan listrik yang **dipercepat** (misalnya berosilasi) menghasilkan perubahan medan listrik.\n2. Perubahan medan listrik tersebut membangkitkan perubahan medan magnet yang tegak lurus terhadapnya.\n3. Perubahan medan magnet kembali membangkitkan perubahan medan listrik, dan proses ini merambat terus ke ruang sekitar tanpa memerlukan medium perantara.\n\n### Cepat Rambat dan Hubungan Medan\nMaxwell menghitung cepat rambat gelombang elektromagnetik di ruang hampa ($c$) dari permitivitas listrik vakum ($\\varepsilon_0 = 8{,}85 \\times 10^{-12}\\text{ C}^2/\\text{N}\\cdot\\text{m}^2$) dan permeabilitas magnetik vakum ($\\mu_0 = 4\\pi \\times 10^{-7}\\text{ Wb/A}\\cdot\\text{m}$):\n\n$$c = \\frac{1}{\\sqrt{\\mu_0 \\varepsilon_0}} \\approx 3{,}0 \\times 10^8\\text{ m/s}$$\n\nNilai ini sama dengan cepat rambat cahaya di ruang hampa, yang membuktikan bahwa **cahaya adalah gelombang elektromagnetik** (kemudian dibuktikan secara eksperimental oleh **Heinrich Hertz** pada tahun 1887).\n\nPersamaan dasar gelombang elektromagnetik:\n\n- **Hubungan panjang gelombang dan frekuensi:**\n  $$c = \\lambda \\cdot f$$\n\n- **Hubungan amplitudo medan listrik dan medan magnet:**\n  $$E = c \\cdot B \\quad \\text{atau} \\quad \\frac{E_0}{B_0} = c$$\n\n- **Energi foton (kuantum radiasi EM):**\n  $$E_{\\text{foton}} = h f = \\frac{h c}{\\lambda}$$\n  dengan $h = 6{,}63 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$ (tetapan Planck).\n\n### Sifat-Sifat Gelombang Elektromagnetik\n- Merupakan **gelombang transversal**: arah getar $\\vec{E}$, arah getar $\\vec{B}$, dan arah rambat gelombang ($\\vec{v}$) saling tegak lurus satu sama lain.\n- Dapat **merambat di ruang hampa** (tidak memerlukan medium material).\n- Tidak bermuatan listrik sehingga **tidak dibelokkan oleh medan listrik maupun medan magnet**.\n- Mengalami gejala gelombang umum: pemantulan (*refleksi*), pembiasan (*refraksi*), interferensi, difraksi, dan polarisasi.\n- Dalam medium bermateri dengan indeks bias $n$, lajunya berkurang menjadi $v = \\frac{c}{n}$, sedangkan frekuensinya tetap.\n\n---\n\n## 2. Spektrum Gelombang Elektromagnetik\n\n**Spektrum gelombang elektromagnetik** adalah susunan seluruh jenis radiasi elektromagnetik berdasarkan panjang gelombang ($\\lambda$), frekuensi ($f$), dan energi fotonnya. Semakin besar frekuensi ($f$), semakin kecil panjang gelombangnya ($\\lambda$), dan semakin besar energi yang dibawanya.\n\nUrutan spektrum dari **panjang gelombang terbesar (frekuensi terendah)** ke **panjang gelombang terkecil (frekuensi tertinggi)**:\n\n$$\\text{Gelombang Radio} \\rightarrow \\text{Gelombang Mikro} \\rightarrow \\text{Inframerah} \\rightarrow \\text{Cahaya Tampak} \\rightarrow \\text{Ultraviolet} \\rightarrow \\text{Sinar-X} \\rightarrow \\text{Sinar Gamma}$$\n\n| Jenis Gelombang | Kisaran Frekuensi ($f$) | Kisaran Panjang Gelombang ($\\lambda$) | Sumber Utama |\n|---|---|---|---|\n| **Gelombang Radio** | $< 3 \\times 10^9\\text{ Hz}$ | $> 10^{-1}\\text{ m}$ | Osilasi rangkaian LC / antena pemancar |\n| **Gelombang Mikro** | $3 \\times 10^9 - 3 \\times 10^{11}\\text{ Hz}$ | $10^{-3} - 10^{-1}\\text{ m}$ | Tabung magnetron, osilator frekuensi tinggi |\n| **Inframerah (IR)** | $3 \\times 10^{11} - 4 \\times 10^{14}\\text{ Hz}$ | $7 \\times 10^{-7} - 10^{-3}\\text{ m}$ | Benda panas, getaran molekul, LED IR |\n| **Cahaya Tampak** | $4 \\times 10^{14} - 7{,}5 \\times 10^{14}\\text{ Hz}$ | $400 - 700\\text{ nm}$ | Matahari, lampu pijar, LED, transisi elektron |\n| **Ultraviolet (UV)** | $7{,}5 \\times 10^{14} - 3 \\times 10^{16}\\text{ Hz}$ | $10^{-8} - 4 \\times 10^{-7}\\text{ m}$ | Matahari, lampu merkuri, busur listrik |\n| **Sinar-X** | $3 \\times 10^{16} - 3 \\times 10^{19}\\text{ Hz}$ | $10^{-11} - 10^{-8}\\text{ m}$ | Perlambatan elektron cepat pada target logam (tabung Röntgen) |\n| **Sinar Gamma ($\\gamma$)** | $> 3 \\times 10^{19}\\text{ Hz}$ | $< 10^{-11}\\text{ m}$ | Peluruhan inti atom radioaktif, reaksi nuklir |\n\n---\n\n## 3. Ciri Khas dan Aplikasi Setiap Jenis Gelombang EM\n\n### A. Gelombang Radio\n- **Ciri:** Panjang gelombang paling besar, frekuensi paling rendah, mudah dipantulkan oleh lapisan **ionosfer** (terutama gelombang pendek/SW) sehingga dapat menjangkau jarak jauh, dan tidak bersifat mengion.\n- **Aplikasi:** Siaran radio AM (modulasi amplitudo, jangkauan jauh lewat pantulan ionosfer) dan FM (modulasi frekuensi, kualitas suara lebih jernih dan tahan gangguan), komunikasi radio amatir, televisi terestrial, serta komunikasi maritim/penerbangan.\n\n### B. Gelombang Mikro (*Microwave*)\n- **Ciri:** Panjang gelombang berkisar milimeter hingga sentimeter; mampu menembus atmosfer, awan, dan kabut tanpa banyak hamburan, serta diserap kuat oleh molekul air ($\\text{H}_2\\text{O}$) sehingga menimbulkan efek pemanasan.\n- **Aplikasi:**\n  - **RADAR** (*Radio Detection and Ranging*) untuk mendeteksi posisi, jarak, dan kecepatan pesawat atau kapal: jarak objek dihitung dengan $s = \\frac{c \\cdot \\Delta t}{2}$.\n  - **Oven microwave** (frekuensi $\\approx 2{,}45\\text{ GHz}$) untuk memanaskan makanan melalui resonansi molekul air.\n  - Komunikasi satelit, Wi-Fi, jaringan seluler (4G/5G), dan Bluetooth.\n\n### C. Sinar Inframerah (IR)\n- **Ciri:** Dipancarkan oleh setiap benda bersuhu di atas $0\\text{ K}$ (radiasi termal), tidak tampak oleh mata manusia, dan dapat menembus kabut atau debu lebih baik daripada cahaya tampak.\n- **Aplikasi:** Pengendali jarak jauh (*remote control*) televisi/AC, kamera termal (*thermal imaging*) untuk mendeteksi suhu tubuh atau kebocoran panas, kacamata penglihatan malam (*night vision*), sensor otomatis, serta terapi fisik untuk menghangatkan jaringan otot.\n\n### D. Cahaya Tampak\n- **Ciri:** Satu-satunya bagian spektrum EM yang dapat dideteksi langsung oleh mata manusia. Urutan warna dari panjang gelombang terbesar ke terkecil adalah **Merah – Jingga – Kuning – Hijau – Biru – Nila – Ungu** ($\\lambda_{\\text{merah}} \\approx 700\\text{ nm}$ hingga $\\lambda_{\\text{ungu}} \\approx 400\\text{ nm}$).\n- **Aplikasi:** Penglihatan manusia, proses **fotosintesis** pada tumbuhan, penerangan, fotografi, teknologi **serat optik** (*fiber optic*) untuk transmisi data internet berkecepatan tinggi, serta laser medis dan industri.\n\n### E. Sinar Ultraviolet (UV)\n- **Ciri:** Berenergi lebih tinggi daripada cahaya tampak, sebagian besar UV berbahaya dari Matahari diserap oleh **lapisan ozon ($\\text{O}_3$)** di stratosfer, dan dapat memicu reaksi fotokimia serta fluoresensi.\n- **Aplikasi & Dampak:**\n  - Membantu pembentukan **vitamin D** di kulit (UV-B dalam kadar aman).\n  - Sterilisasi ruangan, air minum, dan peralatan medis (lampu UV-C).\n  - Mendeteksi keaslian uang kertas dan dokumen melalui tinta fluoresen.\n  - **Dampak berlebih:** Penuaan dini, katarak, kulit terbakar (*sunburn*), hingga kanker kulit.\n\n### F. Sinar-X (Sinar Röntgen)\n- **Ciri:** Memiliki daya tembus sangat tinggi terhadap jaringan lunak tubuh (otot, kulit), tetapi diserap oleh bahan berkerapatan tinggi seperti tulang dan logam. Termasuk **radiasi pengion**.\n- **Aplikasi & Dampak:**\n  - Pencitraan medis (**radiografi/rontgen** dan **CT-scan**) untuk memeriksa patah tulang atau kelainan organ.\n  - Pemindai bagasi di bandara dan deteksi retakan pada logam/lasan industri.\n  - **Kristalografi sinar-X** untuk menentukan struktur atom dalam kristal atau molekul DNA.\n  - **Dampak berlebih:** Kerusakan sel, mutasi genetik, sehingga penggunaannya perlu pelindung timbal ($\\text{Pb}$).\n\n### G. Sinar Gamma ($\\gamma$)\n- **Ciri:** Frekuensi paling tinggi, panjang gelombang paling pendek, dan energi foton paling besar di antara seluruh gelombang elektromagnetik. Memiliki **daya tembus tertinggi** dan bersifat pengion kuat (berasal dari inti atom).\n- **Aplikasi & Dampak:**\n  - **Radioterapi** (terapi sinar gamma, misalnya dari isotop $^{60}\\text{Co}$) untuk membunuh sel kanker.\n  - **Sterilisasi alat-alat bedah** dan pengawetan bahan pangan dengan membunuh bakteri/mikroorganisme tanpa merusak kemasan.\n  - Mendeteksi kebocoran pipa atau cacat dalam konstruksi logam tebal di industri.\n  - **Dampak berlebih:** Kerusakan jaringan parah, sindrom radiasi akut, dan mutasi DNA, sehingga membutuhkan perisai beton tebal atau timbal.\n\n---\n\n## Ringkasan\nMempelajari teori Maxwell tentang terbentuknya gelombang elektromagnetik, sifat-sifat perambatannya, urutan spektrum gelombang elektromagnetik dari gelombang radio hingga sinar gamma, serta ciri khas dan aplikasinya dalam kehidupan sehari-hari.\n"
+  },
+  "questions": [
+    {
+      "source_id": "fis12-bab5-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "teori maxwell",
+        "sifat gelombang elektromagnetik"
+      ],
+      "question_text": "Pernyataan yang paling tepat mengenai sifat gelombang elektromagnetik menurut teori Maxwell adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Merupakan gelombang longitudinal yang membutuhkan medium udara untuk merambat"
+        },
+        {
+          "key": "B",
+          "text": "Dapat dibelokkan oleh medan listrik kuat karena membawa muatan listrik"
+        },
+        {
+          "key": "C",
+          "text": "Merupakan gelombang transversal dengan medan listrik dan medan magnet saling tegak lurus serta dapat merambat di ruang hampa"
+        },
+        {
+          "key": "D",
+          "text": "Cepat rambatnya di ruang hampa bergantung pada amplitudo medan listriknya"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Ingat arah getar medan listrik E, medan magnet B, dan arah rambat gelombang EM serta kebutuhannya terhadap medium.",
+      "explanation": "Menurut teori Maxwell, gelombang elektromagnetik adalah gelombang transversal dengan arah getar medan listrik, medan magnet, dan arah rambat yang saling tegak lurus. Gelombang ini tidak bermuatan (tidak dibelokkan medan listrik/magnet) dan dapat merambat di ruang hampa dengan cepat rambat konstan c = 1/√(μ₀ε₀) ≈ 3 × 10⁸ m/s."
+    },
+    {
+      "source_id": "fis12-bab5-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "spektrum gelombang elektromagnetik",
+        "urutan spektrum"
+      ],
+      "question_text": "Urutan jenis gelombang elektromagnetik dari yang memiliki panjang gelombang terbesar hingga terkecil adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sinar gamma, sinar-X, ultraviolet, cahaya tampak, inframerah, gelombang mikro, gelombang radio"
+        },
+        {
+          "key": "B",
+          "text": "Gelombang radio, gelombang mikro, inframerah, cahaya tampak, ultraviolet, sinar-X, sinar gamma"
+        },
+        {
+          "key": "C",
+          "text": "Gelombang radio, inframerah, gelombang mikro, cahaya tampak, ultraviolet, sinar gamma, sinar-X"
+        },
+        {
+          "key": "D",
+          "text": "Gelombang mikro, gelombang radio, inframerah, cahaya tampak, sinar-X, ultraviolet, sinar gamma"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Gelombang radio memiliki frekuensi paling rendah sehingga panjang gelombangnya paling besar, sedangkan sinar gamma paling kecil.",
+      "explanation": "Karena c = λf bernilai konstan di ruang hampa, panjang gelombang (λ) berbanding terbalik dengan frekuensi (f). Urutan dari panjang gelombang terbesar (frekuensi terendah) ke terkecil (frekuensi tertinggi) adalah: gelombang radio → gelombang mikro → inframerah → cahaya tampak → ultraviolet → sinar-X → sinar gamma."
+    },
+    {
+      "source_id": "fis12-bab5-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "cepat rambat gelombang elektromagnetik",
+        "panjang gelombang"
+      ],
+      "question_text": "Sebuah pemancar radio FM bekerja pada frekuensi $150\\text{ MHz}$. Jika cepat rambat gelombang elektromagnetik di udara adalah $3 \\times 10^8\\text{ m/s}$, panjang gelombang yang dipancarkan adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0{,}5\\text{ m}$"
+        },
+        {
+          "key": "B",
+          "text": "$2{,}0\\text{ m}$"
+        },
+        {
+          "key": "C",
+          "text": "$4{,}5\\text{ m}$"
+        },
+        {
+          "key": "D",
+          "text": "$20\\text{ m}$"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Konversikan satuan MHz ke Hz ($1\\text{ MHz} = 10^6\\text{ Hz}$), lalu gunakan hubungan $c = \\lambda f$.",
+      "explanation": "Diketahui f = 150 MHz = 150 × 10⁶ Hz = 1,5 × 10⁸ Hz dan c = 3 × 10⁸ m/s. Menggunakan c = λ · f, diperoleh λ = c / f = (3 × 10⁸) / (1,5 × 10⁸) = 2,0 m."
+    },
+    {
+      "source_id": "fis12-bab5-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "aplikasi gelombang elektromagnetik",
+        "ciri spektrum"
+      ],
+      "question_text": "Gelombang elektromagnetik yang dihasilkan oleh peluruhan inti atom radioaktif, memiliki daya tembus paling besar, dan dimanfaatkan untuk sterilisasi alat bedah serta terapi sel kanker adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sinar inframerah"
+        },
+        {
+          "key": "B",
+          "text": "Sinar ultraviolet"
+        },
+        {
+          "key": "C",
+          "text": "Sinar-X"
+        },
+        {
+          "key": "D",
+          "text": "Sinar gamma"
+        }
+      ],
+      "correct_option": "D",
+      "hint": "Bedakan sumbernya: sinar-X berasal dari perlambatan elektron pada target logam, sedangkan gelombang yang dipancarkan inti atom adalah yang berenergi paling tinggi.",
+      "explanation": "Sinar gamma (γ) dipancarkan oleh peluruhan inti atom radioaktif (misalnya Co-60), memiliki frekuensi dan energi foton tertinggi serta daya tembus paling besar, sehingga dimanfaatkan dalam radioterapi kanker dan sterilisasi peralatan medis."
+    },
+    {
+      "source_id": "fis12-bab5-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "teori maxwell",
+        "medan listrik",
+        "medan magnet"
+      ],
+      "question_text": "Suatu gelombang elektromagnetik merambat di ruang hampa ($c = 3 \\times 10^8\\text{ m/s}$) dengan amplitudo medan listrik sebesar $E_0 = 60\\text{ V/m}$. Besar amplitudo medan magnetik $B_0$ gelombang tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2 \\times 10^{-7}\\text{ T}$"
+        },
+        {
+          "key": "B",
+          "text": "$5 \\times 10^{-7}\\text{ T}$"
+        },
+        {
+          "key": "C",
+          "text": "$2 \\times 10^{-6}\\text{ T}$"
+        },
+        {
+          "key": "D",
+          "text": "$1{,}8 \\times 10^{10}\\text{ T}$"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Gunakan hubungan amplitudo medan listrik dan medan magnet pada gelombang elektromagnetik di ruang hampa: $E_0 = c B_0$.",
+      "explanation": "Dalam gelombang elektromagnetik yang merambat di ruang hampa, perbandingan amplitudo medan listrik dan medan magnet memenuhi E₀ / B₀ = c. Maka B₀ = E₀ / c = 60 / (3 × 10⁸) = 20 × 10⁻⁸ = 2 × 10⁻⁷ T."
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Matematika Tingkat Lanjut",
+  "source_dataset": "kemendikbud_bs_xii_tl_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Analisis Data dan Peluang",
+    "slug": "sma-12-matematika-tl-analisis-data-peluang",
+    "kelas": 12,
+    "topic": "Analisis Data dan Peluang",
+    "topic_code": "MTL12-BAB4",
+    "summary": "Mempelajari ukuran pemusatan data (mean, median, modus) dan ukuran penyebaran data (jangkauan, variansi, standar deviasi) untuk data tunggal maupun berkelompok, serta konsep dan penerapan distribusi normal baku.",
+    "source": "Matematika Tingkat Lanjut untuk SMA/MA Kelas XII (Edisi Revisi, Kemendikbudristek 2025)",
+    "estimated_minutes": 25,
+    "order": 4,
+    "status": "published",
+    "content": "# Analisis Data dan Peluang\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menghitung dan menafsirkan **ukuran pemusatan data** ($\\text{mean}$, $\\text{median}$, dan $\\text{modus}$) untuk data tunggal dan data berkelompok.\n- Menghitung dan membandingkan **ukuran penyebaran data** (jangkauan, variansi, dan standar deviasi) untuk mengukur keragaman suatu himpunan data.\n- Memahami karakteristik **distribusi normal** serta menentukan peluang kejadian menggunakan **distribusi normal baku** ($Z$).\n\n---\n\n## 1. Ukuran Pemusatan Data\nUkuran pemusatan data memberikan satu nilai wakil yang menggambarkan pusat sebaran data.\n\n### A. Data Tunggal\nMisalkan tersedia data $x_1, x_2, \\dots, x_n$ sebanyak $n$ pengamatan:\n\n1. **Mean (Rata-rata Hitung, $\\bar{x}$):**\n   $$\\bar{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n} = \\frac{1}{n}\\sum_{i=1}^{n} x_i$$\n   Jika setiap nilai $x_i$ muncul dengan frekuensi $f_i$, maka:\n   $$\\bar{x} = \\frac{\\sum_{i=1}^{k} f_i x_i}{\\sum_{i=1}^{k} f_i}$$\n\n2. **Median ($\\text{Me}$):** Nilai tengah setelah seluruh data diurutkan dari terkecil ke terbesar.\n   - Jika $n$ ganjil: $\\text{Me} = x_{\\frac{n+1}{2}}$\n   - Jika $n$ genap: $\\text{Me} = \\frac{x_{\\frac{n}{2}} + x_{\\frac{n}{2}+1}}{2}$\n\n3. **Modus ($\\text{Mo}$):** Nilai yang paling sering muncul (memiliki frekuensi terbesar). Suatu data dapat memiliki satu modus (*unimodal*), dua modus (*bimodal*), lebih dari dua (*multimodal*), atau tidak memiliki modus jika semua nilai muncul sama sering.\n\n**Contoh (Data Tunggal):**\nDiketahui data: $4, 6, 7, 7, 9, 12$.\n\n- **Mean:** $\\bar{x} = \\frac{4 + 6 + 7 + 7 + 9 + 12}{6} = \\frac{45}{6} = 7{,}5$\n- **Median:** Karena $n = 6$ (genap), $\\text{Me} = \\frac{x_3 + x_4}{2} = \\frac{7 + 7}{2} = 7$\n- **Modus:** $\\text{Mo} = 7$ (muncul $2$ kali, paling banyak)\n\n### B. Data Berkelompok\nPada tabel distribusi frekuensi berkelompok dengan panjang kelas $p$:\n\n1. **Mean Data Berkelompok:**\n   $$\\bar{x} = \\frac{\\sum_{i=1}^{k} f_i x_i}{\\sum_{i=1}^{k} f_i}$$\n   dengan $x_i = \\frac{\\text{batas bawah} + \\text{batas atas}}{2}$ adalah titik tengah kelas ke-$i$.\n   Dapat juga digunakan metode rata-rata sementara ($\\bar{x}_s$):\n   $$\\bar{x} = \\bar{x}_s + \\frac{\\sum f_i d_i}{\\sum f_i}, \\quad d_i = x_i - \\bar{x}_s$$\n\n2. **Median Data Berkelompok:**\n   Kelas median adalah kelas yang memuat data ke-$\\frac{1}{2}n$.\n   $$\\text{Me} = L_0 + \\left(\\frac{\\frac{1}{2}n - F_k}{f_{\\text{Me}}}\\right) \\cdot p$$\n\n   - $L_0$: tepi bawah kelas median ($\\text{batas bawah} - 0{,}5$ untuk data bulat)\n   - $n$: jumlah seluruh frekuensi\n   - $F_k$: frekuensi kumulatif tepat sebelum kelas median\n   - $f_{\\text{Me}}$: frekuensi kelas median\n   - $p$: panjang interval kelas\n\n3. **Modus Data Berkelompok:**\n   Kelas modus adalah kelas dengan frekuensi tertinggi.\n   $$\\text{Mo} = L_0 + \\left(\\frac{d_1}{d_1 + d_2}\\right) \\cdot p$$\n\n   - $L_0$: tepi bawah kelas modus\n   - $d_1 = f_{\\text{Mo}} - f_{\\text{sebelum}}$ (selisih frekuensi kelas modus dengan kelas sebelumnya)\n   - $d_2 = f_{\\text{Mo}} - f_{\\text{sesudah}}$ (selisih frekuensi kelas modus dengan kelas sesudahnya)\n   - $p$: panjang interval kelas\n\n---\n\n## 2. Ukuran Penyebaran Data\nDua kumpulan data dapat memiliki rata-rata yang sama tetapi sebaran yang sangat berbeda. Ukuran penyebaran mengukur seberapa jauh data menyebar dari pusatnya.\n\n### A. Jangkauan (Range, $R$)\nSelisih antara nilai terbesar dan nilai terkecil:\n$$R = x_{\\text{maks}} - x_{\\text{min}}$$\nUntuk data berkelompok, jangkauan dapat diaproksimasi dengan selisih titik tengah kelas tertinggi dan terendah, atau selisih tepi atas kelas tertinggi dan tepi bawah kelas terendah. Sebagai pelengkap tahan pencilan, digunakan pula **jangkauan antarkuartil** $H = Q_3 - Q_1$.\n\n### B. Variansi (Ragam)\nVariansi mengukur rata-rata kuadrat simpangan setiap data terhadap rata-ratanya.\n\n- **Variansi Populasi ($\\sigma^2$)** (jika seluruh anggota populasi berukuran $N$ diamati):\n  $$\\sigma^2 = \\frac{1}{N}\\sum_{i=1}^{N} (x_i - \\mu)^2$$\n\n- **Variansi Sampel ($s^2$)** (menggunakan pembagi $n - 1$ sebagai penduga tak bias dari sampel berukuran $n$):\n  $$s^2 = \\frac{1}{n - 1}\\sum_{i=1}^{n} (x_i - \\bar{x})^2$$\n\nUntuk **data berkelompok** dengan titik tengah $x_i$ dan frekuensi $f_i$ ($N = \\sum f_i$):\n$$\\sigma^2 = \\frac{\\sum f_i (x_i - \\mu)^2}{\\sum f_i} \\qquad \\text{atau} \\qquad s^2 = \\frac{\\sum f_i (x_i - \\bar{x})^2}{(\\sum f_i) - 1}$$\n\n### C. Standar Deviasi (Simpangan Baku)\nStandar deviasi adalah akar kuadrat dari variansi sehingga memiliki satuan yang sama dengan data aslinya:\n$$\\sigma = \\sqrt{\\sigma^2} \\quad (\\text{populasi}) \\qquad \\text{dan} \\qquad s = \\sqrt{s^2} \\quad (\\text{sampel})$$\nSemakin kecil nilai standar deviasi, semakin homogen (mengelompok) data di sekitar rata-ratanya.\n\n**Contoh:** Diketahui populasi data $7, 9, 10, 11, 13$.\n\n1. Rata-rata populasi: $\\mu = \\frac{7 + 9 + 10 + 11 + 13}{5} = 10$\n2. Jumlah kuadrat simpangan: $(7-10)^2 + (9-10)^2 + (10-10)^2 + (11-10)^2 + (13-10)^2 = 9 + 1 + 0 + 1 + 9 = 20$\n3. Variansi populasi: $\\sigma^2 = \\frac{20}{5} = 4$\n4. Standar deviasi populasi: $\\sigma = \\sqrt{4} = 2$\n\n---\n\n## 3. Distribusi Normal\n**Distribusi normal** adalah distribusi peluang kontinu yang paling banyak dijumpai dalam fenomena alam dan sosial (misalnya tinggi badan, nilai ujian berskala besar, dan galat pengukuran). Peubah acak $X$ yang berdistribusi normal dengan rata-rata $\\mu$ dan variansi $\\sigma^2$ ditulis $X \\sim N(\\mu, \\sigma^2)$.\n\nFungsi kepadatan peluangnya berbentuk lonceng (*bell-shaped curve*):\n$$f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} e^{-\\frac{(x - \\mu)^2}{2\\sigma^2}}, \\quad -\\infty < x < \\infty$$\n\n### A. Sifat-Sifat Kurva Normal\n- Simetris terhadap garis vertikal $x = \\mu$, sehingga $\\text{Mean} = \\text{Median} = \\text{Modus} = \\mu$.\n- Puncak kurva berada di $x = \\mu$, dan kedua ujung kurva mendekati sumbu-$x$ tanpa pernah menyentuhnya (asimtotik).\n- Luas daerah di bawah kurva seluruhnya sama dengan $1$ (mewakili total peluang $100\\%$), dengan luas di sebelah kiri $\\mu$ sama dengan $0{,}5$ dan di sebelah kanan $\\mu$ sama dengan $0{,}5$.\n- Lebar kurva ditentukan oleh $\\sigma$: makin besar $\\sigma$, kurva makin landai dan melebar.\n\n### B. Aturan Empiris ($68\\text{--}95\\text{--}99{,}7$)\nPada setiap distribusi normal $N(\\mu, \\sigma^2)$:\n\n- Sekitar **$68\\%$** data berada pada selang $[\\mu - \\sigma,\\; \\mu + \\sigma]$.\n- Sekitar **$95\\%$** data berada pada selang $[\\mu - 2\\sigma,\\; \\mu + 2\\sigma]$.\n- Sekitar **$99{,}7\\%$** data berada pada selang $[\\mu - 3\\sigma,\\; \\mu + 3\\sigma]$.\n\n### C. Distribusi Normal Baku ($Z \\sim N(0, 1)$)\nUntuk menghitung peluang pada sembarang nilai $\\mu$ dan $\\sigma$, peubah acak $X$ ditransformasikan menjadi **skor baku ($Z$)** dengan rata-rata $0$ dan standar deviasi $1$:\n$$Z = \\frac{X - \\mu}{\\sigma}$$\n\nNilai peluang kumulatif $P(Z \\le z)$ dibaca dari **tabel distribusi normal baku**, dan memanfaatkan sifat simetri kurva:\n\n- $P(Z > z) = 1 - P(Z \\le z)$\n- $P(Z \\le -z) = P(Z \\ge z) = 1 - P(Z \\le z)$\n- $P(a < X < b) = P(z_a < Z < z_b) = P(Z \\le z_b) - P(Z \\le z_a)$\n\n**Contoh:** Massa apel hasil panen berdistribusi normal dengan $\\mu = 150\\text{ gram}$ dan $\\sigma = 10\\text{ gram}$. Jika diketahui $P(Z \\le 1{,}2) = 0{,}8849$, berapa peluang sebuah apel bermassa lebih dari $162\\text{ gram}$?\n\n1. Hitung skor-$Z$: $Z = \\frac{162 - 150}{10} = 1{,}2$\n2. Hitung peluang: $P(X > 162) = P(Z > 1{,}2) = 1 - P(Z \\le 1{,}2) = 1 - 0{,}8849 = 0{,}1151$ ($11{,}51\\%$).\n\n---\n\n## Ringkasan\nMempelajari ukuran pemusatan data (mean, median, modus) dan ukuran penyebaran data (jangkauan, variansi, standar deviasi) untuk data tunggal maupun berkelompok, serta konsep dan penerapan distribusi normal baku.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtl12-bab4-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "ukuran pemusatan",
+        "mean",
+        "data tunggal"
+      ],
+      "question_text": "Diketahui data nilai ulangan Matematika delapan siswa sebagai berikut: 6, 7, 8, 7, 9, 8, 7, 8. Nilai rata-rata (mean) dari data tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "7,0"
+        },
+        {
+          "key": "B",
+          "text": "7,5"
+        },
+        {
+          "key": "C",
+          "text": "8,0"
+        },
+        {
+          "key": "D",
+          "text": "8,5"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Jumlahkan seluruh delapan nilai terlebih dahulu, lalu bagi dengan banyak data (n = 8).",
+      "explanation": "Jumlah seluruh data = 6 + 7 + 8 + 7 + 9 + 8 + 7 + 8 = 60. Banyak data n = 8, sehingga mean = 60 / 8 = 7,5."
+    },
+    {
+      "source_id": "mtl12-bab4-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "ukuran penyebaran",
+        "jangkauan",
+        "data tunggal"
+      ],
+      "question_text": "Diketahui data berat badan (dalam kg) tujuh siswa: 48, 52, 55, 50, 62, 58, 49. Jangkauan (range) dari data tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "10"
+        },
+        {
+          "key": "B",
+          "text": "12"
+        },
+        {
+          "key": "C",
+          "text": "14"
+        },
+        {
+          "key": "D",
+          "text": "16"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Jangkauan adalah selisih antara nilai maksimum dan nilai minimum pada data.",
+      "explanation": "Nilai terbesar (x_maks) = 62 dan nilai terkecil (x_min) = 48. Maka jangkauan R = 62 - 48 = 14."
+    },
+    {
+      "source_id": "mtl12-bab4-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "ukuran penyebaran",
+        "variansi",
+        "standar deviasi"
+      ],
+      "question_text": "Suatu populasi kecil terdiri atas 5 data pengamatan: 7, 9, 10, 11, 13. Standar deviasi (simpangan baku) populasi dari data tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "1"
+        },
+        {
+          "key": "B",
+          "text": "2"
+        },
+        {
+          "key": "C",
+          "text": "4"
+        },
+        {
+          "key": "D",
+          "text": "5"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Hitung rata-rata populasi terlebih dahulu, lalu cari variansi populasi dengan membagi jumlah kuadrat simpangan oleh N = 5, dan tarik akarnya.",
+      "explanation": "Rata-rata mu = (7 + 9 + 10 + 11 + 13) / 5 = 50 / 5 = 10. Jumlah kuadrat simpangan = (7-10)^2 + (9-10)^2 + (10-10)^2 + (11-10)^2 + (13-10)^2 = 9 + 1 + 0 + 1 + 9 = 20. Variansi populasi = 20 / 5 = 4, sehingga standar deviasi populasi = akar(4) = 2."
+    },
+    {
+      "source_id": "mtl12-bab4-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "ukuran pemusatan",
+        "modus",
+        "data berkelompok"
+      ],
+      "question_text": "Perhatikan distribusi berat badan (dalam kg) 40 siswa berikut:\n- 41–45: 4 siswa\n- 46–50: 8 siswa\n- 51–55: 14 siswa\n- 56–60: 10 siswa\n- 61–65: 4 siswa\nModus dari data berkelompok tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "52,5"
+        },
+        {
+          "key": "B",
+          "text": "53,0"
+        },
+        {
+          "key": "C",
+          "text": "53,5"
+        },
+        {
+          "key": "D",
+          "text": "54,5"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Kelas modus adalah 51–55 dengan tepi bawah L_0 = 50,5 dan panjang kelas p = 5. Gunakan rumus Mo = L_0 + (d_1 / (d_1 + d_2)) * p.",
+      "explanation": "Kelas modus adalah 51–55 (frekuensi tertinggi = 14), sehingga L_0 = 51 - 0,5 = 50,5 dan panjang kelas p = 5. d_1 = 14 - 8 = 6 dan d_2 = 14 - 10 = 4. Jadi Mo = 50,5 + (6 / (6 + 4)) * 5 = 50,5 + (6/10) * 5 = 50,5 + 3 = 53,5."
+    },
+    {
+      "source_id": "mtl12-bab4-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "distribusi normal",
+        "skor z",
+        "peluang kontinu"
+      ],
+      "question_text": "Nilai ujian Matematika di suatu sekolah berdistribusi normal dengan rata-rata 70 dan standar deviasi 8. Jika diketahui P(Z <= 1,5) = 0,9332, peluang seorang siswa memperoleh nilai di antara 58 dan 82 adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "0,0668"
+        },
+        {
+          "key": "B",
+          "text": "0,4332"
+        },
+        {
+          "key": "C",
+          "text": "0,8664"
+        },
+        {
+          "key": "D",
+          "text": "0,9332"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Ubah batas 58 dan 82 menjadi skor baku Z = (X - mu) / sigma, lalu gunakan sifat simetri kurva normal.",
+      "explanation": "Untuk X = 58, Z_1 = (58 - 70) / 8 = -1,5. Untuk X = 82, Z_2 = (82 - 70) / 8 = 1,5. Karena kurva normal simetris, P(Z <= -1,5) = 1 - P(Z <= 1,5) = 1 - 0,9332 = 0,0668. Maka P(58 < X < 82) = P(-1,5 < Z < 1,5) = 0,9332 - 0,0668 = 0,8664."
+    }
+  ]
+}
