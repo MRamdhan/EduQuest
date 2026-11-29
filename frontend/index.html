@@ -18,6 +18,48 @@
 
   <!-- SweetAlert2 CSS via CDN -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+  <style>
+    /* Toast notifikasi responsif: ringkas di pojok kanan atas pada layar mobile */
+    @media (max-width: 640px) {
+      .swal2-container.eq-toast-container {
+        height: auto !important;
+        padding: 0.5rem 0.5rem 0 0.5rem !important;
+        justify-items: end !important;
+      }
+      .swal2-popup.swal2-toast.eq-toast-popup {
+        width: auto !important;
+        height: auto !important;
+        max-width: min(16rem, calc(100vw - 1rem)) !important;
+        padding: 0.45rem 0.65rem !important;
+        font-size: 0.8125rem !important;
+        border-radius: 0.75rem !important;
+        row-gap: 0 !important;
+        column-gap: 0.375rem !important;
+      }
+      .swal2-popup.swal2-toast.eq-toast-popup .swal2-icon {
+        width: 1.5em !important;
+        min-width: 1.5em !important;
+        height: 1.5em !important;
+        margin: 0 0.375rem 0 0 !important;
+      }
+      .swal2-popup.swal2-toast.eq-toast-popup .swal2-icon .swal2-icon-content {
+        font-size: 1em !important;
+      }
+      .swal2-popup.swal2-toast.eq-toast-popup .swal2-title {
+        margin: 0 !important;
+        font-size: 0.8125rem !important;
+        line-height: 1.25 !important;
+      }
+      .swal2-popup.swal2-toast.eq-toast-popup .swal2-html-container {
+        margin: 0.15rem 0 0 0 !important;
+        font-size: 0.75rem !important;
+        line-height: 1.35 !important;
+      }
+      .swal2-popup.swal2-toast.eq-toast-popup .swal2-timer-progress-bar {
+        height: 0.1875rem !important;
+      }
+    }
+  </style>
 
   <!-- KaTeX CSS untuk render rumus matematika -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">

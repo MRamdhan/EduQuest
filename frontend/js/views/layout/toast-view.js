@@ -63,6 +63,11 @@ export class ToastView {
       showConfirmButton: false,
       timer: options.timer ?? 3200,
       timerProgressBar: true,
+      customClass: {
+        container: 'eq-toast-container',
+        popup: 'eq-toast-popup',
+        ...(options.customClass || {})
+      },
       didOpen: (toastEl) => {
         toastEl.addEventListener('mouseenter', Swal.stopTimer);
         toastEl.addEventListener('mouseleave', Swal.resumeTimer);
