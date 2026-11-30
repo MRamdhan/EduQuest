@@ -8,12 +8,28 @@ import { formatDate, getInitials, jenjangText, xpPercent } from '../core/format.
 import { getRankAssetKey } from '../config/constants.js';
 import { renderHeartsInline } from './helpers.js';
 
+const HISTORY_PAGE_SIZE = 5;
+
+function buildHistoryPageList(current, total) {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, index) => index + 1);
+  }
+  const pages = [1];
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+  if (start > 2) pages.push('ellipsis-start');
+  for (let page = start; page <= end; page += 1) pages.push(page);
+  if (end < total - 1) pages.push('ellipsis-end');
+  pages.push(total);
+  return pages;
+}
+
 export class ProfileView {
   constructor(root) {
     this.root = root;
   }
 
-  render(state) {
+  render(state, options = {}) {
     const container = this.root.querySelector('#profile-root') || this.root;
     const user = state.user;
     const initial = getInitials(user.fullName);
@@ -31,30 +47,36 @@ export class ProfileView {
 
     const realHistory = state.profileQuizHistory;
     const hasRealHistory = Array.isArray(realHistory) && realHistory.length > 0;
-
-    const quizRows = hasRealHistory
-      ? realHistory.slice(0, 10).map((row, index) => {
-          const isLatest = index === 0;
-          const date = formatDate(row.started_at);
-          const difficulty = row.target_difficulty === 3 ? 'Sulit' : row.target_difficulty === 2 ? 'Sedang' : 'Dasar';
-          const title = row.material?.title || row.title || `Kuis Latihan #${row.id}`;
-          const submission = `${difficulty} · ${date}${isLatest ? ' · <span class="font-extrabold text-brand-700">Terbaru</span>' : ''}`;
-          const needsReview = Math.round(row.percent || 0) < 60;
-          return {
-            title,
-            sub: submission,
-            answer: `${row.correct_count}/${row.total_questions} benar`,
-            score: `${Math.round(row.percent || 0)}`,
-            xp: `+${row.xp_gained || 0} XP`,
-            highlight: isLatest,
-            materialId: row.material?.id || null,
-            statusText: needsReview ? 'Perlu diulang' : '✓ Selesai',
-            statusClass: needsReview
-              ? 'border border-amber-200 bg-amber-50 text-amber-700'
-              : 'border border-emerald-200 bg-emerald-50 text-emerald-700'
-          };
-        })
+    const totalHistory = hasRealHistory ? realHistory.length : 0;
+    const totalPages = Math.max(1, Math.ceil(totalHistory / HISTORY_PAGE_SIZE));
+    const currentPage = Math.min(Math.max(1, Number(options.historyPage) || 1), totalPages);
+    const firstIndex = (currentPage - 1) * HISTORY_PAGE_SIZE;
+    const visibleHistory = hasRealHistory
+      ? realHistory.slice(firstIndex, firstIndex + HISTORY_PAGE_SIZE)
       : [];
+    const lastIndex = firstIndex + visibleHistory.length;
+
+    const quizRows = visibleHistory.map((row, index) => {
+      const isLatest = firstIndex + index === 0;
+      const date = formatDate(row.started_at);
+      const difficulty = row.target_difficulty === 3 ? 'Sulit' : row.target_difficulty === 2 ? 'Sedang' : 'Dasar';
+      const title = row.material?.title || row.title || `Kuis Latihan #${row.id}`;
+      const submission = `${difficulty} · ${date}${isLatest ? ' · <span class="font-extrabold text-brand-700">Terbaru</span>' : ''}`;
+      const needsReview = Math.round(row.percent || 0) < 60;
+      return {
+        title,
+        sub: submission,
+        answer: `${row.correct_count}/${row.total_questions} benar`,
+        score: `${Math.round(row.percent || 0)}`,
+        xp: `+${row.xp_gained || 0} XP`,
+        highlight: isLatest,
+        materialId: row.material?.id || null,
+        statusText: needsReview ? 'Perlu diulang' : '✓ Selesai',
+        statusClass: needsReview
+          ? 'border border-amber-200 bg-amber-50 text-amber-700'
+          : 'border border-emerald-200 bg-emerald-50 text-emerald-700'
+      };
+    });
 
     const stats = state.profileStats;
     const totalMaterials = stats?.completed_materials ?? Object.keys(state.completedMaterials || {}).length;
@@ -294,47 +316,69 @@ export class ProfileView {
           </div>
 
           ${hasRealHistory && quizRows.length > 0 ? `
-            <div class="overflow-x-auto rounded-3xl border border-brand-100 bg-white p-4 shadow-xs sm:p-6">
-              <table class="min-w-[640px] w-full border-collapse text-left">
-                <thead>
-                  <tr class="border-b border-brand-100 text-[11px] font-extrabold text-slate-500">
-                    <th class="pb-3 pl-3">Kuis &amp; tanggal</th>
-                    <th class="pb-3">Jawaban</th>
-                    <th class="pb-3">Skor</th>
-                    <th class="pb-3">XP diraih</th>
-                    <th class="pb-3">Status</th>
-                    <th class="pb-3 pr-3 text-right">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-brand-100/70 text-xs sm:text-sm">
-                  ${quizRows.map(row => `
-                    <tr class="${row.highlight ? 'bg-brand-50/70' : ''}">
-                      <td class="rounded-l-2xl py-4 pl-3">
-                        <p class="font-display font-extrabold text-ink-900">${escapeHtml(row.title)}</p>
-                        <p class="mt-0.5 text-xs text-slate-500">${row.sub}</p>
-                      </td>
-                      <td class="py-4 font-bold text-ink-900">${row.answer}</td>
-                      <td class="py-4"><span class="font-display text-lg font-extrabold text-ink-900">${row.score}</span><span class="text-xs text-slate-500">/100</span></td>
-                      <td class="py-4 font-display font-extrabold text-brand-700">${row.xp}</td>
-                      <td class="py-4">
-                        <span class="inline-block rounded-full px-3 py-0.5 font-display text-xs font-extrabold ${row.statusClass}">
-                          ${row.statusText}
-                        </span>
-                      </td>
-                      <td class="rounded-r-2xl py-4 pr-3 text-right">
-                        <button type="button" data-action="start-quiz" ${row.materialId ? `data-material="${row.materialId}"` : ''}
-                          class="cursor-pointer rounded-xl border border-brand-600 bg-white px-4 py-2 font-display text-xs font-extrabold text-brand-700 transition hover:bg-brand-50">
-                          Ulangi Kuis
-                        </button>
-                      </td>
+            <div class="rounded-3xl border border-brand-100 bg-white p-4 shadow-xs sm:p-6">
+              <div class="overflow-x-auto">
+                <table class="min-w-[640px] w-full border-collapse text-left">
+                  <thead>
+                    <tr class="border-b border-brand-100 text-[11px] font-extrabold text-slate-500">
+                      <th class="pb-3 pl-3">Kuis &amp; tanggal</th>
+                      <th class="pb-3">Jawaban</th>
+                      <th class="pb-3">Skor</th>
+                      <th class="pb-3">XP diraih</th>
+                      <th class="pb-3">Status</th>
+                      <th class="pb-3 pr-3 text-right">Aksi</th>
                     </tr>
-                  `).join('')}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody class="divide-y divide-brand-100/70 text-xs sm:text-sm">
+                    ${quizRows.map(row => `
+                      <tr class="${row.highlight ? 'bg-brand-50/70' : ''}">
+                        <td class="rounded-l-2xl py-4 pl-3">
+                          <p class="font-display font-extrabold text-ink-900">${escapeHtml(row.title)}</p>
+                          <p class="mt-0.5 text-xs text-slate-500">${row.sub}</p>
+                        </td>
+                        <td class="py-4 font-bold text-ink-900">${row.answer}</td>
+                        <td class="py-4"><span class="font-display text-lg font-extrabold text-ink-900">${row.score}</span><span class="text-xs text-slate-500">/100</span></td>
+                        <td class="py-4 font-display font-extrabold text-brand-700">${row.xp}</td>
+                        <td class="py-4">
+                          <span class="inline-block rounded-full px-3 py-0.5 font-display text-xs font-extrabold ${row.statusClass}">
+                            ${row.statusText}
+                          </span>
+                        </td>
+                        <td class="rounded-r-2xl py-4 pr-3 text-right">
+                          <button type="button" data-action="start-quiz" ${row.materialId ? `data-material="${row.materialId}"` : ''}
+                            class="cursor-pointer rounded-xl border border-brand-600 bg-white px-4 py-2 font-display text-xs font-extrabold text-brand-700 transition hover:bg-brand-50">
+                            Ulangi Kuis
+                          </button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              ${totalPages > 1 ? `
+                <nav class="mt-4 flex flex-col items-center justify-between gap-3 border-t border-brand-100 px-2 pt-4 sm:flex-row" aria-label="Paginasi riwayat kuis">
+                  <p class="text-center text-xs font-semibold text-slate-500 sm:text-left">Menampilkan ${firstIndex + 1}–${lastIndex} dari ${totalHistory} kuis</p>
+                  <div class="flex flex-wrap items-center justify-center gap-1">
+                    <button type="button" data-action="profile-history-page" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''}
+                      class="cursor-pointer rounded-xl border border-brand-100 px-3 py-1.5 text-xs font-extrabold text-brand-700 transition hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40">‹</button>
+                    ${buildHistoryPageList(currentPage, totalPages).map(page => (
+                      typeof page === 'number'
+                        ? `<button type="button" data-action="profile-history-page" data-page="${page}" aria-current="${page === currentPage ? 'page' : 'false'}"
+                            class="cursor-pointer rounded-xl px-3 py-1.5 text-xs font-extrabold transition ${page === currentPage
+                              ? 'bg-brand-700 text-white'
+                              : 'border border-brand-100 text-brand-700 hover:bg-brand-50'}">${page}</button>`
+                        : `<span class="px-1.5 py-1.5 text-xs font-bold text-slate-400" aria-hidden="true">…</span>`
+                    )).join('')}
+                    <button type="button" data-action="profile-history-page" data-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''}
+                      class="cursor-pointer rounded-xl border border-brand-100 px-3 py-1.5 text-xs font-extrabold text-brand-700 transition hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40">›</button>
+                  </div>
+                </nav>
+              ` : ''}
 
               <div class="mt-4 flex flex-col justify-between gap-2 border-t border-brand-100 px-2 pt-4 text-xs text-slate-500 sm:flex-row sm:items-center">
                 <span>Total ${displayTotalXp.toLocaleString('id-ID')} XP terkumpul dari aktivitas belajarmu.</span>
-                <button type="button" data-action="start-quiz" class="cursor-pointer font-display font-extrabold text-brand-700 hover:underline">
+                <button type="button" data-action="start-quiz" class="cursor-pointer self-start font-display font-extrabold text-brand-700 hover:underline sm:self-auto">
                   Mulai Kuis Baru &rarr;
                 </button>
               </div>

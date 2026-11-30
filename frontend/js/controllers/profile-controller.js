@@ -8,6 +8,14 @@ export class ProfileController extends BaseController {
   mount() {
     this.view = new ProfileView(this.root);
     this.dataRequested = false;
+    this.historyPage = 1;
+    this.bind('click', '[data-action="profile-history-page"]', (event, target) => {
+      if (target.disabled) return;
+      const nextPage = Number(target.dataset.page) || 1;
+      if (nextPage === this.historyPage) return;
+      this.historyPage = nextPage;
+      this.render();
+    });
     this.subscribe();
     this.render();
     this.loadProfileData();
@@ -28,6 +36,6 @@ export class ProfileController extends BaseController {
     if (!this.dataRequested && !state.profileStats && state.isLoggedIn) {
       this.loadProfileData();
     }
-    this.view.render(state);
+    this.view.render(state, { historyPage: this.historyPage });
   }
 }
