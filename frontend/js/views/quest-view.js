@@ -200,13 +200,13 @@ export class QuestView {
         || subject.materials?.[0]?.title
         || 'Materi belum tersedia di backend';
       return `
-        <div class="flex flex-col justify-between rounded-3xl bg-white p-6 shadow-xs ${active ? 'border-2 border-brand-700' : 'border border-brand-100'} ${hasMaterials ? '' : 'opacity-90'}">
+        <div class="flex min-w-0 flex-col justify-between rounded-3xl bg-white p-5 shadow-xs sm:p-6 ${active ? 'border-2 border-brand-700' : 'border border-brand-100'} ${hasMaterials ? '' : 'opacity-90'}">
           <div>
             <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-3.5">
+              <div class="flex min-w-0 items-center gap-3.5">
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-brand-100 bg-brand-50 text-xl">${escapeHtml(subject.icon || subjectEmoji(subject.name))}</span>
-                <div>
-                  <h3 class="font-display text-lg font-extrabold text-ink-900">${escapeHtml(subject.name)}</h3>
+                <div class="min-w-0">
+                  <h3 class="truncate font-display text-lg font-extrabold text-ink-900">${escapeHtml(subject.name)}</h3>
                   <p class="line-clamp-1 text-xs text-slate-500">${escapeHtml(firstTopic)}</p>
                 </div>
               </div>
@@ -287,7 +287,7 @@ export class QuestView {
             </div>
           </div>
           ${subject ? `
-            <span class="shrink-0 self-start rounded-full bg-white px-4 py-2 font-display text-xs font-extrabold text-brand-700 ring-1 ring-brand-100 sm:self-auto">
+            <span class="max-w-full shrink-0 self-start truncate rounded-full bg-white px-4 py-2 font-display text-xs font-extrabold text-brand-700 ring-1 ring-brand-100 sm:self-auto">
               ${escapeHtml(subject.name)} · ${subject.lives}/${subject.maxLives} nyawa
             </span>
           ` : ''}

@@ -339,11 +339,11 @@ export class QuizView {
     }
 
     return `
-      <article class="flex flex-col justify-between rounded-3xl border border-brand-100 bg-white p-5 shadow-xs transition hover:border-brand-200">
+      <article class="flex min-w-0 flex-col justify-between rounded-3xl border border-brand-100 bg-white p-4 shadow-xs transition hover:border-brand-200 sm:p-5">
         <div>
           <div class="flex items-start gap-3">
             <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-brand-100 bg-brand-50 text-xl">${escapeHtml(item.icon)}</span>
-            <div class="min-w-0">
+            <div class="min-w-0 flex-1">
               <h3 class="line-clamp-2 font-display text-base font-extrabold leading-snug text-ink-900">${escapeHtml(item.title)}</h3>
               <p class="mt-0.5 truncate text-xs text-slate-500">${escapeHtml(item.subjectName)} / ${escapeHtml(item.topic)}</p>
             </div>
@@ -380,19 +380,35 @@ export class QuizView {
     const firstIndex = (currentPage - 1) * QUIZ_PAGE_SIZE;
     const visibleItems = filtered.slice(firstIndex, firstIndex + QUIZ_PAGE_SIZE);
     const lastIndex = firstIndex + visibleItems.length;
+    const buildPageList = (current, total) => {
+      if (total <= 7) {
+        return Array.from({ length: total }, (_, index) => index + 1);
+      }
+      const pages = [1];
+      const start = Math.max(2, current - 1);
+      const end = Math.min(total - 1, current + 1);
+      if (start > 2) pages.push('ellipsis-start');
+      for (let p = start; p <= end; p += 1) pages.push(p);
+      if (end < total - 1) pages.push('ellipsis-end');
+      pages.push(total);
+      return pages;
+    };
+
     const pagination = totalPages > 1
       ? `
         <nav class="col-span-full flex flex-col items-center justify-between gap-3 border-t border-brand-100 pt-4 sm:flex-row" aria-label="Paginasi daftar kuis">
-          <p class="text-xs font-semibold text-slate-500">Menampilkan ${firstIndex + 1}–${lastIndex} dari ${filtered.length} kuis</p>
-          <div class="flex items-center gap-1">
+          <p class="text-center text-xs font-semibold text-slate-500 sm:text-left">Menampilkan ${firstIndex + 1}–${lastIndex} dari ${filtered.length} kuis</p>
+          <div class="flex flex-wrap items-center justify-center gap-1">
             <button type="button" data-action="quiz-page" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''}
               class="rounded-xl border border-brand-100 px-3 py-1.5 text-xs font-extrabold text-brand-700 transition hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40">‹</button>
-            ${Array.from({ length: totalPages }, (_, index) => index + 1).map(page => `
-              <button type="button" data-action="quiz-page" data-page="${page}" aria-current="${page === currentPage ? 'page' : 'false'}"
-                class="rounded-xl px-3 py-1.5 text-xs font-extrabold transition ${page === currentPage
-                  ? 'bg-brand-700 text-white'
-                  : 'border border-brand-100 text-brand-700 hover:bg-brand-50'}">${page}</button>
-            `).join('')}
+            ${buildPageList(currentPage, totalPages).map(page => (
+              typeof page === 'number'
+                ? `<button type="button" data-action="quiz-page" data-page="${page}" aria-current="${page === currentPage ? 'page' : 'false'}"
+                    class="rounded-xl px-3 py-1.5 text-xs font-extrabold transition ${page === currentPage
+                      ? 'bg-brand-700 text-white'
+                      : 'border border-brand-100 text-brand-700 hover:bg-brand-50'}">${page}</button>`
+                : `<span class="px-1.5 py-1.5 text-xs font-bold text-slate-400" aria-hidden="true">…</span>`
+            )).join('')}
             <button type="button" data-action="quiz-page" data-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''}
               class="rounded-xl border border-brand-100 px-3 py-1.5 text-xs font-extrabold text-brand-700 transition hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40">›</button>
           </div>
@@ -468,26 +484,26 @@ export class QuizView {
     }).join('');
 
     return `
-      <div class="mx-auto max-w-6xl space-y-6">
+      <div class="mx-auto max-w-6xl space-y-5 sm:space-y-6">
         <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
           <div>
-            <h1 class="font-display text-3xl font-extrabold text-ink-900">Kuis</h1>
-            <p class="mt-1 text-sm text-slate-600">Tuntaskan tantangan quest yang terbuka dan pantau hasil kuis sebelumnya.</p>
+            <h1 class="font-display text-2xl font-extrabold text-ink-900 sm:text-3xl">Kuis</h1>
+            <p class="mt-1 text-xs text-slate-600 sm:text-sm">Tuntaskan tantangan quest yang terbuka dan pantau hasil kuis sebelumnya.</p>
           </div>
           <span class="inline-flex self-start rounded-full bg-brand-100 px-4 py-1.5 font-display text-xs font-extrabold text-brand-700">
             ${escapeHtml(jenjangText(user))}
           </span>
         </div>
 
-        <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-card sm:p-6">
+        <div class="rounded-3xl border border-brand-100 bg-white p-4 shadow-card sm:p-6">
           <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div class="flex items-start gap-4">
-              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+            <div class="flex min-w-0 items-start gap-3.5 sm:gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 sm:h-12 sm:w-12">
                 <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                 </svg>
               </span>
-              <div>
+              <div class="min-w-0">
                 <h2 class="font-display text-lg font-extrabold text-ink-900 sm:text-xl">
                   ${readyItems.length > 0 ? `Ada ${readyItems.length} kuis siap dikerjakan` : 'Belum ada kuis siap dikerjakan'}
                 </h2>
@@ -496,13 +512,13 @@ export class QuizView {
             </div>
             ${featured ? `
               <button type="button" data-action="preview-quiz" data-material="${featured.id}"
-                class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-brand-700 px-5 py-2.5 font-display text-sm font-extrabold text-white shadow-btn transition hover:bg-brand-600">
+                class="inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-brand-700 px-5 py-2.5 font-display text-sm font-extrabold text-white shadow-btn transition hover:bg-brand-600 sm:w-auto">
                 Mulai Kuis
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
               </button>
             ` : `
               <button type="button" data-action="go" data-route="/quest"
-                class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-brand-700 px-5 py-2.5 font-display text-sm font-extrabold text-white shadow-btn transition hover:bg-brand-600">
+                class="inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-brand-700 px-5 py-2.5 font-display text-sm font-extrabold text-white shadow-btn transition hover:bg-brand-600 sm:w-auto">
                 Jelajahi Quest
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
               </button>
@@ -510,9 +526,9 @@ export class QuizView {
           </div>
 
           <div class="mt-4 flex flex-col justify-between gap-2 rounded-2xl bg-brand-50/70 px-4 py-3 text-xs sm:flex-row sm:items-center">
-            <div class="flex items-center gap-2 text-slate-700">
-              <span>${featured ? escapeHtml(featured.icon) : '🎯'}</span>
-              <span>
+            <div class="flex min-w-0 items-start gap-2 text-slate-700 sm:items-center">
+              <span class="shrink-0">${featured ? escapeHtml(featured.icon) : '🎯'}</span>
+              <span class="min-w-0">
                 ${featured
                   ? `Lanjutkan dengan <span class="font-bold text-ink-900">${escapeHtml(featured.title)}</span>: ${featured.questionCount} soal tingkat ${escapeHtml(featured.difficultyLabel.toLowerCase())}, maksimal ${featured.maxXp} XP.`
                   : 'Selesaikan materi di Quest untuk membuka tantangan kuis dan meraih XP tambahan.'}
@@ -523,13 +539,13 @@ export class QuizView {
         </div>
 
         <div>
-          <h2 class="font-display text-xl font-extrabold text-ink-900">Jelajahi kuis berdasarkan materi</h2>
-          <p class="mt-0.5 text-sm text-slate-600">${formatNumber(quizzesSubmitted)} kuis telah selesai. Kuis yang belum dikerjakan diprioritaskan di atas.</p>
+          <h2 class="font-display text-lg font-extrabold text-ink-900 sm:text-xl">Jelajahi kuis berdasarkan materi</h2>
+          <p class="mt-0.5 text-xs text-slate-600 sm:text-sm">${formatNumber(quizzesSubmitted)} kuis telah selesai. Kuis yang belum dikerjakan diprioritaskan di atas.</p>
         </div>
 
-        <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+        <div class="rounded-3xl border border-brand-100 bg-white p-4 shadow-xs sm:p-5">
           <div class="flex flex-col gap-4 sm:flex-row sm:items-end">
-            <div class="flex-1">
+            <div class="min-w-0 flex-1">
               <label class="mb-1.5 block text-xs font-extrabold text-ink-900">Cari kuis</label>
               <div class="relative">
                 <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -539,7 +555,7 @@ export class QuizView {
                   class="w-full rounded-2xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-ink-900 outline-none transition focus:border-brand-400" />
               </div>
             </div>
-            <div class="sm:w-64">
+            <div class="w-full sm:w-64">
               <label class="mb-1.5 block text-xs font-extrabold text-ink-900">Mata pelajaran</label>
               <select data-quiz-subject
                 class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink-900 outline-none transition focus:border-brand-400">
@@ -549,9 +565,11 @@ export class QuizView {
             </div>
           </div>
 
-          <div class="mt-4 flex flex-wrap items-center gap-2">
-            <span class="mr-1 text-xs font-extrabold text-ink-900">Status</span>
-            ${statusTabs}
+          <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+            <span class="text-xs font-extrabold text-ink-900 sm:mr-1">Status</span>
+            <div class="flex flex-wrap items-center gap-2">
+              ${statusTabs}
+            </div>
           </div>
         </div>
 
@@ -561,7 +579,7 @@ export class QuizView {
           <p>Nyawa terpisah per mapel (maks. ${maxLives}), pulih 1 nyawa tiap 5 menit. Jawaban salah mengurangi 1 nyawa mapel; maksimal 2 jawaban per soal. Jika nyawa habis, kuis berakhir dan ringkasan ditampilkan. Membaca materi tetap tersedia.</p>
         </div>
 
-        <div id="quiz-cards-grid" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div id="quiz-cards-grid" class="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           ${this.renderQuizGridContent(items, filter)}
         </div>
       </div>
