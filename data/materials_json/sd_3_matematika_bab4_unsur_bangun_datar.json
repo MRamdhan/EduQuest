@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_iii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Unsur-Unsur Bangun Datar",
+    "slug": "sd-3-matematika-unsur-bangun-datar",
+    "kelas": 3,
+    "topic": "Unsur-Unsur Bangun Datar",
+    "topic_code": "MTK3-BAB4",
+    "summary": "Mengenal sisi dan sudut pada bangun datar, serta membedakan garis tegak lurus dan garis sejajar.",
+    "source": "Matematika untuk SD/MI Kelas III (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 4,
+    "status": "published",
+    "content": "# Unsur-Unsur Bangun Datar\n\n## Tujuan Pembelajaran\n- Menyebutkan sisi pada bangun datar.\n- Mengenal sudut pada bangun datar.\n- Membedakan garis tegak lurus dan garis sejajar.\n- Menemukan unsur bangun datar pada benda di sekitar.\n\n---\n\n## 1. Sisi pada Bangun Datar\nBangun datar memiliki **sisi**, yaitu garis yang membatasi bangun. Sisi dapat berupa garis lurus atau garis lengkung.\n\nContoh:\n- Persegi memiliki $4$ sisi sama panjang.\n- Persegi panjang memiliki $4$ sisi, dengan sisi yang berhadapan sama panjang.\n- Segitiga memiliki $3$ sisi.\n- Lingkaran memiliki $1$ sisi lengkung.\n\nBanyak sisi dapat dihitung dengan menelusuri batas bangun satu per satu.\n\n## 2. Sudut pada Bangun Datar\n**Sudut** terbentuk ketika dua garis berpotongan atau bertemu di satu titik. Titik pertemuan disebut titik sudut.\n\nJenis sudut yang dipelajari:\n- **Sudut siku-siku**, besarnya $90$ derajat, seperti sudut pada persegi.\n- **Sudut lancip**, lebih kecil dari $90$ derajat, seperti sudut pada segitiga lancip.\n- **Sudut tumpul**, lebih besar dari $90$ derajat tetapi kurang dari $180$ derajat.\n\nPersegi dan persegi panjang memiliki $4$ sudut siku-siku. Segitiga memiliki $3$ sudut. Jumlah besar sudut pada segitiga adalah $180$ derajat.\n\n## 3. Garis Tegak Lurus\nDua garis disebut **tegak lurus** jika berpotongan membentuk sudut siku-siku ($90$ derajat). Lambangnya $\\perp$.\n\nContoh: pada persegi, sisi yang berdekatan saling tegak lurus. Pada pintu, tepi vertikal dan tepi horizontal saling tegak lurus.\n\n## 4. Garis Sejajar\nDua garis disebut **sejajar** jika tidak pernah berpotongan walaupun diperpanjang. Lambangnya $\\parallel$.\n\nContoh: rel kereta api, garis pada buku tulis, dan sisi yang berhadapan pada persegi panjang.\n\n## 5. Unsur Bangun Datar di Sekitar Kita\nAmatilah benda di kelasmu:\n- Papan tulis berbentuk persegi panjang, memiliki $4$ sisi dan $4$ sudut siku-siku.\n- Jendela dapat memiliki sisi-sisi yang sejajar.\n- Jam dinding berbentuk lingkaran dengan sisi lengkung.\n\n---\n\n## Ringkasan\nBangun datar memiliki sisi dan sudut. Sisi adalah garis batas bangun, sedangkan sudut terbentuk dari dua garis yang bertemu. Garis tegak lurus berpotongan membentuk sudut siku-siku, sedangkan garis sejajar tidak pernah berpotongan.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk3-bab4-q01",
+      "difficulty": 1,
+      "concept_tags": ["sisi bangun datar"],
+      "question_text": "Bangun datar yang memiliki $3$ sisi adalah ...",
+      "options": [
+        {"key": "A", "text": "persegi"},
+        {"key": "B", "text": "segitiga"},
+        {"key": "C", "text": "lingkaran"},
+        {"key": "D", "text": "persegi panjang"}
+      ],
+      "correct_option": "B",
+      "hint": "Namanya diawali kata 'segi' yang berarti tiga.",
+      "explanation": "Segitiga memiliki $3$ sisi."
+    },
+    {
+      "source_id": "mtk3-bab4-q02",
+      "difficulty": 1,
+      "concept_tags": ["sudut siku-siku"],
+      "question_text": "Sudut yang besarnya $90$ derajat disebut sudut ...",
+      "options": [
+        {"key": "A", "text": "lancip"},
+        {"key": "B", "text": "tumpul"},
+        {"key": "C", "text": "siku-siku"},
+        {"key": "D", "text": "lurus"}
+      ],
+      "correct_option": "C",
+      "hint": "Sudut ini terdapat pada persegi.",
+      "explanation": "Sudut $90$ derajat disebut sudut siku-siku."
+    },
+    {
+      "source_id": "mtk3-bab4-q03",
+      "difficulty": 2,
+      "concept_tags": ["sudut bangun datar"],
+      "question_text": "Persegi memiliki ... sudut siku-siku.",
+      "options": [
+        {"key": "A", "text": "$2$"},
+        {"key": "B", "text": "$3$"},
+        {"key": "C", "text": "$4$"},
+        {"key": "D", "text": "$5$"}
+      ],
+      "correct_option": "C",
+      "hint": "Setiap sudut pada persegi besarnya $90$ derajat.",
+      "explanation": "Persegi memiliki $4$ sudut siku-siku."
+    },
+    {
+      "source_id": "mtk3-bab4-q04",
+      "difficulty": 2,
+      "concept_tags": ["garis sejajar"],
+      "question_text": "Dua garis yang tidak pernah berpotongan walaupun diperpanjang disebut garis ...",
+      "options": [
+        {"key": "A", "text": "tegak lurus"},
+        {"key": "B", "text": "sejajar"},
+        {"key": "C", "text": "berpotongan"},
+        {"key": "D", "text": "lengkung"}
+      ],
+      "correct_option": "B",
+      "hint": "Contohnya rel kereta api.",
+      "explanation": "Garis sejajar tidak pernah berpotongan."
+    },
+    {
+      "source_id": "mtk3-bab4-q05",
+      "difficulty": 3,
+      "concept_tags": ["garis tegak lurus"],
+      "question_text": "Dua garis yang berpotongan membentuk sudut $90$ derajat disebut ...",
+      "options": [
+        {"key": "A", "text": "garis sejajar"},
+        {"key": "B", "text": "garis tegak lurus"},
+        {"key": "C", "text": "garis lengkung"},
+        {"key": "D", "text": "garis bilangan"}
+      ],
+      "correct_option": "B",
+      "hint": "Sudut yang terbentuk adalah sudut siku-siku.",
+      "explanation": "Garis yang berpotongan tegak lurus membentuk sudut siku-siku."
+    },
+    {
+      "source_id": "mtk3-bab4-q06",
+      "difficulty": 3,
+      "concept_tags": ["unsur bangun datar"],
+      "question_text": "Bangun datar yang memiliki $4$ sisi sama panjang dan $4$ sudut siku-siku adalah ...",
+      "options": [
+        {"key": "A", "text": "persegi panjang"},
+        {"key": "B", "text": "persegi"},
+        {"key": "C", "text": "segitiga"},
+        {"key": "D", "text": "lingkaran"}
+      ],
+      "correct_option": "B",
+      "hint": "Semua sisinya sama panjang.",
+      "explanation": "Persegi memiliki $4$ sisi sama panjang dan $4$ sudut siku-siku."
+    }
+  ]
+}

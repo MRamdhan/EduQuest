@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_vii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Gerak dan Gaya",
+    "slug": "smp-7-ipa-gerak-dan-gaya",
+    "kelas": 7,
+    "topic": "Gerak dan Gaya",
+    "topic_code": "IPA7-BAB4",
+    "summary": "Memahami perpindahan dan jarak tempuh, kelajuan, kecepatan, percepatan, macam-macam gaya, serta Hukum Newton I, II, dan III.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas VII (Edisi Revisi, Kemendikbudristek)",
+    "estimated_minutes": 20,
+    "order": 4,
+    "status": "published",
+    "content": "# Gerak dan Gaya\n\n## Tujuan Pembelajaran\n- Membedakan jarak tempuh dan perpindahan serta kelajuan dan kecepatan.\n- Menghitung kelajuan, kecepatan, dan percepatan suatu benda.\n- Menjelaskan pengertian gaya, resultan gaya, dan macam-macam gaya.\n- Menjelaskan bunyi dan penerapan Hukum I, II, dan III Newton.\n\n---\n\n## 1. Gerak, Jarak Tempuh, dan Perpindahan\nSuatu benda dikatakan **bergerak** jika posisinya berubah terhadap titik acuan yang dipilih. Gerak bersifat relatif: orang yang duduk di dalam bus melihat pohon di tepi jalan seolah bergerak, padahal yang bergerak adalah bus. Peristiwa ini disebut **gerak semu**.\n\n- **Jarak tempuh** adalah panjang seluruh lintasan yang dilalui benda.\n- **Perpindahan** adalah perubahan posisi dari posisi awal ke posisi akhir, diukur dengan garis lurus dan memperhatikan arah.\n\n$$\\Delta x = x_t - x_0$$\n\nContoh: rumah berada pada $x_0 = 0$ m dan sekolah pada $x_t = 100$ m. Perpindahan dari rumah ke sekolah adalah $100$ m. Jika kemudian kamu kembali pulang, perpindahan totalnya $0$ m, tetapi jarak tempuhnya $200$ m.\n\n## 2. Kelajuan dan Kecepatan\n**Kelajuan** adalah jarak tempuh dibagi waktu, termasuk besaran skalar karena tidak memperhatikan arah. **Kecepatan** adalah perpindahan dibagi selang waktu, termasuk besaran vektor karena memiliki nilai dan arah.\n\n$$v = \\frac{s}{t}, \\qquad \\bar{v} = \\frac{\\sum s}{\\sum t}, \\qquad \\bar{v} = \\frac{\\Delta x}{\\Delta t}$$\n\nContoh: kamu berjalan $100$ m dalam $25$ s, maka kelajuanmu $v = \\frac{100}{25} = 4\\ \\text{m/s}$. Kelajuan rata-rata dipakai karena kelajuan benda jarang tetap; kelajuan yang tetap dalam waktu singkat disebut kelajuan sesaat.\n\n## 3. Percepatan\n**Percepatan** adalah perubahan kecepatan tiap satuan waktu. Benda yang meluncur pada bidang miring makin cepat, sedangkan mobil yang direm mengalami perlambatan.\n\n$$a = \\frac{v_t - v_0}{t_t - t_0}$$\n\nNilai $a$ positif untuk gerak dipercepat beraturan dan negatif untuk gerak diperlambat beraturan. Satuan percepatan adalah $\\text{m/s}^2$.\n\n## 4. Gaya dan Resultan Gaya\n**Gaya** adalah dorongan atau tarikan yang dapat mengubah kecepatan, arah gerak, dan bentuk benda. Gaya termasuk besaran vektor sehingga dilukiskan dengan anak panah.\n\nJika dua gaya berlawanan arah bekerja pada benda, resultannya adalah selisih keduanya:\n\n$$R = F_1 + (-F_2)$$\n\nJika gaya-gaya segaris dan searah, resultannya adalah jumlah semua gaya: $R = F_1 + F_2 + F_3 + \\dots$. Bila resultan gaya nol, benda tetap diam atau bergerak lurus beraturan.\n\nMacam-macam gaya yang dipelajari antara lain gaya otot, gaya pegas, gaya magnet, gaya listrik, gaya mesin, gaya gravitasi, dan gaya gesek.\n\n## 5. Gaya Gesek\n**Gaya gesek** muncul ketika dua permukaan saling bergesekan dan arahnya berlawanan dengan arah gerak benda. Gaya gesek dipengaruhi kekasaran permukaan dan berat benda, tetapi tidak dipengaruhi luas permukaan.\n\n- **Gaya gesek statis** bekerja saat benda belum bergerak, sehingga dorongan pertama terasa lebih berat.\n- **Gaya gesek kinetis** bekerja setelah benda bergerak.\n\nGaya gesek menguntungkan, misalnya pada ban dan sepatu karet agar tidak terpeleset. Gaya gesek merugikan, misalnya pada rantai sepeda motor yang aus, sehingga perlu oli sebagai pelicin.\n\n## 6. Hukum Newton\n**Hukum I Newton** menyatakan bahwa jika resultan gaya pada benda nol, benda yang diam tetap diam dan benda yang bergerak tetap bergerak lurus beraturan. Sifat benda mempertahankan keadaan geraknya disebut **kelembaman**. Semakin besar massa benda, semakin besar kelembamannya sehingga semakin sulit diubah geraknya.\n\n**Hukum II Newton** menyatakan bahwa percepatan benda sebanding dengan gaya yang bekerja dan berbanding terbalik dengan massa benda. Arah percepatan sama dengan arah gaya.\n\n$$F = m\\,a$$\n\nContoh: benda bermassa $4$ kg didorong dengan gaya $10$ N, maka $a = \\frac{F}{m} = \\frac{10}{4} = 2{,}5\\ \\text{m/s}^2$.\n\n**Hukum III Newton** menyatakan bahwa setiap gaya aksi menimbulkan gaya reaksi yang sama besar tetapi berlawanan arah. Gaya aksi dan reaksi bekerja pada dua benda yang berbeda.\n\n$$F_{aksi} = -F_{reaksi}$$\n\nContoh: saat roket menyemburkan gas ke bawah, gas mendorong roket ke atas. Saat mencangkul, tangan memberi gaya pada tanah dan tanah memberi gaya balik pada tangan.\n\n---\n\n## Ringkasan\nGerak diukur dengan jarak tempuh dan perpindahan. Kelajuan adalah jarak per waktu, sedangkan kecepatan adalah perpindahan per waktu dan memiliki arah. Percepatan mengukur perubahan kecepatan. Gaya dapat mengubah gerak dan bentuk benda, dan Hukum Newton I, II, dan III menjelaskan hubungan antara gaya, massa, dan gerak.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa7-bab4-q01",
+      "difficulty": 1,
+      "concept_tags": ["perpindahan"],
+      "question_text": "Seorang siswa berjalan dari rumah ke sekolah sejauh $100$ m, lalu kembali ke rumah. Jarak tempuh dan perpindahannya berturut-turut adalah ...",
+      "options": [
+        {"key": "A", "text": "$0$ m dan $200$ m"},
+        {"key": "B", "text": "$100$ m dan $0$ m"},
+        {"key": "C", "text": "$200$ m dan $0$ m"},
+        {"key": "D", "text": "$200$ m dan $200$ m"}
+      ],
+      "correct_option": "C",
+      "hint": "Perpindahan hanya melihat posisi awal dan akhir.",
+      "explanation": "Jarak tempuh $= 100 + 100 = 200$ m, sedangkan perpindahan $= 0$ m karena kembali ke posisi awal."
+    },
+    {
+      "source_id": "ipa7-bab4-q02",
+      "difficulty": 1,
+      "concept_tags": ["hukum newton"],
+      "question_text": "Sifat benda yang cenderung mempertahankan keadaan geraknya disebut ...",
+      "options": [
+        {"key": "A", "text": "gaya gesek"},
+        {"key": "B", "text": "kelembaman"},
+        {"key": "C", "text": "percepatan"},
+        {"key": "D", "text": "resultan gaya"}
+      ],
+      "correct_option": "B",
+      "hint": "Sifat ini dijelaskan oleh Hukum I Newton.",
+      "explanation": "Kelembaman adalah sifat benda mempertahankan keadaan diam atau geraknya, dijelaskan oleh Hukum I Newton."
+    },
+    {
+      "source_id": "ipa7-bab4-q03",
+      "difficulty": 2,
+      "concept_tags": ["kelajuan"],
+      "question_text": "Seorang pelari menempuh jarak $150$ m dalam waktu $30$ s. Kelajuan rata-ratanya adalah ...",
+      "options": [
+        {"key": "A", "text": "$3$ m/s"},
+        {"key": "B", "text": "$5$ m/s"},
+        {"key": "C", "text": "$15$ m/s"},
+        {"key": "D", "text": "$45$ m/s"}
+      ],
+      "correct_option": "B",
+      "hint": "$v = s / t$.",
+      "explanation": "$v = \\frac{150}{30} = 5$ m/s."
+    },
+    {
+      "source_id": "ipa7-bab4-q04",
+      "difficulty": 2,
+      "concept_tags": ["hukum newton", "gaya"],
+      "question_text": "Sebuah benda bermassa $4$ kg didorong dengan gaya $10$ N. Percepatan benda tersebut adalah ...",
+      "options": [
+        {"key": "A", "text": "$0{,}4\\ \\text{m/s}^2$"},
+        {"key": "B", "text": "$2{,}5\\ \\text{m/s}^2$"},
+        {"key": "C", "text": "$6\\ \\text{m/s}^2$"},
+        {"key": "D", "text": "$40\\ \\text{m/s}^2$"}
+      ],
+      "correct_option": "B",
+      "hint": "$a = F / m$.",
+      "explanation": "$a = \\frac{10}{4} = 2{,}5\\ \\text{m/s}^2$."
+    },
+    {
+      "source_id": "ipa7-bab4-q05",
+      "difficulty": 3,
+      "concept_tags": ["resultan gaya"],
+      "question_text": "Dua siswa mendorong meja dari arah berlawanan. Siswa pertama memberi gaya $12$ N dan siswa kedua $8$ N. Resultan gaya pada meja adalah ...",
+      "options": [
+        {"key": "A", "text": "$4$ N ke arah siswa pertama"},
+        {"key": "B", "text": "$4$ N ke arah siswa kedua"},
+        {"key": "C", "text": "$20$ N ke arah siswa pertama"},
+        {"key": "D", "text": "$20$ N ke arah siswa kedua"}
+      ],
+      "correct_option": "A",
+      "hint": "Gaya berlawanan arah dikurangkan.",
+      "explanation": "Resultan $= 12 - 8 = 4$ N, searah dengan gaya yang lebih besar yaitu dorongan siswa pertama."
+    },
+    {
+      "source_id": "ipa7-bab4-q06",
+      "difficulty": 3,
+      "concept_tags": ["hukum newton"],
+      "question_text": "Roket dapat meluncur ke atas karena gas disemburkan ke bawah. Peristiwa ini merupakan penerapan ...",
+      "options": [
+        {"key": "A", "text": "Hukum I Newton"},
+        {"key": "B", "text": "Hukum II Newton"},
+        {"key": "C", "text": "Hukum III Newton"},
+        {"key": "D", "text": "hukum kekekalan energi"}
+      ],
+      "correct_option": "C",
+      "hint": "Ada gaya aksi dan gaya reaksi pada dua benda berbeda.",
+      "explanation": "Gas yang disemburkan ke bawah (aksi) menghasilkan gaya dorong roket ke atas (reaksi), sesuai Hukum III Newton."
+    }
+  ]
+}

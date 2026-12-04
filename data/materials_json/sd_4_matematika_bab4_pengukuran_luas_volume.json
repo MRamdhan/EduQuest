@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_iv",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Pengukuran Luas dan Volume",
+    "slug": "sd-4-matematika-pengukuran-luas-volume",
+    "kelas": 4,
+    "topic": "Pengukuran Luas dan Volume",
+    "topic_code": "MTK4-BAB4",
+    "summary": "Mengukur dan menduga luas serta volume dengan satuan tidak baku dan satuan baku.",
+    "source": "Matematika untuk SD/MI Kelas IV (Kemendikbudristek 2022)",
+    "estimated_minutes": 20,
+    "order": 4,
+    "status": "published",
+    "content": "# Pengukuran Luas dan Volume\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Mengukur dan menduga **luas** dengan satuan tidak baku dan baku.\n- Mengukur dan menduga **volume** dengan satuan tidak baku dan baku.\n\n---\n\n## 1. Luas\nLuas adalah ukuran daerah yang ditutupi suatu bangun datar.\n\n- **Satuan tidak baku:** misalnya jumlah ubin, kartu, atau kertas origami yang menutupi permukaan.\n- **Satuan baku:** misalnya sentimeter persegi ($\\text{cm}^2$) dan meter persegi ($\\text{m}^2$).\n\nLuas persegi panjang dengan panjang $p$ dan lebar $l$:\n$$L = p \\times l$$\n\nContoh: $p = 8$ cm dan $l = 5$ cm, maka $L = 8 \\times 5 = 40\\ \\text{cm}^2$.\n\n## 2. Volume\nVolume adalah banyak ruang yang ditempati suatu benda.\n\n- **Satuan tidak baku:** misalnya banyak kubus kecil yang menyusun balok.\n- **Satuan baku:** sentimeter kubik ($\\text{cm}^3$), meter kubik ($\\text{m}^3$), liter (L).\n\nBalok dengan ukuran $p \\times l \\times t$:\n$$V = p \\times l \\times t$$\n\nContoh: $p = 4$, $l = 3$, $t = 2$ (cm), maka $V = 4 \\times 3 \\times 2 = 24\\ \\text{cm}^3$.\n\n## 3. Hubungan Satuan\n$$1\\ \\text{L} = 1.000\\ \\text{mL} = 1.000\\ \\text{cm}^3$$\n\n---\n\n## Ringkasan\nLuas diukur dengan satuan persegi, volume dengan satuan kubik. Satuan tidak baku bisa berbeda tiap orang, sedangkan satuan baku seragam.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk4-bab4-q01",
+      "difficulty": 1,
+      "concept_tags": ["satuan luas"],
+      "question_text": "Satuan baku yang digunakan untuk mengukur luas adalah ...",
+      "options": [
+        {"key": "A", "text": "$\\text{cm}^3$"},
+        {"key": "B", "text": "$\\text{cm}^2$"},
+        {"key": "C", "text": "$\\text{cm}$"},
+        {"key": "D", "text": "liter"}
+      ],
+      "correct_option": "B",
+      "hint": "Luas adalah ukuran daerah dua dimensi.",
+      "explanation": "Luas dinyatakan dalam satuan persegi, misalnya $\\text{cm}^2$ atau $\\text{m}^2$."
+    },
+    {
+      "source_id": "mtk4-bab4-q02",
+      "difficulty": 1,
+      "concept_tags": ["luas persegi panjang"],
+      "question_text": "Persegi panjang berukuran panjang $8$ cm dan lebar $5$ cm. Luasnya adalah ...",
+      "options": [
+        {"key": "A", "text": "$13\\ \\text{cm}^2$"},
+        {"key": "B", "text": "$26\\ \\text{cm}^2$"},
+        {"key": "C", "text": "$40\\ \\text{cm}^2$"},
+        {"key": "D", "text": "$45\\ \\text{cm}^2$"}
+      ],
+      "correct_option": "C",
+      "hint": "Luas persegi panjang $= p \\times l$.",
+      "explanation": "$L = 8 \\times 5 = 40\\ \\text{cm}^2$."
+    },
+    {
+      "source_id": "mtk4-bab4-q03",
+      "difficulty": 2,
+      "concept_tags": ["luas persegi"],
+      "question_text": "Sebuah ubin berbentuk persegi dengan sisi $30$ cm. Luas satu ubin adalah ...",
+      "options": [
+        {"key": "A", "text": "$60\\ \\text{cm}^2$"},
+        {"key": "B", "text": "$120\\ \\text{cm}^2$"},
+        {"key": "C", "text": "$600\\ \\text{cm}^2$"},
+        {"key": "D", "text": "$900\\ \\text{cm}^2$"}
+      ],
+      "correct_option": "D",
+      "hint": "Luas persegi $=$ sisi $\\times$ sisi.",
+      "explanation": "$L = 30 \\times 30 = 900\\ \\text{cm}^2$."
+    },
+    {
+      "source_id": "mtk4-bab4-q04",
+      "difficulty": 1,
+      "concept_tags": ["satuan volume"],
+      "question_text": "Satuan baku yang digunakan untuk mengukur volume adalah ...",
+      "options": [
+        {"key": "A", "text": "$\\text{cm}^2$"},
+        {"key": "B", "text": "$\\text{m}^2$"},
+        {"key": "C", "text": "$\\text{cm}^3$"},
+        {"key": "D", "text": "meter"}
+      ],
+      "correct_option": "C",
+      "hint": "Volume adalah ukuran ruang tiga dimensi.",
+      "explanation": "Volume dinyatakan dalam satuan kubik, misalnya $\\text{cm}^3$ atau $\\text{m}^3$."
+    },
+    {
+      "source_id": "mtk4-bab4-q05",
+      "difficulty": 2,
+      "concept_tags": ["volume balok"],
+      "question_text": "Balok berukuran panjang $4$ cm, lebar $3$ cm, dan tinggi $2$ cm. Volumenya adalah ...",
+      "options": [
+        {"key": "A", "text": "$9\\ \\text{cm}^3$"},
+        {"key": "B", "text": "$12\\ \\text{cm}^3$"},
+        {"key": "C", "text": "$24\\ \\text{cm}^3$"},
+        {"key": "D", "text": "$26\\ \\text{cm}^3$"}
+      ],
+      "correct_option": "C",
+      "hint": "$V = p \\times l \\times t$.",
+      "explanation": "$V = 4 \\times 3 \\times 2 = 24\\ \\text{cm}^3$."
+    },
+    {
+      "source_id": "mtk4-bab4-q06",
+      "difficulty": 3,
+      "concept_tags": ["satuan volume"],
+      "question_text": "Sebuah botol berisi $2$ liter air. Volume air itu dalam mililiter adalah ...",
+      "options": [
+        {"key": "A", "text": "$20\\ \\text{mL}$"},
+        {"key": "B", "text": "$200\\ \\text{mL}$"},
+        {"key": "C", "text": "$2.000\\ \\text{mL}$"},
+        {"key": "D", "text": "$20.000\\ \\text{mL}$"}
+      ],
+      "correct_option": "C",
+      "hint": "$1\\ \\text{L} = 1.000\\ \\text{mL}$.",
+      "explanation": "$2 \\times 1.000 = 2.000\\ \\text{mL}$."
+    }
+  ]
+}

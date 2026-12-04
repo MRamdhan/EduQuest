@@ -1,0 +1,96 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_iv",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Piktogram dan Diagram Batang",
+    "slug": "sd-4-matematika-piktogram-diagram-batang",
+    "kelas": 4,
+    "topic": "Piktogram dan Diagram Batang",
+    "topic_code": "MTK4-BAB6",
+    "summary": "Menyajikan dan menafsirkan data dalam bentuk piktogram dan diagram batang.",
+    "source": "Matematika untuk SD/MI Kelas IV (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 6,
+    "status": "published",
+    "content": "# Piktogram dan Diagram Batang\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menyajikan dan menafsirkan data dalam **piktogram** (diagram gambar).\n- Menyajikan dan menafsirkan data dalam **diagram batang**.\n\n---\n\n## 1. Piktogram\nPiktogram menyajikan data memakai gambar. Setiap gambar mewakili banyak tertentu, yang dijelaskan pada **keterangan**.\n\nContoh: satu gambar buku mewakili $5$ buku. Jika ada $4$ gambar buku, banyak buku adalah\n$$4 \\times 5 = 20\\ \\text{buku}$$\n\n## 2. Diagram Batang\nDiagram batang menyajikan data memakai batang. Tinggi batang menunjukkan banyak data pada skala di sumbu tegak.\n\nContoh data hewan peliharaan siswa:\n\n| Hewan | Banyak |\n|---|---|\n| Kucing | $12$ |\n| Ikan | $8$ |\n| Burung | $5$ |\n\nBatang kucing paling tinggi, sehingga kucing paling banyak dipelihara.\n\n## 3. Menafsirkan Data\n- Data terbanyak: batang atau gambar yang paling tinggi/banyak.\n- Selisih dua data: kurangkan kedua nilainya. Kucing dan ikan berselisih $12 - 8 = 4$.\n- Jumlah seluruh data: $12 + 8 + 5 = 25$.\n\n---\n\n## Ringkasan\nPiktogram memakai gambar dan keterangan, diagram batang memakai tinggi batang. Keduanya memudahkan membandingkan data.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk4-bab6-q01",
+      "difficulty": 1,
+      "concept_tags": ["piktogram"],
+      "question_text": "Dalam sebuah piktogram, satu gambar buku mewakili $5$ buku. Jika ada $4$ gambar buku, banyak buku adalah ...",
+      "options": [
+        {"key": "A", "text": "$9$"},
+        {"key": "B", "text": "$15$"},
+        {"key": "C", "text": "$20$"},
+        {"key": "D", "text": "$25$"}
+      ],
+      "correct_option": "C",
+      "hint": "Kalikan banyak gambar dengan nilai tiap gambar.",
+      "explanation": "$4 \\times 5 = 20$ buku."
+    },
+    {
+      "source_id": "mtk4-bab6-q02",
+      "difficulty": 1,
+      "concept_tags": ["diagram batang"],
+      "question_text": "Pada diagram batang, data terbanyak ditunjukkan oleh batang yang ...",
+      "options": [
+        {"key": "A", "text": "paling pendek"},
+        {"key": "B", "text": "paling tinggi"},
+        {"key": "C", "text": "paling kiri"},
+        {"key": "D", "text": "paling tebal"}
+      ],
+      "correct_option": "B",
+      "hint": "Tinggi batang menunjukkan banyak data.",
+      "explanation": "Batang paling tinggi menunjukkan nilai data terbesar."
+    },
+    {
+      "source_id": "mtk4-bab6-q03",
+      "difficulty": 2,
+      "concept_tags": ["menafsirkan data"],
+      "question_text": "Data hewan peliharaan: kucing $12$, ikan $8$, burung $5$. Selisih banyak kucing dan ikan adalah ...",
+      "options": [
+        {"key": "A", "text": "$3$"},
+        {"key": "B", "text": "$4$"},
+        {"key": "C", "text": "$5$"},
+        {"key": "D", "text": "$20$"}
+      ],
+      "correct_option": "B",
+      "hint": "Selisih berarti pengurangan.",
+      "explanation": "$12 - 8 = 4$."
+    },
+    {
+      "source_id": "mtk4-bab6-q04",
+      "difficulty": 2,
+      "concept_tags": ["menjumlahkan data"],
+      "question_text": "Data hewan peliharaan: kucing $12$, ikan $8$, burung $5$. Jumlah seluruh hewan peliharaan adalah ...",
+      "options": [
+        {"key": "A", "text": "$20$"},
+        {"key": "B", "text": "$23$"},
+        {"key": "C", "text": "$25$"},
+        {"key": "D", "text": "$27$"}
+      ],
+      "correct_option": "C",
+      "hint": "Jumlahkan semua data.",
+      "explanation": "$12 + 8 + 5 = 25$."
+    },
+    {
+      "source_id": "mtk4-bab6-q05",
+      "difficulty": 3,
+      "concept_tags": ["piktogram"],
+      "question_text": "Satu gambar apel mewakili $10$ apel. Toko A memiliki $3$ gambar apel dan toko B memiliki $5$ gambar apel. Selisih apel kedua toko adalah ...",
+      "options": [
+        {"key": "A", "text": "$2$"},
+        {"key": "B", "text": "$20$"},
+        {"key": "C", "text": "$30$"},
+        {"key": "D", "text": "$80$"}
+      ],
+      "correct_option": "B",
+      "hint": "Cari selisih gambar dulu, lalu kalikan nilai tiap gambar.",
+      "explanation": "Selisih gambar $5 - 3 = 2$, jadi selisih apel $2 \\times 10 = 20$."
+    }
+  ]
+}

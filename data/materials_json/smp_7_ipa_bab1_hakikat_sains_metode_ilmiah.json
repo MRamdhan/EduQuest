@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_vii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Hakikat Ilmu Sains dan Metode Ilmiah",
+    "slug": "smp-7-ipa-hakikat-sains-metode-ilmiah",
+    "kelas": 7,
+    "topic": "Hakikat Ilmu Sains dan Metode Ilmiah",
+    "topic_code": "IPA7-BAB1",
+    "summary": "Memahami hakikat sains, keselamatan di laboratorium, langkah metode ilmiah, variabel percobaan, dan pengukuran.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas VII (Edisi Revisi, Kemendikbudristek)",
+    "estimated_minutes": 20,
+    "order": 1,
+    "status": "published",
+    "content": "# Hakikat Ilmu Sains dan Metode Ilmiah\n\n## Tujuan Pembelajaran\n- Menjelaskan hakikat sains dan peran laboratorium IPA.\n- Merancang percobaan dengan metode ilmiah dan mengidentifikasi variabel.\n- Melakukan pengukuran dengan benar dan melaporkan hasil percobaan.\n\n---\n\n## 1. Hakikat Sains\nSains adalah cara memahami alam melalui pengamatan, pengukuran, dan penalaran. Sains terus berkembang karena temuan baru.\n\n## 2. Laboratorium IPA\nPatuhi tata tertib: memakai jas lab, tidak makan atau minum, membaca label bahan, dan mencuci tangan setelah praktik.\n\n## 3. Metode Ilmiah\n1. Mengamati dan merumuskan **masalah**\n2. Menyusun **hipotesis**\n3. Merancang dan melakukan **percobaan**\n4. Menganalisis data\n5. Menarik **kesimpulan** dan melaporkan\n\n## 4. Variabel\n- **Variabel bebas:** yang sengaja diubah.\n- **Variabel terikat:** yang diamati akibat perubahan.\n- **Variabel kontrol:** yang dijaga tetap sama.\n\n## 5. Pengukuran\nBesaran pokok SI: panjang (m), massa (kg), waktu (s).\n$$1\\ \\text{km} = 1.000\\ \\text{m}, \\qquad 1\\ \\text{m} = 100\\ \\text{cm}$$\n\nHindari **kesalahan paralaks**: mata harus tegak lurus terhadap skala.\n\n---\n\n## Ringkasan\nMetode ilmiah menjamin penyelidikan yang sistematis. Variabel harus jelas dan pengukuran dilakukan teliti.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa7-bab1-q01",
+      "difficulty": 1,
+      "concept_tags": ["metode ilmiah"],
+      "question_text": "Langkah metode ilmiah setelah merumuskan masalah adalah ...",
+      "options": [
+        {"key": "A", "text": "menarik kesimpulan"},
+        {"key": "B", "text": "menyusun hipotesis"},
+        {"key": "C", "text": "melaporkan hasil"},
+        {"key": "D", "text": "menganalisis data"}
+      ],
+      "correct_option": "B",
+      "hint": "Hipotesis adalah dugaan sementara.",
+      "explanation": "Setelah rumusan masalah, disusun hipotesis sebelum percobaan dilakukan."
+    },
+    {
+      "source_id": "ipa7-bab1-q02",
+      "difficulty": 1,
+      "concept_tags": ["variabel"],
+      "question_text": "Variabel yang sengaja diubah-ubah dalam percobaan disebut variabel ...",
+      "options": [
+        {"key": "A", "text": "terikat"},
+        {"key": "B", "text": "kontrol"},
+        {"key": "C", "text": "bebas"},
+        {"key": "D", "text": "tetap"}
+      ],
+      "correct_option": "C",
+      "hint": "Variabel ini adalah penyebab yang diuji.",
+      "explanation": "Variabel yang diubah oleh peneliti adalah variabel bebas."
+    },
+    {
+      "source_id": "ipa7-bab1-q03",
+      "difficulty": 2,
+      "concept_tags": ["variabel"],
+      "question_text": "Pada percobaan pengaruh cahaya terhadap tinggi tanaman, variabel terikatnya adalah ...",
+      "options": [
+        {"key": "A", "text": "intensitas cahaya"},
+        {"key": "B", "text": "jenis tanah"},
+        {"key": "C", "text": "tinggi tanaman"},
+        {"key": "D", "text": "banyak air"}
+      ],
+      "correct_option": "C",
+      "hint": "Yang diamati sebagai akibat perubahan.",
+      "explanation": "Tinggi tanaman diamati sebagai akibat perubahan cahaya, sehingga menjadi variabel terikat."
+    },
+    {
+      "source_id": "ipa7-bab1-q04",
+      "difficulty": 2,
+      "concept_tags": ["satuan"],
+      "question_text": "Panjang $2{,}5$ km sama dengan ... m.",
+      "options": [
+        {"key": "A", "text": "$25$"},
+        {"key": "B", "text": "$250$"},
+        {"key": "C", "text": "$2.500$"},
+        {"key": "D", "text": "$25.000$"}
+      ],
+      "correct_option": "C",
+      "hint": "$1$ km $= 1.000$ m.",
+      "explanation": "$2{,}5 \\times 1.000 = 2.500$ m."
+    },
+    {
+      "source_id": "ipa7-bab1-q05",
+      "difficulty": 2,
+      "concept_tags": ["pengukuran"],
+      "question_text": "Cara membaca skala yang benar agar terhindar dari kesalahan paralaks adalah ...",
+      "options": [
+        {"key": "A", "text": "melihat dari samping kiri"},
+        {"key": "B", "text": "mata tegak lurus terhadap skala"},
+        {"key": "C", "text": "melihat dari atas serong"},
+        {"key": "D", "text": "memejamkan sebelah mata dari jauh"}
+      ],
+      "correct_option": "B",
+      "hint": "Paralaks muncul karena sudut pandang yang miring.",
+      "explanation": "Posisi mata harus tegak lurus terhadap skala."
+    },
+    {
+      "source_id": "ipa7-bab1-q06",
+      "difficulty": 3,
+      "concept_tags": ["variabel kontrol"],
+      "question_text": "Budi menguji pengaruh suhu air terhadap kelarutan gula dengan banyak gula dan volume air yang sama. Banyak gula dan volume air berperan sebagai variabel ...",
+      "options": [
+        {"key": "A", "text": "bebas"},
+        {"key": "B", "text": "terikat"},
+        {"key": "C", "text": "kontrol"},
+        {"key": "D", "text": "acak"}
+      ],
+      "correct_option": "C",
+      "hint": "Dijaga tetap sama agar adil.",
+      "explanation": "Variabel yang dijaga sama disebut variabel kontrol."
+    }
+  ]
+}

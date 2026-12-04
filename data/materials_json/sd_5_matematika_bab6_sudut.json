@@ -1,0 +1,96 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_v",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Sudut",
+    "slug": "sd-5-matematika-sudut",
+    "kelas": 5,
+    "topic": "Sudut",
+    "topic_code": "MTK5-BAB6",
+    "summary": "Mengenal jenis sudut, mengukur dengan busur derajat, dan menghitung besar sudut pada segitiga dan segiempat.",
+    "source": "Matematika untuk SD/MI Kelas V (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 6,
+    "status": "published",
+    "content": "# Sudut\n\n## Tujuan Pembelajaran\n- Mengenali jenis-jenis sudut.\n- Mengukur sudut dengan busur derajat.\n- Menghitung sudut yang belum diketahui pada segitiga dan segiempat.\n\n---\n\n## 1. Jenis Sudut\n| Jenis | Besar |\n|---|---|\n| Lancip | antara $0^\\circ$ dan $90^\\circ$ |\n| Siku-siku | tepat $90^\\circ$ |\n| Tumpul | antara $90^\\circ$ dan $180^\\circ$ |\n| Lurus | tepat $180^\\circ$ |\n| Refleks | antara $180^\\circ$ dan $360^\\circ$ |\n\n## 2. Mengukur Sudut\nLetakkan titik pusat busur derajat pada titik sudut, satu kaki sudut pada garis $0^\\circ$, lalu baca skala pada kaki lainnya.\n\n## 3. Jumlah Sudut\n- Segitiga: jumlah ketiga sudut $= 180^\\circ$.\n- Segiempat: jumlah keempat sudut $= 360^\\circ$.\n\nContoh: dua sudut segitiga $50^\\circ$ dan $70^\\circ$, sudut ketiga $= 180^\\circ - 50^\\circ - 70^\\circ = 60^\\circ$.\n\n---\n\n## Ringkasan\nSudut diukur dalam derajat. Jumlah sudut segitiga $180^\\circ$ dan segiempat $360^\\circ$.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk5-bab6-q01",
+      "difficulty": 1,
+      "concept_tags": ["jenis sudut"],
+      "question_text": "Sudut yang besarnya $120^\\circ$ termasuk sudut ...",
+      "options": [
+        {"key": "A", "text": "lancip"},
+        {"key": "B", "text": "siku-siku"},
+        {"key": "C", "text": "tumpul"},
+        {"key": "D", "text": "lurus"}
+      ],
+      "correct_option": "C",
+      "hint": "Bandingkan dengan $90^\\circ$ dan $180^\\circ$.",
+      "explanation": "Sudut di antara $90^\\circ$ dan $180^\\circ$ adalah sudut tumpul."
+    },
+    {
+      "source_id": "mtk5-bab6-q02",
+      "difficulty": 1,
+      "concept_tags": ["jenis sudut"],
+      "question_text": "Sudut $45^\\circ$ termasuk sudut ...",
+      "options": [
+        {"key": "A", "text": "lancip"},
+        {"key": "B", "text": "tumpul"},
+        {"key": "C", "text": "lurus"},
+        {"key": "D", "text": "refleks"}
+      ],
+      "correct_option": "A",
+      "hint": "Kurang dari $90^\\circ$.",
+      "explanation": "Sudut kurang dari $90^\\circ$ disebut sudut lancip."
+    },
+    {
+      "source_id": "mtk5-bab6-q03",
+      "difficulty": 2,
+      "concept_tags": ["sudut segitiga"],
+      "question_text": "Dua sudut segitiga besarnya $50^\\circ$ dan $70^\\circ$. Sudut ketiga adalah ...",
+      "options": [
+        {"key": "A", "text": "$50^\\circ$"},
+        {"key": "B", "text": "$60^\\circ$"},
+        {"key": "C", "text": "$70^\\circ$"},
+        {"key": "D", "text": "$120^\\circ$"}
+      ],
+      "correct_option": "B",
+      "hint": "Jumlah sudut segitiga $180^\\circ$.",
+      "explanation": "$180^\\circ - 50^\\circ - 70^\\circ = 60^\\circ$."
+    },
+    {
+      "source_id": "mtk5-bab6-q04",
+      "difficulty": 2,
+      "concept_tags": ["sudut segiempat"],
+      "question_text": "Tiga sudut sebuah segiempat adalah $90^\\circ$, $80^\\circ$, dan $100^\\circ$. Sudut keempat adalah ...",
+      "options": [
+        {"key": "A", "text": "$70^\\circ$"},
+        {"key": "B", "text": "$80^\\circ$"},
+        {"key": "C", "text": "$90^\\circ$"},
+        {"key": "D", "text": "$100^\\circ$"}
+      ],
+      "correct_option": "A",
+      "hint": "Jumlah sudut segiempat $360^\\circ$.",
+      "explanation": "$360^\\circ - (90^\\circ + 80^\\circ + 100^\\circ) = 70^\\circ$."
+    },
+    {
+      "source_id": "mtk5-bab6-q05",
+      "difficulty": 3,
+      "concept_tags": ["sudut pelurus"],
+      "question_text": "Sudut $A$ dan $B$ berpelurus (bersama membentuk garis lurus). Jika $A = 65^\\circ$, maka $B$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$25^\\circ$"},
+        {"key": "B", "text": "$115^\\circ$"},
+        {"key": "C", "text": "$125^\\circ$"},
+        {"key": "D", "text": "$295^\\circ$"}
+      ],
+      "correct_option": "B",
+      "hint": "Sudut lurus $= 180^\\circ$.",
+      "explanation": "$B = 180^\\circ - 65^\\circ = 115^\\circ$."
+    }
+  ]
+}

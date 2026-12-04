@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_viii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Struktur dan Fungsi Tubuh Makhluk Hidup (Bagian I): Sistem Pencernaan dan Peredaran Darah",
+    "slug": "smp-8-ipa-pencernaan-dan-peredaran-darah",
+    "kelas": 8,
+    "topic": "Sistem Pencernaan dan Peredaran Darah",
+    "topic_code": "IPA8-BAB1",
+    "summary": "Memahami zat gizi makanan, proses pencernaan, organ pencernaan, serta struktur dan fungsi sistem peredaran darah manusia.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas VIII (Edisi Revisi, Kemendikbudristek 2024)",
+    "estimated_minutes": 20,
+    "order": 1,
+    "status": "published",
+    "content": "# Sistem Pencernaan dan Peredaran Darah\n\n## Tujuan Pembelajaran\n- Menjelaskan jenis zat gizi dan fungsinya bagi tubuh.\n- Menjelaskan proses dan organ sistem pencernaan.\n- Menjelaskan struktur dan fungsi sistem peredaran darah.\n- Menghubungkan pola makan sehat dengan kesehatan pencernaan dan peredaran darah.\n\n---\n\n## 1. Makanan dan Nutrisi\nMakanan diperlukan untuk menghasilkan energi, membangun tubuh, dan menjaga kesehatan. Zat gizi utama meliputi:\n\n- **Karbohidrat**: sumber energi utama. Contoh: nasi, roti, kentang.\n- **Protein**: untuk pertumbuhan dan perbaikan sel. Contoh: ikan, telur, tempe.\n- **Lemak**: cadangan energi dan pelindung organ. Contoh: minyak, alpukat.\n- **Vitamin dan mineral**: menjaga fungsi tubuh dan daya tahan. Contoh: buah dan sayur.\n- **Air**: pelarut zat gizi dan pengatur suhu tubuh.\n\nMakanan seimbang mengandung karbohidrat, protein, lemak, vitamin, mineral, dan air dalam jumlah cukup.\n\n## 2. Sistem Pencernaan\nPencernaan adalah proses memecah makanan menjadi zat yang dapat diserap tubuh. Pencernaan dibedakan menjadi pencernaan mekanik (dikunyah) dan pencernaan kimia (dibantu enzim).\n\nUrutan organ pencernaan:\n1. **Mulut**: gigi mengunyah makanan, ludah mengandung enzim amilase untuk memecah amilum.\n2. **Kerongkongan**: mendorong makanan ke lambung melalui gerak peristaltik.\n3. **Lambung**: menghasilkan asam lambung dan enzim pepsin untuk memecah protein.\n4. **Usus halus**: tempat penyerapan sebagian besar zat gizi. Enzim dari pankreas dan dinding usus melengkapi pencernaan.\n5. **Usus besar**: menyerap air dan garam mineral, membentuk feses.\n6. **Anus**: tempat keluarnya feses.\n\nHati menghasilkan empedu untuk membantu pencernaan lemak. Pankreas menghasilkan enzim pencernaan dan hormon insulin.\n\n## 3. Sistem Peredaran Darah\nSistem peredaran darah mengangkut oksigen, zat gizi, hormon, dan sisa metabolisme. Organ utamanya adalah jantung, darah, dan pembuluh darah.\n\nJantung memiliki empat ruang: serambi kanan dan kiri, serta bilik kanan dan kiri. Jantung memompa darah melalui dua jalur:\n\n- **Peredaran darah kecil**: jantung -> paru-paru -> jantung. Darah mengambil oksigen di paru-paru.\n- **Peredaran darah besar**: jantung -> seluruh tubuh -> jantung. Darah mengantarkan oksigen dan zat gizi ke sel tubuh.\n\nPembuluh darah terdiri atas arteri, vena, dan kapiler. Arteri membawa darah keluar dari jantung, vena membawa darah menuju jantung, dan kapiler tempat pertukaran zat.\n\nDarah terdiri atas plasma, sel darah merah (eritrosit), sel darah putih (leukosit), dan keping darah (trombosit). Sel darah merah mengandung hemoglobin yang mengikat oksigen.\n\n## 4. Menjaga Kesehatan\nPola makan seimbang, olahraga teratur, istirahat cukup, dan menghindari rokok membantu menjaga kesehatan pencernaan dan peredaran darah. Kurangi makanan tinggi gula, garam, dan lemak jenuh.\n\n---\n\n## Ringkasan\nZat gizi dibutuhkan tubuh untuk energi, pertumbuhan, dan pemeliharaan. Pencernaan memecah makanan menjadi zat yang dapat diserap. Sistem peredaran darah mengangkut oksigen dan zat gizi ke seluruh tubuh melalui jantung dan pembuluh darah.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa8-bab1-q01",
+      "difficulty": 1,
+      "concept_tags": ["nutrisi"],
+      "question_text": "Zat gizi yang menjadi sumber energi utama bagi tubuh adalah ...",
+      "options": [
+        {"key": "A", "text": "protein"},
+        {"key": "B", "text": "karbohidrat"},
+        {"key": "C", "text": "vitamin"},
+        {"key": "D", "text": "mineral"}
+      ],
+      "correct_option": "B",
+      "hint": "Beras dan kentang banyak mengandung zat ini.",
+      "explanation": "Karbohidrat adalah sumber energi utama tubuh."
+    },
+    {
+      "source_id": "ipa8-bab1-q02",
+      "difficulty": 1,
+      "concept_tags": ["organ pencernaan"],
+      "question_text": "Enzim amilase yang memecah amilum terdapat di ...",
+      "options": [
+        {"key": "A", "text": "mulut"},
+        {"key": "B", "text": "lambung"},
+        {"key": "C", "text": "usus besar"},
+        {"key": "D", "text": "anus"}
+      ],
+      "correct_option": "A",
+      "hint": "Enzim ini terdapat dalam ludah.",
+      "explanation": "Enzim amilase terdapat dalam ludah di mulut."
+    },
+    {
+      "source_id": "ipa8-bab1-q03",
+      "difficulty": 2,
+      "concept_tags": ["pencernaan"],
+      "question_text": "Organ yang menghasilkan empedu untuk membantu pencernaan lemak adalah ...",
+      "options": [
+        {"key": "A", "text": "pankreas"},
+        {"key": "B", "text": "lambung"},
+        {"key": "C", "text": "hati"},
+        {"key": "D", "text": "usus halus"}
+      ],
+      "correct_option": "C",
+      "hint": "Organ ini juga berperan menawarkan racun.",
+      "explanation": "Hati menghasilkan empedu yang membantu pencernaan lemak."
+    },
+    {
+      "source_id": "ipa8-bab1-q04",
+      "difficulty": 2,
+      "concept_tags": ["peredaran darah"],
+      "question_text": "Peredaran darah kecil adalah peredaran darah dari ...",
+      "options": [
+        {"key": "A", "text": "jantung ke seluruh tubuh lalu kembali ke jantung"},
+        {"key": "B", "text": "jantung ke paru-paru lalu kembali ke jantung"},
+        {"key": "C", "text": "paru-paru ke ginjal lalu ke jantung"},
+        {"key": "D", "text": "jantung ke hati lalu ke paru-paru"}
+      ],
+      "correct_option": "B",
+      "hint": "Tujuannya mengambil oksigen.",
+      "explanation": "Peredaran darah kecil mengalir dari jantung ke paru-paru dan kembali ke jantung."
+    },
+    {
+      "source_id": "ipa8-bab1-q05",
+      "difficulty": 3,
+      "concept_tags": ["peredaran darah"],
+      "question_text": "Pembuluh darah yang membawa darah menuju jantung disebut ...",
+      "options": [
+        {"key": "A", "text": "arteri"},
+        {"key": "B", "text": "kapiler"},
+        {"key": "C", "text": "vena"},
+        {"key": "D", "text": "aorta"}
+      ],
+      "correct_option": "C",
+      "hint": "Arteri membawa darah keluar dari jantung.",
+      "explanation": "Vena adalah pembuluh yang membawa darah menuju jantung."
+    },
+    {
+      "source_id": "ipa8-bab1-q06",
+      "difficulty": 3,
+      "concept_tags": ["pencernaan", "penyerapan"],
+      "question_text": "Penyerapan sebagian besar zat gizi terjadi di ...",
+      "options": [
+        {"key": "A", "text": "lambung"},
+        {"key": "B", "text": "usus halus"},
+        {"key": "C", "text": "usus besar"},
+        {"key": "D", "text": "kerongkongan"}
+      ],
+      "correct_option": "B",
+      "hint": "Organ ini memiliki vili untuk memperluas permukaan.",
+      "explanation": "Usus halus memiliki vili yang memperluas permukaan sehingga penyerapan zat gizi efisien."
+    }
+  ]
+}

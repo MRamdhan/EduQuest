@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_i",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Penjumlahan dan Pengurangan sampai dengan 20",
+    "slug": "sd-1-matematika-penjumlahan-pengurangan-sampai-20",
+    "kelas": 1,
+    "topic": "Penjumlahan dan Pengurangan sampai dengan 20",
+    "topic_code": "MTK1-BAB6",
+    "summary": "Memahami konsep lebih dari, kurang dari, dan selisih, serta melakukan penjumlahan dan pengurangan dengan hasil sampai 20 melalui cerita dan benda konkret.",
+    "source": "Matematika untuk SD/MI Kelas I (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 6,
+    "status": "published",
+    "content": "# Penjumlahan dan Pengurangan sampai dengan 20\n\n## Tujuan Pembelajaran\n- Membandingkan dua kumpulan benda dengan kata lebih dari, kurang dari, dan selisih.\n- Melakukan penjumlahan dengan hasil sampai $20$.\n- Melakukan pengurangan dengan hasil kurang dari $20$.\n- Menyelesaikan soal cerita penjumlahan dan pengurangan.\n\n---\n\n## 1. Lebih Dari, Kurang Dari, dan Selisih\nAmati dua kumpulan benda. Kumpulan yang jumlahnya lebih banyak disebut **lebih dari**. Kumpulan yang jumlahnya lebih sedikit disebut **kurang dari**.\n\nContoh: Upe memiliki $8$ kelereng dan Halim memiliki $5$ kelereng.\n- Kelereng Upe lebih banyak dari kelereng Halim.\n- Kelereng Halim lebih sedikit dari kelereng Upe.\n- Selisih kelereng mereka adalah $8 - 5 = 3$ kelereng.\n\nSelisih adalah hasil pengurangan bilangan yang lebih besar dengan bilangan yang lebih kecil.\n\n## 2. Penjumlahan sampai dengan 20\nPenjumlahan berarti menggabungkan dua kumpulan benda atau menambah.\n\nContoh: Tika mempunyai $9$ bunga. Ia mendapat $4$ bunga lagi. Banyak bunga Tika sekarang adalah $9 + 4 = 13$.\n\nAda beberapa cara menghitung penjumlahan:\n- **Membilang maju:** mulai dari $9$, lalu hitung $4$ langkah maju: $10, 11, 12, 13$.\n- **Membuat 10:** $9 + 4 = 9 + 1 + 3 = 10 + 3 = 13$.\n- **Pasangan bilangan:** $9 + 4 = 13$, sama dengan $4 + 9 = 13$.\n\nPenjumlahan dapat ditukar urutannya. Hasil $6 + 8$ sama dengan $8 + 6$, yaitu $14$.\n\n## 3. Pengurangan sampai dengan 20\nPengurangan berarti mengambil sebagian dari suatu kumpulan atau mencari selisih.\n\nContoh: Kira mempunyai $15$ jeruk. Ia memberikan $6$ jeruk kepada Wei. Jeruk Kira sekarang adalah $15 - 6 = 9$.\n\nCara menghitung pengurangan:\n- **Membilang mundur:** mulai dari $15$, lalu hitung mundur $6$ langkah: $14, 13, 12, 11, 10, 9$.\n- **Menggunakan penjumlahan:** cari bilangan yang jika ditambah $6$ hasilnya $15$, yaitu $9$.\n\n## 4. Soal Cerita\nBacalah soal dengan teliti. Tentukan apakah soal meminta penjumlahan atau pengurangan.\n\nContoh penjumlahan: Di dalam kotak ada $7$ pensil. Ibu menambahkan $5$ pensil. Berapa pensil di dalam kotak? Jawab: $7 + 5 = 12$ pensil.\n\nContoh pengurangan: Di dalam kotak ada $12$ pensil. $5$ pensil diambil. Berapa pensil yang tersisa? Jawab: $12 - 5 = 7$ pensil.\n\nKata **mendapat**, **menambah**, **menggabungkan**, dan **seluruhnya** biasanya menunjukkan penjumlahan. Kata **diberikan**, **diambil**, **tersisa**, dan **selisih** biasanya menunjukkan pengurangan.\n\n---\n\n## Ringkasan\nPenjumlahan menggabungkan benda, sedangkan pengurangan mengambil benda atau mencari selisih. Penjumlahan dan pengurangan sampai $20$ dapat dihitung dengan membilang maju, membilang mundur, membuat $10$, atau menggunakan pasangan bilangan. Soal cerita diselesaikan dengan memahami maksud pertanyaannya.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk1-bab6-q01",
+      "difficulty": 1,
+      "concept_tags": ["penjumlahan"],
+      "question_text": "Hasil dari $8 + 5$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$12$"},
+        {"key": "B", "text": "$13$"},
+        {"key": "C", "text": "$14$"},
+        {"key": "D", "text": "$15$"}
+      ],
+      "correct_option": "B",
+      "hint": "Mulai dari $8$, lalu hitung $5$ langkah maju.",
+      "explanation": "$8 + 5 = 13$."
+    },
+    {
+      "source_id": "mtk1-bab6-q02",
+      "difficulty": 1,
+      "concept_tags": ["pengurangan"],
+      "question_text": "Hasil dari $14 - 6$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$6$"},
+        {"key": "B", "text": "$7$"},
+        {"key": "C", "text": "$8$"},
+        {"key": "D", "text": "$9$"}
+      ],
+      "correct_option": "C",
+      "hint": "Cari bilangan yang jika ditambah $6$ hasilnya $14$.",
+      "explanation": "$14 - 6 = 8$ karena $8 + 6 = 14$."
+    },
+    {
+      "source_id": "mtk1-bab6-q03",
+      "difficulty": 2,
+      "concept_tags": ["selisih"],
+      "question_text": "Upe memiliki $9$ kelereng dan Halim memiliki $4$ kelereng. Selisih kelereng mereka adalah ...",
+      "options": [
+        {"key": "A", "text": "$4$"},
+        {"key": "B", "text": "$5$"},
+        {"key": "C", "text": "$6$"},
+        {"key": "D", "text": "$13$"}
+      ],
+      "correct_option": "B",
+      "hint": "Selisih adalah bilangan besar dikurangi bilangan kecil.",
+      "explanation": "$9 - 4 = 5$ kelereng."
+    },
+    {
+      "source_id": "mtk1-bab6-q04",
+      "difficulty": 2,
+      "concept_tags": ["soal cerita penjumlahan"],
+      "question_text": "Di dalam kotak ada $7$ pensil. Ibu menambahkan $5$ pensil. Banyak pensil di dalam kotak sekarang adalah ...",
+      "options": [
+        {"key": "A", "text": "$2$"},
+        {"key": "B", "text": "$11$"},
+        {"key": "C", "text": "$12$"},
+        {"key": "D", "text": "$13$"}
+      ],
+      "correct_option": "C",
+      "hint": "Kata 'menambahkan' berarti penjumlahan.",
+      "explanation": "$7 + 5 = 12$ pensil."
+    },
+    {
+      "source_id": "mtk1-bab6-q05",
+      "difficulty": 3,
+      "concept_tags": ["soal cerita pengurangan"],
+      "question_text": "Kira mempunyai $15$ jeruk. Ia memberikan $6$ jeruk kepada Wei. Jeruk Kira yang tersisa adalah ...",
+      "options": [
+        {"key": "A", "text": "$8$"},
+        {"key": "B", "text": "$9$"},
+        {"key": "C", "text": "$10$"},
+        {"key": "D", "text": "$21$"}
+      ],
+      "correct_option": "B",
+      "hint": "Kata 'memberikan' dan 'tersisa' berarti pengurangan.",
+      "explanation": "$15 - 6 = 9$ jeruk."
+    },
+    {
+      "source_id": "mtk1-bab6-q06",
+      "difficulty": 3,
+      "concept_tags": ["soal cerita", "penjumlahan"],
+      "question_text": "Tika mempunyai $8$ bunga. Ia mendapat $6$ bunga lagi, lalu memberikan $3$ bunga kepada Upe. Banyak bunga Tika sekarang adalah ...",
+      "options": [
+        {"key": "A", "text": "$5$"},
+        {"key": "B", "text": "$11$"},
+        {"key": "C", "text": "$14$"},
+        {"key": "D", "text": "$17$"}
+      ],
+      "correct_option": "B",
+      "hint": "Hitung dulu $8 + 6$, lalu kurangi $3$.",
+      "explanation": "$8 + 6 = 14$, kemudian $14 - 3 = 11$ bunga."
+    }
+  ]
+}

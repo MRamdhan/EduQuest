@@ -1,0 +1,172 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Biologi",
+  "source_dataset": "kemendikbud_bs_sma12",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Genetik dan Pewarisan Sifat",
+    "slug": "sma-12-biologi-genetik-pewarisan-sifat",
+    "kelas": 12,
+    "topic": "Genetik dan Pewarisan Sifat",
+    "topic_code": "BIO12-BAB2",
+    "summary": "Mengkaji materi genetik DNA, gen, dan kromosom, sintesis protein, pembelahan sel, hukum Mendel beserta penyimpangan semunya, serta mutasi dan penyakit keturunan.",
+    "source": "Biologi untuk SMA/MA Kelas XII (Kemendikbudristek)",
+    "estimated_minutes": 20,
+    "order": 2,
+    "status": "published",
+    "content": "# Genetik dan Pewarisan Sifat\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- menjelaskan struktur dan fungsi DNA, gen, serta kromosom;\n- menguraikan tahapan sintesis protein;\n- membandingkan mitosis dan meiosis beserta perannya;\n- menerapkan hukum Mendel dan penyimpangan semunya dalam persilangan;\n- menjelaskan mutasi serta contoh penyakit keturunan.\n\n---\n\n## 1. DNA, Gen, dan Kromosom\n**DNA** tersusun atas unit **nukleotida**. Setiap nukleotida terdiri atas gula deoksiribosa, gugus fosfat, dan satu basa nitrogen: adenin (A), guanin (G), sitosin (C), atau timin (T). Dua rantai polinukleotida DNA berikatan secara **antiparalel** membentuk **double helix**. Basa A berpasangan dengan T, sedangkan G berpasangan dengan C.\n\n**Gen** adalah segmen DNA dengan urutan nukleotida tertentu yang mengkode polipeptida. Perbedaan urutan basa membuat setiap gen bersifat khas. Perubahan satu nukleotida saja dapat mengubah fenotip, misalnya perubahan basa pada gen yang memengaruhi bentuk rambut.\n\nSebelum sel membelah, DNA menggandakan diri melalui **replikasi** pada tahap interfase. Replikasi bersifat **semikonservatif**: dua rantai DNA lama memisah dan masing-masing menjadi cetakan bagi rantai baru. Enzim **helikase** membuka double helix, **DNA polimerase** menyusun rantai baru dari arah $5'$ ke $3'$, dan **ligase** menyambung fragmen Okazaki.\n\nDNA yang sangat panjang dikemas dengan bantuan **protein histon** menjadi **nukleosom**, lalu **solenoid**, **kromatin**, dan akhirnya **kromosom**. Kromosom terdiri atas **autosom** (kromosom tubuh) dan **gonosom** (kromosom seks). Sel tubuh manusia bersifat diploid ($2n = 46$), yaitu 22 pasang autosom dan sepasang gonosom XX atau XY. Gamet bersifat haploid ($n = 23$).\n\n---\n\n## 2. Sintesis Protein dan Pembelahan Sel\nSintesis protein mengikuti **dogma sentral**: DNA $\\rightarrow$ mRNA $\\rightarrow$ protein.\n\n1. **Transkripsi** berlangsung di nukleus. RNA polimerase membuka DNA, bergerak dari promoter menuju terminator, dan membentuk mRNA. Pada mRNA, basa timin diganti **urasil (U)**. Urutan tiga basa pada mRNA disebut **kodon**.\n2. **Translasi** berlangsung di ribosom pada sitoplasma. tRNA membawa asam amino sesuai antikodonnya. Kodon pemula adalah **AUG**, sedangkan kodon stop adalah **UAA, UAG, dan UGA**. Asam amino dirangkai menjadi polipeptida yang kemudian melipat menjadi protein.\n\n**Mitosis** menghasilkan dua sel anakan yang identik dengan sel induk dan tetap diploid. Mitosis berperan dalam pertumbuhan, perbaikan jaringan, dan penggantian sel. **Meiosis** berlangsung dua kali (meiosis I dan II) dan menghasilkan empat sel anakan haploid. Meiosis hanya terjadi saat pembentukan gamet. Pada profase I, kromosom homolog berpasangan (sinapsis) dan dapat mengalami **pindah silang**, sehingga menghasilkan variasi genetik.\n\n| Aspek | Mitosis | Meiosis |\n|---|---|---|\n| Jumlah pembelahan | Satu kali | Dua kali |\n| Sel anakan | 2 sel diploid identik | 4 sel haploid |\n| Pindah silang | Tidak ada | Terjadi pada profase I |\n| Peran | Pertumbuhan dan perbaikan | Pembentukan gamet |\n\n---\n\n## 3. Hukum Mendel dan Persilangan\nGregor Johann Mendel melakukan persilangan kacang ercis dan merumuskan dua hukum pewarisan sifat.\n\n- **Hukum Mendel I (segregasi)**: pasangan alel memisah secara bebas saat pembentukan gamet.\n- **Hukum Mendel II (pengelompokan bebas)**: gen-gen dari sifat berbeda mengelompok secara bebas saat pembentukan gamet.\n\n**Persilangan monohibrid** memperhatikan satu sifat beda. Bunga ungu homozigot dominan ($PP$) disilangkan dengan bunga putih resesif ($pp$) menghasilkan $F_1$ semuanya ungu ($Pp$). Persilangan sesama $F_1$ menghasilkan $F_2$ dengan perbandingan fenotip $3:1$ dan perbandingan genotip $1:2:1$.\n\n**Persilangan dihibrid** memperhatikan dua sifat beda. Persilangan $BbKk \\times BbKk$ (bulat kuning dengan bulat kuning) menghasilkan empat fenotip dengan perbandingan $9:3:3:1$.\n\n**Metode Punnett** membantu merangkum kemungkinan gamet dan keturunan. Contoh, persilangan $Pp \\times pp$ menghasilkan gamet $P$ dan $p$ dari induk pertama serta seluruh gamet $p$ dari induk kedua, sehingga keturunannya $50\\%$ ungu dan $50\\%$ putih.\n\nPeluang genotip tertentu dihitung dengan mengalikan peluang tiap sifat secara terpisah. Pada $BbKk \\times BbKk$, peluang $bb$ adalah $\\frac{1}{4}$ dan peluang $kk$ juga $\\frac{1}{4}$, sehingga peluang $bbkk = \\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{16}$.\n\n---\n\n## 4. Penyimpangan Semu Hukum Mendel dan Mutasi\n**Penyimpangan semu** tetap mengikuti hukum Mendel, tetapi rasio fenotipnya berbeda karena interaksi antargen.\n\n- **Alel majemuk** dan **kodominansi**: golongan darah ABO ditentukan alel $I^A$, $I^B$, dan $I^O$. Golongan A bergenotip $I^A I^A$ atau $I^A I^O$; B bergenotip $I^B I^B$ atau $I^B I^O$; AB bergenotip $I^A I^B$; O bergenotip $I^O I^O$.\n- **Atavisme**: interaksi dua gen berbeda alel, misalnya bentuk jengger ayam dengan rasio $9:3:3:1$.\n- **Kriptomeri**: gen dominan tersembunyi bila tidak berpasangan dengan gen dominan lain, misalnya warna bunga *Linaria maroccana* dengan rasio $9:3:4$.\n- **Polimeri**: banyak gen memengaruhi sifat yang sama, dengan rasio $15:1$.\n- **Epistasis-hipostasis**: satu gen dominan menutupi gen dominan lain yang bukan alelnya.\n- **Komplementer**: dua gen dominan saling melengkapi agar suatu fenotip muncul.\n\nJenis kelamin manusia ditentukan gonosom. Perempuan memiliki XX, sedangkan laki-laki memiliki XY. Setiap anak menerima satu kromosom X dari ibu dan satu kromosom X atau Y dari ayah.\n\n**Mutasi** adalah perubahan mendadak pada struktur gen atau jumlah kromosom. Mutasi pada gen dapat menimbulkan alel baru, sedangkan mutasi kromosom mengubah susunan atau jumlah kromosom. Mutasi pada sel gamet dapat diwariskan, sedangkan mutasi somatik tidak. Contoh penyakit keturunan: **albinisme** (mutasi gen resesif), **sindrom Down** (trisomi kromosom 21 sehingga jumlah kromosom menjadi 47), dan **buta warna** (gen resesif pada kromosom X).\n\n---\n\n## Ringkasan\n\n- DNA tersusun atas nukleotida dan membentuk double helix dengan pasangan basa A-T serta G-C.\n- Gen adalah segmen DNA yang mengkode protein; replikasi DNA bersifat semikonservatif.\n- Sintesis protein meliputi transkripsi di nukleus dan translasi di ribosom.\n- Mitosis menghasilkan dua sel diploid identik, sedangkan meiosis menghasilkan empat sel haploid.\n- Hukum Mendel I dan II menjelaskan pemisahan serta pengelompokan bebas alel.\n- Penyimpangan semu mengubah rasio fenotip, dan mutasi dapat menyebabkan penyakit keturunan."
+  },
+  "questions": [
+    {
+      "source_id": "bio12-bab2-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "dna",
+        "pasangan basa"
+      ],
+      "question_text": "Salah satu rantai DNA memiliki urutan basa A-T-G-G-C. Urutan basa pada rantai komplementernya adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "T-A-C-C-G"
+        },
+        {
+          "key": "B",
+          "text": "T-A-G-G-C"
+        },
+        {
+          "key": "C",
+          "text": "U-A-C-C-G"
+        },
+        {
+          "key": "D",
+          "text": "A-T-G-G-C"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Gunakan aturan pasangan basa DNA: A berpasangan dengan T, sedangkan G berpasangan dengan C.",
+      "explanation": "Setiap basa pada rantai pertama dipasangkan dengan basa komplementernya: A dengan T, T dengan A, G dengan C, G dengan C, dan C dengan G. Hasilnya T-A-C-C-G."
+    },
+    {
+      "source_id": "bio12-bab2-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "meiosis",
+        "pembelahan sel"
+      ],
+      "question_text": "Pembelahan meiosis pada manusia menghasilkan ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "dua sel diploid yang identik dengan sel induk"
+        },
+        {
+          "key": "B",
+          "text": "empat sel haploid yang berbeda secara genetik"
+        },
+        {
+          "key": "C",
+          "text": "empat sel diploid yang identik dengan sel induk"
+        },
+        {
+          "key": "D",
+          "text": "dua sel haploid yang identik dengan sel induk"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Meiosis berlangsung dua kali dan hanya terjadi saat pembentukan gamet.",
+      "explanation": "Meiosis I dan meiosis II menghasilkan empat sel anakan dengan jumlah kromosom setengah sel induk (haploid). Pindah silang pada profase I membuat sel-sel tersebut tidak identik secara genetik."
+    },
+    {
+      "source_id": "bio12-bab2-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "persilangan monohibrid",
+        "hukum mendel i"
+      ],
+      "question_text": "Tanaman berbunga ungu heterozigot ($Pp$) disilangkan dengan tanaman berbunga putih ($pp$). Perbandingan fenotip ungu : putih pada keturunannya adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1:1$"
+        },
+        {
+          "key": "B",
+          "text": "$3:1$"
+        },
+        {
+          "key": "C",
+          "text": "$1:3$"
+        },
+        {
+          "key": "D",
+          "text": "$9:1$"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Buat gamet dari $Pp$ dan $pp$, lalu susun kotak Punnett.",
+      "explanation": "Gamet $Pp$ adalah $P$ dan $p$, sedangkan $pp$ hanya menghasilkan gamet $p$. Keturunannya $Pp$ (ungu) dan $pp$ (putih) dengan peluang sama, sehingga perbandingannya $1:1$."
+    },
+    {
+      "source_id": "bio12-bab2-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "persilangan dihibrid",
+        "peluang genotip"
+      ],
+      "question_text": "Pada persilangan $BbKk \\times BbKk$, peluang munculnya keturunan bergenotip $bbkk$ adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{4}$"
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{8}$"
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{16}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{1}{32}$"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Hitung peluang $bb$ dan peluang $kk$ secara terpisah, lalu kalikan karena kedua sifat mengelompok bebas.",
+      "explanation": "Peluang $bb$ dari $Bb \\times Bb$ adalah $\\frac{1}{4}$, dan peluang $kk$ dari $Kk \\times Kk$ juga $\\frac{1}{4}$. Peluang keduanya muncul bersamaan adalah $\\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{16}$."
+    },
+    {
+      "source_id": "bio12-bab2-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "alel majemuk",
+        "golongan darah",
+        "kodominansi"
+      ],
+      "question_text": "Seorang pria bergolongan darah A heterozigot ($I^A I^O$) menikah dengan wanita bergolongan darah B heterozigot ($I^B I^O$). Peluang anak mereka bergolongan darah O adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$"
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{4}$"
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{2}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{3}{4}$"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Golongan darah O hanya muncul jika anak menerima alel $I^O$ dari kedua orang tuanya.",
+      "explanation": "Gamet pria adalah $I^A$ dan $I^O$, sedangkan gamet wanita adalah $I^B$ dan $I^O$. Kombinasi $I^O I^O$ hanya terbentuk dari $I^O \\times I^O$, yaitu satu dari empat kemungkinan, sehingga peluangnya $\\frac{1}{4}$."
+    }
+  ]
+}

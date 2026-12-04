@@ -1,0 +1,96 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_vii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Zat dan Perubahannya",
+    "slug": "smp-7-ipa-zat-dan-perubahannya",
+    "kelas": 7,
+    "topic": "Zat dan Perubahannya",
+    "topic_code": "IPA7-BAB2",
+    "summary": "Wujud zat dan model partikel, perubahan wujud, perubahan fisika dan kimia, serta kerapatan zat.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas VII (Edisi Revisi, Kemendikbudristek)",
+    "estimated_minutes": 20,
+    "order": 2,
+    "status": "published",
+    "content": "# Zat dan Perubahannya\n\n## Tujuan Pembelajaran\n- Menjelaskan wujud zat berdasarkan model partikel.\n- Menjelaskan perubahan wujud serta membedakan perubahan fisika dan kimia.\n- Menghitung kerapatan zat.\n\n---\n\n## 1. Wujud Zat dan Model Partikel\n| Wujud | Susunan partikel | Bentuk dan volume |\n|---|---|---|\n| Padat | rapat, teratur, hanya bergetar | tetap |\n| Cair | berdekatan, bergeser | bentuk berubah, volume tetap |\n| Gas | berjauhan, bergerak bebas | bentuk dan volume berubah |\n\n## 2. Perubahan Wujud\n- Mencair (padat ke cair), membeku (cair ke padat)\n- Menguap (cair ke gas), mengembun (gas ke cair)\n- Menyublim (padat ke gas), mengkristal (gas ke padat)\n\n## 3. Perubahan Fisika dan Kimia\n- **Fisika:** tidak terbentuk zat baru (es mencair, gula larut).\n- **Kimia:** terbentuk zat baru (kayu terbakar, besi berkarat, makanan basi). Tandanya: perubahan warna, gas, endapan, atau suhu.\n\n## 4. Kerapatan\n$$\\rho = \\frac{m}{V}$$\n\nContoh: benda bermassa $200$ g dan volume $50\\ \\text{cm}^3$ memiliki $\\rho = \\frac{200}{50} = 4\\ \\text{g/cm}^3$.\n\nBenda **tenggelam** jika kerapatannya lebih besar daripada kerapatan air ($1\\ \\text{g/cm}^3$).\n\n---\n\n## Ringkasan\nZat berwujud padat, cair, atau gas tergantung susunan partikelnya. Perubahan kimia menghasilkan zat baru, dan kerapatan $\\rho = m/V$.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa7-bab2-q01",
+      "difficulty": 1,
+      "concept_tags": ["wujud zat"],
+      "question_text": "Partikel zat gas memiliki susunan ...",
+      "options": [
+        {"key": "A", "text": "rapat dan teratur"},
+        {"key": "B", "text": "berdekatan tetapi dapat bergeser"},
+        {"key": "C", "text": "berjauhan dan bergerak bebas"},
+        {"key": "D", "text": "diam tidak bergerak"}
+      ],
+      "correct_option": "C",
+      "hint": "Gas mengisi seluruh ruang.",
+      "explanation": "Partikel gas berjauhan dan bergerak bebas."
+    },
+    {
+      "source_id": "ipa7-bab2-q02",
+      "difficulty": 1,
+      "concept_tags": ["perubahan wujud"],
+      "question_text": "Perubahan wujud dari gas menjadi cair disebut ...",
+      "options": [
+        {"key": "A", "text": "menguap"},
+        {"key": "B", "text": "mencair"},
+        {"key": "C", "text": "mengembun"},
+        {"key": "D", "text": "membeku"}
+      ],
+      "correct_option": "C",
+      "hint": "Contohnya embun pada daun di pagi hari.",
+      "explanation": "Gas menjadi cair disebut mengembun."
+    },
+    {
+      "source_id": "ipa7-bab2-q03",
+      "difficulty": 2,
+      "concept_tags": ["perubahan kimia"],
+      "question_text": "Contoh perubahan kimia adalah ...",
+      "options": [
+        {"key": "A", "text": "es mencair"},
+        {"key": "B", "text": "gula larut dalam air"},
+        {"key": "C", "text": "besi berkarat"},
+        {"key": "D", "text": "air menguap"}
+      ],
+      "correct_option": "C",
+      "hint": "Cari yang menghasilkan zat baru.",
+      "explanation": "Besi berkarat membentuk zat baru (karat), sehingga merupakan perubahan kimia."
+    },
+    {
+      "source_id": "ipa7-bab2-q04",
+      "difficulty": 2,
+      "concept_tags": ["kerapatan"],
+      "question_text": "Sebuah benda bermassa $200$ g dan volume $50\\ \\text{cm}^3$. Kerapatannya adalah ...",
+      "options": [
+        {"key": "A", "text": "$0{,}25\\ \\text{g/cm}^3$"},
+        {"key": "B", "text": "$4\\ \\text{g/cm}^3$"},
+        {"key": "C", "text": "$150\\ \\text{g/cm}^3$"},
+        {"key": "D", "text": "$10.000\\ \\text{g/cm}^3$"}
+      ],
+      "correct_option": "B",
+      "hint": "$\\rho = m / V$.",
+      "explanation": "$\\rho = \\frac{200}{50} = 4\\ \\text{g/cm}^3$."
+    },
+    {
+      "source_id": "ipa7-bab2-q05",
+      "difficulty": 3,
+      "concept_tags": ["kerapatan"],
+      "question_text": "Benda dengan kerapatan $4\\ \\text{g/cm}^3$ dimasukkan ke dalam air ($1\\ \\text{g/cm}^3$). Benda tersebut akan ...",
+      "options": [
+        {"key": "A", "text": "mengapung"},
+        {"key": "B", "text": "melayang"},
+        {"key": "C", "text": "tenggelam"},
+        {"key": "D", "text": "larut"}
+      ],
+      "correct_option": "C",
+      "hint": "Bandingkan kerapatan benda dengan air.",
+      "explanation": "Kerapatan benda lebih besar daripada air, sehingga tenggelam."
+    }
+  ]
+}

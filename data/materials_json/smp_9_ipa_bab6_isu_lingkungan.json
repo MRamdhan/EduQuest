@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_ix_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Isu-Isu Lingkungan",
+    "slug": "smp-9-ipa-isu-lingkungan",
+    "kelas": 9,
+    "topic": "Isu-Isu Lingkungan",
+    "topic_code": "IPA9-BAB6",
+    "summary": "Memahami isu kesehatan lingkungan, ketersediaan air bersih, sampah plastik, pemanasan global, energi, dan ketahanan pangan.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas IX (Edisi Revisi, Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 6,
+    "status": "published",
+    "content": "# Isu-Isu Lingkungan\n\n## Tujuan Pembelajaran\n- Menjelaskan hubungan lingkungan dengan penyebaran penyakit.\n- Menjelaskan pentingnya air bersih.\n- Menjelaskan dampak sampah plastik dan pemanasan global.\n- Menjelaskan upaya menjaga ketahanan pangan dan lingkungan.\n\n---\n\n## 1. Lingkungan dan Kesehatan\nLingkungan yang kotor dapat menjadi sumber penyakit. Penyakit dapat menyebar melalui air, udara, makanan, dan vektor seperti nyamuk dan lalat.\n\nContoh penyakit terkait lingkungan:\n- **Diare** akibat air atau makanan tercemar.\n- **Demam berdarah** melalui nyamuk *Aedes aegypti* yang berkembang di genangan air.\n- **Malaria** melalui nyamuk *Anopheles*.\n- **Infeksi saluran pernapasan** akibat polusi udara.\n\nMenjaga kebersihan lingkungan, mencuci tangan, dan menguras tempat penampungan air membantu mencegah penyakit.\n\n## 2. Ketersediaan Air Bersih\nAir bersih sangat penting untuk minum, memasak, dan sanitasi. Namun, pencemaran limbah rumah tangga, industri, dan pertanian mengurangi ketersediaan air bersih.\n\nUpaya menjaga air bersih:\n- Menghemat penggunaan air.\n- Tidak membuang sampah atau limbah ke sungai.\n- Mengolah limbah sebelum dibuang.\n- Melindungi daerah resapan air dan hutan.\n\n## 3. Sampah Plastik\nPlastik sulit terurai dan dapat bertahan ratusan tahun di lingkungan. Sampah plastik mencemari tanah, sungai, dan laut, serta membahayakan hewan yang memakannya.\n\nUpaya mengurangi sampah plastik:\n- Menggunakan tas dan botol yang dapat dipakai ulang.\n- Menerapkan prinsip 3R: *reduce*, *reuse*, *recycle*.\n- Memilah sampah organik dan anorganik.\n- Mendukung produk dengan kemasan ramah lingkungan.\n\n## 4. Pemanasan Global\nPemanasan global adalah peningkatan suhu rata-rata Bumi akibat meningkatnya gas rumah kaca, seperti karbon dioksida dan metana. Gas ini berasal dari pembakaran bahan bakar fosil, deforestasi, dan limbah.\n\nDampak pemanasan global:\n- Mencairnya es di kutub dan naiknya permukaan air laut.\n- Cuaca ekstrem dan perubahan musim.\n- Gangguan ekosistem dan pertanian.\n\nUpaya mengurangi pemanasan global:\n- Menghemat energi dan menggunakan energi terbarukan.\n- Mengurangi penggunaan kendaraan berbahan bakar fosil.\n- Menanam pohon dan melindungi hutan.\n- Mengurangi sampah dan menerapkan daur ulang.\n\n## 5. Energi dan Ketahanan Pangan\nKetersediaan energi dan pangan saling berkaitan dengan lingkungan. Penggunaan energi terbarukan mengurangi emisi. Ketahanan pangan berarti kemampuan menyediakan pangan yang cukup, aman, dan bergizi bagi semua orang.\n\nUpaya menjaga ketahanan pangan:\n- Melindungi lahan pertanian.\n- Menggunakan teknologi pertanian yang ramah lingkungan.\n- Mengurangi food waste (sampah makanan).\n- Mendukung petani lokal.\n\n---\n\n## Ringkasan\nIsu lingkungan saling berkaitan: lingkungan kotor meningkatkan penyakit, pencemaran mengurangi air bersih, sampah plastik merusak ekosistem, dan gas rumah kaca menyebabkan pemanasan global. Upaya kolektif diperlukan untuk menjaga lingkungan, energi, dan ketahanan pangan.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa9-bab6-q01",
+      "difficulty": 1,
+      "concept_tags": ["kesehatan lingkungan"],
+      "question_text": "Penyakit demam berdarah ditularkan melalui ...",
+      "options": [
+        {"key": "A", "text": "nyamuk *Aedes aegypti*"},
+        {"key": "B", "text": "lalat rumah"},
+        {"key": "C", "text": "air sungai"},
+        {"key": "D", "text": "udara kotor"}
+      ],
+      "correct_option": "A",
+      "hint": "Nyamuk ini berkembang biak di genangan air bersih.",
+      "explanation": "Demam berdarah ditularkan oleh nyamuk *Aedes aegypti*."
+    },
+    {
+      "source_id": "ipa9-bab6-q02",
+      "difficulty": 1,
+      "concept_tags": ["pemanasan global"],
+      "question_text": "Gas yang paling banyak berperan dalam pemanasan global adalah ...",
+      "options": [
+        {"key": "A", "text": "oksigen"},
+        {"key": "B", "text": "nitrogen"},
+        {"key": "C", "text": "karbon dioksida"},
+        {"key": "D", "text": "helium"}
+      ],
+      "correct_option": "C",
+      "hint": "Dihasilkan dari pembakaran bahan bakar fosil.",
+      "explanation": "Karbon dioksida adalah gas rumah kaca utama dari pembakaran bahan bakar fosil."
+    },
+    {
+      "source_id": "ipa9-bab6-q03",
+      "difficulty": 2,
+      "concept_tags": ["sampah plastik"],
+      "question_text": "Prinsip 3R dalam pengelolaan sampah adalah ...",
+      "options": [
+        {"key": "A", "text": "reduce, reuse, recycle"},
+        {"key": "B", "text": "remove, reuse, repair"},
+        {"key": "C", "text": "reduce, replace, rebuild"},
+        {"key": "D", "text": "recycle, remove, return"}
+      ],
+      "correct_option": "A",
+      "hint": "Artinya mengurangi, memakai ulang, dan mendaur ulang.",
+      "explanation": "3R terdiri atas reduce, reuse, dan recycle."
+    },
+    {
+      "source_id": "ipa9-bab6-q04",
+      "difficulty": 2,
+      "concept_tags": ["air bersih"],
+      "question_text": "Upaya yang tepat untuk menjaga ketersediaan air bersih adalah ...",
+      "options": [
+        {"key": "A", "text": "membuang limbah ke sungai"},
+        {"key": "B", "text": "menghemat air dan mengolah limbah"},
+        {"key": "C", "text": "menebang hutan resapan air"},
+        {"key": "D", "text": "menggunakan air berlebihan"}
+      ],
+      "correct_option": "B",
+      "hint": "Limbah harus diolah sebelum dibuang.",
+      "explanation": "Menghemat air dan mengolah limbah membantu menjaga air bersih."
+    },
+    {
+      "source_id": "ipa9-bab6-q05",
+      "difficulty": 3,
+      "concept_tags": ["pemanasan global"],
+      "question_text": "Dampak pemanasan global terhadap lingkungan adalah ...",
+      "options": [
+        {"key": "A", "text": "permukaan air laut turun"},
+        {"key": "B", "text": "es di kutub mencair dan permukaan air laut naik"},
+        {"key": "C", "text": "suhu Bumi menurun drastis"},
+        {"key": "D", "text": "gas rumah kaca berkurang"}
+      ],
+      "correct_option": "B",
+      "hint": "Peningkatan suhu menyebabkan es mencair.",
+      "explanation": "Pemanasan global mencairkan es di kutub sehingga permukaan air laut naik."
+    },
+    {
+      "source_id": "ipa9-bab6-q06",
+      "difficulty": 3,
+      "concept_tags": ["ketahanan pangan"],
+      "question_text": "Upaya menjaga ketahanan pangan yang tepat adalah ...",
+      "options": [
+        {"key": "A", "text": "mengurangi lahan pertanian"},
+        {"key": "B", "text": "membuang sisa makanan"},
+        {"key": "C", "text": "melindungi lahan pertanian dan mengurangi food waste"},
+        {"key": "D", "text": "mengimpor semua bahan pangan"}
+      ],
+      "correct_option": "C",
+      "hint": "Lahan pertanian dan pengurangan sampah makanan berperan penting.",
+      "explanation": "Melindungi lahan pertanian dan mengurangi food waste mendukung ketahanan pangan."
+    }
+  ]
+}

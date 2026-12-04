@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_iii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Pengukuran Panjang dan Berat",
+    "slug": "sd-3-matematika-pengukuran-panjang-berat",
+    "kelas": 3,
+    "topic": "Pengukuran Panjang dan Berat",
+    "topic_code": "MTK3-BAB3",
+    "summary": "Mengukur panjang dengan satuan baku sentimeter dan meter, mengukur berat dengan satuan baku gram dan kilogram, serta mengubah antarsatuan.",
+    "source": "Matematika untuk SD/MI Kelas III (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 3,
+    "status": "published",
+    "content": "# Pengukuran Panjang dan Berat\n\n## Tujuan Pembelajaran\n- Mengukur panjang benda dengan satuan baku sentimeter dan meter.\n- Mengetahui hubungan antarsatuan panjang.\n- Mengukur berat benda dengan satuan baku gram dan kilogram.\n- Mengetahui hubungan antarsatuan berat.\n\n---\n\n## 1. Pengukuran Panjang dengan Satuan Baku\nSatuan baku panjang yang sering dipakai adalah **sentimeter (cm)** dan **meter (m)**. Penggaris biasanya memiliki skala sentimeter, sedangkan meteran digunakan untuk benda yang lebih panjang.\n\nLangkah mengukur panjang:\n1. Letakkan benda sejajar dengan penggaris.\n2. Letakkan angka $0$ tepat di ujung benda.\n3. Baca angka pada ujung benda yang lain.\n\nContoh: panjang pensil dari angka $0$ sampai angka $12$ adalah $12$ cm.\n\n## 2. Hubungan Antarsatuan Panjang\n\n$$1\\ \\text{m} = 100\\ \\text{cm}$$\n\nContoh:\n- $2$ m $= 200$ cm\n- $3$ m $50$ cm $= 350$ cm\n- $150$ cm $= 1$ m $50$ cm\n\nUntuk mengubah meter ke sentimeter, kalikan dengan $100$. Untuk mengubah sentimeter ke meter, bagi dengan $100$.\n\n## 3. Pengukuran Berat dengan Satuan Baku\nSatuan baku berat yang sering dipakai adalah **gram (g)** dan **kilogram (kg)**. Berat benda dapat diukur dengan timbangan.\n\nContoh: berat sekantong gula adalah $1$ kg, berat sebutir kelereng kira-kira $5$ g.\n\n## 4. Hubungan Antarsatuan Berat\n\n$$1\\ \\text{kg} = 1.000\\ \\text{g}$$\n\nContoh:\n- $2$ kg $= 2.000$ g\n- $500$ g $= 0{,}5$ kg\n- $1$ kg $250$ g $= 1.250$ g\n\nUntuk mengubah kilogram ke gram, kalikan dengan $1.000$. Untuk mengubah gram ke kilogram, bagi dengan $1.000$.\n\n## 5. Membandingkan Panjang dan Berat\nSebelum membandingkan, samakan satuannya terlebih dahulu.\n\nContoh: mana yang lebih panjang, $1$ m atau $80$ cm?\n- $1$ m $= 100$ cm.\n- Karena $100$ cm $> 80$ cm, maka $1$ m lebih panjang dari $80$ cm.\n\nContoh berat: mana yang lebih berat, $2$ kg atau $1.500$ g?\n- $2$ kg $= 2.000$ g.\n- Karena $2.000$ g $> 1.500$ g, maka $2$ kg lebih berat.\n\n---\n\n## Ringkasan\nPanjang diukur dengan satuan baku seperti cm dan m, sedangkan berat diukur dengan g dan kg. Hubungan antarsatuan panjang adalah $1$ m $= 100$ cm, dan antarsatuan berat adalah $1$ kg $= 1.000$ g. Samakan satuan sebelum membandingkan.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk3-bab3-q01",
+      "difficulty": 1,
+      "concept_tags": ["satuan panjang"],
+      "question_text": "Satuan baku yang tepat untuk mengukur panjang pensil adalah ...",
+      "options": [
+        {"key": "A", "text": "kilogram"},
+        {"key": "B", "text": "sentimeter"},
+        {"key": "C", "text": "gram"},
+        {"key": "D", "text": "liter"}
+      ],
+      "correct_option": "B",
+      "hint": "Pensil biasanya diukur dengan penggaris.",
+      "explanation": "Panjang pensil diukur dengan satuan sentimeter (cm)."
+    },
+    {
+      "source_id": "mtk3-bab3-q02",
+      "difficulty": 1,
+      "concept_tags": ["hubungan satuan panjang"],
+      "question_text": "$2$ m sama dengan ... cm.",
+      "options": [
+        {"key": "A", "text": "$20$"},
+        {"key": "B", "text": "$200$"},
+        {"key": "C", "text": "$2.000$"},
+        {"key": "D", "text": "$20.000$"}
+      ],
+      "correct_option": "B",
+      "hint": "$1$ m $= 100$ cm.",
+      "explanation": "$2 \\times 100 = 200$ cm."
+    },
+    {
+      "source_id": "mtk3-bab3-q03",
+      "difficulty": 2,
+      "concept_tags": ["hubungan satuan berat"],
+      "question_text": "$3$ kg sama dengan ... g.",
+      "options": [
+        {"key": "A", "text": "$30$"},
+        {"key": "B", "text": "$300$"},
+        {"key": "C", "text": "$3.000$"},
+        {"key": "D", "text": "$30.000$"}
+      ],
+      "correct_option": "C",
+      "hint": "$1$ kg $= 1.000$ g.",
+      "explanation": "$3 \\times 1.000 = 3.000$ g."
+    },
+    {
+      "source_id": "mtk3-bab3-q04",
+      "difficulty": 2,
+      "concept_tags": ["membandingkan panjang"],
+      "question_text": "Benda yang lebih panjang adalah ...",
+      "options": [
+        {"key": "A", "text": "$80$ cm"},
+        {"key": "B", "text": "$1$ m"},
+        {"key": "C", "text": "$50$ cm"},
+        {"key": "D", "text": "$90$ cm"}
+      ],
+      "correct_option": "B",
+      "hint": "Ubah $1$ m menjadi sentimeter.",
+      "explanation": "$1$ m $= 100$ cm, lebih panjang dari $80$ cm, $50$ cm, dan $90$ cm."
+    },
+    {
+      "source_id": "mtk3-bab3-q05",
+      "difficulty": 3,
+      "concept_tags": ["pengukuran panjang"],
+      "question_text": "Panjang pita $3$ m $50$ cm sama dengan ... cm.",
+      "options": [
+        {"key": "A", "text": "$305$"},
+        {"key": "B", "text": "$350$"},
+        {"key": "C", "text": "$3.050$"},
+        {"key": "D", "text": "$3.500$"}
+      ],
+      "correct_option": "B",
+      "hint": "$3$ m $= 300$ cm, lalu tambahkan $50$ cm.",
+      "explanation": "$300 + 50 = 350$ cm."
+    },
+    {
+      "source_id": "mtk3-bab3-q06",
+      "difficulty": 3,
+      "concept_tags": ["membandingkan berat"],
+      "question_text": "Berat yang paling besar adalah ...",
+      "options": [
+        {"key": "A", "text": "$1.500$ g"},
+        {"key": "B", "text": "$2$ kg"},
+        {"key": "C", "text": "$1.200$ g"},
+        {"key": "D", "text": "$1$ kg"} 
+      ],
+      "correct_option": "B",
+      "hint": "Ubah semua satuan menjadi gram.",
+      "explanation": "$2$ kg $= 2.000$ g, lebih besar dari $1.500$ g, $1.200$ g, dan $1.000$ g."
+    }
+  ]
+}

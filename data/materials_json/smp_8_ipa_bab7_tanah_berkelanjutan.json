@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_viii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Tanah bagi Kehidupan Berkelanjutan",
+    "slug": "smp-8-ipa-tanah-berkelanjutan",
+    "kelas": 8,
+    "topic": "Tanah bagi Kehidupan Berkelanjutan",
+    "topic_code": "IPA8-BAB7",
+    "summary": "Memahami pentingnya tanah, komponen dan profil tanah, sifat-sifat tanah, hubungan tanah dengan mikroba, serta upaya konservasi tanah.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas VIII (Edisi Revisi, Kemendikbudristek 2024)",
+    "estimated_minutes": 20,
+    "order": 7,
+    "status": "published",
+    "content": "# Tanah bagi Kehidupan Berkelanjutan\n\n## Tujuan Pembelajaran\n- Menjelaskan pentingnya tanah bagi kehidupan.\n- Mengidentifikasi komponen dan profil tanah.\n- Menjelaskan sifat-sifat tanah.\n- Menjelaskan hubungan kondisi tanah dengan mikroba.\n- Menyebutkan upaya konservasi tanah.\n\n---\n\n## 1. Pentingnya Tanah\nTanah adalah lapisan permukaan Bumi yang tersusun dari mineral, bahan organik, air, udara, dan organisme. Tanah menjadi tempat tumbuhnya tanaman, habitat berbagai makhluk hidup, penyimpan air, dan penopang bangunan.\n\nTanah juga berperan dalam daur unsur, seperti daur karbon dan nitrogen. Tanpa tanah yang sehat, kehidupan di darat akan terganggu.\n\n## 2. Komponen Tanah\nTanah terdiri atas:\n- **Bahan mineral**: hasil pelapukan batuan, seperti pasir, debu, dan liat.\n- **Bahan organik**: sisa tumbuhan dan hewan yang membusuk menjadi humus.\n- **Air**: mengisi pori-pori tanah dan dibutuhkan tanaman.\n- **Udara**: mengisi pori-pori tanah dan dibutuhkan akar serta mikroba.\n- **Organisme tanah**: bakteri, jamur, cacing, serangga, dan akar tanaman.\n\n## 3. Profil Tanah\nProfil tanah adalah lapisan-lapisan tanah dari permukaan hingga batuan induk:\n\n- **Horizon O**: lapisan bahan organik di permukaan.\n- **Horizon A**: lapisan tanah atas (topsoil), kaya humus dan tempat akar tumbuh.\n- **Horizon B**: lapisan tanah bawah tempat penumpukan mineral liat.\n- **Horizon C**: bahan induk yang telah lapuk sebagian.\n- **Horizon R**: batuan induk keras.\n\n## 4. Sifat-Sifat Tanah\n- **Tekstur**: perbandingan pasir, debu, dan liat. Tanah lempung baik untuk pertanian karena menahan air dan unsur hara.\n- **Struktur**: cara butir tanah menyatu membentuk agregat.\n- **Porositas**: banyaknya ruang pori untuk air dan udara.\n- **pH tanah**: tingkat keasaman atau kebasaan. Sebagian besar tanaman tumbuh baik pada pH sekitar $6$ sampai $7$.\n- **Kesuburan**: kemampuan tanah menyediakan unsur hara.\n\n## 5. Tanah dan Mikroba\nMikroba tanah membantu menguraikan bahan organik, mengikat nitrogen, dan menghasilkan zat yang menyuburkan tanah. Bakteri pengikat nitrogen, seperti *Rhizobium*, hidup bersimbiosis pada akar tanaman kacang-kacangan. Jamur mikoriza membantu akar menyerap air dan fosfor.\n\n## 6. Konservasi Tanah\nKonservasi tanah bertujuan mencegah erosi dan menjaga kesuburan. Upayanya:\n- Menanam tanaman penutup tanah.\n- Membuat terasering pada lahan miring.\n- Melakukan rotasi tanaman.\n- Menambah bahan organik atau kompos.\n- Mencegah penebangan hutan dan pembakaran lahan.\n- Mengatur drainase agar tanah tidak tergenang.\n\n---\n\n## Ringkasan\nTanah tersusun dari mineral, bahan organik, air, udara, dan organisme. Profil tanah memiliki beberapa horizon. Sifat tanah meliputi tekstur, struktur, porositas, pH, dan kesuburan. Mikroba berperan penting dalam kesuburan, dan konservasi tanah mencegah erosi serta menjaga produktivitas lahan.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa8-bab7-q01",
+      "difficulty": 1,
+      "concept_tags": ["komponen tanah"],
+      "question_text": "Bahan organik yang membusuk dan menyuburkan tanah disebut ...",
+      "options": [
+        {"key": "A", "text": "humus"},
+        {"key": "B", "text": "pasir"},
+        {"key": "C", "text": "liat"},
+        {"key": "D", "text": "kerikil"}
+      ],
+      "correct_option": "A",
+      "hint": "Berasal dari sisa tumbuhan dan hewan yang terurai.",
+      "explanation": "Humus adalah bahan organik hasil pembusukan yang menyuburkan tanah."
+    },
+    {
+      "source_id": "ipa8-bab7-q02",
+      "difficulty": 1,
+      "concept_tags": ["profil tanah"],
+      "question_text": "Lapisan tanah atas yang kaya humus dan tempat akar tumbuh adalah horizon ...",
+      "options": [
+        {"key": "A", "text": "O"},
+        {"key": "B", "text": "A"},
+        {"key": "C", "text": "B"},
+        {"key": "D", "text": "R"}
+      ],
+      "correct_option": "B",
+      "hint": "Lapisan ini disebut topsoil.",
+      "explanation": "Horizon A adalah lapisan tanah atas yang kaya humus."
+    },
+    {
+      "source_id": "ipa8-bab7-q03",
+      "difficulty": 2,
+      "concept_tags": ["sifat tanah"],
+      "question_text": "Perbandingan pasir, debu, dan liat pada tanah disebut ...",
+      "options": [
+        {"key": "A", "text": "struktur tanah"},
+        {"key": "B", "text": "tekstur tanah"},
+        {"key": "C", "text": "porositas tanah"},
+        {"key": "D", "text": "pH tanah"}
+      ],
+      "correct_option": "B",
+      "hint": "Berkaitan dengan besar butir tanah.",
+      "explanation": "Tekstur tanah adalah perbandingan pasir, debu, dan liat."
+    },
+    {
+      "source_id": "ipa8-bab7-q04",
+      "difficulty": 2,
+      "concept_tags": ["mikroba tanah"],
+      "question_text": "Bakteri *Rhizobium* bersimbiosis dengan akar tanaman kacang-kacangan untuk ...",
+      "options": [
+        {"key": "A", "text": "mengikat nitrogen"},
+        {"key": "B", "text": "menghasilkan oksigen"},
+        {"key": "C", "text": "menguraikan plastik"},
+        {"key": "D", "text": "menyerap cahaya"}
+      ],
+      "correct_option": "A",
+      "hint": "Bakteri ini membentuk bintil akar.",
+      "explanation": "*Rhizobium* membantu mengikat nitrogen dari udara."
+    },
+    {
+      "source_id": "ipa8-bab7-q05",
+      "difficulty": 3,
+      "concept_tags": ["konservasi tanah"],
+      "question_text": "Pembuatan terasering pada lahan miring bertujuan untuk ...",
+      "options": [
+        {"key": "A", "text": "mempercepat erosi"},
+        {"key": "B", "text": "mencegah erosi dan memperlambat aliran air"},
+        {"key": "C", "text": "menambah kadar garam tanah"},
+        {"key": "D", "text": "menghilangkan humus"}
+      ],
+      "correct_option": "B",
+      "hint": "Terasering mengurangi kecepatan aliran air di lereng.",
+      "explanation": "Terasering memperlambat aliran air sehingga mengurangi erosi."
+    },
+    {
+      "source_id": "ipa8-bab7-q06",
+      "difficulty": 3,
+      "concept_tags": ["kesuburan tanah"],
+      "question_text": "Upaya yang paling tepat untuk menjaga kesuburan tanah adalah ...",
+      "options": [
+        {"key": "A", "text": "membakar sisa tanaman setiap tahun"},
+        {"key": "B", "text": "menambah kompos dan melakukan rotasi tanaman"},
+        {"key": "C", "text": "menutup tanah dengan plastik permanen"},
+        {"key": "D", "text": "mengurangi bahan organik"}
+      ],
+      "correct_option": "B",
+      "hint": "Bahan organik dan rotasi menjaga unsur hara.",
+      "explanation": "Kompos menambah bahan organik, sedangkan rotasi tanaman menjaga keseimbangan unsur hara."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_vii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Suhu, Kalor, dan Pemuaian",
+    "slug": "smp-7-ipa-suhu-kalor-dan-pemuaian",
+    "kelas": 7,
+    "topic": "Suhu, Kalor, dan Pemuaian",
+    "topic_code": "IPA7-BAB3",
+    "summary": "Memahami suhu dan skala termometer, kalor jenis dan perpindahan kalor, serta pemuaian zat dan pemanfaatannya.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas VII (Edisi Revisi, Kemendikbudristek)",
+    "estimated_minutes": 20,
+    "order": 3,
+    "status": "published",
+    "content": "# Suhu, Kalor, dan Pemuaian\n\n## Tujuan Pembelajaran\n- Menjelaskan pengertian suhu dan alasan indra peraba tidak dapat dijadikan pengukur suhu.\n- Mengonversi nilai suhu antar skala Celcius, Reamur, Fahrenheit, dan Kelvin.\n- Membedakan suhu dan kalor serta menghitung besar kalor dengan $Q = m\\,c\\,\\Delta T$.\n- Menjelaskan perpindahan kalor secara konduksi, konveksi, dan radiasi.\n- Menjelaskan pemuaian zat padat, cair, dan gas beserta pemanfaatannya dalam kehidupan.\n\n---\n\n## 1. Suhu dan Alat Ukurnya\n**Suhu** adalah ukuran derajat atau tingkat panas suatu benda. Kulit dapat merasakan panas dan dingin, tetapi indra peraba bukan pengukur yang baik: benda dengan suhu sama dapat terasa berbeda pada tangan kanan dan kiri, sehingga hasil perabaannya tidak pasti.\n\nKarena itu suhu diukur dengan **termometer**. Prinsip kerjanya adalah keseimbangan suhu: kalor mengalir dari benda bersuhu lebih tinggi ke benda bersuhu lebih rendah sampai suhunya sama (Hukum ke-0 Termodinamika). Setiap termometer dibuat untuk jangkauan tertentu: termometer tubuh sekitar $30^\\circ\\text{C}$ sampai $50^\\circ\\text{C}$, termometer laboratorium untuk percobaan, termometer industri sampai $1.000^\\circ\\text{C}$, dan termometer lemari es sampai $-10^\\circ\\text{C}$.\n\n## 2. Skala Suhu\nSkala suhu ditetapkan dengan dua titik acuan: es murni melebur pada tekanan satu atmosfer (titik tetap bawah) dan air murni mendidih pada tekanan satu atmosfer (titik tetap atas).\n\n| Skala | Titik bawah | Titik atas |\n|---|---|---|\n| Celcius | $0$ | $100$ |\n| Reamur | $0$ | $80$ |\n| Fahrenheit | $32$ | $212$ |\n| Kelvin | $273$ | $373$ |\n\nPerbandingan rentang skala Celcius, Reamur, Fahrenheit, dan Kelvin adalah $5 : 4 : 9 : 5$. Hubungan yang sering dipakai:\n\n$$t_F = \\frac{9}{5}\\,t_C + 32, \\qquad t_R = \\frac{4}{5}\\,t_C, \\qquad K = t_C + 273$$\n\nContoh: suhu $45^\\circ\\text{C}$ sama dengan $t_F = \\frac{9}{5} \\times 45 + 32 = 113^\\circ\\text{F}$.\n\nSkala Kelvin memakai nol mutlak, yaitu suhu ketika partikel zat berhenti bergerak, sebesar $-273^\\circ\\text{C}$. Pada skala Kelvin tidak digunakan kata \"derajat\".\n\n## 3. Kalor, Kalor Jenis, dan Perubahan Suhu\n**Kalor** adalah energi panas yang mengalir dari benda bersuhu tinggi ke benda bersuhu rendah. Kalor berbeda dari suhu: suhu adalah sifat benda yang muncul setelah benda menerima atau melepas kalor.\n\nSatuan kalor adalah kalori. Satu kalori adalah energi yang dibutuhkan untuk menaikkan suhu $1^\\circ\\text{C}$ dari $1$ gram air. Dalam SI, satuan kalor adalah joule, dengan $1\\ \\text{kal} = 4{,}184\\ \\text{J}$ dan sering dibulatkan menjadi $4{,}2\\ \\text{J}$.\n\n**Kalor jenis** ($c$) adalah energi yang diperlukan untuk menaikkan suhu $1$ kg bahan sebesar $1$ K atau $1^\\circ\\text{C}$. Air memiliki kalor jenis tinggi, yaitu $4.186\\ \\text{J/(kg}\\cdot\\text{K)}$, sehingga lambat panas dan lambat dingin. Logam seperti tembaga hanya $386\\ \\text{J/(kg}\\cdot\\text{K)}$ sehingga cepat panas.\n\n$$Q = m\\,c\\,\\Delta T, \\qquad \\Delta T = T_{akhir} - T_{awal}$$\n\nJika $\\Delta T$ positif, $Q$ positif dan benda menerima kalor. Jika $\\Delta T$ negatif, $Q$ negatif dan benda melepas kalor. Contoh: daging $10$ kg dengan $c = 3.500\\ \\text{J/(kg}\\cdot\\text{K)}$ didinginkan dari $27^\\circ\\text{C}$ ke $-10^\\circ\\text{C}$. Maka $\\Delta T = -37\\ \\text{K}$ dan $Q = 10 \\times 3.500 \\times (-37) = -1.295.000\\ \\text{J}$, artinya daging melepas $1.295$ kJ kalor.\n\n## 4. Perpindahan Kalor\n1. **Konduksi:** perpindahan kalor melalui bahan tanpa perpindahan partikel. Logam adalah konduktor, sedangkan kayu dan plastik adalah isolator. Contoh: setrika panas menyentuh kain.\n2. **Konveksi:** perpindahan kalor bersama gerak partikel zat. Partikel air di bagian bawah memuai, menjadi lebih ringan, naik, lalu digantikan air dingin dari atas sehingga terbentuk arus konveksi. Contoh: air mendidih dan asap api unggun.\n3. **Radiasi:** perpindahan kalor tanpa zat perantara. Contoh: panas Matahari sampai ke Bumi melewati ruang hampa.\n\n## 5. Pemuaian\n**Pemuaian** adalah peristiwa bertambahnya ukuran benda karena pengaruh kalor; sebaliknya pendinginan menyebabkan penyusutan. Pada suhu tinggi, atom dan molekul bergetar lebih cepat sehingga jarak antarmolekul membesar.\n\n- **Pemuaian panjang** terjadi pada satu arah, misalnya panjang logam.\n- **Pemuaian luas** terjadi pada dua arah. Koefisien muai luas sama dengan dua kali koefisien muai panjang.\n- **Pemuaian volume** terjadi pada tiga arah. Koefisien muai volume sama dengan tiga kali koefisien muai panjang.\n\nNilai koefisien muai panjang berbeda tiap bahan: aluminium $22{,}5 \\times 10^{-6}/^\\circ\\text{C}$, tembaga $16{,}6 \\times 10^{-6}/^\\circ\\text{C}$, dan baja sekitar $12 \\times 10^{-6}/^\\circ\\text{C}$. Perbedaan ini dimanfaatkan pada **bimetal**, dua logam yang dilekatkan dan dipakai pada termostat atau sekring: ketika dipanaskan, bimetal membengkok ke arah logam yang koefisien muainya lebih kecil.\n\nContoh pemuaian di sekitar kita: celah pada sambungan rel kereta api, kaca jendela dipasang agak longgar, keramik diberi celah, zat cair pada termometer, dan balon udara yang terbang karena udara di dalamnya memuai sehingga lebih ringan.\n\n---\n\n## Ringkasan\nSuhu diukur dengan termometer dan dinyatakan dalam berbagai skala. Kalor mengalir dari suhu tinggi ke rendah dan besarnya dihitung dengan $Q = m\\,c\\,\\Delta T$. Kalor berpindah secara konduksi, konveksi, dan radiasi. Kalor juga menyebabkan pemuaian, yang harus diperhitungkan dalam pembangunan dan dimanfaatkan pada bimetal serta balon udara.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa7-bab3-q01",
+      "difficulty": 1,
+      "concept_tags": ["suhu"],
+      "question_text": "Suhu suatu benda menunjukkan ...",
+      "options": [
+        {"key": "A", "text": "jumlah kalor yang dikandung benda"},
+        {"key": "B", "text": "derajat atau tingkat panas benda"},
+        {"key": "C", "text": "besar energi potensial benda"},
+        {"key": "D", "text": "kecepatan gerak benda"}
+      ],
+      "correct_option": "B",
+      "hint": "Suhu berkaitan dengan rasa panas atau dingin.",
+      "explanation": "Suhu adalah ukuran derajat atau tingkat panas suatu benda, bukan jumlah kalor yang dikandungnya."
+    },
+    {
+      "source_id": "ipa7-bab3-q02",
+      "difficulty": 1,
+      "concept_tags": ["perpindahan kalor"],
+      "question_text": "Perpindahan kalor yang tidak memerlukan zat perantara disebut ...",
+      "options": [
+        {"key": "A", "text": "konduksi"},
+        {"key": "B", "text": "konveksi"},
+        {"key": "C", "text": "radiasi"},
+        {"key": "D", "text": "induksi"}
+      ],
+      "correct_option": "C",
+      "hint": "Panas Matahari sampai ke Bumi melewati ruang hampa.",
+      "explanation": "Radiasi adalah perpindahan kalor tanpa membutuhkan medium, contohnya panas Matahari sampai ke Bumi."
+    },
+    {
+      "source_id": "ipa7-bab3-q03",
+      "difficulty": 2,
+      "concept_tags": ["skala suhu"],
+      "question_text": "Suhu $45^\\circ\\text{C}$ sama dengan ... $^\\circ\\text{F}$.",
+      "options": [
+        {"key": "A", "text": "$57$"},
+        {"key": "B", "text": "$81$"},
+        {"key": "C", "text": "$113$"},
+        {"key": "D", "text": "$153$"}
+      ],
+      "correct_option": "C",
+      "hint": "$t_F = \\frac{9}{5} t_C + 32$.",
+      "explanation": "$t_F = \\frac{9}{5} \\times 45 + 32 = 81 + 32 = 113^\\circ\\text{F}$."
+    },
+    {
+      "source_id": "ipa7-bab3-q04",
+      "difficulty": 2,
+      "concept_tags": ["kalor", "kalor jenis"],
+      "question_text": "Kalor yang diperlukan untuk menaikkan suhu $2$ kg air ($c = 4.200\\ \\text{J/(kg}\\cdot^\\circ\\text{C)}$) sebesar $10^\\circ\\text{C}$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$8.400$ J"},
+        {"key": "B", "text": "$42.000$ J"},
+        {"key": "C", "text": "$84.000$ J"},
+        {"key": "D", "text": "$420.000$ J"}
+      ],
+      "correct_option": "C",
+      "hint": "$Q = m\\,c\\,\\Delta T$.",
+      "explanation": "$Q = 2 \\times 4.200 \\times 10 = 84.000$ J."
+    },
+    {
+      "source_id": "ipa7-bab3-q05",
+      "difficulty": 3,
+      "concept_tags": ["pemuaian"],
+      "question_text": "Sebuah lempeng aluminium memiliki koefisien muai panjang $22{,}5 \\times 10^{-6}/^\\circ\\text{C}$. Koefisien muai luas lempeng tersebut adalah ...",
+      "options": [
+        {"key": "A", "text": "$11{,}25 \\times 10^{-6}/^\\circ\\text{C}$"},
+        {"key": "B", "text": "$22{,}5 \\times 10^{-6}/^\\circ\\text{C}$"},
+        {"key": "C", "text": "$45 \\times 10^{-6}/^\\circ\\text{C}$"},
+        {"key": "D", "text": "$67{,}5 \\times 10^{-6}/^\\circ\\text{C}$"}
+      ],
+      "correct_option": "C",
+      "hint": "Koefisien muai luas dua kali koefisien muai panjang.",
+      "explanation": "Koefisien muai luas $= 2 \\times 22{,}5 \\times 10^{-6} = 45 \\times 10^{-6}/^\\circ\\text{C}$."
+    },
+    {
+      "source_id": "ipa7-bab3-q06",
+      "difficulty": 3,
+      "concept_tags": ["pemuaian", "bimetal"],
+      "question_text": "Bimetal yang dipanaskan akan membengkok karena ...",
+      "options": [
+        {"key": "A", "text": "kedua logam memiliki massa jenis sama"},
+        {"key": "B", "text": "kedua logam memiliki koefisien muai panjang berbeda"},
+        {"key": "C", "text": "kedua logam tidak menerima kalor"},
+        {"key": "D", "text": "kedua logam menyusut bersamaan"}
+      ],
+      "correct_option": "B",
+      "hint": "Perhatikan nilai koefisien muai panjang tiap logam.",
+      "explanation": "Kedua logam memuai dengan besar berbeda sehingga bimetal membengkok ke arah logam yang koefisien muainya lebih kecil."
+    }
+  ]
+}

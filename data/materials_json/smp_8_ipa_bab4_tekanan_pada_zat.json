@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_viii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Teknologi Penerapan Tekanan pada Zat",
+    "slug": "smp-8-ipa-tekanan-pada-zat",
+    "kelas": 8,
+    "topic": "Tekanan pada Zat",
+    "topic_code": "IPA8-BAB4",
+    "summary": "Memahami tekanan pada zat padat, zat cair, dan gas, hukum Archimedes, serta penerapannya dalam teknologi sehari-hari.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas VIII (Edisi Revisi, Kemendikbudristek 2024)",
+    "estimated_minutes": 20,
+    "order": 4,
+    "status": "published",
+    "content": "# Tekanan pada Zat\n\n## Tujuan Pembelajaran\n- Menjelaskan dan menghitung tekanan pada zat padat.\n- Menjelaskan tekanan hidrostatis dan hukum Archimedes.\n- Menjelaskan tekanan gas dan penerapannya.\n- Menghubungkan konsep tekanan dengan teknologi sehari-hari.\n\n---\n\n## 1. Tekanan pada Zat Padat\nTekanan adalah gaya yang bekerja pada suatu luas permukaan. Semakin besar gaya dan semakin kecil luas permukaan, semakin besar tekanan.\n\n$$P = \\frac{F}{A}$$\n\ndengan $P$ tekanan (pascal), $F$ gaya (newton), dan $A$ luas permukaan (meter persegi).\n\nContoh: balok dengan berat $200$ N menekan lantai seluas $0{,}5\\ \\text{m}^2$. Tekanannya $P = 200 / 0{,}5 = 400$ Pa.\n\nPisau dibuat tajam agar luas permukaannya kecil sehingga tekanan besar dan mudah memotong. Sepatu salju dibuat lebar agar tekanan pada salju kecil.\n\n## 2. Tekanan Zat Cair\nTekanan hidrostatis adalah tekanan yang dihasilkan oleh zat cair karena kedalamannya.\n\n$$P_h = \\rho g h$$\n\ndengan $\\rho$ massa jenis zat cair, $g$ percepatan gravitasi, dan $h$ kedalaman.\n\nTekanan hidrostatis bergantung pada kedalaman, massa jenis zat cair, dan percepatan gravitasi. Tekanan ini tidak bergantung pada bentuk wadah.\n\nContoh: penyelam merasakan tekanan lebih besar saat menyelam lebih dalam. Bendungan dibuat lebih tebal di bagian bawah karena tekanan air paling besar di dasar.\n\n## 3. Hukum Archimedes\nHukum Archimedes menyatakan bahwa benda yang dicelupkan ke dalam zat cair mendapat gaya ke atas sebesar berat zat cair yang dipindahkan.\n\n$$F_a = \\rho g V$$\n\ndengan $V$ volume benda yang tercelup.\n\nBenda mengapung jika massa jenisnya lebih kecil dari massa jenis zat cair, melayang jika sama, dan tenggelam jika lebih besar. Kapal dapat mengapung karena bentuknya membuat volume air yang dipindahkan besar.\n\n## 4. Tekanan Gas\nGas juga menghasilkan tekanan karena partikelnya bergerak dan menumbuk dinding wadah. Tekanan gas dipengaruhi suhu dan volume. Jika suhu naik pada volume tetap, tekanan gas naik.\n\nPenerapan tekanan gas antara lain pompa hidrolik, alat suntik, dan balon udara. Hukum Pascal menyatakan tekanan yang diberikan pada zat cair dalam ruang tertutup diteruskan sama besar ke segala arah.\n\n## 5. Penerapan Tekanan dalam Teknologi\n- **Dongkrak hidrolik** memanfaatkan hukum Pascal untuk mengangkat beban berat.\n- **Kapal selam** mengatur tekanan udara dan air untuk menyelam atau muncul.\n- **Sedotan** bekerja karena tekanan udara di dalam sedotan lebih kecil daripada di luar.\n\n---\n\n## Ringkasan\nTekanan adalah gaya per luas permukaan. Tekanan hidrostatis bergantung pada kedalaman dan massa jenis zat cair. Hukum Archimedes menjelaskan gaya apung, sedangkan hukum Pascal menjelaskan penerusan tekanan dalam zat cair tertutup. Prinsip ini banyak digunakan dalam teknologi.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa8-bab4-q01",
+      "difficulty": 1,
+      "concept_tags": ["tekanan padat"],
+      "question_text": "Tekanan pada zat padat dirumuskan sebagai ...",
+      "options": [
+        {"key": "A", "text": "gaya dikali luas"},
+        {"key": "B", "text": "gaya dibagi luas"},
+        {"key": "C", "text": "luas dibagi gaya"},
+        {"key": "D", "text": "massa dikali gravitasi"}
+      ],
+      "correct_option": "B",
+      "hint": "$P = F / A$.",
+      "explanation": "Tekanan adalah gaya dibagi luas permukaan."
+    },
+    {
+      "source_id": "ipa8-bab4-q02",
+      "difficulty": 1,
+      "concept_tags": ["tekanan hidrostatis"],
+      "question_text": "Tekanan hidrostatis bergantung pada ...",
+      "options": [
+        {"key": "A", "text": "bentuk wadah"},
+        {"key": "B", "text": "kedalaman dan massa jenis zat cair"},
+        {"key": "C", "text": "warna zat cair"},
+        {"key": "D", "text": "volume wadah saja"}
+      ],
+      "correct_option": "B",
+      "hint": "Semakin dalam, semakin besar tekanan.",
+      "explanation": "Tekanan hidrostatis bergantung pada kedalaman, massa jenis zat cair, dan gravitasi."
+    },
+    {
+      "source_id": "ipa8-bab4-q03",
+      "difficulty": 2,
+      "concept_tags": ["tekanan padat"],
+      "question_text": "Balok dengan berat $200$ N menekan lantai seluas $0{,}5\\ \\text{m}^2$. Tekanan yang dihasilkan adalah ...",
+      "options": [
+        {"key": "A", "text": "$100$ Pa"},
+        {"key": "B", "text": "$200$ Pa"},
+        {"key": "C", "text": "$400$ Pa"},
+        {"key": "D", "text": "$1.000$ Pa"}
+      ],
+      "correct_option": "C",
+      "hint": "$P = F / A$.",
+      "explanation": "$P = 200 / 0{,}5 = 400$ Pa."
+    },
+    {
+      "source_id": "ipa8-bab4-q04",
+      "difficulty": 2,
+      "concept_tags": ["hukum archimedes"],
+      "question_text": "Benda akan tenggelam jika ...",
+      "options": [
+        {"key": "A", "text": "massa jenis benda lebih kecil dari zat cair"},
+        {"key": "B", "text": "massa jenis benda sama dengan zat cair"},
+        {"key": "C", "text": "massa jenis benda lebih besar dari zat cair"},
+        {"key": "D", "text": "benda berbentuk bulat"}
+      ],
+      "correct_option": "C",
+      "hint": "Gaya apung tidak cukup menahan berat benda.",
+      "explanation": "Benda tenggelam jika massa jenisnya lebih besar daripada massa jenis zat cair."
+    },
+    {
+      "source_id": "ipa8-bab4-q05",
+      "difficulty": 3,
+      "concept_tags": ["hukum pascal"],
+      "question_text": "Dongkrak hidrolik bekerja berdasarkan ...",
+      "options": [
+        {"key": "A", "text": "hukum Archimedes"},
+        {"key": "B", "text": "hukum Pascal"},
+        {"key": "C", "text": "hukum Newton III"},
+        {"key": "D", "text": "hukum kekekalan energi"}
+      ],
+      "correct_option": "B",
+      "hint": "Tekanan diteruskan sama besar ke segala arah.",
+      "explanation": "Dongkrak hidrolik memanfaatkan hukum Pascal."
+    },
+    {
+      "source_id": "ipa8-bab4-q06",
+      "difficulty": 3,
+      "concept_tags": ["penerapan tekanan"],
+      "question_text": "Pisau dibuat tajam agar ...",
+      "options": [
+        {"key": "A", "text": "gaya yang diberikan bertambah"},
+        {"key": "B", "text": "luas permukaan kecil sehingga tekanan besar"},
+        {"key": "C", "text": "luas permukaan besar sehingga tekanan kecil"},
+        {"key": "D", "text": "berat pisau berkurang"}
+      ],
+      "correct_option": "B",
+      "hint": "Tekanan berbanding terbalik dengan luas permukaan.",
+      "explanation": "Pisau tajam memiliki luas permukaan kecil sehingga tekanan yang dihasilkan besar."
+    }
+  ]
+}

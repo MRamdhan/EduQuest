@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_vii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Karakteristik dan Klasifikasi Makhluk Hidup",
+    "slug": "smp-7-ipa-karakteristik-klasifikasi-makhluk-hidup",
+    "kelas": 7,
+    "topic": "Karakteristik dan Klasifikasi Makhluk Hidup",
+    "topic_code": "IPA7-BAB5",
+    "summary": "Mengenali ciri-ciri makhluk hidup, menggunakan kunci klasifikasi, serta memahami taksonomi dan lima kingdom makhluk hidup.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas VII (Edisi Revisi, Kemendikbudristek)",
+    "estimated_minutes": 20,
+    "order": 5,
+    "status": "published",
+    "content": "# Karakteristik dan Klasifikasi Makhluk Hidup\n\n## Tujuan Pembelajaran\n- Menjelaskan ciri-ciri yang membedakan makhluk hidup dari benda mati.\n- Menggunakan kunci dikotomi dan kunci determinasi format tabel.\n- Menjelaskan urutan takson dan aturan penamaan spesies.\n- Membandingkan karakteristik lima kingdom makhluk hidup.\n\n---\n\n## 1. Makhluk Hidup atau Benda Mati?\nMakhluk hidup adalah organisme yang menunjukkan seluruh karakteristik kehidupan. Sesuatu harus memiliki **semua** ciri berikut, bukan hanya sebagian:\n\n1. bergerak;\n2. tumbuh dan berkembang;\n3. bereproduksi;\n4. menanggapi rangsangan;\n5. mengambil dan menggunakan energi;\n6. bernapas;\n7. menghasilkan zat sisa (ekskresi); dan\n8. tubuh tersusun dari satu atau banyak sel.\n\nBenda mati dapat memiliki sebagian ciri tersebut, misalnya mobil dapat bergerak, tetapi tidak bernapas, tidak tumbuh, dan tidak tersusun dari sel. Semua makhluk hidup tersusun dari sel. Makhluk hidup bersel satu disebut **uniseluler** (Amoeba, Paramecium, Euglena), sedangkan yang bersel banyak disebut **multiseluler**. Virus tidak termasuk makhluk hidup karena tidak tersusun dari sel; tubuhnya hanya protein yang berisi DNA atau RNA.\n\n## 2. Ciri-ciri Kehidupan\n**Bergerak** pada hewan mudah diamati, sedangkan pada tumbuhan lambat, misalnya daun putri malu menutup saat disentuh. **Tumbuh dan berkembang** berarti menjadi lebih besar dan lebih rumit, seperti biji jagung menjadi kecambah lalu tumbuhan dewasa.\n\n**Reproduksi** dapat berlangsung seksual, yaitu melibatkan sel kelamin jantan dan betina, atau aseksual, yaitu hanya memerlukan satu induk.\n\n**Rangsangan (stimulus)** adalah perubahan lingkungan, sedangkan **respons** adalah reaksi makhluk hidup terhadap perubahan itu. Contoh: tangan tertarik saat menyentuh air panas, dan bunga matahari mengikuti arah cahaya.\n\n**Energi** diperoleh tumbuhan melalui **fotosintesis**, yaitu pengubahan karbon dioksida dan air menjadi glukosa dengan bantuan energi cahaya Matahari. Tumbuhan disebut **produsen** atau **autotrof** karena membuat makanan sendiri. Hewan disebut **heterotrof** karena memperoleh energi dari organisme lain. Glukosa diubah menjadi energi melalui respirasi seluler. Sesuai hukum kekekalan energi, energi tidak dapat diciptakan atau dimusnahkan, hanya diubah bentuknya.\n\n**Bernapas** adalah proses menggunakan oksigen untuk mengoksidasi zat makanan sehingga dihasilkan energi, karbon dioksida, dan uap air. **Ekskresi** adalah pengeluaran zat sisa metabolisme, misalnya karbon dioksida, keringat, urine, dan tinja.\n\n## 3. Klasifikasi dan Kunci Determinasi\n**Klasifikasi** adalah pengelompokan makhluk hidup berdasarkan persamaan dan perbedaan ciri. Tujuannya menyederhanakan keanekaragaman agar lebih mudah dipelajari dan diidentifikasi. Ilmu tentang klasifikasi disebut **taksonomi**.\n\n**Kunci dikotomi** adalah kunci determinasi yang pada setiap cabang memiliki dua pilihan keterangan yang berlawanan, misalnya \"memiliki tulang belakang\" dan \"tidak memiliki tulang belakang\". **Kunci determinasi format tabel** berbentuk tabel \"lanjut ke nomor ...\" dan dapat memuat dua atau banyak pilihan.\n\n## 4. Urutan Takson\nUrutan takson dari tertinggi ke terendah:\n\n**Kingdom (kerajaan) → Phylum/Filum atau Divisio/Divisi → Classis (kelas) → Ordo (bangsa) → Familia (suku) → Genus (marga) → Species (spesies).**\n\nSemakin tinggi tingkatan takson, semakin banyak anggotanya tetapi semakin sedikit persamaan cirinya. Sebaliknya, semakin rendah tingkatan takson, semakin sedikit anggotanya tetapi semakin banyak persamaan cirinya.\n\nSetiap kingdom dibagi menjadi beberapa filum (hewan) atau divisi (tumbuhan). Nama divisi tumbuhan berakhiran **-phyta**, kelas tumbuhan berakhiran **-opsida**, ordo tumbuhan berakhiran **-ales**, familia tumbuhan berakhiran **-aceae**, dan familia hewan berakhiran **-idae**.\n\nNama spesies ditulis dengan **binomial nomenclature** yang dipopulerkan Carolus Linnaeus: dua kata Latin, kata pertama genus diawali huruf kapital, kata kedua nama spesies, dan seluruhnya dicetak miring atau digaris bawah. Contoh: *Rosa sinensis* untuk bunga sepatu, *Zea mays* untuk jagung.\n\n## 5. Lima Kingdom\n1. **Monera:** prokariotik, tidak memiliki membran inti sel, mikroskopis, misalnya bakteri.\n2. **Protista:** eukariotik, jaringan sederhana dan tidak memiliki organ, misalnya rumput laut.\n3. **Fungi:** dinding sel dari kitin, tidak memiliki kloroplas, berkembang biak dengan spora, misalnya jamur.\n4. **Plantae:** eukariotik, berdinding sel, memiliki kloroplas, jaringan terdiferensiasi menjadi akar, batang, dan daun, serta berperan sebagai produsen.\n5. **Animalia:** eukariotik, tidak berdinding sel, multiseluler, heterotrof, umumnya dapat berpindah tempat.\n\nKingdom Plantae terdiri atas lumut (Bryophyta), paku (Pteridophyta), dan tumbuhan berbiji (Spermatophyta). Tumbuhan berbiji dibagi menjadi Gymnospermae (berbiji terbuka, memiliki strobilus) dan Angiospermae (berbiji tertutup, berbunga). Angiospermae dibagi menjadi Dikotil (tulang daun menyirip atau menjari) dan Monokotil (tulang daun sejajar).\n\nKingdom Animalia mencakup filum Porifera, Coelenterata, Platyhelminthes, Nemathelminthes, Annelida, Mollusca, Arthropoda (kaki beruas-ruas), Echinodermata (kulit berduri), dan Chordata (memiliki tali saraf di punggung).\n\n---\n\n## Ringkasan\nMakhluk hidup memiliki seluruh ciri kehidupan dan tersusun dari sel. Klasifikasi memakai kunci dikotomi atau kunci format tabel dan menghasilkan takson dari kingdom sampai species. Lima kingdom adalah Monera, Protista, Fungi, Plantae, dan Animalia.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa7-bab5-q01",
+      "difficulty": 1,
+      "concept_tags": ["taksonomi"],
+      "question_text": "Urutan takson dari tingkatan tertinggi ke terendah adalah ...",
+      "options": [
+        {"key": "A", "text": "kingdom - genus - familia - species"},
+        {"key": "B", "text": "kingdom - filum - kelas - ordo - familia - genus - species"},
+        {"key": "C", "text": "species - genus - familia - ordo - kelas - filum - kingdom"},
+        {"key": "D", "text": "filum - kingdom - kelas - familia - ordo - genus - species"}
+      ],
+      "correct_option": "B",
+      "hint": "Kingdom adalah tingkatan tertinggi.",
+      "explanation": "Urutan takson dari tertinggi ke terendah adalah kingdom, filum/divisi, kelas, ordo, familia, genus, dan species."
+    },
+    {
+      "source_id": "ipa7-bab5-q02",
+      "difficulty": 1,
+      "concept_tags": ["penamaan ilmiah"],
+      "question_text": "Penulisan nama spesies yang benar menurut binomial nomenclature adalah ...",
+      "options": [
+        {"key": "A", "text": "rosa Sinensis"},
+        {"key": "B", "text": "Rosa sinensis"},
+        {"key": "C", "text": "ROSA SINENSIS"},
+        {"key": "D", "text": "rosa sinensis"}
+      ],
+      "correct_option": "B",
+      "hint": "Nama genus diawali huruf kapital, nama spesies huruf kecil.",
+      "explanation": "Nama genus ditulis dengan huruf kapital di awal, nama spesies dengan huruf kecil, dan seluruhnya dicetak miring atau digaris bawah."
+    },
+    {
+      "source_id": "ipa7-bab5-q03",
+      "difficulty": 2,
+      "concept_tags": ["kunci klasifikasi"],
+      "question_text": "Kunci dikotomi adalah kunci determinasi yang ...",
+      "options": [
+        {"key": "A", "text": "memuat banyak pilihan dalam satu baris"},
+        {"key": "B", "text": "memiliki dua pilihan berlawanan pada setiap cabang"},
+        {"key": "C", "text": "hanya dapat digunakan untuk hewan"},
+        {"key": "D", "text": "tidak memerlukan ciri makhluk hidup"}
+      ],
+      "correct_option": "B",
+      "hint": "\"Di\" berarti dua.",
+      "explanation": "Kunci dikotomi terdiri atas dua keterangan yang berlawanan pada setiap cabang, dimulai dari kelompok besar menuju kelompok kecil."
+    },
+    {
+      "source_id": "ipa7-bab5-q04",
+      "difficulty": 2,
+      "concept_tags": ["ciri makhluk hidup", "virus"],
+      "question_text": "Virus tidak digolongkan sebagai makhluk hidup karena ...",
+      "options": [
+        {"key": "A", "text": "tidak dapat bergerak"},
+        {"key": "B", "text": "tidak tersusun dari sel"},
+        {"key": "C", "text": "tidak memiliki materi genetik"},
+        {"key": "D", "text": "tidak dapat bereproduksi"}
+      ],
+      "correct_option": "B",
+      "hint": "Salah satu ciri makhluk hidup adalah tersusun dari sel.",
+      "explanation": "Tubuh virus hanya tersusun dari protein berisi DNA atau RNA, tidak tersusun dari sel, sehingga tidak termasuk makhluk hidup."
+    },
+    {
+      "source_id": "ipa7-bab5-q05",
+      "difficulty": 3,
+      "concept_tags": ["plantae"],
+      "question_text": "Sebuah tumbuhan berbunga dan memiliki tulang daun sejajar. Tumbuhan tersebut termasuk kelompok ...",
+      "options": [
+        {"key": "A", "text": "Gymnospermae"},
+        {"key": "B", "text": "Monokotil"},
+        {"key": "C", "text": "Dikotil"},
+        {"key": "D", "text": "Pteridophyta"}
+      ],
+      "correct_option": "B",
+      "hint": "Tulang daun sejajar merupakan ciri monokotil.",
+      "explanation": "Tumbuhan berbunga termasuk Angiospermae. Tulang daun sejajar menunjukkan kelompok Monokotil."
+    },
+    {
+      "source_id": "ipa7-bab5-q06",
+      "difficulty": 3,
+      "concept_tags": ["animalia"],
+      "question_text": "Udang, laba-laba, dan kaki seribu dikelompokkan ke dalam filum yang sama karena memiliki ciri ...",
+      "options": [
+        {"key": "A", "text": "tubuh lunak"},
+        {"key": "B", "text": "kulit berduri"},
+        {"key": "C", "text": "kaki beruas-ruas"},
+        {"key": "D", "text": "memiliki tali saraf di punggung"}
+      ],
+      "correct_option": "C",
+      "hint": "Perhatikan struktur kaki hewan tersebut.",
+      "explanation": "Udang, laba-laba, dan kaki seribu termasuk Arthropoda yang memiliki ciri kaki beruas-ruas."
+    }
+  ]
+}

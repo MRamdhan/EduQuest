@@ -1,0 +1,171 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Bahasa Indonesia",
+  "source_dataset": "kemendikbud_bs_sma12",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Menerapkan Kecerdasan Artifisial dalam Kehidupan Modern",
+    "slug": "sma-12-bahasa-indonesia-kecerdasan-artifisial",
+    "kelas": 12,
+    "topic": "Menerapkan Kecerdasan Artifisial dalam Kehidupan Modern",
+    "topic_code": "IND12-BAB4",
+    "summary": "Mempelajari teks eksplanasi kompleks tentang kecerdasan artifisial: informasi tersurat dan tersirat, gagasan utama dan penjelas, struktur serta gaya bahasa, akurasi data, dan penggunaan konjungsi dalam penulisan.",
+    "source": "Bahasa Indonesia untuk SMA/MA/SMK/MAK Kelas XII (Kemendikbudristek)",
+    "estimated_minutes": 20,
+    "order": 4,
+    "status": "published",
+    "content": "# Menerapkan Kecerdasan Artifisial dalam Kehidupan Modern\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- memahami informasi tersurat dan tersirat dalam teks eksplanasi kompleks;\n- mengevaluasi gagasan, pandangan, dan pesan penulis;\n- menganalisis struktur, gaya bahasa, dan tujuan teks eksplanasi kompleks;\n- memverifikasi akurasi data yang disajikan dalam teks;\n- menulis teks eksplanasi kompleks dengan struktur dan konjungsi yang tepat.\n\n---\n\n## 1. Memahami Informasi Tersurat dan Tersirat\n**Kecerdasan artifisial** atau *artificial intelligence* (AI) adalah hasil rekayasa teknologi yang memungkinkan mesin meniru kemampuan berpikir dan bertindak seperti manusia. Istilah ini diperkenalkan pada Konferensi Dartmouth tahun 1956 oleh John McCarthy, yang kemudian dikenal sebagai Bapak AI.\n\nTeks yang membahas AI umumnya berbentuk **teks eksplanasi kompleks**, yaitu teks yang memaparkan proses suatu fenomena dengan hubungan sebab-akibat berlapis dan analisis mendalam.\n\nKetika membaca atau menyimak, kita menangkap dua jenis informasi:\n\n- **Informasi tersurat**, yaitu informasi yang dinyatakan langsung, misalnya “AI pertama kali diperkenalkan pada 1956”.\n- **Informasi tersirat**, yaitu informasi yang tidak dinyatakan langsung dan harus disimpulkan dari nada, pilihan kata, atau konteks, misalnya kekhawatiran bahwa AI dapat menggantikan sebagian pekerjaan manusia.\n\nContoh penerapan AI dalam kehidupan sehari-hari adalah asisten virtual seperti Siri dan Google Assistant, pengenalan wajah melalui DeepFace di Facebook, serta algoritma lokapasar yang menawarkan produk berdasarkan jejak digital pengguna.\n\nAI bekerja melalui tiga tahap utama, yaitu **pembelajaran** (*learning*), **penalaran** (*reasoning*), dan **pengoreksian diri** (*self-correction*). Contohnya, Deep Blue belajar dari kekalahannya melawan Gary Kasparov, memperbaiki strategi, lalu berhasil mengalahkan Kasparov pada pertandingan berikutnya. Contoh lain, AlphaGo dilatih dengan data dari $100$ ribu pertandingan Go, lalu mengalahkan juara dunia Go pada 2016.\n\n---\n\n## 2. Gagasan Utama dan Gagasan Penjelas\n**Gagasan utama** adalah ide pokok yang menjadi dasar suatu paragraf atau teks. Gagasan utama dapat dikenali melalui judul, kata kunci, dan kalimat utama. **Gagasan penjelas** adalah rincian yang menjelaskan, mendukung, atau memberi contoh gagasan utama.\n\nBerdasarkan letak gagasan utamanya, paragraf dibedakan menjadi:\n\n1. **Deduktif**, jika gagasan utama berada di awal paragraf.\n2. **Induktif**, jika gagasan utama berada di akhir paragraf.\n3. **Campuran**, jika gagasan utama berada di awal dan di akhir paragraf.\n\nContoh paragraf campuran: “AI semakin banyak digunakan dalam kehidupan sehari-hari. Banyak orang menggunakan asisten virtual untuk mengatur jadwal dan mencari informasi. Di bidang kesehatan, AI membantu mendiagnosis penyakit; di bidang pendidikan, AI diterapkan pada pembelajaran daring yang adaptif. Semua perkembangan ini menunjukkan bahwa kecerdasan buatan telah menjadi bagian penting kehidupan modern.” Kalimat pertama dan terakhir memuat gagasan utama, sedangkan kalimat di tengah merupakan gagasan penjelas.\n\nMengevaluasi gagasan berarti menilai kualitas ide berdasarkan tiga aspek:\n\n- **Kekuatan argumen**: kuat jika didukung data, fakta, dan penjelasan; sedang jika ada penjelasan tetapi kurang bukti; lemah jika hanya berupa pernyataan.\n- **Keakuratan informasi**: tepat jika sesuai fakta atau ilmu pengetahuan; tidak tepat jika bias atau menyesatkan.\n- **Relevansi**: relevan jika masih aktual dan berkaitan dengan kehidupan saat ini.\n\n---\n\n## 3. Struktur, Gaya Bahasa, dan Tujuan\nTeks eksplanasi kompleks memiliki tiga bagian utama:\n\n1. **Pernyataan umum** (*general statement*), berisi informasi umum tentang topik atau fenomena yang dibahas.\n2. **Deretan penjelas** (*sequence of explanations*), berisi rangkaian penjelasan tentang bagaimana dan mengapa fenomena terjadi, termasuk hubungan sebab-akibat dan perincian proses.\n3. **Interpretasi atau penegasan ulang**, berisi simpulan, dampak, atau refleksi terhadap fenomena. Bagian ini tidak selalu ada.\n\nCiri kebahasaan teks eksplanasi kompleks meliputi penggunaan **kalimat pasif**, **konjungsi kausalitas**, **istilah teknis atau ilmiah**, dan fokus pada **fenomena umum**. Contoh kalimat pasif: “Data ini kemudian diproses dengan algoritma pembelajaran mesin.” Contoh istilah teknis: *big data*, *algoritma*, dan *asisten virtual*.\n\nGaya bahasa yang sering digunakan adalah:\n\n- **objektif dan informatif**, yaitu menyampaikan fakta tanpa menonjolkan opini pribadi;\n- **langsung dan semiformal**, yaitu netral, tidak terlalu santai, tetapi juga tidak terlalu kaku;\n- **penggunaan istilah teknis** untuk menjelaskan konsep yang rumit;\n- **perbandingan atau analogi**, misalnya “AI bekerja seperti otak manusia”;\n- **pernyataan retoris**, misalnya “Pernahkah kamu menyadari bahwa aplikasi yang kamu gunakan mempelajari kebiasaanmu?”\n\nTujuan teks eksplanasi kompleks adalah menyampaikan informasi dan fakta, mengajak pembaca berpikir kritis, serta menumbuhkan pemahaman terhadap suatu fenomena.\n\n---\n\n## 4. Akurasi Data dan Penggunaan Konjungsi\nData dalam teks eksplanasi harus benar, relevan, dan berasal dari sumber yang dapat diverifikasi. Untuk menguji akurasi, bandingkan informasi dari beberapa sumber, misalnya tiga jenis AI dan dua sumber non-AI. Sebuah data dapat dinyatakan valid jika $3$ dari $5$ sumber menyatakan hal yang sama. Jika baru dua sumber yang mendukung, data masih perlu diverifikasi lebih lanjut.\n\nDalam menulis teks eksplanasi, **konjungsi** berfungsi sebagai penanda alur berpikir. Ada dua jenis:\n\n- **Konjungsi intrakalimat**, menghubungkan unsur dalam satu kalimat, misalnya *karena*, *sehingga*, *agar*, *jika*, *dan*, *atau*.\n- **Konjungsi antarkalimat**, menghubungkan satu kalimat dengan kalimat sebelumnya dan biasanya diikuti tanda koma, misalnya *oleh karena itu*, *namun*, *selain itu*, *dengan demikian*, dan *sementara itu*.\n\nKonjungsi intrakalimat seperti *sehingga* dan *sedangkan* tidak boleh mengawali kalimat. Perhatikan perbaikan berikut.\n\n- Salah: “Ia kerap berolahraga. Sehingga badannya sehat.”\n- Benar: “Ia kerap berolahraga sehingga badannya sehat.”\n- Benar: “Ia kerap berolahraga. Oleh karena itu, badannya sehat.”\n\nDengan konjungsi yang tepat, hubungan sebab-akibat, urutan, dan pertentangan dalam teks menjadi jelas dan mudah dipahami.\n\n---\n\n## Ringkasan\n- Teks eksplanasi kompleks menjelaskan proses fenomena dengan hubungan sebab-akibat berlapis.\n- Informasi dapat bersifat tersurat atau tersirat; pembaca perlu menyimpulkan pesan yang tidak dinyatakan langsung.\n- Gagasan utama dapat terletak di awal (deduktif), akhir (induktif), atau keduanya (campuran).\n- Struktur teks terdiri atas pernyataan umum, deretan penjelas, dan interpretasi.\n- Akurasi data diuji melalui beberapa sumber, sedangkan konjungsi intrakalimat dan antarkalimat membantu menyusun hubungan logis dalam teks."
+  },
+  "questions": [
+    {
+      "source_id": "ind12-bab4-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "struktur teks",
+        "pernyataan umum"
+      ],
+      "question_text": "Bagian teks eksplanasi kompleks yang berisi informasi umum tentang topik atau fenomena yang akan dibahas disebut ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "pernyataan umum"
+        },
+        {
+          "key": "B",
+          "text": "deretan penjelas"
+        },
+        {
+          "key": "C",
+          "text": "interpretasi"
+        },
+        {
+          "key": "D",
+          "text": "resolusi"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Bagian ini menjadi pembuka dan memberikan gambaran awal tentang fenomena.",
+      "explanation": "Struktur teks eksplanasi kompleks terdiri atas pernyataan umum, deretan penjelas, dan interpretasi. Pernyataan umum memuat informasi awal tentang topik. Deretan penjelas menguraikan proses, sedangkan interpretasi menegaskan kembali atau menyimpulkan dampak fenomena."
+    },
+    {
+      "source_id": "ind12-bab4-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "gagasan utama",
+        "paragraf deduktif"
+      ],
+      "question_text": "Paragraf yang gagasan utamanya terletak di awal paragraf disebut paragraf ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "induktif"
+        },
+        {
+          "key": "B",
+          "text": "deduktif"
+        },
+        {
+          "key": "C",
+          "text": "campuran"
+        },
+        {
+          "key": "D",
+          "text": "naratif"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Kata *deduktif* berkaitan dengan pola dari umum ke khusus.",
+      "explanation": "Paragraf deduktif menempatkan gagasan utama di awal, lalu diikuti gagasan penjelas. Paragraf induktif menempatkan gagasan utama di akhir, sedangkan paragraf campuran menempatkannya di awal dan di akhir."
+    },
+    {
+      "source_id": "ind12-bab4-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "konjungsi",
+        "kalimat efektif"
+      ],
+      "question_text": "Konjungsi berikut yang tepat digunakan untuk mengawali kalimat baru adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "sehingga"
+        },
+        {
+          "key": "B",
+          "text": "sedangkan"
+        },
+        {
+          "key": "C",
+          "text": "oleh karena itu"
+        },
+        {
+          "key": "D",
+          "text": "karena"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Bedakan konjungsi intrakalimat dari konjungsi antarkalimat.",
+      "explanation": "“Oleh karena itu” adalah konjungsi antarkalimat sehingga boleh mengawali kalimat dan diikuti koma. Sebaliknya, “sehingga”, “sedangkan”, dan “karena” adalah konjungsi intrakalimat yang tidak boleh mengawali kalimat baru."
+    },
+    {
+      "source_id": "ind12-bab4-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "akurasi informasi",
+        "alphaGo"
+      ],
+      "question_text": "Informasi tentang AlphaGo yang sesuai dengan teks adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "AlphaGo dilatih dengan data dari $10$ ribu pertandingan dan mengalahkan juara dunia Go pada 2016."
+        },
+        {
+          "key": "B",
+          "text": "AlphaGo dilatih dengan data dari $100$ ribu pertandingan dan mengalahkan juara dunia Go pada 2016."
+        },
+        {
+          "key": "C",
+          "text": "AlphaGo adalah komputer catur yang mengalahkan Gary Kasparov."
+        },
+        {
+          "key": "D",
+          "text": "AlphaGo dikembangkan untuk mengenali wajah pengguna media sosial."
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Perhatikan jumlah pertandingan latihan dan tahun kemenangannya.",
+      "explanation": "Teks menyebutkan AlphaGo dilatih dengan data dari $100$ ribu pertandingan Go, kemudian melatih dirinya melalui simulasi, dan akhirnya mengalahkan juara dunia Go pada 2016. Komputer catur yang mengalahkan Gary Kasparov adalah Deep Blue, sedangkan pengenalan wajah merupakan teknologi DeepFace."
+    },
+    {
+      "source_id": "ind12-bab4-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "verifikasi data",
+        "berpikir kritis"
+      ],
+      "question_text": "Seorang siswa menemukan klaim bahwa AI akan menggantikan $85$ juta pekerjaan. Setelah diperiksa, hanya dua dari lima sumber yang menyebut angka tersebut, sedangkan tiga sumber lain tidak membahasnya. Kesimpulan yang paling tepat adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Klaim tersebut pasti benar karena sudah disebut oleh dua sumber."
+        },
+        {
+          "key": "B",
+          "text": "Klaim tersebut pasti salah karena tidak semua sumber menyebutkannya."
+        },
+        {
+          "key": "C",
+          "text": "Data belum dapat dinyatakan valid karena baru dua dari lima sumber yang mendukung, sehingga perlu verifikasi tambahan."
+        },
+        {
+          "key": "D",
+          "text": "Data dapat langsung dipublikasikan asalkan sumbernya berasal dari internet."
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Ingat ketentuan validitas data: tiga dari lima sumber harus menyatakan hal yang sama.",
+      "explanation": "Data dinyatakan valid jika $3$ dari $5$ sumber menyatakan hal yang sama. Karena baru dua sumber yang mendukung, data belum memadai dan perlu dicek pada sumber lain, terutama laporan atau lembaga resmi. Dua sumber yang sama belum cukup untuk memastikan kebenaran, tetapi ketiadaan pembahasan pada sumber lain juga tidak otomatis membuktikan klaim salah."
+    }
+  ]
+}

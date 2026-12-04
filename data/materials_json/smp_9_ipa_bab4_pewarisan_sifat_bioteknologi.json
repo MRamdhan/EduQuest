@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_ix_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Pewarisan Sifat dan Bioteknologi",
+    "slug": "smp-9-ipa-pewarisan-sifat-bioteknologi",
+    "kelas": 9,
+    "topic": "Pewarisan Sifat dan Bioteknologi",
+    "topic_code": "IPA9-BAB4",
+    "summary": "Memahami hubungan kromosom, DNA, dan gen, persilangan monohibrid dan dihibrid, serta penerapan bioteknologi konvensional dan modern.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas IX (Edisi Revisi, Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 4,
+    "status": "published",
+    "content": "# Pewarisan Sifat dan Bioteknologi\n\n## Tujuan Pembelajaran\n- Membedakan kromosom, DNA, dan gen.\n- Menjelaskan ekspresi gen.\n- Menyelesaikan persilangan monohibrid dan dihibrid.\n- Menjelaskan penerapan bioteknologi.\n\n---\n\n## 1. Kromosom, DNA, dan Gen\nSifat makhluk hidup diwariskan dari orang tua melalui materi genetik.\n\n- **Kromosom** adalah struktur di dalam inti sel yang membawa materi genetik. Manusia memiliki $46$ kromosom atau $23$ pasang.\n- **DNA** (asam deoksiribonukleat) adalah molekul pembawa informasi genetik berbentuk heliks ganda.\n- **Gen** adalah bagian DNA yang mengkode satu sifat atau protein tertentu.\n\nGen tersusun dari basa nitrogen: adenin (A), timin (T), guanin (G), dan sitosin (C). Pasangan basa yang selalu berpasangan adalah A-T dan G-C.\n\n## 2. Ekspresi Gen\nEkspresi gen adalah proses gen menghasilkan sifat. Tahapannya:\n1. **Transkripsi**: DNA menjadi mRNA di dalam inti sel.\n2. **Translasi**: mRNA dibaca ribosom untuk menyusun asam amino menjadi protein.\n\nProtein yang terbentuk menentukan sifat, seperti warna mata, bentuk rambut, atau golongan darah.\n\n## 3. Persilangan Monohibrid\nPersilangan monohibrid melibatkan satu sifat dengan dua alel, misalnya gen dominan (**M**) dan resesif (**m**).\n\nContoh: persilangan tanaman berbunga merah heterozigot (Mm) dengan sesamanya.\n\n| | M | m |\n|---|---|---|\n| **M** | MM | Mm |\n| **m** | Mm | mm |\n\nPerbandingan genotipe MM : Mm : mm = $1 : 2 : 1$. Perbandingan fenotipe merah : putih = $3 : 1$.\n\nGenotipe adalah susunan gen, sedangkan fenotipe adalah sifat yang tampak. Individu MM dan Mm memiliki fenotipe sama jika M dominan penuh.\n\n## 4. Persilangan Dihibrid\nPersilangan dihibrid melibatkan dua sifat sekaligus, misalnya bentuk biji dan warna biji. Persilangan F1 heterozigot ganda (BbKk x BbKk) menghasilkan perbandingan fenotipe $9 : 3 : 3 : 1$ pada F2.\n\n## 5. Bioteknologi\nBioteknologi adalah pemanfaatan makhluk hidup atau bagiannya untuk menghasilkan produk atau jasa.\n\n**Bioteknologi konvensional** menggunakan mikroorganisme secara langsung, misalnya:\n- Tempe dan oncom menggunakan jamur.\n- Yoghurt menggunakan bakteri asam laktat.\n- Kecap dan tauco melalui fermentasi.\n- Roti menggunakan ragi (*Saccharomyces cerevisiae*).\n\n**Bioteknologi modern** menggunakan rekayasa genetika, kultur jaringan, dan teknologi DNA, misalnya:\n- Tanaman transgenik yang tahan hama.\n- Insulin manusia yang diproduksi oleh bakteri.\n- Kultur jaringan untuk memperbanyak tanaman.\n- Kloning hewan.\n\nBioteknologi memiliki manfaat, tetapi perlu memperhatikan keamanan, etika, dan dampak lingkungan.\n\n---\n\n## Ringkasan\nKromosom membawa DNA, dan gen adalah bagian DNA yang mengkode sifat. Ekspresi gen melalui transkripsi dan translasi menghasilkan protein. Persilangan monohibrid menghasilkan perbandingan fenotipe $3 : 1$, sedangkan dihibrid $9 : 3 : 3 : 1$. Bioteknologi memanfaatkan makhluk hidup untuk menghasilkan produk bermanfaat.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa9-bab4-q01",
+      "difficulty": 1,
+      "concept_tags": ["materi genetik"],
+      "question_text": "Bagian DNA yang mengkode suatu sifat disebut ...",
+      "options": [
+        {"key": "A", "text": "kromosom"},
+        {"key": "B", "text": "gen"},
+        {"key": "C", "text": "ribosom"},
+        {"key": "D", "text": "sitoplasma"}
+      ],
+      "correct_option": "B",
+      "hint": "Bagian ini menentukan sifat tertentu.",
+      "explanation": "Gen adalah bagian DNA yang mengkode sifat atau protein tertentu."
+    },
+    {
+      "source_id": "ipa9-bab4-q02",
+      "difficulty": 1,
+      "concept_tags": ["bioteknologi"],
+      "question_text": "Pembuatan tempe merupakan contoh bioteknologi ...",
+      "options": [
+        {"key": "A", "text": "modern"},
+        {"key": "B", "text": "konvensional"},
+        {"key": "C", "text": "rekayasa genetika"},
+        {"key": "D", "text": "kultur jaringan"}
+      ],
+      "correct_option": "B",
+      "hint": "Memanfaatkan jamur secara langsung.",
+      "explanation": "Tempe dibuat melalui fermentasi oleh jamur, termasuk bioteknologi konvensional."
+    },
+    {
+      "source_id": "ipa9-bab4-q03",
+      "difficulty": 2,
+      "concept_tags": ["persilangan monohibrid"],
+      "question_text": "Persilangan Mm x Mm menghasilkan perbandingan fenotipe ...",
+      "options": [
+        {"key": "A", "text": "$1 : 1$"},
+        {"key": "B", "text": "$1 : 2 : 1$"},
+        {"key": "C", "text": "$3 : 1$"},
+        {"key": "D", "text": "$9 : 3 : 3 : 1$"}
+      ],
+      "correct_option": "C",
+      "hint": "Gunakan tabel persilangan dan anggap M dominan penuh.",
+      "explanation": "Mm x Mm menghasilkan MM : Mm : mm = $1 : 2 : 1$, sehingga fenotipe dominan : resesif = $3 : 1$."
+    },
+    {
+      "source_id": "ipa9-bab4-q04",
+      "difficulty": 2,
+      "concept_tags": ["ekspresi gen"],
+      "question_text": "Proses DNA menjadi mRNA disebut ...",
+      "options": [
+        {"key": "A", "text": "translasi"},
+        {"key": "B", "text": "transkripsi"},
+        {"key": "C", "text": "replikasi"},
+        {"key": "D", "text": "fermentasi"}
+      ],
+      "correct_option": "B",
+      "hint": "Terjadi di dalam inti sel.",
+      "explanation": "Transkripsi adalah proses DNA menjadi mRNA."
+    },
+    {
+      "source_id": "ipa9-bab4-q05",
+      "difficulty": 3,
+      "concept_tags": ["persilangan dihibrid"],
+      "question_text": "Persilangan dihibrid BbKk x BbKk menghasilkan perbandingan fenotipe ...",
+      "options": [
+        {"key": "A", "text": "$1 : 1$"},
+        {"key": "B", "text": "$3 : 1$"},
+        {"key": "C", "text": "$9 : 3 : 3 : 1$"},
+        {"key": "D", "text": "$1 : 2 : 1$"}
+      ],
+      "correct_option": "C",
+      "hint": "Ini persilangan dua sifat dengan dua alel heterozigot.",
+      "explanation": "Persilangan dihibrid heterozigot ganda menghasilkan perbandingan $9 : 3 : 3 : 1$."
+    },
+    {
+      "source_id": "ipa9-bab4-q06",
+      "difficulty": 3,
+      "concept_tags": ["bioteknologi modern"],
+      "question_text": "Contoh bioteknologi modern adalah ...",
+      "options": [
+        {"key": "A", "text": "pembuatan yoghurt"},
+        {"key": "B", "text": "pembuatan kecap"},
+        {"key": "C", "text": "kultur jaringan tanaman"},
+        {"key": "D", "text": "pembuatan tempe"}
+      ],
+      "correct_option": "C",
+      "hint": "Menggunakan teknik laboratorium, bukan fermentasi sederhana.",
+      "explanation": "Kultur jaringan merupakan bioteknologi modern."
+    }
+  ]
+}

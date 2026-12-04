@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_vi",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Rasio",
+    "slug": "sd-6-matematika-rasio",
+    "kelas": 6,
+    "topic": "Rasio",
+    "topic_code": "MTK6-BAB2",
+    "summary": "Memahami konsep rasio, menentukan kesamaan rasio dengan tabel, menghitung rasio satuan, serta membedakan rasio bagian terhadap bagian dan bagian terhadap keseluruhan.",
+    "source": "Matematika untuk SD/MI Kelas VI (Kemendikbudristek 2022)",
+    "estimated_minutes": 20,
+    "order": 2,
+    "status": "published",
+    "content": "# Rasio\n\n## Tujuan Pembelajaran\n- Memahami konsep rasio dan menggunakannya untuk menjelaskan hubungan antara dua besaran.\n- Menentukan kesamaan rasio dengan bantuan tabel rasio.\n- Menentukan rasio satuan dari suatu perbandingan.\n- Menentukan rasio bagian terhadap bagian dan rasio bagian terhadap keseluruhan.\n\n---\n\n## 1. Pengertian Rasio\nRasio adalah perbandingan dua besaran yang sama. Besarannya dapat berupa ukuran maupun jumlah benda. Misalnya, untuk setiap $2$ pohon pucuk merah terdapat $3$ pohon cemara, sehingga rasionya ditulis $2 : 3$.\n\nRasio dapat dinyatakan dengan beberapa cara, yaitu $a : b$ atau $\\frac{a}{b}$. Keduanya dibaca \"rasio $a$ terhadap $b$\". Jika kedua besaran memiliki satuan yang sama, satuannya tidak perlu ditulis.\n\nUrutan bilangan pada rasio sangat penting. Rasio $2 : 3$ berbeda artinya dengan $3 : 2$. Rasio $2 : 3$ berarti setiap $2$ pohon pucuk merah terdapat $3$ pohon cemara, sedangkan $3 : 2$ berarti setiap $3$ pohon pucuk merah terdapat $2$ pohon cemara.\n\nRasio dapat disederhanakan dengan membagi kedua bilangan dengan FPB-nya. Contohnya $4 : 6$ disederhanakan menjadi $2 : 3$ karena FPB dari $4$ dan $6$ adalah $2$.\n\n## 2. Kesamaan Rasio\nDua atau lebih perbandingan yang menyatakan hubungan yang sama disebut kesamaan rasio. Kesamaan rasio diperoleh dengan mengalikan atau membagi kedua besaran dengan bilangan yang sama, seperti pecahan senilai:\n$$\\frac{a}{b} = \\frac{a \\times m}{b \\times m} \\qquad \\text{atau} \\qquad \\frac{a}{b} = \\frac{a : n}{b : n}$$\n\nContohnya $10 : 12 = 5 : 6 = 30 : 36$. Ketiganya menyatakan perbandingan yang sama.\n\nKesamaan rasio dapat ditentukan dengan tabel rasio. Pada lahan seluas $10\\ \\text{m}^2$ dapat ditampung $12$ bibit tanaman. Rasionya $10 : 12$ atau $5 : 6$. Jika lahan yang tersedia $25\\ \\text{m}^2$, kedua besaran dikalikan $2{,}5$:\n\n| Luas lahan ($\\text{m}^2$) | Banyak bibit |\n|---|---|\n| $10$ | $12$ |\n| $5$ | $6$ |\n| $25$ | $30$ |\n\nSebaliknya, jika terdapat $24$ bibit, luas lahan yang diperlukan adalah $20\\ \\text{m}^2$ karena $24$ adalah $12 \\times 2$, sehingga $10 \\times 2 = 20$.\n\n## 3. Rasio Satuan\nRasio satuan adalah rasio ketika jumlah salah satu dari dua kuantitas sama dengan $1$. Rasio satuan berguna untuk membandingkan harga atau kecepatan secara langsung.\n\nContoh, paket berisi $3$ bibit berharga Rp37.500,00. Rasionya $3 : 37.500$. Harga satu bibit adalah:\n$$37.500 : 3 = 12.500$$\n\nJadi, rasio satuan harga bibit adalah $1 : 12.500$, artinya satu bibit berharga Rp12.500,00.\n\nRasio satuan juga dapat memuat satuan yang berbeda, misalnya bibit per jam. Jika $6$ bibit dapat dikemas dalam waktu $1{,}5$ jam, maka:\n$$6 : 1{,}5 = 4 : 1$$\n\nArtinya, pegawai toko mengemas $4$ bibit setiap jam. Dalam waktu $4$ jam, banyak bibit yang dikemas adalah $4 \\times 4 = 16$ bibit.\n\n## 4. Rasio Bagian terhadap Bagian dan Bagian terhadap Keseluruhan\nRasio bagian terhadap bagian (part to part) membandingkan dua kelompok yang berbeda, misalnya tanaman hias dan tanaman obat. Jika rasionya $4 : 5$, maka jumlah bagian keseluruhan adalah $4 + 5 = 9$.\n\nRasio bagian terhadap keseluruhan (part to whole) membandingkan satu bagian dengan jumlah seluruhnya. Pada contoh tersebut, rasio tanaman hias terhadap seluruh tanaman adalah $4 : 9$, sedangkan tanaman obat terhadap seluruh tanaman adalah $5 : 9$.\n\nJika total tanaman yang terjual $72$ bibit, maka nilai satu bagian adalah $72 : 9 = 8$. Banyak tanaman hias adalah $4 \\times 8 = 32$ bibit dan tanaman obat $5 \\times 8 = 40$ bibit. Periksa kembali: $32 + 40 = 72$.\n\n## 5. Rasio pada Durasi Waktu\nUntuk menentukan rasio yang berkaitan dengan waktu, satuan waktu kedua besaran harus sama. Ingat hubungan satuan waktu berikut: $1$ jam $= 60$ menit, $1$ hari $= 24$ jam, $1$ tahun $= 12$ bulan, dan $1$ windu $= 8$ tahun.\n\nMasa panen jahe merah $3$ bulan, sedangkan lengkuas $1{,}5$ tahun. Ubah lengkuas menjadi bulan: $1{,}5 \\times 12 = 18$ bulan. Rasionya:\n$$3 : 18 = 1 : 6$$\n\nJadi, masa panen jahe merah berbanding masa panen lengkuas adalah $1 : 6$. Contoh lain, Ayah menanam bibit selama $10$ menit dan Tigor selama $\\frac{2}{3}$ jam $= 40$ menit. Rasionya $10 : 40 = 1 : 4$, artinya Tigor memerlukan waktu $4$ kali lebih lama daripada Ayah.\n\n## Ringkasan\n- Rasio adalah perbandingan dua besaran yang sama dan ditulis $a : b$ atau $\\frac{a}{b}$.\n- Rasio disederhanakan dengan membagi kedua bilangan dengan FPB.\n- Kesamaan rasio diperoleh dengan mengalikan atau membagi kedua besaran dengan bilangan yang sama.\n- Rasio satuan memiliki salah satu kuantitas bernilai $1$.\n- Rasio bagian terhadap keseluruhan menggunakan jumlah seluruh bagian sebagai pembanding.\n- Rasio waktu hanya dapat dihitung setelah satuannya disamakan."
+  },
+  "questions": [
+    {
+      "source_id": "mtk6-bab2-q01",
+      "difficulty": 1,
+      "concept_tags": ["pengertian rasio"],
+      "question_text": "Bentuk paling sederhana dari rasio $4 : 6$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$1 : 2$"},
+        {"key": "B", "text": "$2 : 3$"},
+        {"key": "C", "text": "$3 : 2$"},
+        {"key": "D", "text": "$4 : 3$"}
+      ],
+      "correct_option": "B",
+      "hint": "Bagi kedua bilangan dengan FPB-nya, yaitu $2$.",
+      "explanation": "$4 : 6 = (4 : 2) : (6 : 2) = 2 : 3$."
+    },
+    {
+      "source_id": "mtk6-bab2-q02",
+      "difficulty": 1,
+      "concept_tags": ["rasio satuan"],
+      "question_text": "Paket berisi $3$ bibit tanaman berharga Rp37.500,00. Harga satu bibit tanaman adalah ...",
+      "options": [
+        {"key": "A", "text": "Rp11.500,00"},
+        {"key": "B", "text": "Rp12.000,00"},
+        {"key": "C", "text": "Rp12.500,00"},
+        {"key": "D", "text": "Rp13.500,00"}
+      ],
+      "correct_option": "C",
+      "hint": "Bagi harga paket dengan banyaknya bibit.",
+      "explanation": "Rp37.500,00 $: 3 =$ Rp12.500,00 per bibit."
+    },
+    {
+      "source_id": "mtk6-bab2-q03",
+      "difficulty": 2,
+      "concept_tags": ["kesamaan rasio"],
+      "question_text": "Pada lahan seluas $10\\ \\text{m}^2$ dapat ditampung $12$ bibit tanaman. Jika lahan yang tersedia $25\\ \\text{m}^2$, banyak bibit yang dapat ditanam adalah ...",
+      "options": [
+        {"key": "A", "text": "$20$ bibit"},
+        {"key": "B", "text": "$24$ bibit"},
+        {"key": "C", "text": "$30$ bibit"},
+        {"key": "D", "text": "$36$ bibit"}
+      ],
+      "correct_option": "C",
+      "hint": "Gunakan rasio $10 : 12 = 5 : 6$, lalu kalikan dengan bilangan yang sama.",
+      "explanation": "Rasio $10 : 12 = 5 : 6$. Karena $25 = 5 \\times 5$, maka banyak bibit $= 6 \\times 5 = 30$."
+    },
+    {
+      "source_id": "mtk6-bab2-q04",
+      "difficulty": 2,
+      "concept_tags": ["rasio bagian terhadap keseluruhan"],
+      "question_text": "Rasio penjualan tanaman hias dan tanaman obat adalah $4 : 5$. Jika total tanaman yang terjual $72$ bibit, banyak tanaman hias yang terjual adalah ...",
+      "options": [
+        {"key": "A", "text": "$32$ bibit"},
+        {"key": "B", "text": "$36$ bibit"},
+        {"key": "C", "text": "$40$ bibit"},
+        {"key": "D", "text": "$45$ bibit"}
+      ],
+      "correct_option": "A",
+      "hint": "Jumlah bagian keseluruhan adalah $4 + 5 = 9$.",
+      "explanation": "Satu bagian $= 72 : 9 = 8$. Tanaman hias $= 4 \\times 8 = 32$ bibit."
+    },
+    {
+      "source_id": "mtk6-bab2-q05",
+      "difficulty": 3,
+      "concept_tags": ["rasio bagian terhadap keseluruhan", "soal cerita"],
+      "question_text": "Total pengunjung pasar malam $390$ orang, terdiri atas anak-anak dan orang dewasa. Untuk setiap $9$ anak-anak terdapat $4$ orang dewasa. Banyak pengunjung anak-anak adalah ...",
+      "options": [
+        {"key": "A", "text": "$120$ orang"},
+        {"key": "B", "text": "$216$ orang"},
+        {"key": "C", "text": "$270$ orang"},
+        {"key": "D", "text": "$350$ orang"}
+      ],
+      "correct_option": "C",
+      "hint": "Jumlah bagian $= 9 + 4 = 13$. Nilai satu bagian $= 390 : 13$.",
+      "explanation": "Satu bagian $= 390 : 13 = 30$. Anak-anak $= 9 \\times 30 = 270$ orang."
+    },
+    {
+      "source_id": "mtk6-bab2-q06",
+      "difficulty": 3,
+      "concept_tags": ["rasio pada durasi waktu"],
+      "question_text": "Masa panen jahe merah $3$ bulan, sedangkan masa panen lengkuas $1{,}5$ tahun. Rasio masa panen jahe merah terhadap lengkuas adalah ...",
+      "options": [
+        {"key": "A", "text": "$1 : 2$"},
+        {"key": "B", "text": "$1 : 6$"},
+        {"key": "C", "text": "$3 : 5$"},
+        {"key": "D", "text": "$6 : 1$"}
+      ],
+      "correct_option": "B",
+      "hint": "Samakan satuan waktu terlebih dahulu. $1{,}5$ tahun $= 18$ bulan.",
+      "explanation": "$1{,}5$ tahun $= 18$ bulan, sehingga $3 : 18 = 1 : 6$."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_viii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Memanfaatkan Usaha, Energi, dan Pesawat Sederhana",
+    "slug": "smp-8-ipa-usaha-energi-pesawat-sederhana",
+    "kelas": 8,
+    "topic": "Usaha, Energi, dan Pesawat Sederhana",
+    "topic_code": "IPA8-BAB3",
+    "summary": "Memahami konsep usaha, bentuk-bentuk energi, hukum kekekalan energi, serta prinsip dan jenis pesawat sederhana.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas VIII (Edisi Revisi, Kemendikbudristek 2024)",
+    "estimated_minutes": 20,
+    "order": 3,
+    "status": "published",
+    "content": "# Usaha, Energi, dan Pesawat Sederhana\n\n## Tujuan Pembelajaran\n- Menjelaskan konsep usaha dan menghitungnya.\n- Menjelaskan bentuk-bentuk energi dan perubahannya.\n- Menerapkan hukum kekekalan energi.\n- Menjelaskan prinsip dan jenis pesawat sederhana.\n\n---\n\n## 1. Usaha\nUsaha terjadi ketika gaya bekerja pada benda sehingga benda berpindah. Usaha dirumuskan:\n\n$$W = F \\times s$$\n\ndengan $W$ usaha (joule), $F$ gaya (newton), dan $s$ perpindahan searah gaya (meter).\n\nContoh: gaya $20$ N mendorong meja sejauh $3$ m. Usaha $= 20 \\times 3 = 60$ J.\n\nJika benda tidak berpindah, usaha bernilai nol. Jika gaya tegak lurus dengan perpindahan, usaha juga nol.\n\n## 2. Energi\nEnergi adalah kemampuan melakukan usaha. Energi tidak dapat diciptakan atau dimusnahkan, tetapi dapat berubah bentuk. Ini disebut **hukum kekekalan energi**.\n\nBentuk energi antara lain:\n- **Energi kinetik**: energi karena gerak, $E_k = \\frac{1}{2}mv^2$.\n- **Energi potensial**: energi karena posisi, $E_p = mgh$.\n- **Energi mekanik**: jumlah energi kinetik dan potensial.\n- Energi panas, energi cahaya, energi listrik, energi kimia, dan energi bunyi.\n\nContoh: buah kelapa jatuh dari pohon. Energi potensial berubah menjadi energi kinetik. Saat menyentuh tanah, sebagian energi berubah menjadi panas dan bunyi.\n\n## 3. Pesawat Sederhana\nPesawat sederhana adalah alat yang memudahkan pekerjaan, misalnya dengan memperbesar gaya, mengubah arah gaya, atau mempercepat pekerjaan. Pesawat sederhana tidak mengurangi usaha total, tetapi mempermudah pelaksanaannya.\n\nJenis pesawat sederhana:\n\n**Tuas (pengungkit)** memiliki titik tumpu, beban, dan kuasa. Contoh: gunting, jungkat-jungkit, dan pembuka kaleng.\n\n**Katrol** digunakan untuk mengangkat beban. Katrol tetap mengubah arah gaya, katrol bergerak memperbesar gaya, dan katrol majemuk menggabungkan keduanya.\n\n**Bidang miring** memudahkan benda naik ke tempat tinggi dengan gaya lebih kecil, tetapi jarak tempuhnya lebih panjang.\n\n**Roda berporos** memudahkan perpindahan, contohnya roda sepeda dan gerobak.\n\n## 4. Keuntungan Mekanis\nKeuntungan mekanis menunjukkan seberapa besar pesawat sederhana memperbesar gaya:\n\n$$KM = \\frac{\\text{beban}}{\\text{kuasa}}$$\n\nSemakin besar keuntungan mekanis, semakin kecil gaya yang diperlukan untuk mengangkat beban yang sama.\n\n---\n\n## Ringkasan\nUsaha adalah gaya kali perpindahan. Energi dapat berubah bentuk dan jumlahnya kekal. Pesawat sederhana memudahkan pekerjaan dengan memperbesar gaya atau mengubah arah gaya. Jenisnya meliputi tuas, katrol, bidang miring, dan roda berporos.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa8-bab3-q01",
+      "difficulty": 1,
+      "concept_tags": ["usaha"],
+      "question_text": "Usaha didefinisikan sebagai ...",
+      "options": [
+        {"key": "A", "text": "gaya dibagi perpindahan"},
+        {"key": "B", "text": "gaya dikali perpindahan searah gaya"},
+        {"key": "C", "text": "massa dikali percepatan"},
+        {"key": "D", "text": "energi dibagi waktu"}
+      ],
+      "correct_option": "B",
+      "hint": "Rumusnya $W = F \\times s$.",
+      "explanation": "Usaha adalah hasil kali gaya dan perpindahan searah gaya."
+    },
+    {
+      "source_id": "ipa8-bab3-q02",
+      "difficulty": 1,
+      "concept_tags": ["energi"],
+      "question_text": "Energi yang dimiliki benda karena geraknya disebut energi ...",
+      "options": [
+        {"key": "A", "text": "potensial"},
+        {"key": "B", "text": "kinetik"},
+        {"key": "C", "text": "kimia"},
+        {"key": "D", "text": "panas"}
+      ],
+      "correct_option": "B",
+      "hint": "Benda yang bergerak memilikinya.",
+      "explanation": "Energi kinetik adalah energi karena gerak."
+    },
+    {
+      "source_id": "ipa8-bab3-q03",
+      "difficulty": 2,
+      "concept_tags": ["usaha"],
+      "question_text": "Gaya $20$ N mendorong meja sejauh $3$ m. Usaha yang dilakukan adalah ...",
+      "options": [
+        {"key": "A", "text": "$6$ J"},
+        {"key": "B", "text": "$23$ J"},
+        {"key": "C", "text": "$60$ J"},
+        {"key": "D", "text": "$600$ J"}
+      ],
+      "correct_option": "C",
+      "hint": "$W = F \\times s$.",
+      "explanation": "$W = 20 \\times 3 = 60$ J."
+    },
+    {
+      "source_id": "ipa8-bab3-q04",
+      "difficulty": 2,
+      "concept_tags": ["pesawat sederhana"],
+      "question_text": "Alat yang memudahkan pekerjaan dengan memperbesar gaya atau mengubah arah gaya disebut ...",
+      "options": [
+        {"key": "A", "text": "pesawat sederhana"},
+        {"key": "B", "text": "energi mekanik"},
+        {"key": "C", "text": "usaha"},
+        {"key": "D", "text": "daya"}
+      ],
+      "correct_option": "A",
+      "hint": "Contohnya tuas dan katrol.",
+      "explanation": "Pesawat sederhana memudahkan pekerjaan."
+    },
+    {
+      "source_id": "ipa8-bab3-q05",
+      "difficulty": 3,
+      "concept_tags": ["energi potensial"],
+      "question_text": "Benda bermassa $2$ kg berada pada ketinggian $5$ m. Jika $g = 10\\ \\text{m/s}^2$, energi potensialnya adalah ...",
+      "options": [
+        {"key": "A", "text": "$10$ J"},
+        {"key": "B", "text": "$50$ J"},
+        {"key": "C", "text": "$100$ J"},
+        {"key": "D", "text": "$200$ J"}
+      ],
+      "correct_option": "C",
+      "hint": "$E_p = mgh$.",
+      "explanation": "$E_p = 2 \\times 10 \\times 5 = 100$ J."
+    },
+    {
+      "source_id": "ipa8-bab3-q06",
+      "difficulty": 3,
+      "concept_tags": ["bidang miring"],
+      "question_text": "Keuntungan menggunakan bidang miring adalah ...",
+      "options": [
+        {"key": "A", "text": "usaha total menjadi nol"},
+        {"key": "B", "text": "gaya yang diperlukan lebih kecil"},
+        {"key": "C", "text": "jarak tempuh menjadi lebih pendek"},
+        {"key": "D", "text": "beban menjadi lebih ringan"}
+      ],
+      "correct_option": "B",
+      "hint": "Bidang miring memperpanjang jarak, tetapi mengurangi gaya.",
+      "explanation": "Bidang miring memperkecil gaya yang diperlukan, tetapi jarak tempuhnya lebih panjang."
+    }
+  ]
+}

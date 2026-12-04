@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_ix_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Sistem Koordinasi dan Homeostasis Tubuh Manusia",
+    "slug": "smp-9-ipa-koordinasi-homeostasis",
+    "kelas": 9,
+    "topic": "Sistem Koordinasi dan Homeostasis",
+    "topic_code": "IPA9-BAB1",
+    "summary": "Memahami sistem saraf, alat indra, hormon, serta mekanisme homeostasis tubuh manusia.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas IX (Edisi Revisi, Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 1,
+    "status": "published",
+    "content": "# Sistem Koordinasi dan Homeostasis Tubuh Manusia\n\n## Tujuan Pembelajaran\n- Menjelaskan struktur dan fungsi sistem saraf.\n- Menjelaskan alat indra dan fungsinya.\n- Menjelaskan peran hormon dalam tubuh.\n- Menjelaskan mekanisme homeostasis dan pentingnya bagi tubuh.\n\n---\n\n## 1. Sistem Saraf Manusia\nSistem saraf mengatur dan mengoordinasikan aktivitas tubuh. Unit dasarnya adalah **neuron** (sel saraf), yang terdiri atas badan sel, dendrit, dan akson.\n\nSistem saraf dibedakan menjadi:\n- **Sistem saraf pusat**: otak dan sumsum tulang belakang.\n- **Sistem saraf tepi**: saraf yang menghubungkan pusat dengan seluruh tubuh.\n\nOtak terdiri atas otak besar (serebrum), otak kecil (serebelum), dan batang otak. Otak besar berperan dalam berpikir, ingatan, dan kesadaran. Otak kecil mengatur keseimbangan dan koordinasi gerak. Batang otak mengatur fungsi vital seperti pernapasan dan denyut jantung.\n\nGerak refleks terjadi tanpa melalui otak, yaitu melalui jalur refleks di sumsum tulang belakang. Contohnya menarik tangan saat menyentuh benda panas.\n\n## 2. Alat Indra\nAlat indra menerima rangsang dari lingkungan:\n- **Mata**: penglihatan, menerima rangsang cahaya.\n- **Telinga**: pendengaran dan keseimbangan.\n- **Hidung**: penciuman, menerima rangsang zat kimia di udara.\n- **Lidah**: pengecap, menerima rangsang rasa.\n- **Kulit**: peraba, menerima rangsang sentuhan, suhu, dan nyeri.\n\n## 3. Hormon Manusia\nHormon adalah zat kimia yang dihasilkan kelenjar endokrin dan dialirkan melalui darah. Hormon mengatur pertumbuhan, metabolisme, reproduksi, dan suasana hati.\n\nContoh hormon:\n- **Insulin** dari pankreas mengatur kadar gula darah.\n- **Tiroksin** dari kelenjar tiroid mengatur metabolisme.\n- **Adrenalin** dari kelenjar adrenal meningkatkan denyut jantung saat stres.\n- **Hormon pertumbuhan** dari hipofisis mengatur pertumbuhan tubuh.\n\n## 4. Homeostasis\nHomeostasis adalah kemampuan tubuh mempertahankan kondisi internal yang stabil, meskipun lingkungan berubah.\n\nContoh homeostasis:\n- **Pengaturan suhu tubuh**: saat panas, tubuh berkeringat dan pembuluh darah kulit melebar. Saat dingin, tubuh menggigil dan pembuluh darah menyempit.\n- **Pengaturan kadar air**: ginjal mengatur jumlah urine. Saat tubuh kekurangan air, urine menjadi lebih pekat.\n- **Pengaturan gula darah**: insulin menurunkan kadar gula darah, sedangkan glukagon meningkatkannya.\n\nJika homeostasis terganggu, tubuh dapat mengalami penyakit, seperti dehidrasi, demam, atau diabetes.\n\n---\n\n## Ringkasan\nSistem saraf mengoordinasikan tubuh melalui otak, sumsum tulang belakang, dan saraf tepi. Alat indra menerima rangsang, sedangkan hormon mengatur berbagai fungsi tubuh. Homeostasis menjaga kestabilan kondisi internal melalui pengaturan suhu, cairan, dan gula darah.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa9-bab1-q01",
+      "difficulty": 1,
+      "concept_tags": ["sistem saraf"],
+      "question_text": "Unit dasar sistem saraf disebut ...",
+      "options": [
+        {"key": "A", "text": "neuron"},
+        {"key": "B", "text": "alveolus"},
+        {"key": "C", "text": "nefron"},
+        {"key": "D", "text": "trombosit"}
+      ],
+      "correct_option": "A",
+      "hint": "Sel ini memiliki dendrit dan akson.",
+      "explanation": "Neuron adalah sel saraf, unit dasar sistem saraf."
+    },
+    {
+      "source_id": "ipa9-bab1-q02",
+      "difficulty": 1,
+      "concept_tags": ["homeostasis"],
+      "question_text": "Kemampuan tubuh mempertahankan kondisi internal yang stabil disebut ...",
+      "options": [
+        {"key": "A", "text": "metabolisme"},
+        {"key": "B", "text": "homeostasis"},
+        {"key": "C", "text": "osmosis"},
+        {"key": "D", "text": "refleks"}
+      ],
+      "correct_option": "B",
+      "hint": "Contohnya pengaturan suhu tubuh.",
+      "explanation": "Homeostasis adalah kemampuan tubuh menjaga kestabilan kondisi internal."
+    },
+    {
+      "source_id": "ipa9-bab1-q03",
+      "difficulty": 2,
+      "concept_tags": ["hormon"],
+      "question_text": "Hormon yang berperan menurunkan kadar gula darah adalah ...",
+      "options": [
+        {"key": "A", "text": "adrenalin"},
+        {"key": "B", "text": "tiroksin"},
+        {"key": "C", "text": "insulin"},
+        {"key": "D", "text": "glukagon"}
+      ],
+      "correct_option": "C",
+      "hint": "Dihasilkan oleh pankreas.",
+      "explanation": "Insulin menurunkan kadar gula darah, sedangkan glukagon meningkatkannya."
+    },
+    {
+      "source_id": "ipa9-bab1-q04",
+      "difficulty": 2,
+      "concept_tags": ["alat indra"],
+      "question_text": "Alat indra yang menerima rangsang cahaya adalah ...",
+      "options": [
+        {"key": "A", "text": "telinga"},
+        {"key": "B", "text": "mata"},
+        {"key": "C", "text": "hidung"},
+        {"key": "D", "text": "kulit"}
+      ],
+      "correct_option": "B",
+      "hint": "Organ ini memiliki retina.",
+      "explanation": "Mata menerima rangsang cahaya untuk penglihatan."
+    },
+    {
+      "source_id": "ipa9-bab1-q05",
+      "difficulty": 3,
+      "concept_tags": ["gerak refleks"],
+      "question_text": "Gerak refleks terjadi melalui jalur di ...",
+      "options": [
+        {"key": "A", "text": "otak besar"},
+        {"key": "B", "text": "otak kecil"},
+        {"key": "C", "text": "sumsum tulang belakang"},
+        {"key": "D", "text": "kelenjar tiroid"}
+      ],
+      "correct_option": "C",
+      "hint": "Gerak ini tidak melibatkan proses berpikir di otak.",
+      "explanation": "Gerak refleks melewati jalur refleks di sumsum tulang belakang."
+    },
+    {
+      "source_id": "ipa9-bab1-q06",
+      "difficulty": 3,
+      "concept_tags": ["homeostasis", "suhu tubuh"],
+      "question_text": "Saat tubuh kepanasan, pembuluh darah di kulit ...",
+      "options": [
+        {"key": "A", "text": "menyempit untuk mengurangi panas"},
+        {"key": "B", "text": "melebar untuk mempercepat pelepasan panas"},
+        {"key": "C", "text": "menutup rapat"},
+        {"key": "D", "text": "berhenti mengalirkan darah"}
+      ],
+      "correct_option": "B",
+      "hint": "Tubuh berusaha melepaskan panas melalui kulit.",
+      "explanation": "Pembuluh darah melebar sehingga lebih banyak panas dilepaskan melalui kulit."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_v",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Bilangan Pecahan",
+    "slug": "sd-5-matematika-bilangan-pecahan",
+    "kelas": 5,
+    "topic": "Bilangan Pecahan",
+    "topic_code": "MTK5-BAB3",
+    "summary": "Operasi penjumlahan dan pengurangan pecahan, pecahan campuran, serta hubungan pecahan, desimal, dan persen.",
+    "source": "Matematika untuk SD/MI Kelas V (Kemendikbudristek 2022)",
+    "estimated_minutes": 20,
+    "order": 3,
+    "status": "published",
+    "content": "# Bilangan Pecahan\n\n## Tujuan Pembelajaran\n- Menjumlahkan dan mengurangkan pecahan berpenyebut sama dan berbeda.\n- Mengubah pecahan campuran dan pecahan biasa.\n- Mengubah pecahan ke desimal dan persen.\n\n---\n\n## 1. Penyebut Sama\nJumlahkan atau kurangkan pembilangnya, penyebut tetap.\n$$\\frac{3}{8} + \\frac{2}{8} = \\frac{5}{8}, \\qquad \\frac{7}{9} - \\frac{4}{9} = \\frac{3}{9} = \\frac{1}{3}$$\n\n## 2. Penyebut Berbeda\nSamakan penyebut dengan KPK dahulu.\n$$\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$$\n\n## 3. Pecahan Campuran\n$$2\\frac{1}{4} = \\frac{2 \\times 4 + 1}{4} = \\frac{9}{4}$$\n\n## 4. Pecahan, Desimal, dan Persen\n$$\\frac{3}{4} = 0{,}75 = 75\\%$$\nCara: bagi pembilang dengan penyebut ($3 \\div 4 = 0{,}75$), lalu kalikan $100$ untuk persen.\n\n---\n\n## Ringkasan\nSamakan penyebut sebelum menjumlah atau mengurang pecahan. Pecahan dapat ditulis sebagai desimal dan persen.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk5-bab3-q01",
+      "difficulty": 1,
+      "concept_tags": ["penjumlahan pecahan"],
+      "question_text": "Hasil dari $\\frac{3}{8} + \\frac{2}{8}$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$\\frac{5}{16}$"},
+        {"key": "B", "text": "$\\frac{5}{8}$"},
+        {"key": "C", "text": "$\\frac{6}{8}$"},
+        {"key": "D", "text": "$\\frac{1}{8}$"}
+      ],
+      "correct_option": "B",
+      "hint": "Penyebut sama, jumlahkan pembilangnya saja.",
+      "explanation": "$\\frac{3+2}{8} = \\frac{5}{8}$."
+    },
+    {
+      "source_id": "mtk5-bab3-q02",
+      "difficulty": 2,
+      "concept_tags": ["penyebut berbeda"],
+      "question_text": "Hasil dari $\\frac{1}{2} + \\frac{1}{3}$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$\\frac{2}{5}$"},
+        {"key": "B", "text": "$\\frac{2}{6}$"},
+        {"key": "C", "text": "$\\frac{5}{6}$"},
+        {"key": "D", "text": "$\\frac{1}{6}$"}
+      ],
+      "correct_option": "C",
+      "hint": "Samakan penyebut menjadi $6$.",
+      "explanation": "$\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$."
+    },
+    {
+      "source_id": "mtk5-bab3-q03",
+      "difficulty": 2,
+      "concept_tags": ["pengurangan pecahan"],
+      "question_text": "Hasil dari $\\frac{3}{4} - \\frac{1}{2}$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$\\frac{1}{4}$"},
+        {"key": "B", "text": "$\\frac{2}{2}$"},
+        {"key": "C", "text": "$\\frac{2}{4}$ lebih dari $\\frac{1}{2}$"},
+        {"key": "D", "text": "$\\frac{1}{2}$"}
+      ],
+      "correct_option": "A",
+      "hint": "Ubah $\\frac{1}{2}$ menjadi $\\frac{2}{4}$.",
+      "explanation": "$\\frac{3}{4} - \\frac{2}{4} = \\frac{1}{4}$."
+    },
+    {
+      "source_id": "mtk5-bab3-q04",
+      "difficulty": 2,
+      "concept_tags": ["pecahan campuran"],
+      "question_text": "Pecahan campuran $2\\frac{1}{4}$ jika diubah menjadi pecahan biasa adalah ...",
+      "options": [
+        {"key": "A", "text": "$\\frac{7}{4}$"},
+        {"key": "B", "text": "$\\frac{9}{4}$"},
+        {"key": "C", "text": "$\\frac{8}{4}$"},
+        {"key": "D", "text": "$\\frac{3}{4}$"}
+      ],
+      "correct_option": "B",
+      "hint": "Kalikan bilangan bulat dengan penyebut, lalu tambah pembilang.",
+      "explanation": "$\\frac{2 \\times 4 + 1}{4} = \\frac{9}{4}$."
+    },
+    {
+      "source_id": "mtk5-bab3-q05",
+      "difficulty": 2,
+      "concept_tags": ["persen"],
+      "question_text": "Pecahan $\\frac{3}{4}$ jika ditulis dalam persen adalah ...",
+      "options": [
+        {"key": "A", "text": "$34\\%$"},
+        {"key": "B", "text": "$60\\%$"},
+        {"key": "C", "text": "$75\\%$"},
+        {"key": "D", "text": "$80\\%$"}
+      ],
+      "correct_option": "C",
+      "hint": "$3 \\div 4 = 0{,}75$.",
+      "explanation": "$\\frac{3}{4} = 0{,}75 = 75\\%$."
+    },
+    {
+      "source_id": "mtk5-bab3-q06",
+      "difficulty": 3,
+      "concept_tags": ["soal cerita pecahan"],
+      "question_text": "Ani memakai $\\frac{1}{3}$ kg tepung untuk kue dan $\\frac{1}{4}$ kg untuk roti. Total tepung yang dipakai adalah ... kg.",
+      "options": [
+        {"key": "A", "text": "$\\frac{2}{7}$"},
+        {"key": "B", "text": "$\\frac{7}{12}$"},
+        {"key": "C", "text": "$\\frac{5}{12}$"},
+        {"key": "D", "text": "$\\frac{1}{12}$"}
+      ],
+      "correct_option": "B",
+      "hint": "KPK dari $3$ dan $4$ adalah $12$.",
+      "explanation": "$\\frac{4}{12} + \\frac{3}{12} = \\frac{7}{12}$ kg."
+    }
+  ]
+}

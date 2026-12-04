@@ -1,0 +1,96 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_v",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Membandingkan Ciri-Ciri Bangun Datar",
+    "slug": "sd-5-matematika-membandingkan-ciri-bangun-datar",
+    "kelas": 5,
+    "topic": "Membandingkan Ciri-Ciri Bangun Datar",
+    "topic_code": "MTK5-BAB7",
+    "summary": "Membandingkan ciri sisi, sudut, simetri, dan diagonal berbagai bangun datar.",
+    "source": "Matematika untuk SD/MI Kelas V (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 7,
+    "status": "published",
+    "content": "# Membandingkan Ciri-Ciri Bangun Datar\n\n## Tujuan Pembelajaran\n- Membandingkan ciri sisi dan sudut berbagai bangun datar.\n- Mengenali sumbu simetri dan diagonal.\n\n---\n\n## 1. Perbandingan Segiempat\n| Bangun | Sisi sama panjang | Sudut siku-siku | Sumbu simetri |\n|---|---|---|---|\n| Persegi | $4$ sisi | $4$ | $4$ |\n| Persegi panjang | $2$ pasang | $4$ | $2$ |\n| Belah ketupat | $4$ sisi | tidak | $2$ |\n| Jajar genjang | $2$ pasang | tidak | $0$ |\n| Layang-layang | $2$ pasang berdekatan | tidak | $1$ |\n\n## 2. Hubungan Antarbangun\n- Setiap persegi adalah persegi panjang istimewa (semua sisinya sama).\n- Setiap persegi juga belah ketupat istimewa (sudutnya siku-siku).\n\n## 3. Diagonal\nDiagonal adalah garis yang menghubungkan dua sudut berhadapan. Segiempat memiliki $2$ diagonal.\n\n---\n\n## Ringkasan\nBangun datar dibedakan oleh sisi, sudut, dan simetrinya. Persegi memiliki ciri paling lengkap di antara segiempat.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk5-bab7-q01",
+      "difficulty": 1,
+      "concept_tags": ["sumbu simetri"],
+      "question_text": "Banyak sumbu simetri pada persegi adalah ...",
+      "options": [
+        {"key": "A", "text": "$1$"},
+        {"key": "B", "text": "$2$"},
+        {"key": "C", "text": "$4$"},
+        {"key": "D", "text": "$8$"}
+      ],
+      "correct_option": "C",
+      "hint": "Hitung dua garis tengah dan dua diagonal.",
+      "explanation": "Persegi memiliki $4$ sumbu simetri."
+    },
+    {
+      "source_id": "mtk5-bab7-q02",
+      "difficulty": 1,
+      "concept_tags": ["ciri persegi panjang"],
+      "question_text": "Bangun yang memiliki dua pasang sisi sama panjang dan empat sudut siku-siku adalah ...",
+      "options": [
+        {"key": "A", "text": "jajar genjang"},
+        {"key": "B", "text": "persegi panjang"},
+        {"key": "C", "text": "layang-layang"},
+        {"key": "D", "text": "trapesium"}
+      ],
+      "correct_option": "B",
+      "hint": "Semua sudutnya siku-siku.",
+      "explanation": "Persegi panjang memiliki sisi berhadapan sama panjang dan empat sudut siku-siku."
+    },
+    {
+      "source_id": "mtk5-bab7-q03",
+      "difficulty": 2,
+      "concept_tags": ["perbandingan bangun"],
+      "question_text": "Perbedaan belah ketupat dan persegi adalah ...",
+      "options": [
+        {"key": "A", "text": "belah ketupat tidak memiliki sudut siku-siku"},
+        {"key": "B", "text": "belah ketupat memiliki 3 sisi"},
+        {"key": "C", "text": "persegi memiliki sisi tidak sama"},
+        {"key": "D", "text": "persegi tidak memiliki diagonal"}
+      ],
+      "correct_option": "A",
+      "hint": "Keduanya punya empat sisi sama panjang.",
+      "explanation": "Belah ketupat umumnya tidak punya sudut siku-siku, sedangkan persegi punya empat sudut siku-siku."
+    },
+    {
+      "source_id": "mtk5-bab7-q04",
+      "difficulty": 2,
+      "concept_tags": ["diagonal"],
+      "question_text": "Banyak diagonal pada sebuah segiempat adalah ...",
+      "options": [
+        {"key": "A", "text": "$1$"},
+        {"key": "B", "text": "$2$"},
+        {"key": "C", "text": "$3$"},
+        {"key": "D", "text": "$4$"}
+      ],
+      "correct_option": "B",
+      "hint": "Hubungkan dua pasang sudut berhadapan.",
+      "explanation": "Segiempat memiliki $2$ diagonal."
+    },
+    {
+      "source_id": "mtk5-bab7-q05",
+      "difficulty": 3,
+      "concept_tags": ["hubungan bangun"],
+      "question_text": "Pernyataan yang benar tentang persegi dan persegi panjang adalah ...",
+      "options": [
+        {"key": "A", "text": "persegi adalah persegi panjang dengan semua sisi sama"},
+        {"key": "B", "text": "persegi panjang adalah persegi dengan sisi tidak sama"},
+        {"key": "C", "text": "keduanya tidak punya sudut siku-siku"},
+        {"key": "D", "text": "persegi panjang punya 4 sumbu simetri"}
+      ],
+      "correct_option": "A",
+      "hint": "Persegi punya semua ciri persegi panjang.",
+      "explanation": "Persegi memenuhi ciri persegi panjang dan semua sisinya sama panjang."
+    }
+  ]
+}

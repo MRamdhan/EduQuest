@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_i",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Pengurangan sampai dengan 10",
+    "slug": "sd-1-matematika-pengurangan-sampai-10",
+    "kelas": 1,
+    "topic": "Pengurangan sampai dengan 10",
+    "topic_code": "MTK1-BAB3",
+    "summary": "Memahami cerita pengurangan dan simbol $-$, melakukan pengurangan sampai dengan $10$ dengan pasangan bilangan dan menghitung mundur, serta menghubungkan penjumlahan dengan pengurangan.",
+    "source": "Matematika untuk SD/MI Kelas I (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 3,
+    "status": "published",
+    "content": "# Pengurangan sampai dengan 10\n\n## Tujuan Pembelajaran\n- Memahami arti pengurangan sebagai jumlah benda yang berkurang.\n- Menulis dan membaca operasi pengurangan dengan simbol $-$.\n- Melakukan pengurangan sampai dengan $10$ dengan berbagai cara.\n- Menghubungkan operasi penjumlahan dan pengurangan.\n- Menyelesaikan soal cerita pengurangan dengan benar.\n\n---\n\n## 1. Cerita Pengurangan\nPengurangan berarti jumlah benda menjadi berkurang. Hasil pengurangan disebut sisa.\n\nContoh: Enam anak bermain tutup mata. Sebanyak $2$ anak harus pulang. Sekarang tinggal $4$ anak. Operasi pengurangannya ditulis:\n\n$$6 - 2 = 4$$\n\nDibaca: enam dikurangi dua hasilnya adalah empat. Simbol $-$ disebut tanda pengurangan.\n\nContoh lain, Ibu mempunyai $6$ kue. Upe memakan $1$ kue. Sisa kue Ibu adalah $5$. Operasi pengurangannya $6 - 1 = 5$.\n\nJika semua benda diambil, sisanya nol. Contohnya, di dalam mobil ada $3$ orang. Ketiga orang itu turun. Sekarang tidak ada orang di dalam mobil. Operasi pengurangannya $3 - 3 = 0$.\n\n## 2. Berbagai Cara Melakukan Pengurangan\n### a. Pasangan Bilangan\nPengurangan dapat dibaca dari pasangan bilangan. Ada $6$ telur di piring. Sebanyak $4$ telur masih utuh dan $2$ telur pecah.\n\n- $6 - 2 = 4$ karena $4$ dan $2$ jika digabung menjadi $6$.\n- $6 - 4 = 2$ karena $2$ dan $4$ jika digabung menjadi $6$.\n\nContoh lain, ada $7$ balon. Sebanyak $5$ balon berwarna merah dan $2$ balon berwarna kuning. Operasi pengurangannya $7 - 5 = 2$ atau $7 - 2 = 5$.\n\n### b. Menghitung Mundur\nPengurangan dapat dilakukan dengan menghitung mundur sebanyak bilangan yang dikurangkan. Contoh: $5 - 3$. Mulai dari $5$, lalu hitung mundur tiga langkah: $4, 3, 2$. Jadi, $5 - 3 = 2$.\n\nContoh lain: $3 - 2$. Mulai dari $3$, hitung mundur dua langkah: $2, 1$. Jadi, $3 - 2 = 1$.\n\n### c. Pengurangan dari 10\nJika dari $10$ benda diambil sebagian, sisanya dapat dihitung dengan pasangan bilangan $10$.\n\n| Operasi | Hasil |\n|---|---|\n| $10 - 7$ | $3$ |\n| $10 - 3$ | $7$ |\n| $10 - 4$ | $6$ |\n| $10 - 6$ | $4$ |\n| $10 - 10$ | $0$ |\n| $10 - 0$ | $10$ |\n\n## 3. Hubungan Penjumlahan dan Pengurangan\nPenjumlahan dan pengurangan saling berhubungan. Pengurangan adalah kebalikan dari penjumlahan.\n\nContoh:\n- $4 + 3 = 7$ maka $7 - 3 = 4$ dan $7 - 4 = 3$.\n- $3 + 4 = 7$ maka $7 - 4 = 3$ dan $7 - 3 = 4$.\n\nJika dua bilangan bagian digabungkan, hasilnya adalah bilangan gabungan. Jika bilangan gabungan dikurangi salah satu bagian, hasilnya adalah bagian yang lain.\n\n## 4. Soal Cerita Pengurangan\nLangkah menyelesaikan soal cerita pengurangan:\n1. Baca cerita dengan teliti.\n2. Temukan banyak benda mula-mula.\n3. Temukan banyak benda yang berkurang.\n4. Tulis operasi pengurangannya.\n5. Hitung hasilnya dan tulis jawaban dengan lengkap.\n\nContoh: Mula-mula ada $8$ burung di pohon. Sebanyak $2$ burung terbang. Berapa sisa burung sekarang?\n\nPenyelesaian: $8 - 2 = 6$. Jadi, sekarang tersisa $6$ burung.\n\nSoal cerita dapat memuat pengurangan lebih dari satu kali. Malosi mempunyai $9$ kelereng. Ia memberi Kira $2$ kelereng dan Upe $4$ kelereng. Sisa kelereng Malosi adalah $9 - 2 - 4 = 3$ kelereng.\n\n## Ringkasan\nPengurangan berarti jumlah benda berkurang dan ditulis dengan simbol $-$. Pengurangan sampai dengan $10$ dapat dilakukan dengan pasangan bilangan, menghitung mundur, atau mengingat pengurangan dari $10$. Pengurangan adalah kebalikan penjumlahan. Soal cerita diselesaikan dengan menulis operasi pengurangan, menghitung, lalu menuliskan jawabannya.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk1-bab3-q01",
+      "difficulty": 1,
+      "concept_tags": ["pengurangan"],
+      "question_text": "Hasil dari $6 - 2$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$2$"},
+        {"key": "B", "text": "$3$"},
+        {"key": "C", "text": "$4$"},
+        {"key": "D", "text": "$5$"}
+      ],
+      "correct_option": "C",
+      "hint": "Ambil $2$ benda dari $6$ benda, lalu hitung sisanya.",
+      "explanation": "$6$ dikurangi $2$ sama dengan $4$."
+    },
+    {
+      "source_id": "mtk1-bab3-q02",
+      "difficulty": 1,
+      "concept_tags": ["konsep pengurangan"],
+      "question_text": "Pengurangan artinya jumlah benda ...",
+      "options": [
+        {"key": "A", "text": "bertambah"},
+        {"key": "B", "text": "berkurang"},
+        {"key": "C", "text": "tetap"},
+        {"key": "D", "text": "menjadi dua kelompok"}
+      ],
+      "correct_option": "B",
+      "hint": "Saat benda diambil, jumlahnya menjadi lebih sedikit.",
+      "explanation": "Pengurangan berarti jumlah benda berkurang."
+    },
+    {
+      "source_id": "mtk1-bab3-q03",
+      "difficulty": 2,
+      "concept_tags": ["menghitung mundur"],
+      "question_text": "Dengan menghitung mundur dari $9$, hasil $9 - 2$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$6$"},
+        {"key": "B", "text": "$7$"},
+        {"key": "C", "text": "$8$"},
+        {"key": "D", "text": "$5$"}
+      ],
+      "correct_option": "B",
+      "hint": "Dari $9$, hitung mundur dua langkah: $8, \\ldots$",
+      "explanation": "Dari $9$ mundur dua langkah: $8, 7$. Jadi, $9 - 2 = 7$."
+    },
+    {
+      "source_id": "mtk1-bab3-q04",
+      "difficulty": 2,
+      "concept_tags": ["hubungan penjumlahan dan pengurangan"],
+      "question_text": "Jika $3 + 4 = 7$, maka $7 - 3 = \\ldots$",
+      "options": [
+        {"key": "A", "text": "$3$"},
+        {"key": "B", "text": "$4$"},
+        {"key": "C", "text": "$7$"},
+        {"key": "D", "text": "$1$"}
+      ],
+      "correct_option": "B",
+      "hint": "Pengurangan adalah kebalikan penjumlahan.",
+      "explanation": "$3 + 4 = 7$, sehingga $7 - 3 = 4$."
+    },
+    {
+      "source_id": "mtk1-bab3-q05",
+      "difficulty": 3,
+      "concept_tags": ["soal cerita", "pengurangan"],
+      "question_text": "Ibu mempunyai $8$ telur. Sebanyak $2$ telur pecah. Berapa sisa telur Ibu?",
+      "options": [
+        {"key": "A", "text": "$4$"},
+        {"key": "B", "text": "$5$"},
+        {"key": "C", "text": "$6$"},
+        {"key": "D", "text": "$7$"}
+      ],
+      "correct_option": "C",
+      "hint": "Kurangi banyak telur mula-mula dengan telur yang pecah.",
+      "explanation": "$8 - 2 = 6$. Jadi, sisa telur Ibu adalah $6$."
+    },
+    {
+      "source_id": "mtk1-bab3-q06",
+      "difficulty": 3,
+      "concept_tags": ["soal cerita", "pengurangan berulang"],
+      "question_text": "Malosi mempunyai $9$ kelereng. Ia memberi Kira $2$ kelereng dan Upe $4$ kelereng. Berapa sisa kelereng Malosi?",
+      "options": [
+        {"key": "A", "text": "$2$"},
+        {"key": "B", "text": "$3$"},
+        {"key": "C", "text": "$4$"},
+        {"key": "D", "text": "$5$"}
+      ],
+      "correct_option": "B",
+      "hint": "Kurangi $9$ dengan $2$, lalu kurangi lagi dengan $4$.",
+      "explanation": "$9 - 2 = 7$, lalu $7 - 4 = 3$. Jadi, sisa kelereng Malosi adalah $3$."
+    }
+  ]
+}

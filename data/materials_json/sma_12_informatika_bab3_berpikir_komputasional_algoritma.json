@@ -1,0 +1,111 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Informatika",
+  "source_dataset": "kemendikbud_bs_xii_informatika",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Berpikir Komputasional dan Algoritma Pemrograman",
+    "slug": "sma-12-informatika-berpikir-komputasional-algoritma",
+    "kelas": 12,
+    "topic": "Berpikir Komputasional dan Algoritma Pemrograman",
+    "topic_code": "INF12-BAB3",
+    "summary": "Memahami berpikir komputasional, algoritma, serta dasar pemrograman Arduino meliputi struktur program, variabel, operator, serial, pin digital dan analog, percabangan, perulangan, array, dan library.",
+    "source": "Informatika untuk SMA/MA/SMK/MAK Kelas XII (Kemendikbudristek 2022)",
+    "estimated_minutes": 25,
+    "order": 3,
+    "status": "published",
+    "content": "# Berpikir Komputasional dan Algoritma Pemrograman\n\n## Tujuan Pembelajaran\n- Menjelaskan konsep dan manfaat berpikir komputasional.\n- Menyusun algoritma untuk menyelesaikan masalah.\n- Menjelaskan struktur dasar program Arduino.\n- Menggunakan variabel, operator, percabangan, perulangan, dan array.\n\n---\n\n## 1. Berpikir Komputasional\nBerpikir komputasional adalah cara menyelesaikan masalah secara sistematis dengan konsep ilmu komputer. Empat fondasinya:\n- **Dekomposisi**: memecah masalah besar menjadi bagian kecil.\n- **Pengenalan pola**: menemukan kesamaan atau pola.\n- **Abstraksi**: mengambil informasi penting dan mengabaikan detail yang tidak perlu.\n- **Algoritma**: menyusun langkah penyelesaian secara berurutan.\n\nBerpikir komputasional dapat diterapkan pada aktivitas mencari kata, logika, dan analisis data.\n\n## 2. Algoritma\nAlgoritma adalah urutan langkah yang jelas dan terbatas untuk menyelesaikan masalah. Algoritma yang baik bersifat logis, terurut, dan menghasilkan output yang benar.\n\nContoh algoritma sederhana: menghitung luas persegi panjang.\n1. Masukkan panjang.\n2. Masukkan lebar.\n3. Kalikan panjang dengan lebar.\n4. Tampilkan hasil.\n\n## 3. Struktur Dasar Program Arduino\nProgram Arduino memiliki dua fungsi utama:\n- `setup()` dijalankan sekali saat papan dinyalakan.\n- `loop()` dijalankan berulang terus-menerus.\n\nContoh:\n```cpp\nvoid setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(1000);\n  digitalWrite(13, LOW);\n  delay(1000);\n}\n```\n\n## 4. Variabel dan Operator\nVariabel menyimpan nilai, misalnya `int led = 13;`. Tipe data umum: `int`, `float`, `char`, `boolean`.\n\nOperator pada Arduino:\n- Matematika: `+`, `-`, `*`, `/`, `%`.\n- Perbandingan: `==`, `!=`, `<`, `>`, `<=`, `>=`.\n- Boolean: `&&`, `||`, `!`.\n- Bitwise: `&`, `|`, `^`, `~`, `<<`, `>>`.\n\n## 5. Serial dan Pin\nSerial digunakan untuk komunikasi dengan komputer:\n- `Serial.begin(9600);` memulai komunikasi.\n- `Serial.print()` mencetak tanpa baris baru.\n- `Serial.println()` mencetak dengan baris baru.\n\nPerintah pin digital:\n- `pinMode(pin, mode)` mengatur mode pin.\n- `digitalRead(pin)` membaca nilai digital.\n- `digitalWrite(pin, value)` menulis nilai digital HIGH atau LOW.\n\nPerintah pin analog:\n- `analogRead(pin)` membaca sensor analog.\n- `analogWrite(pin, value)` menghasilkan PWM.\n\n## 6. Percabangan dan Perulangan\nPercabangan menggunakan `if`, `else if`, dan `else`. Perulangan menggunakan `for` atau `while`.\n\nContoh:\n```cpp\nif (sensor > 500) {\n  digitalWrite(led, HIGH);\n} else {\n  digitalWrite(led, LOW);\n}\n```\n\nPerulangan `for` digunakan ketika jumlah pengulangan diketahui, sedangkan `while` digunakan selama kondisi benar.\n\n## 7. Array dan Library\nArray menyimpan banyak nilai dengan tipe sama, misalnya `int nilai[5] = {10, 20, 30, 40, 50};`. Indeks array dimulai dari $0$.\n\nLibrary adalah kumpulan kode siap pakai yang menambah kemampuan Arduino. Library dapat ditambahkan melalui menu Manage Libraries pada IDE.\n\n---\n\n## Ringkasan\nBerpikir komputasional membantu menyelesaikan masalah melalui dekomposisi, pola, abstraksi, dan algoritma. Program Arduino terdiri atas `setup()` dan `loop()`, serta menggunakan variabel, operator, serial, pin, percabangan, perulangan, array, dan library.\n"
+  },
+  "questions": [
+    {
+      "source_id": "inf12-bab3-q01",
+      "difficulty": 1,
+      "concept_tags": ["berpikir komputasional"],
+      "question_text": "Memecah masalah besar menjadi bagian-bagian kecil disebut ...",
+      "options": [
+        {"key": "A", "text": "dekomposisi"},
+        {"key": "B", "text": "abstraksi"},
+        {"key": "C", "text": "pengenalan pola"},
+        {"key": "D", "text": "algoritma"}
+      ],
+      "correct_option": "A",
+      "hint": "Masalah dipecah menjadi submasalah.",
+      "explanation": "Dekomposisi adalah memecah masalah besar menjadi bagian kecil."
+    },
+    {
+      "source_id": "inf12-bab3-q02",
+      "difficulty": 1,
+      "concept_tags": ["Arduino"],
+      "question_text": "Fungsi yang dijalankan berulang terus-menerus pada program Arduino adalah ...",
+      "options": [
+        {"key": "A", "text": "setup()"},
+        {"key": "B", "text": "loop()"},
+        {"key": "C", "text": "main()"},
+        {"key": "D", "text": "start()"}
+      ],
+      "correct_option": "B",
+      "hint": "Namanya berarti 'putaran'.",
+      "explanation": "Fungsi `loop()` dijalankan berulang terus-menerus."
+    },
+    {
+      "source_id": "inf12-bab3-q03",
+      "difficulty": 2,
+      "concept_tags": ["pin Arduino"],
+      "question_text": "Perintah untuk mengatur mode pin Arduino adalah ...",
+      "options": [
+        {"key": "A", "text": "digitalWrite()"},
+        {"key": "B", "text": "pinMode()"},
+        {"key": "C", "text": "analogRead()"},
+        {"key": "D", "text": "Serial.print()"}
+      ],
+      "correct_option": "B",
+      "hint": "Perintah ini menentukan INPUT atau OUTPUT.",
+      "explanation": "`pinMode()` mengatur mode pin, misalnya INPUT atau OUTPUT."
+    },
+    {
+      "source_id": "inf12-bab3-q04",
+      "difficulty": 2,
+      "concept_tags": ["percabangan"],
+      "question_text": "Struktur yang digunakan untuk memilih jalur program berdasarkan kondisi adalah ...",
+      "options": [
+        {"key": "A", "text": "array"},
+        {"key": "B", "text": "percabangan if"},
+        {"key": "C", "text": "variabel"},
+        {"key": "D", "text": "library"}
+      ],
+      "correct_option": "B",
+      "hint": "Menggunakan `if`, `else if`, dan `else`.",
+      "explanation": "Percabangan `if` memilih jalur program berdasarkan kondisi."
+    },
+    {
+      "source_id": "inf12-bab3-q05",
+      "difficulty": 3,
+      "concept_tags": ["array"],
+      "question_text": "Pada array `int nilai[5] = {10, 20, 30, 40, 50};`, nilai `nilai[2]` adalah ...",
+      "options": [
+        {"key": "A", "text": "$10$"},
+        {"key": "B", "text": "$20$"},
+        {"key": "C", "text": "$30$"},
+        {"key": "D", "text": "$40$"}
+      ],
+      "correct_option": "C",
+      "hint": "Indeks array dimulai dari $0$.",
+      "explanation": "Indeks $2$ menunjuk elemen ketiga, yaitu $30$."
+    },
+    {
+      "source_id": "inf12-bab3-q06",
+      "difficulty": 3,
+      "concept_tags": ["perulangan"],
+      "question_text": "Perulangan yang tepat digunakan ketika jumlah pengulangan sudah diketahui adalah ...",
+      "options": [
+        {"key": "A", "text": "for"},
+        {"key": "B", "text": "if"},
+        {"key": "C", "text": "else"},
+        {"key": "D", "text": "switch"}
+      ],
+      "correct_option": "A",
+      "hint": "Perulangan ini memiliki inisialisasi, kondisi, dan increment.",
+      "explanation": "Perulangan `for` digunakan ketika jumlah pengulangan diketahui."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_v",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Data",
+    "slug": "sd-5-matematika-data",
+    "kelas": 5,
+    "topic": "Data",
+    "topic_code": "MTK5-BAB8",
+    "summary": "Mengumpulkan, menyajikan dalam tabel dan diagram, serta menafsirkan data, termasuk modus dan rata-rata.",
+    "source": "Matematika untuk SD/MI Kelas V (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 8,
+    "status": "published",
+    "content": "# Data\n\n## Tujuan Pembelajaran\n- Mengumpulkan dan menyajikan data dalam tabel dan diagram.\n- Menafsirkan data serta menentukan modus dan rata-rata.\n\n---\n\n## 1. Penyajian Data\nData dapat disajikan dalam tabel, piktogram, diagram batang, atau diagram garis.\n\n## 2. Modus\nModus adalah nilai yang paling sering muncul.\nData: $5, 7, 7, 8, 7, 9$ memiliki modus $7$.\n\n## 3. Rata-rata\n$$\\text{rata-rata} = \\frac{\\text{jumlah seluruh data}}{\\text{banyak data}}$$\n\nContoh: $6, 8, 7, 9$:\n$$\\frac{6 + 8 + 7 + 9}{4} = \\frac{30}{4} = 7{,}5$$\n\n## 4. Menafsirkan\nNilai terbesar, terkecil, dan selisihnya dapat dibaca langsung dari tabel atau diagram.\n\n---\n\n## Ringkasan\nData disajikan dengan tabel dan diagram. Modus adalah nilai yang paling sering muncul, rata-rata adalah jumlah dibagi banyaknya data.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk5-bab8-q01",
+      "difficulty": 1,
+      "concept_tags": ["modus"],
+      "question_text": "Modus dari data $5, 7, 7, 8, 7, 9$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$5$"},
+        {"key": "B", "text": "$7$"},
+        {"key": "C", "text": "$8$"},
+        {"key": "D", "text": "$9$"}
+      ],
+      "correct_option": "B",
+      "hint": "Cari nilai yang paling sering muncul.",
+      "explanation": "Angka $7$ muncul $3$ kali, paling banyak."
+    },
+    {
+      "source_id": "mtk5-bab8-q02",
+      "difficulty": 2,
+      "concept_tags": ["rata-rata"],
+      "question_text": "Rata-rata dari $6, 8, 7, 9$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$7$"},
+        {"key": "B", "text": "$7{,}5$"},
+        {"key": "C", "text": "$8$"},
+        {"key": "D", "text": "$30$"}
+      ],
+      "correct_option": "B",
+      "hint": "Jumlahkan semua data lalu bagi banyak data.",
+      "explanation": "$\\frac{6+8+7+9}{4} = \\frac{30}{4} = 7{,}5$."
+    },
+    {
+      "source_id": "mtk5-bab8-q03",
+      "difficulty": 2,
+      "concept_tags": ["rata-rata"],
+      "question_text": "Nilai ulangan Tono: $80, 90, 70, 100, 60$. Rata-rata nilainya adalah ...",
+      "options": [
+        {"key": "A", "text": "$70$"},
+        {"key": "B", "text": "$80$"},
+        {"key": "C", "text": "$90$"},
+        {"key": "D", "text": "$400$"}
+      ],
+      "correct_option": "B",
+      "hint": "Jumlah nilai dibagi $5$.",
+      "explanation": "$\\frac{80+90+70+100+60}{5} = \\frac{400}{5} = 80$."
+    },
+    {
+      "source_id": "mtk5-bab8-q04",
+      "difficulty": 2,
+      "concept_tags": ["menafsirkan data"],
+      "question_text": "Tabel buah terjual: apel $15$, jeruk $22$, mangga $18$. Selisih buah terbanyak dan tersedikit adalah ...",
+      "options": [
+        {"key": "A", "text": "$3$"},
+        {"key": "B", "text": "$4$"},
+        {"key": "C", "text": "$7$"},
+        {"key": "D", "text": "$55$"}
+      ],
+      "correct_option": "C",
+      "hint": "Terbanyak jeruk, tersedikit apel.",
+      "explanation": "$22 - 15 = 7$."
+    },
+    {
+      "source_id": "mtk5-bab8-q05",
+      "difficulty": 3,
+      "concept_tags": ["rata-rata"],
+      "question_text": "Rata-rata $4$ bilangan adalah $12$. Jika tiga bilangannya $10, 14, 11$, bilangan keempat adalah ...",
+      "options": [
+        {"key": "A", "text": "$12$"},
+        {"key": "B", "text": "$13$"},
+        {"key": "C", "text": "$14$"},
+        {"key": "D", "text": "$48$"}
+      ],
+      "correct_option": "B",
+      "hint": "Jumlah semua $= 4 \\times 12$.",
+      "explanation": "Jumlah semua $= 48$; $48 - (10 + 14 + 11) = 13$."
+    }
+  ]
+}

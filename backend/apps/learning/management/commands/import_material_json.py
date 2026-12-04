@@ -17,14 +17,29 @@ class Command(BaseCommand):
     help = "Mengimpor satu materi beserta daftar soalnya dari file JSON."
 
     def add_arguments(self, parser):
-        parser.add_argument("json_path", type=str, help="Path ke file JSON materi.")
+        parser.add_argument(
+            "json_path",
+            type=str,
+            help="Path ke file JSON materi, atau folder berisi banyak file JSON.",
+        )
 
-    @transaction.atomic
     def handle(self, *args, **options):
         json_path = Path(options["json_path"])
         if not json_path.exists():
             raise CommandError(f"File tidak ditemukan: {json_path}")
 
+        if json_path.is_dir():
+            files = sorted(json_path.glob("*.json"))
+            if not files:
+                raise CommandError(f"Tidak ada file JSON di folder: {json_path}")
+            for file in files:
+                self._import_file(file)
+            return
+
+        self._import_file(json_path)
+
+    @transaction.atomic
+    def _import_file(self, json_path: Path):
         data = json.loads(json_path.read_text(encoding="utf-8"))
         ensure_levels()
 

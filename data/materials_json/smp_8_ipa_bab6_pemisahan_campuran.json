@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_viii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Pemisahan Campuran di Sekitar Kita",
+    "slug": "smp-8-ipa-pemisahan-campuran",
+    "kelas": 8,
+    "topic": "Pemisahan Campuran",
+    "topic_code": "IPA8-BAB6",
+    "summary": "Membedakan campuran homogen dan heterogen serta memahami metode pemisahan campuran seperti filtrasi, evaporasi, distilasi, sublimasi, dan kromatografi.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas VIII (Edisi Revisi, Kemendikbudristek 2024)",
+    "estimated_minutes": 20,
+    "order": 6,
+    "status": "published",
+    "content": "# Pemisahan Campuran di Sekitar Kita\n\n## Tujuan Pembelajaran\n- Membedakan campuran homogen dan heterogen.\n- Menjelaskan sifat campuran dan larutan.\n- Memilih metode pemisahan campuran yang sesuai.\n- Menjelaskan penerapan pemisahan campuran dalam kehidupan.\n\n---\n\n## 1. Campuran di Sekitar Kita\nCampuran adalah gabungan dua zat atau lebih yang sifat aslinya masih dapat dikenali. Campuran dibedakan menjadi:\n\n- **Campuran homogen**: komponennya tercampur merata dan tidak dapat dibedakan dengan mata, contohnya larutan garam dan air gula.\n- **Campuran heterogen**: komponennya masih dapat dibedakan, contohnya air dan pasir, atau minyak dan air.\n\nLarutan terdiri atas pelarut dan zat terlarut. Air sering menjadi pelarut universal karena dapat melarutkan banyak zat.\n\n## 2. Pemisan Campuran\nPemisahan campuran dilakukan untuk memperoleh zat yang lebih murni atau memisahkan zat yang tidak diinginkan. Metode yang dipilih bergantung pada sifat komponen campuran.\n\n### a. Filtrasi (Penyaringan)\nFiltrasi memisahkan zat padat dari zat cair dengan menggunakan penyaring. Contoh: menyaring air keruh dengan kertas saring atau menyaring ampas kopi.\n\n### b. Evaporasi (Penguapan)\nEvaporasi memisahkan zat terlarut dari pelarut dengan memanaskan campuran hingga pelarut menguap. Contoh: membuat garam dari air laut.\n\n### c. Distilasi (Penyulingan)\nDistilasi memisahkan zat cair berdasarkan perbedaan titik didih. Contoh: memisahkan alkohol dari air atau memurnikan air suling.\n\n### d. Sublimasi\nSublimasi memisahkan zat padat yang dapat menyublim dari campurannya. Contoh: memisahkan kapur barus atau iodin dari campuran.\n\n### e. Kromatografi\nKromatografi memisahkan zat berdasarkan perbedaan kelarutan dan kecepatan meresap pada medium. Contoh: memisahkan zat warna pada tinta atau klorofil daun.\n\n### f. Sentrifugasi\nSentrifugasi memisahkan partikel berdasarkan massa jenis dengan memutar campuran pada kecepatan tinggi. Contoh: memisahkan sel darah dari plasma.\n\n## 3. Penerapan dalam Kehidupan\n- Penjernihan air sungai menjadi air bersih menggunakan filtrasi dan disinfeksi.\n- Penyulingan minyak bumi menghasilkan bensin, solar, dan aspal.\n- Petani membuat garam dari air laut melalui penguapan.\n- Laboratorium memisahkan zat dengan distilasi dan kromatografi.\n\n---\n\n## Ringkasan\nCampuran dapat homogen atau heterogen. Metode pemisahan dipilih berdasarkan sifat komponennya: filtrasi untuk padatan-cairan, evaporasi untuk larutan, distilasi berdasarkan titik didih, sublimasi untuk zat yang menyublim, kromatografi berdasarkan kelarutan, dan sentrifugasi berdasarkan massa jenis.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa8-bab6-q01",
+      "difficulty": 1,
+      "concept_tags": ["jenis campuran"],
+      "question_text": "Campuran yang komponennya masih dapat dibedakan disebut campuran ...",
+      "options": [
+        {"key": "A", "text": "homogen"},
+        {"key": "B", "text": "heterogen"},
+        {"key": "C", "text": "larutan"},
+        {"key": "D", "text": "senyawa"}
+      ],
+      "correct_option": "B",
+      "hint": "Contohnya air dan pasir.",
+      "explanation": "Campuran heterogen memiliki komponen yang masih dapat dibedakan."
+    },
+    {
+      "source_id": "ipa8-bab6-q02",
+      "difficulty": 1,
+      "concept_tags": ["filtrasi"],
+      "question_text": "Metode yang tepat untuk memisahkan pasir dari air adalah ...",
+      "options": [
+        {"key": "A", "text": "distilasi"},
+        {"key": "B", "text": "filtrasi"},
+        {"key": "C", "text": "sublimasi"},
+        {"key": "D", "text": "kromatografi"}
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan penyaring.",
+      "explanation": "Filtrasi memisahkan zat padat yang tidak larut dari zat cair."
+    },
+    {
+      "source_id": "ipa8-bab6-q03",
+      "difficulty": 2,
+      "concept_tags": ["evaporasi"],
+      "question_text": "Pembuatan garam dari air laut menggunakan metode ...",
+      "options": [
+        {"key": "A", "text": "penguapan"},
+        {"key": "B", "text": "penyaringan"},
+        {"key": "C", "text": "penyulingan"},
+        {"key": "D", "text": "sentrifugasi"}
+      ],
+      "correct_option": "A",
+      "hint": "Air dibiarkan menguap karena panas Matahari.",
+      "explanation": "Air laut dipanaskan sehingga air menguap dan garam tertinggal."
+    },
+    {
+      "source_id": "ipa8-bab6-q04",
+      "difficulty": 2,
+      "concept_tags": ["distilasi"],
+      "question_text": "Pemisahan zat cair berdasarkan perbedaan titik didih dilakukan dengan ...",
+      "options": [
+        {"key": "A", "text": "filtrasi"},
+        {"key": "B", "text": "distilasi"},
+        {"key": "C", "text": "sublimasi"},
+        {"key": "D", "text": "sentrifugasi"}
+      ],
+      "correct_option": "B",
+      "hint": "Zat dengan titik didih lebih rendah menguap lebih dulu.",
+      "explanation": "Distilasi memisahkan zat cair berdasarkan perbedaan titik didih."
+    },
+    {
+      "source_id": "ipa8-bab6-q05",
+      "difficulty": 3,
+      "concept_tags": ["kromatografi"],
+      "question_text": "Pemisahan zat warna pada tinta dapat dilakukan dengan ...",
+      "options": [
+        {"key": "A", "text": "kromatografi"},
+        {"key": "B", "text": "filtrasi"},
+        {"key": "C", "text": "evaporasi"},
+        {"key": "D", "text": "sublimasi"}
+      ],
+      "correct_option": "A",
+      "hint": "Zat terpisah berdasarkan kelarutan dan kecepatan meresap.",
+      "explanation": "Kromatografi memisahkan zat warna berdasarkan perbedaan kelarutan dan peresapan."
+    },
+    {
+      "source_id": "ipa8-bab6-q06",
+      "difficulty": 3,
+      "concept_tags": ["sublimasi"],
+      "question_text": "Zat berikut yang dapat dipisahkan dengan sublimasi adalah ...",
+      "options": [
+        {"key": "A", "text": "garam dari air"},
+        {"key": "B", "text": "kapur barus dari campurannya"},
+        {"key": "C", "text": "pasir dari air"},
+        {"key": "D", "text": "alkohol dari air"}
+      ],
+      "correct_option": "B",
+      "hint": "Zat ini berubah langsung dari padat menjadi gas.",
+      "explanation": "Kapur barus menyublim, sehingga dapat dipisahkan dengan sublimasi."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_ix_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Listrik, Magnet, dan Energi Alternatif",
+    "slug": "smp-9-ipa-listrik-magnet-energi-alternatif",
+    "kelas": 9,
+    "topic": "Listrik, Magnet, dan Energi Alternatif",
+    "topic_code": "IPA9-BAB5",
+    "summary": "Memahami listrik statis dan dinamis, hukum Ohm, rangkaian listrik, magnet dan elektromagnet, serta sumber energi alternatif.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas IX (Edisi Revisi, Kemendikbudristek 2025)",
+    "estimated_minutes": 25,
+    "order": 5,
+    "status": "published",
+    "content": "# Listrik, Magnet, dan Energi Alternatif\n\n## Tujuan Pembelajaran\n- Menjelaskan listrik statis dan hukum Coulomb.\n- Menjelaskan listrik dinamis, hukum Ohm, dan rangkaian listrik.\n- Menjelaskan magnet, elektromagnet, dan induksi elektromagnetik.\n- Menyebutkan sumber energi alternatif.\n\n---\n\n## 1. Listrik Statis\nListrik statis adalah muatan listrik yang diam pada suatu benda. Muatan sejenis tolak-menolak, sedangkan muatan berbeda jenis tarik-menarik.\n\nBesarnya gaya listrik antara dua muatan dijelaskan oleh **hukum Coulomb**:\n\n$$F = k \\frac{q_1 q_2}{r^2}$$\n\ndengan $k = 9 \\times 10^9\\ \\text{N m}^2/\\text{C}^2$, $q$ muatan (coulomb), dan $r$ jarak antarmuatan (meter).\n\nMedan listrik adalah daerah di sekitar muatan yang masih dipengaruhi gaya listrik. Potensial listrik adalah energi potensial per satuan muatan.\n\n## 2. Listrik Dinamis\nListrik dinamis adalah aliran muatan listrik dalam rangkaian. Arus listrik ($I$) adalah banyak muatan yang mengalir per satuan waktu:\n\n$$I = \\frac{Q}{t}$$\n\nSatuan arus adalah ampere (A).\n\n**Hukum Ohm** menyatakan bahwa beda potensial sebanding dengan arus dan hambatan:\n\n$$V = I R$$\n\ndengan $V$ tegangan (volt), $I$ arus (ampere), dan $R$ hambatan (ohm).\n\nPada rangkaian seri, hambatan total adalah $R_s = R_1 + R_2 + \\ldots$ dan arus sama di setiap titik. Pada rangkaian paralel, $1/R_p = 1/R_1 + 1/R_2 + \\ldots$ dan tegangan sama di setiap cabang.\n\nDaya listrik dirumuskan $P = V I$ dan energi listrik $W = P t$.\n\n## 3. Magnet dan Elektromagnet\nMagnet memiliki kutub utara dan selatan. Kutub sejenis tolak-menolak, kutub berbeda tarik-menarik. Medan magnet dapat digambarkan dengan garis-garis gaya magnet.\n\nArus listrik dapat menghasilkan medan magnet (elektromagnet). Elektromagnet digunakan pada bel listrik, relay, dan motor listrik.\n\nGaya Lorentz adalah gaya pada kawat berarus dalam medan magnet:\n\n$$F = B I L$$\n\ndengan $B$ kuat medan magnet, $I$ arus, dan $L$ panjang kawat.\n\nInduksi elektromagnetik adalah timbulnya arus listrik akibat perubahan medan magnet. Prinsip ini digunakan pada generator dan dinamo.\n\n## 4. Energi Alternatif\nEnergi alternatif adalah energi yang dapat menggantikan bahan bakar fosil dan lebih ramah lingkungan:\n- **Energi angin** melalui turbin angin.\n- **Energi surya** melalui panel surya.\n- **Energi air** melalui pembangkit listrik tenaga air.\n- **Energi panas bumi** melalui PLTP.\n- **Energi biomassa** dari limbah organik.\n- **Energi nuklir** melalui reaksi fisi.\n\nPenggunaan energi alternatif mengurangi emisi gas rumah kaca dan ketergantungan pada bahan bakar fosil.\n\n---\n\n## Ringkasan\nListrik statis berkaitan dengan muatan diam dan hukum Coulomb. Listrik dinamis berkaitan dengan aliran muatan, hukum Ohm, rangkaian seri-paralel, dan daya listrik. Magnet dan elektromagnet memanfaatkan hubungan listrik-magnet. Energi alternatif menjadi solusi untuk mengurangi ketergantungan pada bahan bakar fosil.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa9-bab5-q01",
+      "difficulty": 1,
+      "concept_tags": ["hukum ohm"],
+      "question_text": "Hukum Ohm menyatakan hubungan antara ...",
+      "options": [
+        {"key": "A", "text": "tegangan, arus, dan hambatan"},
+        {"key": "B", "text": "massa, gaya, dan percepatan"},
+        {"key": "C", "text": "muatan, jarak, dan gaya"},
+        {"key": "D", "text": "energi, massa, dan kecepatan"}
+      ],
+      "correct_option": "A",
+      "hint": "Rumusnya $V = I R$.",
+      "explanation": "Hukum Ohm menghubungkan tegangan, arus, dan hambatan."
+    },
+    {
+      "source_id": "ipa9-bab5-q02",
+      "difficulty": 1,
+      "concept_tags": ["energi alternatif"],
+      "question_text": "Panel surya mengubah energi ... menjadi energi listrik.",
+      "options": [
+        {"key": "A", "text": "angin"},
+        {"key": "B", "text": "cahaya matahari"},
+        {"key": "C", "text": "air"},
+        {"key": "D", "text": "panas bumi"}
+      ],
+      "correct_option": "B",
+      "hint": "Sumbernya adalah cahaya Matahari.",
+      "explanation": "Panel surya mengubah energi cahaya Matahari menjadi energi listrik."
+    },
+    {
+      "source_id": "ipa9-bab5-q03",
+      "difficulty": 2,
+      "concept_tags": ["hukum ohm"],
+      "question_text": "Sebuah hambatan $10$ ohm dialiri arus $2$ A. Tegangannya adalah ...",
+      "options": [
+        {"key": "A", "text": "$5$ V"},
+        {"key": "B", "text": "$12$ V"},
+        {"key": "C", "text": "$20$ V"},
+        {"key": "D", "text": "$100$ V"}
+      ],
+      "correct_option": "C",
+      "hint": "$V = I R$.",
+      "explanation": "$V = 2 \\times 10 = 20$ V."
+    },
+    {
+      "source_id": "ipa9-bab5-q04",
+      "difficulty": 2,
+      "concept_tags": ["rangkaian listrik"],
+      "question_text": "Pada rangkaian seri, hambatan total adalah ...",
+      "options": [
+        {"key": "A", "text": "jumlah semua hambatan"},
+        {"key": "B", "text": "hasil kali semua hambatan"},
+        {"key": "C", "text": "selisih hambatan terbesar dan terkecil"},
+        {"key": "D", "text": "hambatan terkecil saja"}
+      ],
+      "correct_option": "A",
+      "hint": "Rumusnya $R_s = R_1 + R_2 + \\ldots$.",
+      "explanation": "Pada rangkaian seri, hambatan total adalah jumlah semua hambatan."
+    },
+    {
+      "source_id": "ipa9-bab5-q05",
+      "difficulty": 3,
+      "concept_tags": ["gaya lorentz"],
+      "question_text": "Kawat berarus $2$ A dengan panjang $0{,}5$ m berada dalam medan magnet $0{,}4$ T. Gaya Lorentz yang bekerja adalah ...",
+      "options": [
+        {"key": "A", "text": "$0{,}2$ N"},
+        {"key": "B", "text": "$0{,}4$ N"},
+        {"key": "C", "text": "$0{,}8$ N"},
+        {"key": "D", "text": "$1{,}6$ N"}
+      ],
+      "correct_option": "B",
+      "hint": "$F = B I L$.",
+      "explanation": "$F = 0{,}4 \\times 2 \\times 0{,}5 = 0{,}4$ N."
+    },
+    {
+      "source_id": "ipa9-bab5-q06",
+      "difficulty": 3,
+      "concept_tags": ["induksi elektromagnetik"],
+      "question_text": "Timbulnya arus listrik akibat perubahan medan magnet disebut ...",
+      "options": [
+        {"key": "A", "text": "induksi elektromagnetik"},
+        {"key": "B", "text": "listrik statis"},
+        {"key": "C", "text": "hukum Coulomb"},
+        {"key": "D", "text": "efek rumah kaca"}
+      ],
+      "correct_option": "A",
+      "hint": "Prinsip ini digunakan pada generator.",
+      "explanation": "Induksi elektromagnetik adalah timbulnya arus akibat perubahan medan magnet."
+    }
+  ]
+}

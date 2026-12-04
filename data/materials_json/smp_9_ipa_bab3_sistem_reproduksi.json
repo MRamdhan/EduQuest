@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_ix_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Sistem Reproduksi Manusia",
+    "slug": "smp-9-ipa-sistem-reproduksi",
+    "kelas": 9,
+    "topic": "Sistem Reproduksi Manusia",
+    "topic_code": "IPA9-BAB3",
+    "summary": "Memahami organ reproduksi manusia, siklus menstruasi, tahapan siklus hidup, serta kesehatan reproduksi dan keluarga berencana.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas IX (Edisi Revisi, Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 3,
+    "status": "published",
+    "content": "# Sistem Reproduksi Manusia\n\n## Tujuan Pembelajaran\n- Menjelaskan organ reproduksi laki-laki dan perempuan.\n- Menjelaskan siklus menstruasi.\n- Menjelaskan tahapan siklus hidup manusia.\n- Menjelaskan pentingnya kesehatan reproduksi dan keluarga berencana.\n\n---\n\n## 1. Sistem Reproduksi Laki-Laki dan Perempuan\nReproduksi adalah proses menghasilkan keturunan. Organ reproduksi laki-laki meliputi testis, epididimis, vas deferens, kelenjar prostat, dan penis. Testis menghasilkan sperma dan hormon testosteron.\n\nOrgan reproduksi perempuan meliputi ovarium, tuba falopi, uterus (rahim), serviks, dan vagina. Ovarium menghasilkan sel telur (ovum) dan hormon estrogen serta progesteron.\n\nFertilisasi adalah peleburan sel telur dan sperma yang menghasilkan zigot. Fertilisasi umumnya terjadi di tuba falopi.\n\n## 2. Siklus Menstruasi\nMenstruasi adalah pelepasan lapisan dinding rahim (endometrium) berupa darah. Siklus menstruasi rata-rata $28$ hari, tetapi dapat berbeda pada setiap perempuan.\n\nTahapan siklus:\n1. **Menstruasi**: endometrium meluruh.\n2. **Fase folikuler**: ovarium mematangkan folikel dan estrogen meningkat.\n3. **Ovulasi**: sel telur dilepaskan dari ovarium sekitar hari ke-14.\n4. **Fase luteal**: korpus luteum menghasilkan progesteron, endometrium menebal.\n\nJika tidak terjadi fertilisasi, endometrium meluruh dan siklus berulang.\n\n## 3. Siklus Hidup Manusia\n- **Kehamilan**: zigot berkembang menjadi embrio, lalu janin di dalam rahim selama sekitar $9$ bulan.\n- **Bayi**: belajar menyusu, bergerak, dan berkomunikasi.\n- **Anak-anak**: pertumbuhan fisik dan perkembangan kemampuan sosial.\n- **Remaja dan pubertas**: terjadi perubahan fisik dan emosional. Ciri pubertas laki-laki antara lain suara membesar dan tumbuh jakun. Ciri pubertas perempuan antara lain menstruasi dan perkembangan payudara.\n- **Dewasa**: tubuh mencapai kematangan dan dapat bereproduksi.\n\n## 4. Kesehatan Reproduksi dan Keluarga Berencana\nKesehatan reproduksi berarti keadaan sehat secara fisik, mental, dan sosial dalam hal fungsi reproduksi. Menjaga kebersihan organ reproduksi, pola makan sehat, dan menghindari hubungan seksual sebelum menikah penting untuk kesehatan.\n\nKeluarga berencana (KB) bertujuan mengatur jumlah dan jarak kelahiran. Metode kontrasepsi antara lain pil KB, kondom, alat kontrasepsi dalam rahim (IUD), dan suntik KB. Setiap metode memiliki kelebihan dan kekurangan serta perlu konsultasi dengan tenaga kesehatan.\n\n---\n\n## Ringkasan\nSistem reproduksi manusia terdiri atas organ reproduksi laki-laki dan perempuan. Fertilisasi menghasilkan zigot yang berkembang menjadi janin. Siklus menstruasi dan pubertas merupakan bagian dari siklus hidup. Kesehatan reproduksi dan keluarga berencana penting untuk menjaga kesehatan dan merencanakan keluarga.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa9-bab3-q01",
+      "difficulty": 1,
+      "concept_tags": ["organ reproduksi"],
+      "question_text": "Organ yang menghasilkan sel telur pada perempuan adalah ...",
+      "options": [
+        {"key": "A", "text": "ovarium"},
+        {"key": "B", "text": "uterus"},
+        {"key": "C", "text": "testis"},
+        {"key": "D", "text": "serviks"}
+      ],
+      "correct_option": "A",
+      "hint": "Organ ini juga menghasilkan hormon estrogen.",
+      "explanation": "Ovarium menghasilkan sel telur dan hormon estrogen serta progesteron."
+    },
+    {
+      "source_id": "ipa9-bab3-q02",
+      "difficulty": 1,
+      "concept_tags": ["fertilisasi"],
+      "question_text": "Peleburan sel telur dan sperma disebut ...",
+      "options": [
+        {"key": "A", "text": "menstruasi"},
+        {"key": "B", "text": "ovulasi"},
+        {"key": "C", "text": "fertilisasi"},
+        {"key": "D", "text": "pubertas"}
+      ],
+      "correct_option": "C",
+      "hint": "Hasilnya adalah zigot.",
+      "explanation": "Fertilisasi adalah peleburan sel telur dan sperma yang menghasilkan zigot."
+    },
+    {
+      "source_id": "ipa9-bab3-q03",
+      "difficulty": 2,
+      "concept_tags": ["siklus menstruasi"],
+      "question_text": "Ovulasi umumnya terjadi pada sekitar hari ke- ... siklus menstruasi.",
+      "options": [
+        {"key": "A", "text": "$7$"},
+        {"key": "B", "text": "$14$"},
+        {"key": "C", "text": "$21$"},
+        {"key": "D", "text": "$28$"}
+      ],
+      "correct_option": "B",
+      "hint": "Terjadi di pertengahan siklus.",
+      "explanation": "Ovulasi umumnya terjadi sekitar hari ke-14 dari siklus $28$ hari."
+    },
+    {
+      "source_id": "ipa9-bab3-q04",
+      "difficulty": 2,
+      "concept_tags": ["pubertas"],
+      "question_text": "Ciri pubertas pada laki-laki adalah ...",
+      "options": [
+        {"key": "A", "text": "mengalami menstruasi"},
+        {"key": "B", "text": "tumbuh jakun dan suara membesar"},
+        {"key": "C", "text": "payudara berkembang"},
+        {"key": "D", "text": "mengalami menopause"}
+      ],
+      "correct_option": "B",
+      "hint": "Perubahan ini dipengaruhi hormon testosteron.",
+      "explanation": "Tumbuh jakun dan suara membesar merupakan ciri pubertas laki-laki."
+    },
+    {
+      "source_id": "ipa9-bab3-q05",
+      "difficulty": 3,
+      "concept_tags": ["siklus menstruasi"],
+      "question_text": "Jika tidak terjadi fertilisasi, lapisan dinding rahim akan ...",
+      "options": [
+        {"key": "A", "text": "menebal terus-menerus"},
+        {"key": "B", "text": "meluruh dan keluar sebagai darah menstruasi"},
+        {"key": "C", "text": "berubah menjadi sel telur"},
+        {"key": "D", "text": "menghasilkan sperma"}
+      ],
+      "correct_option": "B",
+      "hint": "Peristiwa ini terjadi setiap siklus.",
+      "explanation": "Tanpa fertilisasi, endometrium meluruh dan keluar sebagai darah menstruasi."
+    },
+    {
+      "source_id": "ipa9-bab3-q06",
+      "difficulty": 3,
+      "concept_tags": ["kesehatan reproduksi"],
+      "question_text": "Tujuan utama keluarga berencana adalah ...",
+      "options": [
+        {"key": "A", "text": "mencegah semua kehamilan seumur hidup"},
+        {"key": "B", "text": "mengatur jumlah dan jarak kelahiran"},
+        {"key": "C", "text": "mengganti pemeriksaan kesehatan"},
+        {"key": "D", "text": "menghindari semua penyakit menular"}
+      ],
+      "correct_option": "B",
+      "hint": "KB membantu merencanakan keluarga secara sehat.",
+      "explanation": "Keluarga berencana bertujuan mengatur jumlah dan jarak kelahiran."
+    }
+  ]
+}

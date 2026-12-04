@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_viii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Struktur dan Fungsi Tubuh Makhluk Hidup (Bagian II): Sistem Pernapasan dan Ekskresi",
+    "slug": "smp-8-ipa-pernapasan-dan-ekskresi",
+    "kelas": 8,
+    "topic": "Sistem Pernapasan dan Ekskresi",
+    "topic_code": "IPA8-BAB2",
+    "summary": "Memahami organ dan mekanisme pernapasan, pertukaran gas, serta organ dan proses ekskresi pada manusia.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas VIII (Edisi Revisi, Kemendikbudristek 2024)",
+    "estimated_minutes": 20,
+    "order": 2,
+    "status": "published",
+    "content": "# Sistem Pernapasan dan Ekskresi\n\n## Tujuan Pembelajaran\n- Menjelaskan organ-organ sistem pernapasan dan fungsinya.\n- Menjelaskan mekanisme inspirasi dan ekspirasi.\n- Menjelaskan pertukaran oksigen dan karbon dioksida.\n- Menjelaskan organ dan proses ekskresi.\n\n---\n\n## 1. Organ Pernapasan\nPernapasan adalah proses mengambil oksigen dan mengeluarkan karbon dioksida. Organ pernapasan manusia:\n\n1. **Hidung**: menyaring, menghangatkan, dan melembapkan udara.\n2. **Faring dan laring**: saluran dan kotak suara.\n3. **Trakea**: saluran udara yang dilengkapi silia.\n4. **Bronkus dan bronkiolus**: cabang saluran menuju paru-paru.\n5. **Paru-paru**: berisi alveolus tempat pertukaran gas.\n\nAlveolus memiliki dinding tipis dan banyak kapiler sehingga memudahkan difusi oksigen ke darah dan karbon dioksida ke udara.\n\n## 2. Mekanisme Pernapasan\nPernapasan dada dan pernapasan perut bekerja bersama.\n\n- **Inspirasi (menarik napas)**: otot diafragma berkontraksi dan turun, tulang rusuk terangkat, rongga dada membesar, tekanan udara menurun, udara masuk.\n- **Ekspirasi (mengeluarkan napas)**: otot diafragma relaksasi dan naik, rongga dada mengecil, tekanan udara meningkat, udara keluar.\n\nUdara yang dihirup mengandung lebih banyak oksigen, sedangkan udara yang dihembuskan mengandung lebih banyak karbon dioksida dan uap air.\n\n## 3. Gangguan Pernapasan\nGangguan pernapasan antara lain asma, bronkitis, pneumonia, dan kanker paru-paru. Asap rokok, polusi udara, dan debu dapat memperburuk kesehatan paru-paru. Merokok meningkatkan risiko kanker paru-paru dan penyakit jantung.\n\n## 4. Sistem Ekskresi\nEkskresi adalah proses pengeluaran sisa metabolisme. Organ ekskresi manusia:\n\n- **Ginjal**: menyaring darah dan menghasilkan urine. Ginjal juga mengatur keseimbangan air dan garam.\n- **Kulit**: mengeluarkan keringat melalui kelenjar keringat.\n- **Paru-paru**: mengeluarkan karbon dioksida dan uap air.\n- **Hati**: menguraikan zat berbahaya dan menghasilkan empedu.\n\nGinjal terdiri atas korteks, medula, dan pelvis. Proses pembentukan urine meliputi filtrasi, reabsorpsi, dan augmentasi.\n\n## 5. Menjaga Kesehatan\nMinum air cukup, menghindari rokok, berolahraga, dan menjaga kebersihan membantu kesehatan pernapasan dan ekskresi. Jangan menahan kencing terlalu lama karena dapat meningkatkan risiko infeksi saluran kemih.\n\n---\n\n## Ringkasan\nPernapasan melibatkan hidung, saluran napas, dan paru-paru. Pertukaran gas terjadi di alveolus. Ekskresi membuang sisa metabolisme melalui ginjal, kulit, paru-paru, dan hati. Gaya hidup sehat menjaga fungsi kedua sistem.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa8-bab2-q01",
+      "difficulty": 1,
+      "concept_tags": ["organ pernapasan"],
+      "question_text": "Pertukaran oksigen dan karbon dioksida terjadi di ...",
+      "options": [
+        {"key": "A", "text": "trakea"},
+        {"key": "B", "text": "bronkus"},
+        {"key": "C", "text": "alveolus"},
+        {"key": "D", "text": "laring"}
+      ],
+      "correct_option": "C",
+      "hint": "Struktur ini berbentuk seperti kantong kecil di paru-paru.",
+      "explanation": "Alveolus adalah tempat pertukaran gas di paru-paru."
+    },
+    {
+      "source_id": "ipa8-bab2-q02",
+      "difficulty": 1,
+      "concept_tags": ["ekskresi"],
+      "question_text": "Organ ekskresi yang menghasilkan urine adalah ...",
+      "options": [
+        {"key": "A", "text": "ginjal"},
+        {"key": "B", "text": "hati"},
+        {"key": "C", "text": "kulit"},
+        {"key": "D", "text": "paru-paru"}
+      ],
+      "correct_option": "A",
+      "hint": "Organ ini terletak di bagian belakang rongga perut.",
+      "explanation": "Ginjal menyaring darah dan menghasilkan urine."
+    },
+    {
+      "source_id": "ipa8-bab2-q03",
+      "difficulty": 2,
+      "concept_tags": ["mekanisme pernapasan"],
+      "question_text": "Saat menarik napas (inspirasi), diafragma ...",
+      "options": [
+        {"key": "A", "text": "relaksasi dan naik"},
+        {"key": "B", "text": "berkontraksi dan turun"},
+        {"key": "C", "text": "berkontraksi dan naik"},
+        {"key": "D", "text": "tidak bergerak"}
+      ],
+      "correct_option": "B",
+      "hint": "Rongga dada membesar saat menarik napas.",
+      "explanation": "Saat inspirasi, diafragma berkontraksi dan turun sehingga rongga dada membesar."
+    },
+    {
+      "source_id": "ipa8-bab2-q04",
+      "difficulty": 2,
+      "concept_tags": ["ekskresi"],
+      "question_text": "Selain ginjal, organ yang mengeluarkan keringat adalah ...",
+      "options": [
+        {"key": "A", "text": "hati"},
+        {"key": "B", "text": "kulit"},
+        {"key": "C", "text": "paru-paru"},
+        {"key": "D", "text": "usus besar"}
+      ],
+      "correct_option": "B",
+      "hint": "Organ ini memiliki kelenjar keringat.",
+      "explanation": "Kulit mengeluarkan keringat melalui kelenjar keringat."
+    },
+    {
+      "source_id": "ipa8-bab2-q05",
+      "difficulty": 3,
+      "concept_tags": ["ekskresi", "ginjal"],
+      "question_text": "Proses penyaringan darah di ginjal disebut ...",
+      "options": [
+        {"key": "A", "text": "reabsorpsi"},
+        {"key": "B", "text": "augmentasi"},
+        {"key": "C", "text": "filtrasi"},
+        {"key": "D", "text": "difusi"}
+      ],
+      "correct_option": "C",
+      "hint": "Proses ini menghasilkan urine primer.",
+      "explanation": "Filtrasi adalah penyaringan darah di glomerulus dan menghasilkan urine primer."
+    },
+    {
+      "source_id": "ipa8-bab2-q06",
+      "difficulty": 3,
+      "concept_tags": ["kesehatan pernapasan"],
+      "question_text": "Zat yang paling berbahaya bagi paru-paru pada asap rokok adalah ...",
+      "options": [
+        {"key": "A", "text": "oksigen"},
+        {"key": "B", "text": "nikotin dan tar"},
+        {"key": "C", "text": "nitrogen"},
+        {"key": "D", "text": "uap air"}
+      ],
+      "correct_option": "B",
+      "hint": "Zat ini bersifat adiktif dan karsinogenik.",
+      "explanation": "Nikotin bersifat adiktif, sedangkan tar dapat memicu kanker paru-paru."
+    }
+  ]
+}

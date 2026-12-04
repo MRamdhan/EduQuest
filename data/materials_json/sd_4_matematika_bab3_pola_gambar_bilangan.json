@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_iv",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Pola Gambar dan Pola Bilangan",
+    "slug": "sd-4-matematika-pola-gambar-bilangan",
+    "kelas": 4,
+    "topic": "Pola Gambar dan Pola Bilangan",
+    "topic_code": "MTK4-BAB3",
+    "summary": "Menemukan dan membuat pola gambar serta pola bilangan yang membesar atau mengecil.",
+    "source": "Matematika untuk SD/MI Kelas IV (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 3,
+    "status": "published",
+    "content": "# Pola Gambar dan Pola Bilangan\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menemukan dan membuat **pola gambar** membesar dan mengecil.\n- Menemukan dan membuat **pola bilangan** membesar dan mengecil.\n\n---\n\n## 1. Pola Gambar\nPola gambar adalah susunan gambar yang berubah mengikuti aturan tertentu.\n\n- **Membesar:** jumlah atau ukuran gambar bertambah. Misalnya kelereng tersusun $1, 3, 5, 7, \\ldots$\n- **Mengecil:** jumlah atau ukuran gambar berkurang. Misalnya $9, 7, 5, 3, \\ldots$\n\n## 2. Pola Bilangan\nPola bilangan adalah barisan bilangan yang memiliki aturan.\n\n### Pola membesar\n$$2, 5, 8, 11, 14, \\ldots$$\nAturan: ditambah $3$ setiap langkah.\n\n### Pola mengecil\n$$50, 45, 40, 35, \\ldots$$\nAturan: dikurangi $5$ setiap langkah.\n\n## 3. Cara Menemukan Aturan\n1. Hitung selisih dua bilangan yang berurutan.\n2. Pastikan selisihnya sama di seluruh barisan.\n3. Gunakan aturan itu untuk menentukan bilangan berikutnya.\n\nContoh: pada $4, 8, 12, \\ldots$ selisihnya $4$, maka bilangan berikutnya $12 + 4 = 16$.\n\n---\n\n## Ringkasan\nPola dapat membesar atau mengecil. Aturan pola ditemukan dengan melihat selisih bilangan yang berurutan.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk4-bab3-q01",
+      "difficulty": 1,
+      "concept_tags": ["pola bilangan membesar"],
+      "question_text": "Bilangan berikutnya dari pola $2, 5, 8, 11, \\ldots$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$13$"},
+        {"key": "B", "text": "$14$"},
+        {"key": "C", "text": "$15$"},
+        {"key": "D", "text": "$16$"}
+      ],
+      "correct_option": "B",
+      "hint": "Cari selisih dua bilangan berurutan.",
+      "explanation": "Setiap langkah ditambah $3$, sehingga $11 + 3 = 14$."
+    },
+    {
+      "source_id": "mtk4-bab3-q02",
+      "difficulty": 1,
+      "concept_tags": ["pola bilangan mengecil"],
+      "question_text": "Bilangan berikutnya dari pola $50, 45, 40, 35, \\ldots$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$25$"},
+        {"key": "B", "text": "$28$"},
+        {"key": "C", "text": "$30$"},
+        {"key": "D", "text": "$32$"}
+      ],
+      "correct_option": "C",
+      "hint": "Pola ini mengecil, jadi dikurangi.",
+      "explanation": "Setiap langkah dikurangi $5$, sehingga $35 - 5 = 30$."
+    },
+    {
+      "source_id": "mtk4-bab3-q03",
+      "difficulty": 1,
+      "concept_tags": ["aturan pola"],
+      "question_text": "Aturan pola $4, 8, 12, 16, \\ldots$ adalah ...",
+      "options": [
+        {"key": "A", "text": "ditambah $2$"},
+        {"key": "B", "text": "ditambah $4$"},
+        {"key": "C", "text": "dikalikan $2$"},
+        {"key": "D", "text": "dikurangi $4$"}
+      ],
+      "correct_option": "B",
+      "hint": "Hitung $8 - 4$, $12 - 8$, dan seterusnya.",
+      "explanation": "Selisih setiap bilangan berurutan adalah $4$, jadi aturannya ditambah $4$."
+    },
+    {
+      "source_id": "mtk4-bab3-q04",
+      "difficulty": 2,
+      "concept_tags": ["pola bilangan membesar"],
+      "question_text": "Bilangan yang hilang pada pola $7, 12, \\ldots, 22, 27$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$15$"},
+        {"key": "B", "text": "$16$"},
+        {"key": "C", "text": "$17$"},
+        {"key": "D", "text": "$18$"}
+      ],
+      "correct_option": "C",
+      "hint": "Pola naik dengan selisih tetap.",
+      "explanation": "Selisih $12 - 7 = 5$, sehingga bilangan yang hilang adalah $12 + 5 = 17$."
+    },
+    {
+      "source_id": "mtk4-bab3-q05",
+      "difficulty": 2,
+      "concept_tags": ["pola gambar"],
+      "question_text": "Kelereng disusun membentuk pola: baris 1 ada $2$ kelereng, baris 2 ada $4$, baris 3 ada $6$. Banyak kelereng pada baris 5 adalah ...",
+      "options": [
+        {"key": "A", "text": "$8$"},
+        {"key": "B", "text": "$9$"},
+        {"key": "C", "text": "$10$"},
+        {"key": "D", "text": "$12$"}
+      ],
+      "correct_option": "C",
+      "hint": "Setiap baris bertambah dengan jumlah yang sama.",
+      "explanation": "Bertambah $2$ tiap baris: $2, 4, 6, 8, 10$. Baris 5 ada $10$ kelereng."
+    },
+    {
+      "source_id": "mtk4-bab3-q06",
+      "difficulty": 3,
+      "concept_tags": ["pola bilangan mengecil"],
+      "question_text": "Pada pola $100, 90, 80, \\ldots$ bilangan ke-$6$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$40$"},
+        {"key": "B", "text": "$50$"},
+        {"key": "C", "text": "$60$"},
+        {"key": "D", "text": "$30$"}
+      ],
+      "correct_option": "B",
+      "hint": "Tuliskan satu per satu sampai bilangan ke-6.",
+      "explanation": "$100, 90, 80, 70, 60, 50$. Bilangan ke-$6$ adalah $50$."
+    }
+  ]
+}

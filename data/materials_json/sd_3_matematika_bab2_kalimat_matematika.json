@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_iii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Kalimat Matematika",
+    "slug": "sd-3-matematika-kalimat-matematika",
+    "kelas": 3,
+    "topic": "Kalimat Matematika",
+    "topic_code": "MTK3-BAB2",
+    "summary": "Menyusun dan menyelesaikan kalimat matematika yang berkaitan dengan penjumlahan dan pengurangan bilangan cacah melalui soal cerita.",
+    "source": "Matematika untuk SD/MI Kelas III (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 2,
+    "status": "published",
+    "content": "# Kalimat Matematika\n\n## Tujuan Pembelajaran\n- Mengubah soal cerita menjadi kalimat matematika.\n- Menyelesaikan kalimat matematika penjumlahan bilangan cacah.\n- Menyelesaikan kalimat matematika pengurangan bilangan cacah.\n- Memeriksa kembali jawaban soal cerita.\n\n---\n\n## 1. Apa Itu Kalimat Matematika?\nKalimat matematika adalah kalimat yang menggunakan angka dan lambang operasi hitung, seperti $+$, $-$, dan $=$. Kalimat matematika membantu kita menyelesaikan soal cerita secara teratur.\n\nContoh: \"Ayah membeli $125$ buah jeruk. Ia membeli lagi $80$ buah jeruk.\" Kalimat matematikanya adalah $125 + 80 = \\ldots$.\n\n## 2. Kalimat Matematika Penjumlahan\nGunakan penjumlahan jika benda digabungkan, ditambah, atau ditanyakan jumlah seluruhnya.\n\nKata-kata petunjuk penjumlahan antara lain **dan**, **lagi**, **ditambah**, **seluruhnya**, dan **jumlah**.\n\nContoh: Di perpustakaan ada $248$ buku cerita dan $135$ buku pelajaran. Jumlah seluruh buku adalah $248 + 135 = 383$ buku.\n\nCara bersusun:\n- Satuan: $8 + 5 = 13$, tulis $3$ simpan $1$.\n- Puluhan: $4 + 3 + 1 = 8$.\n- Ratusan: $2 + 1 = 3$.\n- Hasil: $383$.\n\n## 3. Kalimat Matematika Pengurangan\nGunakan pengurangan jika benda diambil, diberikan, berkurang, atau ditanyakan sisanya.\n\nKata-kata petunjuk pengurangan antara lain **diberikan**, **diambil**, **tersisa**, **selisih**, dan **berkurang**.\n\nContoh: Ibu mempunyai $350$ telur. Sebanyak $128$ telur terjual. Telur yang tersisa adalah $350 - 128 = 222$ telur.\n\nCara bersusun:\n- Satuan: $0$ tidak cukup dikurangi $8$, pinjam $1$ puluhan menjadi $10 - 8 = 2$.\n- Puluhan: $4$ (setelah dipinjam) dikurangi $2$ sama dengan $2$.\n- Ratusan: $3 - 1 = 2$.\n- Hasil: $222$.\n\n## 4. Soal Cerita Campuran\nKadang soal memerlukan dua langkah. Baca dengan teliti dan kerjakan berurutan.\n\nContoh: Toko mempunyai $400$ botol air. Sebanyak $175$ botol terjual pada pagi hari dan $90$ botol terjual pada siang hari. Sisa botol adalah $400 - 175 - 90 = 135$ botol.\n\nLangkah pertama: $400 - 175 = 225$. Langkah kedua: $225 - 90 = 135$.\n\n## 5. Memeriksa Jawaban\nPeriksa jawaban dengan operasi kebalikannya. Jika $248 + 135 = 383$, maka $383 - 135$ harus sama dengan $248$. Jika hasilnya cocok, jawaban kita benar.\n\n---\n\n## Ringkasan\nKalimat matematika mengubah soal cerita menjadi operasi hitung. Penjumlahan dipakai saat benda digabungkan atau ditambah. Pengurangan dipakai saat benda diambil atau ditanyakan sisanya. Selalu periksa jawaban dengan operasi kebalikannya.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk3-bab2-q01",
+      "difficulty": 1,
+      "concept_tags": ["kalimat matematika penjumlahan"],
+      "question_text": "Ayah membeli $125$ jeruk, lalu membeli lagi $80$ jeruk. Kalimat matematika yang tepat adalah ...",
+      "options": [
+        {"key": "A", "text": "$125 - 80$"},
+        {"key": "B", "text": "$125 + 80$"},
+        {"key": "C", "text": "$125 \\times 80$"},
+        {"key": "D", "text": "$125 : 80$"}
+      ],
+      "correct_option": "B",
+      "hint": "Kata 'membeli lagi' menunjukkan penjumlahan.",
+      "explanation": "Jeruk digabungkan, sehingga kalimat matematikanya $125 + 80$."
+    },
+    {
+      "source_id": "mtk3-bab2-q02",
+      "difficulty": 1,
+      "concept_tags": ["kalimat matematika pengurangan"],
+      "question_text": "Ibu mempunyai $350$ telur dan $128$ telur terjual. Kalimat matematika untuk sisa telur adalah ...",
+      "options": [
+        {"key": "A", "text": "$350 + 128$"},
+        {"key": "B", "text": "$350 - 128$"},
+        {"key": "C", "text": "$350 \\times 128$"},
+        {"key": "D", "text": "$350 : 128$"}
+      ],
+      "correct_option": "B",
+      "hint": "Kata 'terjual' dan 'sisa' menunjukkan pengurangan.",
+      "explanation": "Sisa telur dihitung dengan $350 - 128$."
+    },
+    {
+      "source_id": "mtk3-bab2-q03",
+      "difficulty": 2,
+      "concept_tags": ["penjumlahan"],
+      "question_text": "Di perpustakaan ada $248$ buku cerita dan $135$ buku pelajaran. Jumlah seluruh buku adalah ...",
+      "options": [
+        {"key": "A", "text": "$113$"},
+        {"key": "B", "text": "$373$"},
+        {"key": "C", "text": "$383$"},
+        {"key": "D", "text": "$393$"}
+      ],
+      "correct_option": "C",
+      "hint": "Jumlahkan dengan cara bersusun.",
+      "explanation": "$248 + 135 = 383$ buku."
+    },
+    {
+      "source_id": "mtk3-bab2-q04",
+      "difficulty": 2,
+      "concept_tags": ["pengurangan"],
+      "question_text": "Ibu mempunyai $350$ telur. Sebanyak $128$ telur terjual. Telur yang tersisa adalah ...",
+      "options": [
+        {"key": "A", "text": "$222$"},
+        {"key": "B", "text": "$232$"},
+        {"key": "C", "text": "$278$"},
+        {"key": "D", "text": "$478$"}
+      ],
+      "correct_option": "A",
+      "hint": "Kurangkan dengan cara bersusun dan pinjam bila perlu.",
+      "explanation": "$350 - 128 = 222$ telur."
+    },
+    {
+      "source_id": "mtk3-bab2-q05",
+      "difficulty": 3,
+      "concept_tags": ["soal cerita dua langkah"],
+      "question_text": "Toko mempunyai $400$ botol air. Sebanyak $175$ botol terjual pagi dan $90$ botol terjual siang. Sisa botol adalah ...",
+      "options": [
+        {"key": "A", "text": "$125$"},
+        {"key": "B", "text": "$135$"},
+        {"key": "C", "text": "$145$"},
+        {"key": "D", "text": "$225$"}
+      ],
+      "correct_option": "B",
+      "hint": "Kurangkan dua kali secara berurutan.",
+      "explanation": "$400 - 175 = 225$, lalu $225 - 90 = 135$ botol."
+    },
+    {
+      "source_id": "mtk3-bab2-q06",
+      "difficulty": 3,
+      "concept_tags": ["memeriksa jawaban"],
+      "question_text": "Hasil penjumlahan $248 + 135 = 383$. Operasi yang tepat untuk memeriksa jawaban adalah ...",
+      "options": [
+        {"key": "A", "text": "$383 + 135$"},
+        {"key": "B", "text": "$383 - 135$"},
+        {"key": "C", "text": "$383 \\times 135$"},
+        {"key": "D", "text": "$383 : 135$"}
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan operasi kebalikan dari penjumlahan.",
+      "explanation": "$383 - 135 = 248$, sama dengan bilangan pertama, sehingga jawaban benar."
+    }
+  ]
+}

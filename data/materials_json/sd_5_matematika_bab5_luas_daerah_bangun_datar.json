@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_v",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Luas Daerah Bangun Datar",
+    "slug": "sd-5-matematika-luas-daerah-bangun-datar",
+    "kelas": 5,
+    "topic": "Luas Daerah Bangun Datar",
+    "topic_code": "MTK5-BAB5",
+    "summary": "Menentukan luas persegi, persegi panjang, segitiga, jajar genjang, trapesium, dan layang-layang.",
+    "source": "Matematika untuk SD/MI Kelas V (Kemendikbudristek 2022)",
+    "estimated_minutes": 20,
+    "order": 5,
+    "status": "published",
+    "content": "# Luas Daerah Bangun Datar\n\n## Tujuan Pembelajaran\n- Menentukan luas persegi, persegi panjang, dan segitiga.\n- Menentukan luas jajar genjang, trapesium, dan layang-layang.\n\n---\n\n## 1. Rumus Luas\n| Bangun | Rumus |\n|---|---|\n| Persegi | $L = s \\times s$ |\n| Persegi panjang | $L = p \\times l$ |\n| Segitiga | $L = \\frac{1}{2} \\times a \\times t$ |\n| Jajar genjang | $L = a \\times t$ |\n| Trapesium | $L = \\frac{(a + b) \\times t}{2}$ |\n| Layang-layang / belah ketupat | $L = \\frac{d_1 \\times d_2}{2}$ |\n\n## 2. Contoh\n- Segitiga alas $10$ cm, tinggi $6$ cm: $L = \\frac{1}{2} \\times 10 \\times 6 = 30\\ \\text{cm}^2$.\n- Trapesium sisi sejajar $8$ dan $12$ cm, tinggi $5$ cm: $L = \\frac{(8+12) \\times 5}{2} = 50\\ \\text{cm}^2$.\n\n## 3. Catatan\nTinggi selalu tegak lurus terhadap alas. Satuan luas berpangkat dua, misalnya $\\text{cm}^2$.\n\n---\n\n## Ringkasan\nSetiap bangun datar punya rumus luas sendiri. Pastikan memakai tinggi yang tegak lurus alas.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk5-bab5-q01",
+      "difficulty": 1,
+      "concept_tags": ["luas persegi panjang"],
+      "question_text": "Luas persegi panjang dengan panjang $15$ cm dan lebar $8$ cm adalah ...",
+      "options": [
+        {"key": "A", "text": "$23\\ \\text{cm}^2$"},
+        {"key": "B", "text": "$46\\ \\text{cm}^2$"},
+        {"key": "C", "text": "$120\\ \\text{cm}^2$"},
+        {"key": "D", "text": "$160\\ \\text{cm}^2$"}
+      ],
+      "correct_option": "C",
+      "hint": "$L = p \\times l$.",
+      "explanation": "$15 \\times 8 = 120\\ \\text{cm}^2$."
+    },
+    {
+      "source_id": "mtk5-bab5-q02",
+      "difficulty": 1,
+      "concept_tags": ["luas segitiga"],
+      "question_text": "Segitiga beralas $10$ cm dan tinggi $6$ cm memiliki luas ...",
+      "options": [
+        {"key": "A", "text": "$16\\ \\text{cm}^2$"},
+        {"key": "B", "text": "$30\\ \\text{cm}^2$"},
+        {"key": "C", "text": "$60\\ \\text{cm}^2$"},
+        {"key": "D", "text": "$120\\ \\text{cm}^2$"}
+      ],
+      "correct_option": "B",
+      "hint": "$L = \\frac{1}{2} \\times a \\times t$.",
+      "explanation": "$\\frac{1}{2} \\times 10 \\times 6 = 30\\ \\text{cm}^2$."
+    },
+    {
+      "source_id": "mtk5-bab5-q03",
+      "difficulty": 2,
+      "concept_tags": ["luas jajar genjang"],
+      "question_text": "Jajar genjang dengan alas $14$ cm dan tinggi $9$ cm memiliki luas ...",
+      "options": [
+        {"key": "A", "text": "$63\\ \\text{cm}^2$"},
+        {"key": "B", "text": "$126\\ \\text{cm}^2$"},
+        {"key": "C", "text": "$23\\ \\text{cm}^2$"},
+        {"key": "D", "text": "$46\\ \\text{cm}^2$"}
+      ],
+      "correct_option": "B",
+      "hint": "$L = a \\times t$.",
+      "explanation": "$14 \\times 9 = 126\\ \\text{cm}^2$."
+    },
+    {
+      "source_id": "mtk5-bab5-q04",
+      "difficulty": 2,
+      "concept_tags": ["luas trapesium"],
+      "question_text": "Trapesium dengan sisi sejajar $8$ cm dan $12$ cm serta tinggi $5$ cm memiliki luas ...",
+      "options": [
+        {"key": "A", "text": "$40\\ \\text{cm}^2$"},
+        {"key": "B", "text": "$60\\ \\text{cm}^2$"},
+        {"key": "C", "text": "$50\\ \\text{cm}^2$"},
+        {"key": "D", "text": "$100\\ \\text{cm}^2$"}
+      ],
+      "correct_option": "C",
+      "hint": "$L = \\frac{(a+b) \\times t}{2}$.",
+      "explanation": "$\\frac{(8+12) \\times 5}{2} = \\frac{100}{2} = 50\\ \\text{cm}^2$."
+    },
+    {
+      "source_id": "mtk5-bab5-q05",
+      "difficulty": 2,
+      "concept_tags": ["luas layang-layang"],
+      "question_text": "Layang-layang memiliki diagonal $16$ cm dan $10$ cm. Luasnya adalah ...",
+      "options": [
+        {"key": "A", "text": "$26\\ \\text{cm}^2$"},
+        {"key": "B", "text": "$160\\ \\text{cm}^2$"},
+        {"key": "C", "text": "$80\\ \\text{cm}^2$"},
+        {"key": "D", "text": "$52\\ \\text{cm}^2$"}
+      ],
+      "correct_option": "C",
+      "hint": "$L = \\frac{d_1 \\times d_2}{2}$.",
+      "explanation": "$\\frac{16 \\times 10}{2} = 80\\ \\text{cm}^2$."
+    },
+    {
+      "source_id": "mtk5-bab5-q06",
+      "difficulty": 3,
+      "concept_tags": ["mencari tinggi"],
+      "question_text": "Luas sebuah segitiga $48\\ \\text{cm}^2$ dan alasnya $12$ cm. Tingginya adalah ...",
+      "options": [
+        {"key": "A", "text": "$4$ cm"},
+        {"key": "B", "text": "$6$ cm"},
+        {"key": "C", "text": "$8$ cm"},
+        {"key": "D", "text": "$24$ cm"}
+      ],
+      "correct_option": "C",
+      "hint": "$t = \\frac{2 \\times L}{a}$.",
+      "explanation": "$t = \\frac{2 \\times 48}{12} = 8$ cm."
+    }
+  ]
+}

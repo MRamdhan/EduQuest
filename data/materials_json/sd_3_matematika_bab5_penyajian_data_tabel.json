@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_iii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Penyajian Data dalam Tabel",
+    "slug": "sd-3-matematika-penyajian-data-tabel",
+    "kelas": 3,
+    "topic": "Penyajian Data dalam Tabel",
+    "topic_code": "MTK3-BAB5",
+    "summary": "Mengurutkan dan membandingkan data, lalu menyajikan data dalam bentuk tabel agar mudah dibaca.",
+    "source": "Matematika untuk SD/MI Kelas III (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 5,
+    "status": "published",
+    "content": "# Penyajian Data dalam Tabel\n\n## Tujuan Pembelajaran\n- Mengumpulkan dan mengurutkan data sederhana.\n- Membandingkan banyak data.\n- Menyajikan data dalam bentuk tabel.\n- Membaca informasi dari tabel.\n\n---\n\n## 1. Mengumpulkan Data\nData adalah kumpulan informasi atau keterangan. Data dapat dikumpulkan dengan bertanya, mengamati, atau menghitung benda.\n\nContoh: guru menanyakan warna kesukaan siswa di kelas. Hasilnya dicatat satu per satu.\n\n## 2. Mengurutkan dan Membandingkan Data\nSetelah data dikumpulkan, data dapat diurutkan dari yang paling sedikit ke paling banyak, atau sebaliknya. Kita juga dapat membandingkan banyak data untuk mengetahui data yang paling banyak dan paling sedikit.\n\nContoh data banyak siswa yang menyukai buah:\n- jeruk: $6$ siswa\n- apel: $4$ siswa\n- mangga: $8$ siswa\n- pisang: $5$ siswa\n\nDari data tersebut, buah yang paling banyak disukai adalah mangga ($8$ siswa), sedangkan yang paling sedikit adalah apel ($4$ siswa).\n\n## 3. Menyajikan Data dalam Tabel\nTabel memuat judul, nama kategori, dan banyak data. Tabel membuat data lebih rapi dan mudah dibaca.\n\nContoh tabel warna kesukaan:\n\n| Warna | Banyak Siswa |\n|---|---|\n| Merah | 7 |\n| Biru | 9 |\n| Hijau | 5 |\n| Kuning | 4 |\n\nCara membaca tabel:\n1. Baca judul tabel.\n2. Baca nama kategori pada kolom pertama.\n3. Baca banyak data pada kolom kedua.\n\n## 4. Menjawab Pertanyaan dari Tabel\nDari tabel warna kesukaan di atas:\n- Warna yang paling banyak disukai adalah biru, yaitu $9$ siswa.\n- Warna yang paling sedikit disukai adalah kuning, yaitu $4$ siswa.\n- Selisih siswa yang menyukai biru dan kuning adalah $9 - 4 = 5$ siswa.\n- Jumlah seluruh siswa adalah $7 + 9 + 5 + 4 = 25$ siswa.\n\n## 5. Membuat Tabel Sendiri\nUntuk membuat tabel, tentukan judul, kategori yang akan dihitung, lalu isi banyak data setiap kategori. Periksa kembali agar jumlahnya sesuai dengan data yang dikumpulkan.\n\n---\n\n## Ringkasan\nData dapat diurutkan, dibandingkan, dan disajikan dalam tabel. Tabel memuat judul, kategori, dan banyak data. Dari tabel kita dapat mengetahui data terbanyak, tersedikit, selisih, dan jumlah seluruh data.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk3-bab5-q01",
+      "difficulty": 1,
+      "concept_tags": ["membaca tabel"],
+      "question_text": "Perhatikan tabel buah kesukaan berikut. Buah yang paling banyak disukai adalah ...\n\n| Buah | Banyak Siswa |\n|---|---|\n| Jeruk | 6 |\n| Apel | 4 |\n| Mangga | 8 |\n| Pisang | 5 |",
+      "options": [
+        {"key": "A", "text": "jeruk"},
+        {"key": "B", "text": "apel"},
+        {"key": "C", "text": "mangga"},
+        {"key": "D", "text": "pisang"}
+      ],
+      "correct_option": "C",
+      "hint": "Cari angka terbesar pada kolom banyak siswa.",
+      "explanation": "Mangga disukai $8$ siswa, paling banyak di antara buah lainnya."
+    },
+    {
+      "source_id": "mtk3-bab5-q02",
+      "difficulty": 1,
+      "concept_tags": ["membaca tabel"],
+      "question_text": "Perhatikan tabel buah kesukaan berikut. Buah yang paling sedikit disukai adalah ...\n\n| Buah | Banyak Siswa |\n|---|---|\n| Jeruk | 6 |\n| Apel | 4 |\n| Mangga | 8 |\n| Pisang | 5 |",
+      "options": [
+        {"key": "A", "text": "jeruk"},
+        {"key": "B", "text": "apel"},
+        {"key": "C", "text": "mangga"},
+        {"key": "D", "text": "pisang"}
+      ],
+      "correct_option": "B",
+      "hint": "Cari angka terkecil pada kolom banyak siswa.",
+      "explanation": "Apel disukai $4$ siswa, paling sedikit di antara buah lainnya."
+    },
+    {
+      "source_id": "mtk3-bab5-q03",
+      "difficulty": 2,
+      "concept_tags": ["selisih data"],
+      "question_text": "Dari tabel buah kesukaan tersebut, selisih siswa yang menyukai mangga dan apel adalah ...",
+      "options": [
+        {"key": "A", "text": "$2$"},
+        {"key": "B", "text": "$3$"},
+        {"key": "C", "text": "$4$"},
+        {"key": "D", "text": "$5$"}
+      ],
+      "correct_option": "C",
+      "hint": "Kurangkan $8$ dengan $4$.",
+      "explanation": "$8 - 4 = 4$ siswa."
+    },
+    {
+      "source_id": "mtk3-bab5-q04",
+      "difficulty": 2,
+      "concept_tags": ["jumlah data"],
+      "question_text": "Jumlah seluruh siswa pada tabel buah kesukaan adalah ...",
+      "options": [
+        {"key": "A", "text": "$21$"},
+        {"key": "B", "text": "$22$"},
+        {"key": "C", "text": "$23$"},
+        {"key": "D", "text": "$24$"}
+      ],
+      "correct_option": "C",
+      "hint": "Jumlahkan $6 + 4 + 8 + 5$.",
+      "explanation": "$6 + 4 + 8 + 5 = 23$ siswa."
+    },
+    {
+      "source_id": "mtk3-bab5-q05",
+      "difficulty": 3,
+      "concept_tags": ["membandingkan data"],
+      "question_text": "Perhatikan tabel warna kesukaan berikut.\n\n| Warna | Banyak Siswa |\n|---|---|\n| Merah | 7 |\n| Biru | 9 |\n| Hijau | 5 |\n| Kuning | 4 |\n\nWarna yang paling banyak dan paling sedikit disukai berturut-turut adalah ...",
+      "options": [
+        {"key": "A", "text": "merah dan kuning"},
+        {"key": "B", "text": "biru dan kuning"},
+        {"key": "C", "text": "biru dan hijau"},
+        {"key": "D", "text": "merah dan hijau"}
+      ],
+      "correct_option": "B",
+      "hint": "Cari angka terbesar dan terkecil pada tabel.",
+      "explanation": "Biru paling banyak ($9$ siswa) dan kuning paling sedikit ($4$ siswa)."
+    },
+    {
+      "source_id": "mtk3-bab5-q06",
+      "difficulty": 3,
+      "concept_tags": ["membaca tabel"],
+      "question_text": "Dari tabel warna kesukaan tersebut, selisih siswa yang menyukai biru dan kuning adalah ...",
+      "options": [
+        {"key": "A", "text": "$3$"},
+        {"key": "B", "text": "$4$"},
+        {"key": "C", "text": "$5$"},
+        {"key": "D", "text": "$6$"}
+      ],
+      "correct_option": "C",
+      "hint": "Kurangkan $9$ dengan $4$.",
+      "explanation": "$9 - 4 = 5$ siswa."
+    }
+  ]
+}

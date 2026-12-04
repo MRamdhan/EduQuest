@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_ix_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Zat Aditif dan Zat Adiktif",
+    "slug": "smp-9-ipa-zat-aditif-adiktif",
+    "kelas": 9,
+    "topic": "Zat Aditif dan Zat Adiktif",
+    "topic_code": "IPA9-BAB2",
+    "summary": "Memahami jenis dan fungsi zat aditif makanan, bahaya zat adiktif, hukum penyalahgunaan narkoba, serta upaya menghindari pengaruh negatifnya.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas IX (Edisi Revisi, Kemendikbudristek 2025)",
+    "estimated_minutes": 20,
+    "order": 2,
+    "status": "published",
+    "content": "# Zat Aditif dan Zat Adiktif\n\n## Tujuan Pembelajaran\n- Membedakan zat aditif alami dan buatan.\n- Menjelaskan fungsi zat aditif makanan.\n- Menjelaskan jenis dan bahaya zat adiktif.\n- Menjelaskan upaya menghindari pengaruh negatif zat adiktif.\n\n---\n\n## 1. Zat Aditif\nZat aditif adalah zat yang ditambahkan pada makanan atau minuman untuk memperbaiki penampilan, rasa, aroma, tekstur, atau daya simpan. Zat aditif dapat berasal dari bahan alami maupun buatan.\n\nJenis zat aditif:\n- **Pewarna**: memberi warna menarik, contohnya kunyit (alami) dan tartrazin (buatan).\n- **Pemanis**: memberi rasa manis, contohnya gula dan madu (alami), serta aspartam dan sakarin (buatan).\n- **Pengawet**: menghambat pertumbuhan mikroba, contohnya garam dan cuka (alami), serta natrium benzoat (buatan).\n- **Penyedap**: memperkuat rasa, contohnya bawang dan rempah (alami), serta MSG (buatan).\n- **Antioksidan**: mencegah kerusakan akibat oksidasi, contohnya vitamin C dan vitamin E.\n- **Pengemulsi**: menjaga campuran air dan minyak tetap stabil.\n\nZat aditif buatan harus digunakan dalam batas aman yang ditetapkan. Penggunaan berlebihan dapat menimbulkan gangguan kesehatan, seperti alergi, hiperaktif pada anak, atau kerusakan organ.\n\n## 2. Zat Adiktif\nZat adiktif adalah zat yang dapat menimbulkan ketergantungan (adiksi). Contohnya:\n- **Narkotika**: opium, heroin, morfin, ganja, kokain.\n- **Psikotropika**: amfetamin, ekstasi, sabu-sabu.\n- **Zat inhalan**: lem, tiner, dan aerosol yang dihirup.\n- **Nikotin dan alkohol**: terdapat pada rokok dan minuman beralkohol.\n\nZat adiktif memengaruhi sistem saraf, menyebabkan perubahan suasana hati, halusinasi, dan kerusakan organ. Ketergantungan membuat pengguna sulit berhenti dan berisiko mengalami overdosis.\n\n## 3. Hukum dan Upaya Pencegahan\nDi Indonesia, penyalahgunaan narkotika dan psikotropika diatur dalam undang-undang dan dapat dikenai sanksi pidana. Upaya pencegahan:\n- Menjauhi lingkungan dan teman yang menggunakan narkoba.\n- Mengembangkan hobi dan kegiatan positif.\n- Memahami dampak buruk zat adiktif.\n- Berani menolak tawaran dan melaporkan kepada orang tua atau guru.\n- Menjaga kesehatan mental dan mencari bantuan bila mengalami tekanan.\n\n## 4. Hidup Sehat\nMembaca label makanan membantu memilih produk yang aman. Konsumsi makanan segar, kurangi makanan olahan berlebihan, dan hindari rokok serta minuman beralkohol. Gaya hidup sehat adalah benteng terbaik terhadap zat adiktif.\n\n---\n\n## Ringkasan\nZat aditif digunakan untuk memperbaiki makanan, tetapi harus dalam batas aman. Zat adiktif menimbulkan ketergantungan dan merusak kesehatan. Penyalahgunaan narkoba melanggar hukum. Pencegahan dilakukan dengan hidup sehat, menjauhi lingkungan negatif, dan berani menolak tawaran.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa9-bab2-q01",
+      "difficulty": 1,
+      "concept_tags": ["zat aditif"],
+      "question_text": "Zat yang ditambahkan pada makanan untuk memperbaiki rasa, warna, atau daya simpan disebut ...",
+      "options": [
+        {"key": "A", "text": "zat adiktif"},
+        {"key": "B", "text": "zat aditif"},
+        {"key": "C", "text": "zat hara"},
+        {"key": "D", "text": "zat racun"}
+      ],
+      "correct_option": "B",
+      "hint": "Zat ini sengaja ditambahkan dalam pengolahan makanan.",
+      "explanation": "Zat aditif ditambahkan untuk memperbaiki sifat makanan."
+    },
+    {
+      "source_id": "ipa9-bab2-q02",
+      "difficulty": 1,
+      "concept_tags": ["zat adiktif"],
+      "question_text": "Zat yang dapat menimbulkan ketergantungan disebut ...",
+      "options": [
+        {"key": "A", "text": "zat aditif"},
+        {"key": "B", "text": "zat adiktif"},
+        {"key": "C", "text": "zat gizi"},
+        {"key": "D", "text": "zat pengawet"}
+      ],
+      "correct_option": "B",
+      "hint": "Contohnya narkotika dan nikotin.",
+      "explanation": "Zat adiktif menimbulkan ketergantungan (adiksi)."
+    },
+    {
+      "source_id": "ipa9-bab2-q03",
+      "difficulty": 2,
+      "concept_tags": ["pengawet"],
+      "question_text": "Fungsi zat pengawet pada makanan adalah ...",
+      "options": [
+        {"key": "A", "text": "memberi warna"},
+        {"key": "B", "text": "menghambat pertumbuhan mikroba"},
+        {"key": "C", "text": "menambah rasa manis"},
+        {"key": "D", "text": "mempercepat pembusukan"}
+      ],
+      "correct_option": "B",
+      "hint": "Zat ini memperpanjang daya simpan.",
+      "explanation": "Pengawet menghambat pertumbuhan mikroba penyebab pembusukan."
+    },
+    {
+      "source_id": "ipa9-bab2-q04",
+      "difficulty": 2,
+      "concept_tags": ["narkotika"],
+      "question_text": "Berikut yang termasuk narkotika adalah ...",
+      "options": [
+        {"key": "A", "text": "vitamin C"},
+        {"key": "B", "text": "heroin"},
+        {"key": "C", "text": "natrium benzoat"},
+        {"key": "D", "text": "aspartam"}
+      ],
+      "correct_option": "B",
+      "hint": "Zat ini termasuk golongan obat terlarang.",
+      "explanation": "Heroin termasuk narkotika yang menimbulkan ketergantungan berat."
+    },
+    {
+      "source_id": "ipa9-bab2-q05",
+      "difficulty": 3,
+      "concept_tags": ["zat aditif"],
+      "question_text": "Penggunaan zat aditif buatan secara berlebihan dapat menyebabkan ...",
+      "options": [
+        {"key": "A", "text": "makanan lebih bergizi"},
+        {"key": "B", "text": "gangguan kesehatan seperti alergi"},
+        {"key": "C", "text": "daya tahan tubuh meningkat"},
+        {"key": "D", "text": "makanan tidak dapat dicerna"}
+      ],
+      "correct_option": "B",
+      "hint": "Batas aman penggunaan harus diperhatikan.",
+      "explanation": "Zat aditif buatan berlebihan dapat menimbulkan alergi dan gangguan kesehatan."
+    },
+    {
+      "source_id": "ipa9-bab2-q06",
+      "difficulty": 3,
+      "concept_tags": ["pencegahan zat adiktif"],
+      "question_text": "Upaya yang paling tepat untuk menghindari pengaruh zat adiktif adalah ...",
+      "options": [
+        {"key": "A", "text": "mencoba sedikit agar tahu rasanya"},
+        {"key": "B", "text": "menjauhi lingkungan negatif dan berani menolak tawaran"},
+        {"key": "C", "text": "mengikuti teman agar tidak dikucilkan"},
+        {"key": "D", "text": "menyimpan zat tersebut di rumah"}
+      ],
+      "correct_option": "B",
+      "hint": "Pencegahan dimulai dari sikap menolak dan lingkungan yang sehat.",
+      "explanation": "Menjauhi lingkungan negatif dan berani menolak adalah upaya pencegahan yang tepat."
+    }
+  ]
+}

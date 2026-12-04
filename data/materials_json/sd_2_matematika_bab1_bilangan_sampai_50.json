@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_ii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Ayo Membilang sampai dengan 50",
+    "slug": "sd-2-matematika-bilangan-sampai-50",
+    "kelas": 2,
+    "topic": "Ayo Membilang sampai dengan 50",
+    "topic_code": "MTK2-BAB1",
+    "summary": "Membilang, membaca, menulis, membandingkan, dan mengurutkan bilangan sampai dengan 50 dengan bantuan nilai tempat.",
+    "source": "Matematika untuk SD/MI Kelas II (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 1,
+    "status": "published",
+    "content": "# Ayo Membilang sampai dengan 50\n\n## Tujuan Pembelajaran\n- Membilang banyak benda sampai dengan $50$ dengan mengelompokkan setiap $10$ benda.\n- Membaca dan menulis lambang bilangan sampai dengan $50$.\n- Menentukan nilai tempat puluhan dan satuan.\n- Membandingkan dan mengurutkan dua bilangan atau lebih.\n- Menghitung maju dan menghitung mundur sampai dengan $50$.\n\n---\n\n## 1. Membilang Banyak Benda\nUntuk menghitung benda yang banyak, kita dapat mengelompokkannya setiap $10$ benda. Satu ikat lidi berisi $10$ lidi, satu wadah telur berisi $10$ telur, dan satu susun balok berisi $10$ balok.\n\nPerhatikan contoh berikut. Ada $2$ ikat lidi dan $6$ lidi lepas.\n\n$$2 \\text{ puluhan} + 6 \\text{ satuan} = 26$$\n\nBanyak lidi seluruhnya adalah $26$. Bilangan $26$ dibaca **dua puluh enam**.\n\nJika ada $4$ ikat lidi, banyaknya $40$ dan dibaca **empat puluh**. Jika ada $5$ ikat lidi, banyaknya $50$ dan dibaca **lima puluh**.\n\n## 2. Membaca dan Menulis Bilangan\nSetelah $20$, bilangan bertambah satu demi satu. Perhatikan urutan berikut.\n\n| Lambang | Cara Membaca |\n|---|---|\n| $21$ | dua puluh satu |\n| $22$ | dua puluh dua |\n| $23$ | dua puluh tiga |\n| $24$ | dua puluh empat |\n| $25$ | dua puluh lima |\n| $26$ | dua puluh enam |\n| $27$ | dua puluh tujuh |\n| $28$ | dua puluh delapan |\n| $29$ | dua puluh sembilan |\n| $30$ | tiga puluh |\n\nBilangan $20 + 6 = 26$. Bilangan $20 + 7 = 27$. Pola yang sama berlanjut sampai $29$. Setelah $29$ adalah $30$, lalu $31$ dibaca **tiga puluh satu**, dan seterusnya sampai $50$.\n\n## 3. Nilai Tempat\nSetiap angka pada bilangan mempunyai tempat. Pada bilangan dua angka, angka di kiri menempati tempat **puluhan**, sedangkan angka di kanan menempati tempat **satuan**.\n\n| Puluhan | Satuan | Bilangan |\n|---|---|---|\n| 2 | 4 | $24$ |\n| 3 | 5 | $35$ |\n| 4 | 8 | $48$ |\n\nBilangan $24$ berarti $2$ puluhan dan $4$ satuan, yaitu $20 + 4 = 24$. Bilangan $35$ berarti $3$ puluhan dan $5$ satuan, yaitu $30 + 5 = 35$.\n\nSatu bilangan dapat ditulis dengan beberapa cara nilai tempat. Bilangan $26$ dapat ditulis sebagai $26$ satuan, sebagai $1$ puluhan dan $16$ satuan, atau sebagai $2$ puluhan dan $6$ satuan.\n\n## 4. Membandingkan Bilangan\nUntuk membandingkan dua bilangan, perhatikan angka pada tempat puluhan lebih dahulu. Bilangan dengan puluhan lebih banyak bernilai lebih besar.\n\nContoh: bandingkan $32$ dan $26$.\n- Bilangan $32$ mempunyai $3$ puluhan.\n- Bilangan $26$ mempunyai $2$ puluhan.\n\nKarena $3$ puluhan lebih banyak daripada $2$ puluhan, maka $32 > 26$. Bilangan $32$ lebih besar dari $26$, dan $26$ lebih kecil dari $32$.\n\nJika angka puluhannya sama, bandingkan angka satuannya. Contoh: $34$ dan $32$ mempunyai $3$ puluhan. Karena $4 > 2$, maka $34 > 32$.\n\n## 5. Mengurutkan Bilangan\nBilangan dapat diurutkan dari yang paling kecil atau dari yang paling besar. Misalnya bilangan $23$, $20$, $34$, dan $45$.\n\nUrutan dari yang paling kecil: $20$, $23$, $34$, $45$.\nUrutan dari yang paling besar: $45$, $34$, $23$, $20$.\n\n## 6. Menghitung Maju dan Mundur\nMenghitung maju berarti menambah satu setiap langkah: $20, 21, 22, 23, \\ldots, 30$. Menghitung mundur berarti mengurangi satu setiap langkah: $30, 29, 28, 27, \\ldots, 20$.\n\nMenghitung maju dan mundur membantu kita melengkapi urutan bilangan yang belum lengkap, misalnya $37, 36, \\ldots, 34, 33$.\n\n---\n\n## Ringkasan\nBilangan sampai dengan $50$ dapat dibilang dengan mengelompokkan benda sepuluh-sepuluh. Nilai tempat puluhan dan satuan menentukan nilai suatu bilangan. Bilangan dapat dibaca, ditulis, dibandingkan, diurutkan, serta dihitung maju dan mundur.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk2-bab1-q01",
+      "difficulty": 1,
+      "concept_tags": ["membilang", "kelompok sepuluh"],
+      "question_text": "Ada $3$ ikat lidi dan $7$ lidi lepas. Banyak lidi seluruhnya adalah ...",
+      "options": [
+        {"key": "A", "text": "$37$"},
+        {"key": "B", "text": "$27$"},
+        {"key": "C", "text": "$73$"},
+        {"key": "D", "text": "$10$"}
+      ],
+      "correct_option": "A",
+      "hint": "Tiga ikat berisi $30$ lidi, lalu tambahkan lidi lepas.",
+      "explanation": "$3$ ikat lidi bernilai $30$. Ditambah $7$ lidi lepas menjadi $30 + 7 = 37$."
+    },
+    {
+      "source_id": "mtk2-bab1-q02",
+      "difficulty": 1,
+      "concept_tags": ["membaca bilangan"],
+      "question_text": "Bilangan $46$ dibaca ...",
+      "options": [
+        {"key": "A", "text": "empat enam"},
+        {"key": "B", "text": "empat puluh enam"},
+        {"key": "C", "text": "enam puluh empat"},
+        {"key": "D", "text": "empat puluh empat"}
+      ],
+      "correct_option": "B",
+      "hint": "Angka $4$ menempati puluhan dan angka $6$ menempati satuan.",
+      "explanation": "Bilangan $46$ terdiri atas $4$ puluhan dan $6$ satuan, sehingga dibaca empat puluh enam."
+    },
+    {
+      "source_id": "mtk2-bab1-q03",
+      "difficulty": 2,
+      "concept_tags": ["nilai tempat"],
+      "question_text": "Bilangan $35$ tersusun dari ...",
+      "options": [
+        {"key": "A", "text": "$5$ puluhan dan $3$ satuan"},
+        {"key": "B", "text": "$3$ puluhan dan $5$ satuan"},
+        {"key": "C", "text": "$3$ puluhan dan $35$ satuan"},
+        {"key": "D", "text": "$35$ puluhan dan $0$ satuan"}
+      ],
+      "correct_option": "B",
+      "hint": "Angka di kiri adalah puluhan, angka di kanan adalah satuan.",
+      "explanation": "Pada bilangan $35$, angka $3$ menempati puluhan dan angka $5$ menempati satuan. Jadi, $35 = 30 + 5$."
+    },
+    {
+      "source_id": "mtk2-bab1-q04",
+      "difficulty": 2,
+      "concept_tags": ["membandingkan bilangan"],
+      "question_text": "Tanda yang tepat untuk mengisi $29 \\ldots 34$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$>$"},
+        {"key": "B", "text": "$=$"},
+        {"key": "C", "text": "$<$"},
+        {"key": "D", "text": "$\\neq$"}
+      ],
+      "correct_option": "C",
+      "hint": "Bandingkan angka puluhannya terlebih dahulu.",
+      "explanation": "$29$ mempunyai $2$ puluhan, sedangkan $34$ mempunyai $3$ puluhan. Jadi, $29 < 34$."
+    },
+    {
+      "source_id": "mtk2-bab1-q05",
+      "difficulty": 3,
+      "concept_tags": ["mengurutkan bilangan"],
+      "question_text": "Urutan bilangan $27$, $32$, $25$, $30$ dari yang paling kecil adalah ...",
+      "options": [
+        {"key": "A", "text": "$32, 30, 27, 25$"},
+        {"key": "B", "text": "$25, 27, 30, 32$"},
+        {"key": "C", "text": "$25, 30, 27, 32$"},
+        {"key": "D", "text": "$27, 25, 30, 32$"}
+      ],
+      "correct_option": "B",
+      "hint": "Bilangan dengan puluhan $2$ lebih kecil daripada bilangan dengan puluhan $3$.",
+      "explanation": "$25$ dan $27$ mempunyai $2$ puluhan, sedangkan $30$ dan $32$ mempunyai $3$ puluhan. Urutan dari yang paling kecil adalah $25, 27, 30, 32$."
+    },
+    {
+      "source_id": "mtk2-bab1-q06",
+      "difficulty": 3,
+      "concept_tags": ["soal cerita", "membilang"],
+      "question_text": "Ibu membeli $2$ ikat rambutan dan $9$ rambutan lepas. Setiap ikat berisi $10$ rambutan. Banyak rambutan yang dibeli Ibu adalah ...",
+      "options": [
+        {"key": "A", "text": "$19$"},
+        {"key": "B", "text": "$29$"},
+        {"key": "C", "text": "$92$"},
+        {"key": "D", "text": "$11$"}
+      ],
+      "correct_option": "B",
+      "hint": "Hitung dulu banyak rambutan dalam $2$ ikat, lalu tambahkan yang lepas.",
+      "explanation": "$2$ ikat berisi $20$ rambutan. Ditambah $9$ rambutan lepas menjadi $20 + 9 = 29$."
+    }
+  ]
+}

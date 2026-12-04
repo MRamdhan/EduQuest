@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_v",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Bilangan Cacah sampai 100.000",
+    "slug": "sd-5-matematika-bilangan-cacah-100000",
+    "kelas": 5,
+    "topic": "Bilangan Cacah sampai 100.000",
+    "topic_code": "MTK5-BAB1",
+    "summary": "Membaca, menulis, membandingkan, menguraikan bilangan cacah sampai 100.000, serta operasi penjumlahan dan pengurangannya.",
+    "source": "Matematika untuk SD/MI Kelas V (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 1,
+    "status": "published",
+    "content": "# Bilangan Cacah sampai 100.000\n\n## Tujuan Pembelajaran\n- Membaca, menulis, dan menentukan nilai tempat bilangan sampai $100.000$.\n- Membandingkan, mengurutkan, dan menguraikan bilangan.\n- Menghitung penjumlahan dan pengurangan bilangan sampai $100.000$.\n\n---\n\n## 1. Nilai Tempat\nUrutan tempat dari kanan: satuan, puluhan, ratusan, ribuan, puluh ribuan, dan ratus ribuan.\n\nBilangan $48.376$ dibaca **empat puluh delapan ribu tiga ratus tujuh puluh enam**.\n\n| Angka | Tempat | Nilai |\n|---|---|---|\n| 4 | puluh ribuan | $40.000$ |\n| 8 | ribuan | $8.000$ |\n| 3 | ratusan | $300$ |\n| 7 | puluhan | $70$ |\n| 6 | satuan | $6$ |\n\n## 2. Dekomposisi\n$$48.376 = 40.000 + 8.000 + 300 + 70 + 6$$\n\n## 3. Membandingkan\nBandingkan dari angka paling kiri. $52.900 > 52.490$ karena ratusan $9 > 4$.\n\n## 4. Operasi Hitung\n- $25.430 + 18.275 = 43.705$\n- $60.000 - 24.350 = 35.650$\n\nGunakan cara bersusun dan ingat menyimpan atau meminjam.\n\n---\n\n## Ringkasan\nNilai tempat menentukan nilai angka. Bilangan sampai $100.000$ dapat dibandingkan, diuraikan, dan dioperasikan secara bersusun.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk5-bab1-q01",
+      "difficulty": 1,
+      "concept_tags": ["nilai tempat"],
+      "question_text": "Nilai angka $4$ pada bilangan $48.376$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$4.000$"},
+        {"key": "B", "text": "$40.000$"},
+        {"key": "C", "text": "$400$"},
+        {"key": "D", "text": "$4$"}
+      ],
+      "correct_option": "B",
+      "hint": "Angka 4 berada di tempat puluh ribuan.",
+      "explanation": "Angka $4$ ada di tempat puluh ribuan, nilainya $40.000$."
+    },
+    {
+      "source_id": "mtk5-bab1-q02",
+      "difficulty": 1,
+      "concept_tags": ["dekomposisi"],
+      "question_text": "Bilangan $62.405$ jika diuraikan adalah ...",
+      "options": [
+        {"key": "A", "text": "$60.000 + 2.000 + 400 + 5$"},
+        {"key": "B", "text": "$6.000 + 2.000 + 400 + 5$"},
+        {"key": "C", "text": "$60.000 + 2.000 + 40 + 5$"},
+        {"key": "D", "text": "$60.000 + 200 + 400 + 5$"}
+      ],
+      "correct_option": "A",
+      "hint": "Tulis nilai tiap angka sesuai tempatnya.",
+      "explanation": "$62.405 = 60.000 + 2.000 + 400 + 0 + 5$."
+    },
+    {
+      "source_id": "mtk5-bab1-q03",
+      "difficulty": 1,
+      "concept_tags": ["membandingkan bilangan"],
+      "question_text": "Tanda yang tepat untuk $52.900 \\ldots 52.490$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$<$"},
+        {"key": "B", "text": "$=$"},
+        {"key": "C", "text": "$>$"},
+        {"key": "D", "text": "$\\neq$"}
+      ],
+      "correct_option": "C",
+      "hint": "Bandingkan angka ratusannya.",
+      "explanation": "Ratusan $9 > 4$, sehingga $52.900 > 52.490$."
+    },
+    {
+      "source_id": "mtk5-bab1-q04",
+      "difficulty": 2,
+      "concept_tags": ["penjumlahan"],
+      "question_text": "Hasil dari $25.430 + 18.275$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$43.605$"},
+        {"key": "B", "text": "$43.705$"},
+        {"key": "C", "text": "$44.705$"},
+        {"key": "D", "text": "$42.705$"}
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan penjumlahan bersusun dari satuan.",
+      "explanation": "$25.430 + 18.275 = 43.705$."
+    },
+    {
+      "source_id": "mtk5-bab1-q05",
+      "difficulty": 2,
+      "concept_tags": ["pengurangan"],
+      "question_text": "Hasil dari $60.000 - 24.350$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$35.650$"},
+        {"key": "B", "text": "$36.650$"},
+        {"key": "C", "text": "$35.750$"},
+        {"key": "D", "text": "$34.650$"}
+      ],
+      "correct_option": "A",
+      "hint": "Gunakan pengurangan bersusun dengan meminjam.",
+      "explanation": "$60.000 - 24.350 = 35.650$."
+    },
+    {
+      "source_id": "mtk5-bab1-q06",
+      "difficulty": 3,
+      "concept_tags": ["soal cerita"],
+      "question_text": "Pak Dedi memanen $35.500$ kg padi pada musim pertama dan $28.750$ kg pada musim kedua. Jumlah panen kedua musim adalah ... kg.",
+      "options": [
+        {"key": "A", "text": "$63.250$"},
+        {"key": "B", "text": "$64.250$"},
+        {"key": "C", "text": "$62.250$"},
+        {"key": "D", "text": "$6.750$"}
+      ],
+      "correct_option": "B",
+      "hint": "Jumlahkan kedua hasil panen.",
+      "explanation": "$35.500 + 28.750 = 64.250$ kg."
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_iv",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Pecahan",
+    "slug": "sd-4-matematika-pecahan",
+    "kelas": 4,
+    "topic": "Pecahan",
+    "topic_code": "MTK4-BAB2",
+    "summary": "Memahami pecahan berpembilang satu, membandingkan pecahan berpenyebut sama, pecahan senilai, pecahan desimal, dan hubungannya dengan persen.",
+    "source": "Matematika untuk SD/MI Kelas IV (Kemendikbudristek 2022)",
+    "estimated_minutes": 20,
+    "order": 2,
+    "status": "published",
+    "content": "# Pecahan\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Membandingkan dan mengurutkan pecahan berpembilang satu atau berpenyebut sama.\n- Mengenali **pecahan senilai**.\n- Menyatakan pecahan **desimal** persepuluhan dan perseratusan, serta mengubahnya menjadi **persen**.\n\n---\n\n## 1. Pengertian Pecahan\nPecahan menyatakan bagian dari keseluruhan. Pada pecahan $\\frac{a}{b}$, $a$ disebut **pembilang** dan $b$ disebut **penyebut**.\n\nContoh: sebuah pizza dibagi $4$ sama besar. Satu potong adalah $\\frac{1}{4}$ bagian.\n\n## 2. Membandingkan Pecahan\n- **Pembilang sama (satu):** makin besar penyebut, makin kecil pecahannya. $\\frac{1}{2} > \\frac{1}{3} > \\frac{1}{4}$.\n- **Penyebut sama:** makin besar pembilang, makin besar pecahannya. $\\frac{2}{5} < \\frac{4}{5}$.\n\n## 3. Pecahan Senilai\nPecahan senilai didapat dengan mengalikan atau membagi pembilang dan penyebut dengan bilangan yang sama.\n$$\\frac{1}{2} = \\frac{2}{4} = \\frac{3}{6} = \\frac{4}{8}$$\n\n## 4. Pecahan Desimal\n- Persepuluhan: $\\frac{3}{10} = 0{,}3$\n- Perseratusan: $\\frac{25}{100} = 0{,}25$\n\n## 5. Hubungan dengan Persen\nPersen berarti per seratus.\n$$0{,}25 = \\frac{25}{100} = 25\\%$$\n\n---\n\n## Ringkasan\nPecahan terdiri atas pembilang dan penyebut. Pecahan dapat dibandingkan, memiliki bentuk senilai, dan dapat ditulis sebagai desimal maupun persen.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk4-bab2-q01",
+      "difficulty": 1,
+      "concept_tags": ["pengertian pecahan"],
+      "question_text": "Pada pecahan $\\frac{3}{8}$, bilangan $8$ disebut ...",
+      "options": [
+        {"key": "A", "text": "pembilang"},
+        {"key": "B", "text": "penyebut"},
+        {"key": "C", "text": "hasil bagi"},
+        {"key": "D", "text": "faktor"}
+      ],
+      "correct_option": "B",
+      "hint": "Bilangan di bawah garis pecahan.",
+      "explanation": "Bilangan di bawah garis pecahan disebut penyebut, di atas disebut pembilang."
+    },
+    {
+      "source_id": "mtk4-bab2-q02",
+      "difficulty": 1,
+      "concept_tags": ["membandingkan pecahan"],
+      "question_text": "Pecahan yang paling besar di antara $\\frac{1}{2}$, $\\frac{1}{3}$, $\\frac{1}{4}$, dan $\\frac{1}{5}$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$\\frac{1}{2}$"},
+        {"key": "B", "text": "$\\frac{1}{3}$"},
+        {"key": "C", "text": "$\\frac{1}{4}$"},
+        {"key": "D", "text": "$\\frac{1}{5}$"}
+      ],
+      "correct_option": "A",
+      "hint": "Pada pembilang sama, penyebut yang paling kecil memberi pecahan terbesar.",
+      "explanation": "Satu bagian dari $2$ potongan lebih besar daripada satu bagian dari $3$, $4$, atau $5$ potongan."
+    },
+    {
+      "source_id": "mtk4-bab2-q03",
+      "difficulty": 1,
+      "concept_tags": ["penyebut sama"],
+      "question_text": "Tanda yang tepat untuk $\\frac{2}{5} \\ldots \\frac{4}{5}$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$>$"},
+        {"key": "B", "text": "$=$"},
+        {"key": "C", "text": "$<$"},
+        {"key": "D", "text": "$\\geq$"}
+      ],
+      "correct_option": "C",
+      "hint": "Penyebutnya sama, bandingkan pembilangnya.",
+      "explanation": "Karena $2 < 4$ dan penyebut sama, maka $\\frac{2}{5} < \\frac{4}{5}$."
+    },
+    {
+      "source_id": "mtk4-bab2-q04",
+      "difficulty": 2,
+      "concept_tags": ["pecahan senilai"],
+      "question_text": "Pecahan yang senilai dengan $\\frac{1}{2}$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$\\frac{2}{3}$"},
+        {"key": "B", "text": "$\\frac{3}{6}$"},
+        {"key": "C", "text": "$\\frac{3}{5}$"},
+        {"key": "D", "text": "$\\frac{1}{4}$"}
+      ],
+      "correct_option": "B",
+      "hint": "Kalikan pembilang dan penyebut dengan bilangan yang sama.",
+      "explanation": "$\\frac{1 \\times 3}{2 \\times 3} = \\frac{3}{6}$."
+    },
+    {
+      "source_id": "mtk4-bab2-q05",
+      "difficulty": 2,
+      "concept_tags": ["pecahan desimal"],
+      "question_text": "Pecahan $\\frac{7}{10}$ jika ditulis dalam bentuk desimal adalah ...",
+      "options": [
+        {"key": "A", "text": "$0{,}07$"},
+        {"key": "B", "text": "$0{,}7$"},
+        {"key": "C", "text": "$7{,}0$"},
+        {"key": "D", "text": "$0{,}17$"}
+      ],
+      "correct_option": "B",
+      "hint": "Satu angka di belakang koma untuk persepuluhan.",
+      "explanation": "$\\frac{7}{10} = 0{,}7$."
+    },
+    {
+      "source_id": "mtk4-bab2-q06",
+      "difficulty": 2,
+      "concept_tags": ["persen"],
+      "question_text": "Bilangan desimal $0{,}25$ jika dinyatakan dalam persen adalah ...",
+      "options": [
+        {"key": "A", "text": "$2{,}5\\%$"},
+        {"key": "B", "text": "$25\\%$"},
+        {"key": "C", "text": "$250\\%$"},
+        {"key": "D", "text": "$0{,}25\\%$"}
+      ],
+      "correct_option": "B",
+      "hint": "Ubah ke pecahan per seratus.",
+      "explanation": "$0{,}25 = \\frac{25}{100} = 25\\%$."
+    },
+    {
+      "source_id": "mtk4-bab2-q07",
+      "difficulty": 3,
+      "concept_tags": ["mengurutkan pecahan"],
+      "question_text": "Urutan pecahan dari yang terkecil ke terbesar: $\\frac{5}{8}$, $\\frac{1}{8}$, $\\frac{7}{8}$, $\\frac{3}{8}$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$\\frac{1}{8}, \\frac{3}{8}, \\frac{5}{8}, \\frac{7}{8}$"},
+        {"key": "B", "text": "$\\frac{7}{8}, \\frac{5}{8}, \\frac{3}{8}, \\frac{1}{8}$"},
+        {"key": "C", "text": "$\\frac{1}{8}, \\frac{5}{8}, \\frac{3}{8}, \\frac{7}{8}$"},
+        {"key": "D", "text": "$\\frac{3}{8}, \\frac{1}{8}, \\frac{5}{8}, \\frac{7}{8}$"}
+      ],
+      "correct_option": "A",
+      "hint": "Penyebutnya sama, urutkan pembilangnya dari kecil ke besar.",
+      "explanation": "Pembilang $1 < 3 < 5 < 7$, sehingga urutannya $\\frac{1}{8}, \\frac{3}{8}, \\frac{5}{8}, \\frac{7}{8}$."
+    }
+  ]
+}

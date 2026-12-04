@@ -1,0 +1,172 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Biologi",
+  "source_dataset": "kemendikbud_bs_sma12",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Evolusi",
+    "slug": "sma-12-biologi-evolusi",
+    "kelas": 12,
+    "topic": "Evolusi",
+    "topic_code": "BIO12-BAB3",
+    "summary": "Membahas definisi dan perkembangan teori evolusi, mekanisme seleksi alam, hanyutan genetik, aliran gen, hukum Hardy-Weinberg, serta bukti-bukti evolusi dan teori evolusi modern.",
+    "source": "Biologi untuk SMA/MA Kelas XII (Kemendikbudristek)",
+    "estimated_minutes": 20,
+    "order": 3,
+    "status": "published",
+    "content": "# Evolusi\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- menjelaskan berbagai teori asal-usul dan perkembangan makhluk hidup;\n- menghubungkan adaptasi dan seleksi alam dengan mekanisme evolusi;\n- menganalisis pengaruh hanyutan genetik dan aliran gen terhadap frekuensi alel;\n- membuktikan perubahan frekuensi gen menggunakan hukum Hardy-Weinberg;\n- menjelaskan bukti-bukti evolusi dan teori evolusi modern.\n\n---\n\n## 1. Definisi dan Perkembangan Teori Evolusi\n**Evolusi** adalah perubahan makhluk hidup secara perlahan dalam waktu panjang. Contohnya evolusi kuda dari *Eohippus* seukuran kucing hingga *Equus* berukuran kuda modern. Evolusi yang menuju bentuk lebih kompleks disebut **progresif**, sedangkan evolusi menuju bentuk lebih sederhana atau kepunahan disebut **regresif**.\n\nSebelum Darwin, berkembang dua pandangan tentang asal-usul kehidupan.\n\n- **Abiogenesis (generatio spontanea)**: makhluk hidup muncul dari benda mati secara spontan. Paham ini didukung Aristoteles, Leeuwenhoek, dan Needham.\n- **Biogenesis**: makhluk hidup berasal dari makhluk hidup sebelumnya. Francesco Redi membuktikan bahwa belatung berasal dari telur lalat, Spallanzani menunjukkan bahwa kaldu steril tetap jernih bila tertutup rapat, dan Louis Pasteur menyempurnakannya dengan labu leher angsa.\n\nTeori **evolusi kimia** yang dikemukakan Harold Urey menyatakan bahwa senyawa $CH_4$, $NH_3$, $H_2$, dan $H_2O$ di atmosfer purba bereaksi dengan bantuan energi halilintar dan sinar kosmik membentuk senyawa organik sederhana. Stanley Miller membuktikannya di laboratorium dan memperoleh asam amino. Teori **endosimbiosis** menjelaskan bahwa sel eukariot terbentuk ketika prokariot purba masuk ke sel inang dan menjadi mitokondria atau kloroplas. Kehidupan juga diduga berpindah dari laut ke darat karena persaingan dan tekanan predator.\n\n**Lamarck** berpendapat bahwa makhluk hidup sederhana adalah nenek moyang makhluk kompleks, organ yang sering dipakai berkembang, organ yang tidak dipakai menyusut (**use and disuse**), dan sifat yang diperoleh selama hidup dapat diwariskan. Ia menjelaskan jerapah berleher panjang sebagai hasil kebiasaan menjangkau makanan.\n\n**Darwin** dan **Wallace** mengajukan **seleksi alam**. Menurut Darwin, jerapah berleher panjang dan pendek sudah ada sebagai variasi. Jerapah pendek tidak mampu bertahan saat makanan tinggi, sedangkan jerapah panjang bertahan dan mewariskan sifatnya. Pengamatan Darwin di Kepulauan Galapagos, terutama variasi paruh burung finch, menjadi dasar buku *The Origin of Species*. Wallace mengamati fauna Indonesia bagian barat dan timur yang dipisahkan **garis Wallace**. Perbedaan pandangan keduanya terletak pada **seleksi seksual**: Darwin menekankan daya tarik fenotip, sedangkan Wallace menilai fenotip tersebut menunjukkan kualitas fisik untuk seleksi alam.\n\n---\n\n## 2. Mekanisme Evolusi\nEvolusi terjadi karena perubahan frekuensi alel dalam populasi. Sumber variasi utama adalah **mutasi** dan rekombinasi gen. Variasi tersebut kemudian diseleksi oleh lingkungan.\n\n**Seleksi alam** bekerja langsung pada fenotip dan mengubah distribusi sifat dalam populasi.\n\n1. **Seleksi penstabilisasi** mempertahankan fenotip intermediet dan mengurangi varian ekstrem.\n2. **Seleksi direksional** menguntungkan satu varian ekstrem, misalnya kupu-kupu *Biston betularia* bersayap gelap setelah revolusi industri di Inggris.\n3. **Seleksi disruptif** menguntungkan kedua varian ekstrem dan mengurangi fenotip intermediet.\n\n**Seleksi buatan** dilakukan manusia dengan memilih sifat yang diinginkan, misalnya pada tanaman anggrek atau ternak.\n\n**Hanyutan genetik (genetic drift)** adalah perubahan frekuensi alel secara acak dari generasi ke generasi, terutama pada populasi kecil. Dua bentuknya adalah **efek pendiri (founder effect)**, ketika kelompok kecil memisah dan membentuk populasi baru dengan susunan gen berbeda, serta **efek leher botol (bottleneck effect)**, ketika populasi menurun drastis akibat bencana sehingga banyak alel hilang.\n\n**Aliran gen (gene flow)** adalah perpindahan alel masuk atau keluar populasi akibat migrasi individu fertil. Aliran gen cenderung mengurangi perbedaan genetik antarpopulasi.\n\n---\n\n## 3. Hukum Hardy-Weinberg\n**Populasi** adalah kelompok individu satu spesies yang menempati wilayah sama dan dapat saling kawin menghasilkan keturunan fertil. Total alel dalam populasi disebut **gene pool**.\n\nMenurut Hardy dan Weinberg, frekuensi alel dan genotip dalam populasi akan tetap dari generasi ke generasi jika memenuhi syarat berikut:\n\n1. populasi sangat besar;\n2. terisolasi dari populasi lain;\n3. tidak ada mutasi;\n4. perkawinan acak;\n5. tidak ada seleksi alam.\n\nPersamaan Hardy-Weinberg untuk satu pasang alel $A$ dan $a$ adalah:\n\n$$p + q = 1$$\n\n$$p^2 + 2pq + q^2 = 1$$\n\ndengan $p$ = frekuensi alel $A$, $q$ = frekuensi alel $a$, $p^2$ = frekuensi genotip $AA$, $2pq$ = frekuensi genotip $Aa$, dan $q^2$ = frekuensi genotip $aa$.\n\n**Contoh:** pada populasi 10.000 orang, frekuensi albino ($aa$) adalah $\\frac{1}{10.000} = 0{,}0001$. Maka $q^2 = 0{,}0001$, sehingga $q = \\sqrt{0{,}0001} = 0{,}01$ dan $p = 1 - 0{,}01 = 0{,}99$. Frekuensi pembawa heterozigot $Aa = 2pq = 2(0{,}99)(0{,}01) = 0{,}0198$. Jumlah pembawa diperkirakan $0{,}0198 \\times 10.000 = 198$ orang.\n\n---\n\n## 4. Bukti Evolusi dan Teori Modern\nBukti evolusi tidak berasal dari satu bidang saja.\n\n- **Fosil**: sisa makhluk hidup masa lampau yang dipelajari dalam paleontologi. Fosil kuda menunjukkan perubahan ukuran tubuh, panjang leher, bentuk gigi, dan struktur kaki.\n- **Homologi**: organ dengan bentuk asal sama tetapi fungsi berbeda, misalnya sayap burung homolog dengan tangan manusia. Sebaliknya, **analogi** adalah organ berbeda asal tetapi fungsinya sama, seperti sayap burung dan sayap serangga.\n- **Embriologi perbandingan**: embrio vertebrata memiliki kesamaan tahap awal perkembangan.\n- **Organ vestigial**: organ sisa yang tidak lagi berfungsi penuh pada manusia.\n- **Bukti molekuler**: semakin besar kemiripan DNA antarspesies, semakin dekat kekerabatannya. Hubungan ini digambarkan dalam pohon filogeni atau kladogram.\n\n**Neo-Darwinisme** menggabungkan seleksi alam Darwin dengan genetika Mendel, mutasi, dan genetika populasi. **Sintesis terpadu** menambahkan peran epigenetika, ekologi, dan biologi perkembangan, sehingga evolusi dipandang sebagai hasil interaksi gen, lingkungan, dan perilaku organisme.\n\n---\n\n## Ringkasan\n\n- Evolusi adalah perubahan makhluk hidup secara perlahan dalam waktu sangat panjang.\n- Abiogenesis dan biogenesis menjelaskan asal-usul kehidupan; teori evolusi kimia dan endosimbiosis melengkapinya.\n- Lamarck menekankan use and disuse, sedangkan Darwin dan Wallace menekankan seleksi alam atas variasi yang sudah ada.\n- Mekanisme evolusi meliputi mutasi, seleksi alam, hanyutan genetik, dan aliran gen.\n- Hukum Hardy-Weinberg menghitung frekuensi alel dan genotip pada populasi yang seimbang.\n- Fosil, homologi, embriologi, organ vestigial, dan kemiripan DNA menjadi bukti evolusi."
+  },
+  "questions": [
+    {
+      "source_id": "bio12-bab3-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "homologi",
+        "bukti evolusi"
+      ],
+      "question_text": "Sayap burung dan tangan manusia memiliki bentuk dasar yang sama, tetapi kini berfungsi berbeda. Hubungan organ seperti ini disebut ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "analogi"
+        },
+        {
+          "key": "B",
+          "text": "homologi"
+        },
+        {
+          "key": "C",
+          "text": "organ vestigial"
+        },
+        {
+          "key": "D",
+          "text": "konvergensi"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Perhatikan kata kunci \"bentuk asal sama\" dan \"fungsi berbeda\".",
+      "explanation": "Homologi adalah organ dengan bentuk asal sama tetapi mengalami perubahan struktur sehingga fungsinya berbeda. Analogi sebaliknya: asal berbeda, fungsi sama, seperti sayap burung dan sayap serangga."
+    },
+    {
+      "source_id": "bio12-bab3-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "teori darwin",
+        "seleksi alam"
+      ],
+      "question_text": "Menurut teori Darwin, jerapah berleher panjang muncul karena ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "leher jerapah memanjang karena terus-menerus dipakai menjangkau makanan"
+        },
+        {
+          "key": "B",
+          "text": "individu berleher panjang sudah ada sebagai variasi dan lebih mampu bertahan serta mewariskan sifatnya"
+        },
+        {
+          "key": "C",
+          "text": "lingkungan mengubah gen jerapah secara langsung"
+        },
+        {
+          "key": "D",
+          "text": "semua jerapah berubah menjadi berleher panjang pada waktu bersamaan"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Darwin menekankan variasi yang sudah ada, lalu seleksi alam memilih varian yang paling adaptif.",
+      "explanation": "Dalam populasi jerapah sudah terdapat variasi leher panjang dan pendek. Saat makanan berada tinggi, jerapah berleher panjang lebih mampu bertahan dan bereproduksi, sehingga sifatnya lebih banyak diwariskan."
+    },
+    {
+      "source_id": "bio12-bab3-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "hardy-weinberg",
+        "frekuensi alel"
+      ],
+      "question_text": "Dalam suatu populasi berjumlah 1.000 orang terdapat 90 orang albino ($aa$). Jika populasi berada dalam kesetimbangan Hardy-Weinberg, frekuensi alel $a$ adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0{,}09$"
+        },
+        {
+          "key": "B",
+          "text": "$0{,}30$"
+        },
+        {
+          "key": "C",
+          "text": "$0{,}70$"
+        },
+        {
+          "key": "D",
+          "text": "$0{,}90$"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Frekuensi albino merupakan $q^2$, bukan $q$. Ambil akar kuadratnya.",
+      "explanation": "Frekuensi albino $q^2 = \\frac{90}{1.000} = 0{,}09$. Karena $q^2 = 0{,}09$, maka $q = \\sqrt{0{,}09} = 0{,}30$."
+    },
+    {
+      "source_id": "bio12-bab3-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "hanyutan genetik",
+        "efek leher botol"
+      ],
+      "question_text": "Suatu populasi tumbuhan menurun drastis akibat kebakaran hutan sehingga frekuensi alelnya berubah secara acak. Peristiwa ini disebut ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "efek pendiri"
+        },
+        {
+          "key": "B",
+          "text": "efek leher botol"
+        },
+        {
+          "key": "C",
+          "text": "aliran gen"
+        },
+        {
+          "key": "D",
+          "text": "seleksi direksional"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Bencana menyebabkan populasi melewati penyempitan jumlah yang sangat drastis.",
+      "explanation": "Efek leher botol terjadi ketika populasi menurun besar-besaran akibat perubahan lingkungan mendadak. Individu yang selamat hanya membawa sebagian alel populasi awal, sehingga variasi genetik berkurang."
+    },
+    {
+      "source_id": "bio12-bab3-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "hardy-weinberg",
+        "frekuensi genotip",
+        "pembawa sifat"
+      ],
+      "question_text": "Pada populasi sebanyak 20.000 orang, frekuensi penderita albino ($aa$) adalah $\\frac{1}{10.000}$. Dengan kesetimbangan Hardy-Weinberg, jumlah orang normal yang menjadi pembawa (heterozigot) diperkirakan sebanyak ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$20\\ \\text{orang}$"
+        },
+        {
+          "key": "B",
+          "text": "$198\\ \\text{orang}$"
+        },
+        {
+          "key": "C",
+          "text": "$396\\ \\text{orang}$"
+        },
+        {
+          "key": "D",
+          "text": "$1.980\\ \\text{orang}$"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Hitung $q$, lalu $p$, kemudian gunakan frekuensi heterozigot $2pq$ dan kalikan dengan jumlah populasi.",
+      "explanation": "$q^2 = \\frac{1}{10.000} = 0{,}0001$, sehingga $q = 0{,}01$ dan $p = 0{,}99$. Frekuensi pembawa $2pq = 2(0{,}99)(0{,}01) = 0{,}0198$. Jumlah pembawa $= 0{,}0198 \\times 20.000 = 396$ orang."
+    }
+  ]
+}

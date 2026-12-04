@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_ii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Pecahan",
+    "slug": "sd-2-matematika-pecahan",
+    "kelas": 2,
+    "topic": "Pecahan",
+    "topic_code": "MTK2-BAB5",
+    "summary": "Menunjukkan setengah dari benda utuh, setengah dari kumpulan benda, dan seperempat dari benda utuh melalui kegiatan memotong dan mengelompokkan.",
+    "source": "Matematika untuk SD/MI Kelas II (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 5,
+    "status": "published",
+    "content": "# Pecahan\n\n## Tujuan Pembelajaran\n- Menunjukkan setengah dari benda utuh.\n- Menemukan setengah dari kumpulan benda.\n- Menunjukkan seperempat dari benda utuh.\n- Membedakan potongan yang sama besar dan yang tidak sama besar.\n\n---\n\n## 1. Membagi Sama Banyak\nKira mempunyai satu martabak manis. Ia ingin membagi martabak itu dengan Tika secara adil. Agar adil, martabak harus dipotong menjadi bagian-bagian yang **sama besar**.\n\nJika satu martabak dipotong menjadi dua bagian sama besar, setiap potongan bernilai **setengah**. Jika dipotong menjadi empat bagian sama besar, setiap potongan bernilai **seperempat**.\n\n## 2. Setengah dari Benda Utuh\nSetengah berarti satu benda utuh dibagi menjadi **dua bagian sama besar**. Setiap bagian disebut setengah.\n\nContoh setengah benda di sekitar kita:\n- setengah semangka,\n- setengah kue bolu,\n- setengah gelas air,\n- setengah sendok gula,\n- setengah lipatan kertas.\n\nKita dapat memotong lingkaran menjadi dua bagian sama besar. Hasilnya adalah setengah lingkaran. Kita juga dapat memotong segi empat menjadi dua bagian sama besar. Hasilnya adalah setengah segi empat.\n\nYang penting adalah kedua bagian harus **sama besar**. Jika satu segi empat dipotong menjadi dua bagian yang tidak sama besar, potongan itu **bukan** setengah.\n\n## 3. Menemukan Setengah dengan Melipat Kertas\nSetengah juga dapat ditunjukkan dengan melipat kertas. Langkahnya:\n1. Ambil selembar kertas.\n2. Lipat kertas menjadi dua bagian yang sama besar.\n3. Tunjukkan satu bagian dari lipatan.\n\nKertas dapat dilipat dengan beberapa cara, misalnya lipatan tegak atau lipatan mendatar. Setiap cara tetap menghasilkan dua bagian sama besar.\n\n## 4. Setengah dari Kumpulan Benda\nSetengah juga dapat dicari dari sekumpulan benda. Caranya, kelompokkan benda-benda itu menjadi **dua bagian sama banyak**.\n\nContoh: Malosi mempunyai $4$ kelereng. Ia memberikan setengah kepada Upe.\n- Bagi $4$ kelereng menjadi dua kelompok sama banyak.\n- Setiap kelompok berisi $2$ kelereng.\n\nJadi, setengah dari $4$ kelereng adalah $2$ kelereng.\n\nContoh lain: ada $6$ ikan di akuarium. Ikan akan dimasukkan ke dua tempat sama banyak.\n- Bagi $6$ ikan menjadi dua kelompok.\n- Setiap kelompok berisi $3$ ikan.\n\nJadi, setengah dari $6$ ikan adalah $3$ ikan.\n\nJika $6$ ikan dibagi menjadi kelompok berisi $4$ ikan dan $2$ ikan, pembagian itu tidak sama banyak. Kelompok seperti itu **bukan** setengah dari $6$ ikan.\n\n## 5. Seperempat dari Benda Utuh\nSeperempat berarti satu benda utuh dibagi menjadi **empat bagian sama besar**. Setiap bagian disebut seperempat.\n\nContoh: Kira mempunyai satu martabak. Ia ingin makan bersama Malosi, Upe, dan Tika. Martabak dipotong menjadi $4$ bagian sama besar. Setiap orang mendapat satu bagian, yaitu seperempat martabak.\n\nSeperempat dapat ditemukan dengan memotong benda dua kali:\n1. Potong benda menjadi dua bagian sama besar. Hasilnya setengah.\n2. Potong lagi setiap setengah bagian menjadi dua bagian sama besar.\n3. Hasilnya empat bagian sama besar, yaitu seperempat.\n\nContoh seperempat benda di sekitar kita:\n- seperempat apel,\n- seperempat kue bolu,\n- seperempat puding.\n\nJika satu apel dipotong menjadi dua bagian sama besar, satu bagiannya adalah setengah apel. Jika dipotong lagi menjadi empat bagian sama besar, satu bagiannya adalah seperempat apel.\n\n## 6. Membedakan Setengah, Seperempat, dan Bukan\nUntuk menentukan apakah suatu potongan menunjukkan setengah atau seperempat, perhatikan dua hal:\n- Banyak bagian: setengah berarti $2$ bagian, seperempat berarti $4$ bagian.\n- Ukuran bagian: semua bagian harus sama besar.\n\nContoh:\n- Kue dipotong menjadi $2$ bagian sama besar: setiap bagian setengah.\n- Kue dipotong menjadi $2$ bagian tidak sama besar: bukan setengah.\n- Kue dipotong menjadi $4$ bagian sama besar: setiap bagian seperempat.\n- Kue dipotong menjadi $4$ bagian tidak sama besar: bukan seperempat.\n\n---\n\n## Ringkasan\nSetengah adalah hasil membagi benda utuh menjadi dua bagian sama besar. Setengah dari kumpulan benda dicari dengan membagi benda menjadi dua kelompok sama banyak. Seperempat adalah hasil membagi benda utuh menjadi empat bagian sama besar. Bagian harus selalu sama besar agar dapat disebut setengah atau seperempat.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk2-bab5-q01",
+      "difficulty": 1,
+      "concept_tags": ["setengah", "kumpulan benda"],
+      "question_text": "Malosi mempunyai $4$ kelereng. Setengah dari kelereng Malosi adalah ...",
+      "options": [
+        {"key": "A", "text": "$1$ kelereng"},
+        {"key": "B", "text": "$2$ kelereng"},
+        {"key": "C", "text": "$3$ kelereng"},
+        {"key": "D", "text": "$4$ kelereng"}
+      ],
+      "correct_option": "B",
+      "hint": "Bagi $4$ kelereng menjadi dua kelompok sama banyak.",
+      "explanation": "$4$ kelereng dibagi menjadi dua kelompok sama banyak, masing-masing berisi $2$ kelereng."
+    },
+    {
+      "source_id": "mtk2-bab5-q02",
+      "difficulty": 1,
+      "concept_tags": ["seperempat"],
+      "question_text": "Seperempat berarti satu benda utuh dibagi menjadi ... bagian sama besar.",
+      "options": [
+        {"key": "A", "text": "$2$"},
+        {"key": "B", "text": "$3$"},
+        {"key": "C", "text": "$4$"},
+        {"key": "D", "text": "$5$"}
+      ],
+      "correct_option": "C",
+      "hint": "Perhatikan kata \"perempat\".",
+      "explanation": "Seperempat berarti benda utuh dibagi menjadi $4$ bagian yang sama besar."
+    },
+    {
+      "source_id": "mtk2-bab5-q03",
+      "difficulty": 2,
+      "concept_tags": ["setengah", "kumpulan benda"],
+      "question_text": "Tika mempunyai $10$ pensil. Setengah dari pensil Tika adalah ... pensil.",
+      "options": [
+        {"key": "A", "text": "$2$"},
+        {"key": "B", "text": "$4$"},
+        {"key": "C", "text": "$5$"},
+        {"key": "D", "text": "$10$"}
+      ],
+      "correct_option": "C",
+      "hint": "Bagi $10$ menjadi dua kelompok sama banyak.",
+      "explanation": "Setengah dari $10$ adalah $5$, karena $5 + 5 = 10$."
+    },
+    {
+      "source_id": "mtk2-bab5-q04",
+      "difficulty": 2,
+      "concept_tags": ["setengah", "sama besar"],
+      "question_text": "Satu martabak dipotong menjadi dua bagian, tetapi ukuran kedua potongan tidak sama besar. Potongan tersebut ...",
+      "options": [
+        {"key": "A", "text": "menunjukkan setengah"},
+        {"key": "B", "text": "menunjukkan seperempat"},
+        {"key": "C", "text": "bukan setengah"},
+        {"key": "D", "text": "sama dengan seperempat"}
+      ],
+      "correct_option": "C",
+      "hint": "Dua bagian harus sama besar untuk disebut setengah.",
+      "explanation": "Setengah hanya terbentuk jika benda dibagi menjadi dua bagian sama besar. Karena potongannya tidak sama besar, bukan setengah."
+    },
+    {
+      "source_id": "mtk2-bab5-q05",
+      "difficulty": 3,
+      "concept_tags": ["setengah", "soal cerita"],
+      "question_text": "Tika mempunyai $8$ pensil. Setengahnya diberikan kepada Lili. Kemudian Tika memberikan $1$ pensil kepada Upe. Sisa pensil Tika adalah ... pensil.",
+      "options": [
+        {"key": "A", "text": "$2$"},
+        {"key": "B", "text": "$3$"},
+        {"key": "C", "text": "$4$"},
+        {"key": "D", "text": "$5$"}
+      ],
+      "correct_option": "B",
+      "hint": "Cari setengah dari $8$ terlebih dahulu, lalu kurangi $1$.",
+      "explanation": "Setengah dari $8$ adalah $4$. Setelah memberikan $1$ pensil, sisa Tika $4 - 1 = 3$ pensil."
+    },
+    {
+      "source_id": "mtk2-bab5-q06",
+      "difficulty": 3,
+      "concept_tags": ["seperempat", "soal cerita"],
+      "question_text": "Ibu memotong satu kue menjadi $4$ bagian sama besar. Tika memakan $1$ bagian dan Lili memakan $1$ bagian. Sisa kue sekarang adalah ... bagian.",
+      "options": [
+        {"key": "A", "text": "$1$"},
+        {"key": "B", "text": "$2$"},
+        {"key": "C", "text": "$3$"},
+        {"key": "D", "text": "$4$"}
+      ],
+      "correct_option": "B",
+      "hint": "Kue mula-mula terdiri atas $4$ bagian. Hitung bagian yang dimakan.",
+      "explanation": "Kue terdiri atas $4$ bagian. Dua bagian dimakan, sehingga sisanya $4 - 2 = 2$ bagian."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_v",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Bilangan Cacah sampai 1.000.000",
+    "slug": "sd-5-matematika-bilangan-cacah-1000000",
+    "kelas": 5,
+    "topic": "Bilangan Cacah sampai 1.000.000",
+    "topic_code": "MTK5-BAB9",
+    "summary": "Membaca, menulis, membandingkan, dan menguraikan bilangan sampai 1.000.000 serta operasi hitungnya.",
+    "source": "Matematika untuk SD/MI Kelas V (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 9,
+    "status": "published",
+    "content": "# Bilangan Cacah sampai 1.000.000\n\n## Tujuan Pembelajaran\n- Membaca, menulis, dan menentukan nilai tempat bilangan sampai $1.000.000$.\n- Membandingkan, mengurutkan, dan melakukan operasi hitung.\n\n---\n\n## 1. Nilai Tempat\nTempat dari kanan: satuan, puluhan, ratusan, ribuan, puluh ribuan, ratus ribuan, jutaan.\n\nBilangan $354.827$ dibaca **tiga ratus lima puluh empat ribu delapan ratus dua puluh tujuh**.\n\n$$354.827 = 300.000 + 50.000 + 4.000 + 800 + 20 + 7$$\n\n## 2. Membandingkan\nBandingkan dari angka paling kiri. $450.000 > 449.999$.\n\n## 3. Pembulatan\nMembulatkan ke ratusan ribu terdekat: lihat angka puluh ribuan. $354.827 \\approx 400.000$ karena $5 \\ge 5$.\n\n## 4. Operasi\n- $250.000 + 175.000 = 425.000$\n- $1.000.000 - 342.000 = 658.000$\n\n---\n\n## Ringkasan\nNilai tempat diperluas sampai ratus ribuan dan jutaan. Cara membaca, membandingkan, dan menghitung sama seperti bilangan yang lebih kecil.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk5-bab9-q01",
+      "difficulty": 1,
+      "concept_tags": ["nilai tempat"],
+      "question_text": "Nilai angka $5$ pada bilangan $354.827$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$5.000$"},
+        {"key": "B", "text": "$50.000$"},
+        {"key": "C", "text": "$500.000$"},
+        {"key": "D", "text": "$500$"}
+      ],
+      "correct_option": "B",
+      "hint": "Angka 5 ada di tempat puluh ribuan.",
+      "explanation": "Angka $5$ berada di puluh ribuan, nilainya $50.000$."
+    },
+    {
+      "source_id": "mtk5-bab9-q02",
+      "difficulty": 1,
+      "concept_tags": ["membaca bilangan"],
+      "question_text": "Bilangan $605.040$ dibaca ...",
+      "options": [
+        {"key": "A", "text": "enam ratus lima ribu empat puluh"},
+        {"key": "B", "text": "enam ratus lima puluh ribu empat puluh"},
+        {"key": "C", "text": "enam puluh ribu lima ratus empat puluh"},
+        {"key": "D", "text": "enam ratus lima ribu empat ratus"}
+      ],
+      "correct_option": "A",
+      "hint": "Pisahkan menjadi $605$ ribu dan $040$.",
+      "explanation": "$605$ ribu dan $40$ dibaca enam ratus lima ribu empat puluh."
+    },
+    {
+      "source_id": "mtk5-bab9-q03",
+      "difficulty": 1,
+      "concept_tags": ["membandingkan"],
+      "question_text": "Tanda yang tepat untuk $450.000 \\ldots 449.999$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$<$"},
+        {"key": "B", "text": "$>$"},
+        {"key": "C", "text": "$=$"},
+        {"key": "D", "text": "$\\leq$"}
+      ],
+      "correct_option": "B",
+      "hint": "Bandingkan angka dari kiri.",
+      "explanation": "Ribuan $50 > 49$, sehingga $450.000 > 449.999$."
+    },
+    {
+      "source_id": "mtk5-bab9-q04",
+      "difficulty": 2,
+      "concept_tags": ["penjumlahan"],
+      "question_text": "Hasil dari $250.000 + 175.000$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$415.000$"},
+        {"key": "B", "text": "$425.000$"},
+        {"key": "C", "text": "$435.000$"},
+        {"key": "D", "text": "$525.000$"}
+      ],
+      "correct_option": "B",
+      "hint": "Jumlahkan ratusan ribu dan puluh ribunya.",
+      "explanation": "$250.000 + 175.000 = 425.000$."
+    },
+    {
+      "source_id": "mtk5-bab9-q05",
+      "difficulty": 2,
+      "concept_tags": ["pengurangan"],
+      "question_text": "Hasil dari $1.000.000 - 342.000$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$658.000$"},
+        {"key": "B", "text": "$668.000$"},
+        {"key": "C", "text": "$758.000$"},
+        {"key": "D", "text": "$642.000$"}
+      ],
+      "correct_option": "A",
+      "hint": "Kurangi dengan meminjam.",
+      "explanation": "$1.000.000 - 342.000 = 658.000$."
+    },
+    {
+      "source_id": "mtk5-bab9-q06",
+      "difficulty": 3,
+      "concept_tags": ["pembulatan"],
+      "question_text": "Bilangan $354.827$ dibulatkan ke ratusan ribu terdekat menjadi ...",
+      "options": [
+        {"key": "A", "text": "$300.000$"},
+        {"key": "B", "text": "$350.000$"},
+        {"key": "C", "text": "$400.000$"},
+        {"key": "D", "text": "$355.000$"}
+      ],
+      "correct_option": "C",
+      "hint": "Lihat angka puluh ribuan: $5$ atau lebih dibulatkan ke atas.",
+      "explanation": "Puluh ribuan $5$, maka dibulatkan ke atas menjadi $400.000$."
+    }
+  ]
+}

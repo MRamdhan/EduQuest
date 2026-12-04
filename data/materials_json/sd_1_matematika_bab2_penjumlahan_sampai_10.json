@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_i",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Penjumlahan sampai dengan 10",
+    "slug": "sd-1-matematika-penjumlahan-sampai-10",
+    "kelas": 1,
+    "topic": "Penjumlahan sampai dengan 10",
+    "topic_code": "MTK1-BAB2",
+    "summary": "Mengenal cerita penjumlahan dan simbol $+$, menjumlahkan sampai dengan $10$ dengan pasangan bilangan, menghitung maju, penjumlahan berulang, serta menyelesaikan soal cerita.",
+    "source": "Matematika untuk SD/MI Kelas I (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 2,
+    "status": "published",
+    "content": "# Penjumlahan sampai dengan 10\n\n## Tujuan Pembelajaran\n- Memahami arti penjumlahan sebagai penggabungan dua kelompok benda.\n- Menulis dan membaca operasi penjumlahan dengan simbol $+$.\n- Melakukan penjumlahan sampai dengan $10$ dengan berbagai cara.\n- Menemukan pasangan bilangan yang hasilnya $10$.\n- Menyelesaikan soal cerita penjumlahan dengan benar.\n\n---\n\n## 1. Cerita Penjumlahan\nMenjumlahkan berarti menggabungkan dua kelompok benda atau lebih menjadi satu kelompok. Hasil penggabungan disebut jumlah.\n\nContoh: Ada $4$ anak bermain lompat tali. Datang lagi $2$ anak. Sekarang semua anak bermain bersama. Operasi penjumlahannya ditulis:\n\n$$4 + 2 = 6$$\n\nDibaca: empat ditambah dua hasilnya adalah enam. Simbol $+$ disebut tanda penjumlahan.\n\nContoh lain, ada $3$ pensil merah dan $4$ pensil biru. Jika digabungkan, semuanya ada $7$ pensil. Operasi penjumlahannya adalah $3 + 4 = 7$, dibaca tiga ditambah empat hasilnya tujuh.\n\n## 2. Berbagai Cara Melakukan Penjumlahan\n### a. Pasangan Bilangan\nSetiap bilangan dapat dianggap sebagai gabungan dua bilangan bagian. Jika $3$ dan $2$ digabungkan, hasilnya $5$. Jadi, $3 + 2 = 5$ dan $2 + 3 = 5$.\n\nContoh lain, $4$ kupu-kupu kuning dan $1$ kupu-kupu merah digabungkan menjadi $5$ kupu-kupu. Operasi penjumlahannya $4 + 1 = 5$ atau $1 + 4 = 5$.\n\n### b. Menghitung Maju\nPenjumlahan dapat dilakukan dengan menghitung maju dari bilangan pertama. Contoh: $5 + 3$. Mulai dari $5$, lalu hitung maju tiga langkah: $6, 7, 8$. Jadi, $5 + 3 = 8$.\n\nContoh lain: $1 + 2$. Mulai dari $1$, lalu hitung maju dua langkah: $2, 3$. Jadi, $1 + 2 = 3$.\n\n### c. Penjumlahan Berulang\nPenjumlahan berulang adalah menjumlahkan bilangan yang sama.\n\n| Operasi | Hasil |\n|---|---|\n| $1 + 1$ | $2$ |\n| $2 + 2$ | $4$ |\n| $3 + 3$ | $6$ |\n| $4 + 4$ | $8$ |\n| $5 + 5$ | $10$ |\n\n### d. Penjumlahan yang Hasilnya 10\nPasangan bilangan berikut jika digabungkan hasilnya $10$:\n\n- $9 + 1 = 10$ dan $1 + 9 = 10$\n- $8 + 2 = 10$ dan $2 + 8 = 10$\n- $7 + 3 = 10$ dan $3 + 7 = 10$\n- $6 + 4 = 10$ dan $4 + 6 = 10$\n- $5 + 5 = 10$\n\n## 3. Soal Cerita Penjumlahan\nLangkah menyelesaikan soal cerita penjumlahan:\n1. Baca cerita dengan teliti.\n2. Temukan banyak benda pada setiap kelompok.\n3. Tulis operasi penjumlahannya.\n4. Hitung hasilnya.\n5. Tulis jawaban dengan lengkap.\n\nContoh: Ada $4$ burung di pohon. Datang lagi $2$ burung. Berapa jumlah semua burung?\n\nPenyelesaian: $4 + 2 = 6$. Jadi, semuanya ada $6$ burung.\n\nContoh lain: Di dalam kelas ada $5$ siswa. Datang lagi $3$ siswa. Jumlah semua siswa sekarang adalah $5 + 3 = 8$ siswa.\n\nSoal cerita juga dapat memakai benda lain. Ada $3$ sepeda dan $1$ becak. Jumlah semua kendaraan adalah $3 + 1 = 4$ kendaraan. Jika dihitung rodanya, tiga sepeda mempunyai $6$ roda dan satu becak mempunyai $3$ roda. Semua roda berjumlah $6 + 3 = 9$ roda.\n\n## Ringkasan\nPenjumlahan menggabungkan dua kelompok benda dan ditulis dengan simbol $+$. Penjumlahan sampai dengan $10$ dapat dilakukan dengan pasangan bilangan, menghitung maju, penjumlahan berulang, atau mengingat pasangan bilangan yang hasilnya $10$. Soal cerita diselesaikan dengan menulis operasi penjumlahan, menghitung, lalu menuliskan jawabannya.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk1-bab2-q01",
+      "difficulty": 1,
+      "concept_tags": ["penjumlahan"],
+      "question_text": "Hasil dari $4 + 2$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$5$"},
+        {"key": "B", "text": "$6$"},
+        {"key": "C", "text": "$7$"},
+        {"key": "D", "text": "$4$"}
+      ],
+      "correct_option": "B",
+      "hint": "Gabungkan $4$ benda dengan $2$ benda, lalu hitung semuanya.",
+      "explanation": "$4$ ditambah $2$ sama dengan $6$."
+    },
+    {
+      "source_id": "mtk1-bab2-q02",
+      "difficulty": 1,
+      "concept_tags": ["simbol penjumlahan"],
+      "question_text": "Simbol untuk operasi penjumlahan adalah ...",
+      "options": [
+        {"key": "A", "text": "$+$"},
+        {"key": "B", "text": "$-$"},
+        {"key": "C", "text": "$=$"},
+        {"key": "D", "text": "$\\times$"}
+      ],
+      "correct_option": "A",
+      "hint": "Simbol ini dibaca ditambah.",
+      "explanation": "Penjumlahan ditulis dengan simbol $+$ yang dibaca ditambah."
+    },
+    {
+      "source_id": "mtk1-bab2-q03",
+      "difficulty": 2,
+      "concept_tags": ["menghitung maju"],
+      "question_text": "Dengan menghitung maju dari $5$, hasil $5 + 3$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$7$"},
+        {"key": "B", "text": "$8$"},
+        {"key": "C", "text": "$9$"},
+        {"key": "D", "text": "$6$"}
+      ],
+      "correct_option": "B",
+      "hint": "Setelah $5$, hitung maju tiga langkah: $6, 7, \\ldots$",
+      "explanation": "Dari $5$ melangkah maju tiga kali: $6, 7, 8$. Jadi, $5 + 3 = 8$."
+    },
+    {
+      "source_id": "mtk1-bab2-q04",
+      "difficulty": 2,
+      "concept_tags": ["pasangan bilangan 10"],
+      "question_text": "Bilangan yang tepat untuk melengkapi $8 + \\ldots = 10$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$1$"},
+        {"key": "B", "text": "$2$"},
+        {"key": "C", "text": "$3$"},
+        {"key": "D", "text": "$4$"}
+      ],
+      "correct_option": "B",
+      "hint": "Ingat pasangan bilangan yang hasilnya $10$.",
+      "explanation": "$8$ dan $2$ jika digabungkan menjadi $10$."
+    },
+    {
+      "source_id": "mtk1-bab2-q05",
+      "difficulty": 3,
+      "concept_tags": ["soal cerita", "penjumlahan"],
+      "question_text": "Ada $3$ sepeda dan $1$ becak. Setiap sepeda mempunyai $2$ roda. Becak mempunyai $3$ roda. Berapa jumlah semua roda?",
+      "options": [
+        {"key": "A", "text": "$5$"},
+        {"key": "B", "text": "$7$"},
+        {"key": "C", "text": "$9$"},
+        {"key": "D", "text": "$10$"}
+      ],
+      "correct_option": "C",
+      "hint": "Tiga sepeda berarti $2 + 2 + 2$ roda, lalu tambahkan roda becak.",
+      "explanation": "Roda sepeda $2 + 2 + 2 = 6$. Roda becak $3$. Semua roda $6 + 3 = 9$."
+    },
+    {
+      "source_id": "mtk1-bab2-q06",
+      "difficulty": 3,
+      "concept_tags": ["penjumlahan", "bilangan yang hilang"],
+      "question_text": "Bilangan yang tepat untuk melengkapi $4 + \\ldots = 9$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$3$"},
+        {"key": "B", "text": "$4$"},
+        {"key": "C", "text": "$5$"},
+        {"key": "D", "text": "$6$"}
+      ],
+      "correct_option": "C",
+      "hint": "Cari bilangan yang jika ditambah $4$ hasilnya $9$.",
+      "explanation": "$4 + 5 = 9$, sehingga bilangan yang tepat adalah $5$."
+    }
+  ]
+}

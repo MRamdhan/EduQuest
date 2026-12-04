@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_viii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Manfaat Gelombang dan Cahaya bagi Manusia",
+    "slug": "smp-8-ipa-gelombang-dan-cahaya",
+    "kelas": 8,
+    "topic": "Gelombang dan Cahaya",
+    "topic_code": "IPA8-BAB5",
+    "summary": "Memahami jenis dan sifat gelombang, hubungan frekuensi, periode, dan cepat rambat, serta sifat cahaya dan alat optik.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas VIII (Edisi Revisi, Kemendikbudristek 2024)",
+    "estimated_minutes": 20,
+    "order": 5,
+    "status": "published",
+    "content": "# Gelombang dan Cahaya\n\n## Tujuan Pembelajaran\n- Membedakan jenis-jenis gelombang.\n- Menghitung frekuensi, periode, panjang gelombang, dan cepat rambat.\n- Menjelaskan sifat-sifat cahaya.\n- Menjelaskan cara kerja alat optik.\n\n---\n\n## 1. Gelombang\nGelombang adalah getaran yang merambat dan membawa energi tanpa memindahkan medium secara permanen.\n\nBerdasarkan mediumnya:\n- **Gelombang mekanik** memerlukan medium, contohnya gelombang bunyi dan gelombang air.\n- **Gelombang elektromagnetik** tidak memerlukan medium, contohnya cahaya dan gelombang radio.\n\nBerdasarkan arah getarnya:\n- **Gelombang transversal** arah getarnya tegak lurus arah rambat, contohnya gelombang pada tali.\n- **Gelombang longitudinal** arah getarnya sejajar arah rambat, contohnya gelombang bunyi.\n\n## 2. Besaran Gelombang\n- **Panjang gelombang** ($\\lambda$) adalah jarak satu gelombang penuh.\n- **Periode** ($T$) adalah waktu satu gelombang penuh.\n- **Frekuensi** ($f$) adalah banyak gelombang per detik, satuannya hertz (Hz).\n\nHubungan periode dan frekuensi:\n\n$$f = \\frac{1}{T} \\qquad T = \\frac{1}{f}$$\n\nCepat rambat gelombang:\n\n$$v = \\lambda f = \\frac{\\lambda}{T}$$\n\nContoh: gelombang dengan panjang $2$ m dan frekuensi $5$ Hz memiliki cepat rambat $v = 2 \\times 5 = 10$ m/s.\n\n## 3. Bunyi\nBunyi adalah gelombang longitudinal yang memerlukan medium. Bunyi dapat merambat melalui zat padat, cair, dan gas, tetapi tidak dapat merambat di ruang hampa. Tinggi rendah bunyi ditentukan frekuensi, sedangkan kuat lemah bunyi ditentukan amplitudo.\n\n## 4. Sifat-Sifat Cahaya\nCahaya adalah gelombang elektromagnetik yang dapat dilihat mata. Sifat cahaya:\n- Merambat lurus.\n- Dapat dipantulkan (refleksi).\n- Dapat dibiaskan (refraksi) saat melewati medium berbeda.\n- Dapat diuraikan menjadi warna-warna (dispersi).\n- Merambat tanpa medium.\n\nPemantulan pada cermin datar menghasilkan bayangan yang sama besar dan berkebalikan. Cermin cekung mengumpulkan cahaya, sedangkan cermin cembung menyebarkan cahaya.\n\n## 5. Lensa dan Alat Optik\nLensa cembung bersifat mengumpulkan cahaya (konvergen). Lensa cekung bersifat menyebarkan cahaya (divergen).\n\nAlat optik memanfaatkan sifat cahaya dan lensa:\n- **Mata** memiliki lensa yang memfokuskan cahaya ke retina.\n- **Kacamata** membantu mata rabun jauh atau rabun dekat.\n- **Lup** memperbesar benda kecil.\n- **Mikroskop** melihat objek sangat kecil.\n- **Teleskop** melihat benda jauh.\n- **Kamera** merekam bayangan pada sensor atau film.\n\n---\n\n## Ringkasan\nGelombang membawa energi dan dibedakan berdasarkan medium serta arah getarnya. Frekuensi, periode, panjang gelombang, dan cepat rambat saling berhubungan. Cahaya memiliki sifat merambat lurus, dipantulkan, dibiaskan, dan diuraikan. Alat optik memanfaatkan lensa dan sifat cahaya.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa8-bab5-q01",
+      "difficulty": 1,
+      "concept_tags": ["jenis gelombang"],
+      "question_text": "Gelombang yang arah getarnya tegak lurus terhadap arah rambat disebut gelombang ...",
+      "options": [
+        {"key": "A", "text": "longitudinal"},
+        {"key": "B", "text": "transversal"},
+        {"key": "C", "text": "elektromagnetik"},
+        {"key": "D", "text": "bunyi"}
+      ],
+      "correct_option": "B",
+      "hint": "Contohnya gelombang pada tali.",
+      "explanation": "Gelombang transversal memiliki arah getar tegak lurus arah rambat."
+    },
+    {
+      "source_id": "ipa8-bab5-q02",
+      "difficulty": 1,
+      "concept_tags": ["sifat cahaya"],
+      "question_text": "Cahaya dapat merambat tanpa memerlukan medium karena merupakan gelombang ...",
+      "options": [
+        {"key": "A", "text": "mekanik"},
+        {"key": "B", "text": "longitudinal"},
+        {"key": "C", "text": "elektromagnetik"},
+        {"key": "D", "text": "bunyi"}
+      ],
+      "correct_option": "C",
+      "hint": "Cahaya termasuk gelombang elektromagnetik.",
+      "explanation": "Cahaya adalah gelombang elektromagnetik sehingga tidak memerlukan medium."
+    },
+    {
+      "source_id": "ipa8-bab5-q03",
+      "difficulty": 2,
+      "concept_tags": ["cepat rambat gelombang"],
+      "question_text": "Gelombang dengan panjang gelombang $2$ m dan frekuensi $5$ Hz memiliki cepat rambat ...",
+      "options": [
+        {"key": "A", "text": "$2{,}5$ m/s"},
+        {"key": "B", "text": "$7$ m/s"},
+        {"key": "C", "text": "$10$ m/s"},
+        {"key": "D", "text": "$20$ m/s"}
+      ],
+      "correct_option": "C",
+      "hint": "$v = \\lambda f$.",
+      "explanation": "$v = 2 \\times 5 = 10$ m/s."
+    },
+    {
+      "source_id": "ipa8-bab5-q04",
+      "difficulty": 2,
+      "concept_tags": ["lensa"],
+      "question_text": "Lensa yang bersifat mengumpulkan cahaya adalah lensa ...",
+      "options": [
+        {"key": "A", "text": "cekung"},
+        {"key": "B", "text": "cembung"},
+        {"key": "C", "text": "datar"},
+        {"key": "D", "text": "silindris"}
+      ],
+      "correct_option": "B",
+      "hint": "Lensa ini disebut juga lensa konvergen.",
+      "explanation": "Lensa cembung mengumpulkan cahaya (konvergen)."
+    },
+    {
+      "source_id": "ipa8-bab5-q05",
+      "difficulty": 3,
+      "concept_tags": ["periode dan frekuensi"],
+      "question_text": "Sebuah gelombang memiliki periode $0{,}2$ s. Frekuensinya adalah ...",
+      "options": [
+        {"key": "A", "text": "$0{,}2$ Hz"},
+        {"key": "B", "text": "$2$ Hz"},
+        {"key": "C", "text": "$5$ Hz"},
+        {"key": "D", "text": "$20$ Hz"}
+      ],
+      "correct_option": "C",
+      "hint": "$f = 1/T$.",
+      "explanation": "$f = 1 / 0{,}2 = 5$ Hz."
+    },
+    {
+      "source_id": "ipa8-bab5-q06",
+      "difficulty": 3,
+      "concept_tags": ["alat optik"],
+      "question_text": "Alat optik yang digunakan untuk melihat benda sangat kecil adalah ...",
+      "options": [
+        {"key": "A", "text": "teleskop"},
+        {"key": "B", "text": "mikroskop"},
+        {"key": "C", "text": "kamera"},
+        {"key": "D", "text": "periskop"}
+      ],
+      "correct_option": "B",
+      "hint": "Alat ini menggunakan dua lensa cembung.",
+      "explanation": "Mikroskop digunakan untuk mengamati objek yang sangat kecil."
+    }
+  ]
+}

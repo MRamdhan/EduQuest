@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_i",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Mengenal Bentuk",
+    "slug": "sd-1-matematika-mengenal-bentuk",
+    "kelas": 1,
+    "topic": "Mengenal Bentuk",
+    "topic_code": "MTK1-BAB4",
+    "summary": "Mengenal bentuk lengkung, segitiga, dan segi empat pada benda di sekitar, mengelompokkan benda berdasarkan bentuk, warna, dan ukuran, serta menyusun dan mengurai bentuk bangun.",
+    "source": "Matematika untuk SD/MI Kelas I (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 4,
+    "status": "published",
+    "content": "# Mengenal Bentuk\n\n## Tujuan Pembelajaran\n- Mendeskripsikan benda berdasarkan bentuknya.\n- Mengenal bentuk lengkung, segitiga, dan segi empat.\n- Mengelompokkan benda berdasarkan bentuk, warna, dan ukuran.\n- Menyusun dan mengurai bentuk bangun menjadi bentuk baru.\n\n---\n\n## 1. Mendeskripsikan Benda Berdasarkan Bentuk\nBenda di sekitar kita memiliki bentuk yang berbeda-beda. Kita dapat mengenali bentuk benda dengan melihat garis tepinya.\n\nAda tiga bentuk yang dipelajari, yaitu:\n- **Bentuk lengkung**, yaitu bentuk yang garis tepinya melengkung. Contohnya jam dinding, telur, piring, melon, dan semangka.\n- **Segitiga**, yaitu bentuk yang memiliki tiga sisi. Contohnya penggaris segitiga, kue lupis, dan kue risol.\n- **Segi empat**, yaitu bentuk yang memiliki empat sisi. Contohnya jendela, pintu, bingkai foto, dan buku.\n\nBentuk-bentuk tersebut dapat ditemukan di rumah, di sekolah, dan di taman. Kita dapat mengamati benda, lalu menyebutkan bentuknya.\n\nContoh: Buku berbentuk segi empat. Piring berbentuk lengkung. Penggaris segitiga berbentuk segitiga.\n\n## 2. Mengelompokkan Benda\nBenda dapat dikelompokkan dengan beberapa cara. Pengelompokan dilakukan berdasarkan ciri yang sama.\n\n### a. Berdasarkan Bentuk\nSemua benda yang berbentuk segi empat dimasukkan ke dalam satu kelompok. Benda berbentuk segitiga dimasukkan ke kelompok lain. Benda berbentuk lengkung dimasukkan ke kelompok lainnya lagi.\n\nContoh: Jendela, pintu, dan buku masuk kelompok segi empat. Piring, telur, dan jam dinding masuk kelompok bentuk lengkung.\n\n### b. Berdasarkan Warna\nBenda juga dapat dikelompokkan berdasarkan warnanya. Contohnya, kelompok benda berwarna merah, kelompok benda berwarna kuning, dan kelompok benda berwarna hijau.\n\n### c. Berdasarkan Ukuran\nBenda dapat dikelompokkan menjadi benda besar dan benda kecil. Contohnya, bola besar dimasukkan ke kelompok besar, sedangkan bola kecil dimasukkan ke kelompok kecil.\n\nSatu benda dapat masuk ke kelompok yang berbeda, tergantung ciri yang digunakan. Sebuah bola merah yang besar dapat masuk kelompok warna merah, kelompok benda besar, atau kelompok bentuk lengkung.\n\n## 3. Menyusun dan Mengurai Bentuk Bangun\nBeberapa bentuk bangun dapat digabungkan menjadi bentuk baru. Bentuk baru juga dapat diuraikan kembali menjadi bentuk-bentuk penyusunnya.\n\nContoh:\n- Dua segitiga yang sama besar dapat digabungkan menjadi bentuk segi empat.\n- Dua segitiga yang sama besar juga dapat digabungkan menjadi segitiga yang lebih besar.\n\nBenda di sekitar dapat tersusun dari beberapa bentuk. Contohnya, gambar kereta mainan dapat disusun dari segi empat, segitiga, dan bentuk lengkung. Bagian badan kereta dapat berbentuk segi empat, bagian atap berbentuk segitiga, dan roda berbentuk lengkung.\n\nKita juga dapat membuat bentuk dengan lidi atau sedotan yang sama panjang. Lidi disusun menjadi segitiga atau segi empat. Dari bentuk-bentuk sederhana itu, kita dapat membuat gambar yang menarik.\n\n## Ringkasan\nBenda di sekitar memiliki bentuk lengkung, segitiga, atau segi empat. Benda dapat dikelompokkan berdasarkan bentuk, warna, dan ukuran. Beberapa bentuk bangun dapat digabungkan menjadi bentuk baru, dan bentuk baru dapat diuraikan kembali menjadi bentuk penyusunnya.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk1-bab4-q01",
+      "difficulty": 1,
+      "concept_tags": ["bentuk lengkung"],
+      "question_text": "Piring termasuk benda berbentuk ...",
+      "options": [
+        {"key": "A", "text": "segitiga"},
+        {"key": "B", "text": "segi empat"},
+        {"key": "C", "text": "bentuk lengkung"},
+        {"key": "D", "text": "kubus"}
+      ],
+      "correct_option": "C",
+      "hint": "Garis tepi piring berbentuk melengkung.",
+      "explanation": "Piring memiliki garis tepi melengkung, sehingga termasuk bentuk lengkung."
+    },
+    {
+      "source_id": "mtk1-bab4-q02",
+      "difficulty": 1,
+      "concept_tags": ["segitiga"],
+      "question_text": "Segitiga memiliki ... sisi.",
+      "options": [
+        {"key": "A", "text": "$2$"},
+        {"key": "B", "text": "$3$"},
+        {"key": "C", "text": "$4$"},
+        {"key": "D", "text": "$5$"}
+      ],
+      "correct_option": "B",
+      "hint": "Kata segitiga berkaitan dengan bilangan tiga.",
+      "explanation": "Segitiga memiliki tiga sisi."
+    },
+    {
+      "source_id": "mtk1-bab4-q03",
+      "difficulty": 2,
+      "concept_tags": ["segi empat"],
+      "question_text": "Buku berbentuk ...",
+      "options": [
+        {"key": "A", "text": "segitiga"},
+        {"key": "B", "text": "segi empat"},
+        {"key": "C", "text": "bentuk lengkung"},
+        {"key": "D", "text": "lingkaran"}
+      ],
+      "correct_option": "B",
+      "hint": "Amati sisi-sisi pada buku.",
+      "explanation": "Buku memiliki empat sisi, sehingga berbentuk segi empat."
+    },
+    {
+      "source_id": "mtk1-bab4-q04",
+      "difficulty": 2,
+      "concept_tags": ["mengelompokkan benda"],
+      "question_text": "Benda berikut yang termasuk bentuk lengkung adalah ...",
+      "options": [
+        {"key": "A", "text": "penggaris segitiga"},
+        {"key": "B", "text": "jendela"},
+        {"key": "C", "text": "telur"},
+        {"key": "D", "text": "buku"}
+      ],
+      "correct_option": "C",
+      "hint": "Cari benda yang garis tepinya melengkung.",
+      "explanation": "Telur berbentuk lengkung. Penggaris segitiga berbentuk segitiga, sedangkan jendela dan buku berbentuk segi empat."
+    },
+    {
+      "source_id": "mtk1-bab4-q05",
+      "difficulty": 3,
+      "concept_tags": ["menyusun bentuk"],
+      "question_text": "Gambar kereta mainan disusun dari segi empat, segitiga, dan ...",
+      "options": [
+        {"key": "A", "text": "buku"},
+        {"key": "B", "text": "jendela"},
+        {"key": "C", "text": "penggaris segitiga"},
+        {"key": "D", "text": "bentuk lengkung"}
+      ],
+      "correct_option": "D",
+      "hint": "Bagian roda kereta berbentuk melengkung.",
+      "explanation": "Kereta mainan disusun dari segi empat, segitiga, dan bentuk lengkung pada bagian roda."
+    },
+    {
+      "source_id": "mtk1-bab4-q06",
+      "difficulty": 3,
+      "concept_tags": ["mengelompokkan berdasarkan warna", "soal cerita"],
+      "question_text": "Tika mempunyai $5$ bola merah besar, $3$ bola merah kecil, dan $2$ bola biru besar. Jika bola dikelompokkan berdasarkan warna, berapa banyak bola merah?",
+      "options": [
+        {"key": "A", "text": "$3$"},
+        {"key": "B", "text": "$5$"},
+        {"key": "C", "text": "$8$"},
+        {"key": "D", "text": "$10$"}
+      ],
+      "correct_option": "C",
+      "hint": "Gabungkan semua bola berwarna merah, baik yang besar maupun yang kecil.",
+      "explanation": "Bola merah ada $5$ bola besar dan $3$ bola kecil. Jumlahnya $5 + 3 = 8$ bola."
+    }
+  ]
+}

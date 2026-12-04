@@ -1,0 +1,111 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Informatika",
+  "source_dataset": "kemendikbud_bs_xii_informatika",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Informatika Sekarang dan Masa Depan",
+    "slug": "sma-12-informatika-sekarang-dan-masa-depan",
+    "kelas": 12,
+    "topic": "Informatika Sekarang dan Masa Depan",
+    "topic_code": "INF12-BAB1",
+    "summary": "Memahami informatika, literasi digital, Revolusi Industri 4.0, Internet of Things, Big Data, Artificial Intelligence, dan cloud computing.",
+    "source": "Informatika untuk SMA/MA/SMK/MAK Kelas XII (Kemendikbudristek 2022)",
+    "estimated_minutes": 20,
+    "order": 1,
+    "status": "published",
+    "content": "# Informatika Sekarang dan Masa Depan\n\n## Tujuan Pembelajaran\n- Menjelaskan pengertian informatika dan literasi digital.\n- Menjelaskan perkembangan Revolusi Industri 4.0.\n- Menjelaskan Internet of Things, Big Data, Artificial Intelligence, dan cloud computing.\n- Menunjukkan manfaat dan tantangan teknologi informatika.\n\n---\n\n## 1. Informatika\nInformatika adalah ilmu yang mempelajari pengolahan informasi dengan komputer, meliputi perangkat keras, perangkat lunak, jaringan, data, dan manusia. Informatika membantu menyelesaikan masalah secara efektif dan efisien.\n\nInformatika mencakup bidang berpikir komputasional, sistem komputer, jaringan komputer, analisis data, algoritma pemrograman, dampak sosial, dan praktik lintas bidang.\n\n## 2. Literasi Digital\nLiterasi digital adalah kecakapan menggunakan teknologi digital secara cerdas, kreatif, dan bertanggung jawab. Cakupannya meliputi:\n- **Digital skills**: kemampuan menggunakan perangkat dan aplikasi.\n- **Digital culture**: memahami budaya digital dan identitas digital.\n- **Digital ethics**: berperilaku etis di ruang digital.\n- **Digital safety**: menjaga keamanan diri dan data pribadi.\n\nLiterasi digital penting agar pengguna tidak hanya terampil, tetapi juga bijak dan aman dalam berteknologi.\n\n## 3. Revolusi Industri 4.0\nRevolusi Industri 4.0 menggabungkan teknologi digital, fisik, dan biologis. Teknologi pendorongnya antara lain Internet of Things, Big Data, Artificial Intelligence, cloud computing, robotika, dan cetak 3D.\n\nRevolusi ini mengubah cara bekerja, belajar, berkomunikasi, dan berbisnis. Di sisi lain, muncul tantangan seperti perubahan jenis pekerjaan, kebutuhan keterampilan baru, dan kesenjangan digital.\n\n## 4. Internet of Things (IoT)\nIoT adalah jaringan perangkat fisik yang terhubung ke internet dan dapat saling bertukar data. Contohnya sensor suhu, kamera keamanan pintar, jam tangan pintar, dan rumah pintar.\n\nIoT memungkinkan pemantauan dan pengendalian jarak jauh. Tantangannya adalah keamanan data, privasi, dan ketergantungan pada koneksi internet.\n\n## 5. Big Data\nBig Data adalah kumpulan data yang sangat besar dan kompleks sehingga memerlukan teknologi khusus untuk mengolahnya. Big Data memiliki karakteristik volume besar, kecepatan tinggi, variasi beragam, dan nilai yang dapat digali.\n\nBig Data dimanfaatkan untuk analisis perilaku pengguna, prediksi cuaca, rekomendasi produk, dan pengambilan keputusan berbasis data.\n\n## 6. Artificial Intelligence (AI)\nAI adalah teknologi yang membuat komputer dapat meniru kemampuan manusia, seperti belajar, mengenali pola, memahami bahasa, dan mengambil keputusan. Contoh penerapan AI: asisten virtual, pengenalan wajah, rekomendasi film, dan kendaraan otonom.\n\nAI memiliki manfaat besar, tetapi perlu digunakan secara etis dan diawasi agar tidak menimbulkan bias atau penyalahgunaan.\n\n## 7. Cloud Computing\nCloud computing adalah penggunaan sumber daya komputasi melalui internet, seperti penyimpanan, server, dan aplikasi. Pengguna tidak perlu memiliki perangkat keras sendiri.\n\nManfaat cloud computing: fleksibel, hemat biaya, mudah diakses, dan dapat diskalakan. Tantangannya: keamanan data, privasi, dan ketergantungan pada koneksi.\n\n---\n\n## Ringkasan\nInformatika dan literasi digital menjadi bekal hidup di era Revolusi Industri 4.0. IoT, Big Data, AI, dan cloud computing saling melengkapi dan mengubah banyak bidang kehidupan. Penggunaannya perlu disertai etika, keamanan, dan tanggung jawab.\n"
+  },
+  "questions": [
+    {
+      "source_id": "inf12-bab1-q01",
+      "difficulty": 1,
+      "concept_tags": ["literasi digital"],
+      "question_text": "Kemampuan menggunakan teknologi digital secara cerdas, kreatif, dan bertanggung jawab disebut ...",
+      "options": [
+        {"key": "A", "text": "literasi digital"},
+        {"key": "B", "text": "pemrograman"},
+        {"key": "C", "text": "jaringan komputer"},
+        {"key": "D", "text": "basis data"}
+      ],
+      "correct_option": "A",
+      "hint": "Mencakup keterampilan, budaya, etika, dan keamanan digital.",
+      "explanation": "Literasi digital adalah kecakapan menggunakan teknologi digital secara bijak dan bertanggung jawab."
+    },
+    {
+      "source_id": "inf12-bab1-q02",
+      "difficulty": 1,
+      "concept_tags": ["IoT"],
+      "question_text": "Jaringan perangkat fisik yang terhubung ke internet dan saling bertukar data disebut ...",
+      "options": [
+        {"key": "A", "text": "Big Data"},
+        {"key": "B", "text": "Internet of Things"},
+        {"key": "C", "text": "cloud computing"},
+        {"key": "D", "text": "machine learning"}
+      ],
+      "correct_option": "B",
+      "hint": "Contohnya rumah pintar dan sensor suhu.",
+      "explanation": "Internet of Things (IoT) menghubungkan perangkat fisik melalui internet."
+    },
+    {
+      "source_id": "inf12-bab1-q03",
+      "difficulty": 2,
+      "concept_tags": ["Big Data"],
+      "question_text": "Karakteristik utama Big Data adalah ...",
+      "options": [
+        {"key": "A", "text": "data kecil dan sederhana"},
+        {"key": "B", "text": "volume besar, cepat, dan beragam"},
+        {"key": "C", "text": "hanya berupa teks"},
+        {"key": "D", "text": "tidak dapat dianalisis"}
+      ],
+      "correct_option": "B",
+      "hint": "Big Data memiliki volume, velocity, variety, dan value.",
+      "explanation": "Big Data bercirikan volume besar, kecepatan tinggi, variasi beragam, dan nilai yang dapat digali."
+    },
+    {
+      "source_id": "inf12-bab1-q04",
+      "difficulty": 2,
+      "concept_tags": ["cloud computing"],
+      "question_text": "Penggunaan sumber daya komputasi melalui internet disebut ...",
+      "options": [
+        {"key": "A", "text": "cloud computing"},
+        {"key": "B", "text": "embedded system"},
+        {"key": "C", "text": "blockchain"},
+        {"key": "D", "text": "virtual reality"}
+      ],
+      "correct_option": "A",
+      "hint": "Pengguna tidak perlu memiliki server sendiri.",
+      "explanation": "Cloud computing menyediakan sumber daya komputasi melalui internet."
+    },
+    {
+      "source_id": "inf12-bab1-q05",
+      "difficulty": 3,
+      "concept_tags": ["AI"],
+      "question_text": "Penerapan Artificial Intelligence yang tepat adalah ...",
+      "options": [
+        {"key": "A", "text": "mengetik dokumen dengan keyboard"},
+        {"key": "B", "text": "pengenalan wajah dan rekomendasi film"},
+        {"key": "C", "text": "mengganti baterai laptop"},
+        {"key": "D", "text": "mencetak foto dengan printer"}
+      ],
+      "correct_option": "B",
+      "hint": "AI meniru kemampuan manusia seperti mengenali pola.",
+      "explanation": "Pengenalan wajah dan rekomendasi film memanfaatkan kemampuan AI mengenali pola dan belajar dari data."
+    },
+    {
+      "source_id": "inf12-bab1-q06",
+      "difficulty": 3,
+      "concept_tags": ["Revolusi Industri 4.0"],
+      "question_text": "Tantangan yang muncul akibat Revolusi Industri 4.0 adalah ...",
+      "options": [
+        {"key": "A", "text": "kebutuhan keterampilan baru dan kesenjangan digital"},
+        {"key": "B", "text": "hilangnya seluruh teknologi digital"},
+        {"key": "C", "text": "berkurangnya data di internet"},
+        {"key": "D", "text": "menurunnya kebutuhan internet"}
+      ],
+      "correct_option": "A",
+      "hint": "Perubahan teknologi menuntut adaptasi keterampilan.",
+      "explanation": "Revolusi Industri 4.0 menuntut keterampilan baru dan berisiko menimbulkan kesenjangan digital."
+    }
+  ]
+}

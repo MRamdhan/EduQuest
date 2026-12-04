@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_i",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Ayo Membilang sampai dengan 10",
+    "slug": "sd-1-matematika-membilang-sampai-10",
+    "kelas": 1,
+    "topic": "Ayo Membilang sampai dengan 10",
+    "topic_code": "MTK1-BAB1",
+    "summary": "Menghitung, membaca, dan menulis bilangan 0 sampai 10, membandingkan banyak benda, menghitung maju dan mundur, serta menemukan pasangan bilangan.",
+    "source": "Matematika untuk SD/MI Kelas I (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 1,
+    "status": "published",
+    "content": "# Ayo Membilang sampai dengan 10\n\n## Tujuan Pembelajaran\n- Menghitung banyak benda sampai dengan $10$ dengan cara yang benar.\n- Membaca dan menulis lambang bilangan $0$ sampai $10$.\n- Membandingkan banyak benda menggunakan kata lebih banyak, lebih sedikit, dan sama banyak.\n- Melengkapi urutan bilangan dengan menghitung maju dan menghitung mundur.\n- Menemukan pasangan bilangan dari suatu bilangan.\n\n---\n\n## 1. Menghitung, Membaca, dan Menulis Bilangan\nKita dapat menghitung benda di sekitar kita. Hitunglah satu benda satu kali secara berurutan. Setelah semua benda dihitung, tuliskan lambang bilangannya.\n\n| Lambang | Dibaca | Lambang | Dibaca |\n|---|---|---|---|\n| $1$ | satu | $6$ | enam |\n| $2$ | dua | $7$ | tujuh |\n| $3$ | tiga | $8$ | delapan |\n| $4$ | empat | $9$ | sembilan |\n| $5$ | lima | $10$ | sepuluh |\n\nBilangan **nol** ditulis $0$ dan dibaca nol. Bilangan $0$ menunjukkan bahwa tidak ada benda. Contohnya, keranjang yang kosong berisi $0$ bola.\n\nDi taman ada $5$ kursi dan $7$ layang-layang. Banyak kursi ditulis $5$ dan dibaca lima. Banyak layang-layang ditulis $7$ dan dibaca tujuh. Kita juga dapat menunjukkan bilangan dengan jari tangan. Bilangan $6$ dapat ditunjukkan dengan lima jari terbuka dan satu jari lagi.\n\n## 2. Membandingkan Banyak Benda\nUntuk membandingkan, hitung dahulu banyak benda pada setiap kelompok. Setelah itu, tentukan kelompok yang jumlahnya lebih banyak atau lebih sedikit.\n\n- **Sama banyak:** ada $4$ sepeda dan $4$ burung. Jumlah sepeda sama banyak dengan jumlah burung.\n- **Lebih banyak:** ada $5$ kursi dan $4$ sepeda. Jumlah kursi lebih banyak dari jumlah sepeda.\n- **Lebih sedikit:** jumlah sepeda $4$ lebih sedikit dari jumlah kursi yang ada $5$.\n\nContoh lain, Kira mempunyai $4$ pensil dan Tika mempunyai $5$ pensil. Pensil Tika lebih banyak. Pensil Kira lebih sedikit.\n\n## 3. Menghitung Maju dan Mundur\nMenghitung maju dimulai dari bilangan kecil ke bilangan besar. Langkahnya sama. Contoh: $1, 2, 3, 4, 5, \\ldots$\n\nMenghitung mundur dimulai dari bilangan besar ke bilangan kecil. Langkahnya juga sama. Contoh: $10, 9, 8, 7, 6, \\ldots$\n\nDengan menghitung maju, kita tahu bahwa bilangan setelah $8$ adalah $9$. Dengan menghitung mundur, kita tahu bahwa bilangan sebelum $6$ adalah $5$. Urutan bilangan dapat dilengkapi dengan cara ini.\n\n## 4. Pasangan Bilangan\nSatu bilangan dapat dipisahkan menjadi dua bilangan bagian. Dua bilangan bagian juga dapat digabungkan menjadi satu bilangan.\n\nContoh:\n- Ada $5$ kue, yaitu $2$ donat dan $3$ kue bolu. Jadi, $5$ dapat dipisah menjadi $2$ dan $3$.\n- Ada $7$ bola, yaitu $3$ bola hijau dan $4$ bola merah. Jadi, $7$ dapat dipisah menjadi $3$ dan $4$.\n- Bilangan $8$ dapat dipisah menjadi $3$ dan $5$, $2$ dan $6$, atau $4$ dan $4$.\n\nPasangan bilangan membantu kita melihat bahwa bilangan dapat dibentuk dari dua bagian. Jika dua bagian digabungkan, hasilnya adalah bilangan semula.\n\n## Ringkasan\nBilangan $0$ sampai $10$ dapat dihitung, dibaca, dan ditulis. Dua kelompok benda dapat dibandingkan sebagai sama banyak, lebih banyak, atau lebih sedikit. Urutan bilangan dilengkapi dengan menghitung maju atau mundur. Setiap bilangan juga memiliki pasangan bilangan yang dapat ditemukan dengan memisahkannya menjadi dua bagian.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk1-bab1-q01",
+      "difficulty": 1,
+      "concept_tags": ["membandingkan banyak benda"],
+      "question_text": "Upe mempunyai $4$ pensil. Tika mempunyai $6$ pensil. Pensil siapa yang lebih banyak?",
+      "options": [
+        {"key": "A", "text": "pensil Upe"},
+        {"key": "B", "text": "pensil Tika"},
+        {"key": "C", "text": "pensil mereka sama banyak"},
+        {"key": "D", "text": "tidak dapat dibandingkan"}
+      ],
+      "correct_option": "B",
+      "hint": "Bandingkan bilangan $4$ dan $6$.",
+      "explanation": "$6$ lebih banyak dari $4$, sehingga pensil Tika lebih banyak."
+    },
+    {
+      "source_id": "mtk1-bab1-q02",
+      "difficulty": 1,
+      "concept_tags": ["membaca dan menulis bilangan"],
+      "question_text": "Lambang bilangan untuk nama bilangan **tujuh** adalah ...",
+      "options": [
+        {"key": "A", "text": "$6$"},
+        {"key": "B", "text": "$8$"},
+        {"key": "C", "text": "$7$"},
+        {"key": "D", "text": "$9$"}
+      ],
+      "correct_option": "C",
+      "hint": "Hitunglah: satu, dua, tiga, empat, lima, enam, ...",
+      "explanation": "Nama bilangan tujuh ditulis dengan lambang $7$."
+    },
+    {
+      "source_id": "mtk1-bab1-q03",
+      "difficulty": 2,
+      "concept_tags": ["menghitung mundur"],
+      "question_text": "Perhatikan urutan bilangan berikut: $10, 9, 8, \\ldots, 6$. Bilangan yang tepat untuk titik-titik adalah ...",
+      "options": [
+        {"key": "A", "text": "$5$"},
+        {"key": "B", "text": "$7$"},
+        {"key": "C", "text": "$9$"},
+        {"key": "D", "text": "$4$"}
+      ],
+      "correct_option": "B",
+      "hint": "Urutan dihitung mundur satu-satu.",
+      "explanation": "Setelah $8$ secara mundur adalah $7$, lalu $6$."
+    },
+    {
+      "source_id": "mtk1-bab1-q04",
+      "difficulty": 2,
+      "concept_tags": ["pasangan bilangan"],
+      "question_text": "Bilangan $5$ dapat dipisahkan menjadi $2$ dan ...",
+      "options": [
+        {"key": "A", "text": "$1$"},
+        {"key": "B", "text": "$3$"},
+        {"key": "C", "text": "$4$"},
+        {"key": "D", "text": "$5$"}
+      ],
+      "correct_option": "B",
+      "hint": "Dua bilangan bagian jika digabung menjadi $5$.",
+      "explanation": "$2$ dan $3$ jika digabungkan menjadi $5$."
+    },
+    {
+      "source_id": "mtk1-bab1-q05",
+      "difficulty": 3,
+      "concept_tags": ["pasangan bilangan", "soal cerita"],
+      "question_text": "Upe memisahkan $8$ kelereng menjadi dua kelompok. Satu kelompok berisi $3$ kelereng. Berapa kelereng pada kelompok lainnya?",
+      "options": [
+        {"key": "A", "text": "$3$"},
+        {"key": "B", "text": "$4$"},
+        {"key": "C", "text": "$5$"},
+        {"key": "D", "text": "$6$"}
+      ],
+      "correct_option": "C",
+      "hint": "Cari pasangan bilangan dari $8$ jika satu bagiannya $3$.",
+      "explanation": "$8$ dapat dipisah menjadi $3$ dan $5$. Jadi, kelompok lainnya berisi $5$ kelereng."
+    },
+    {
+      "source_id": "mtk1-bab1-q06",
+      "difficulty": 3,
+      "concept_tags": ["pasangan bilangan", "soal cerita"],
+      "question_text": "Satu keranjang berisi $10$ bola. Sebanyak $6$ bola berwarna merah dan sisanya berwarna biru. Berapa bola berwarna biru?",
+      "options": [
+        {"key": "A", "text": "$3$"},
+        {"key": "B", "text": "$4$"},
+        {"key": "C", "text": "$5$"},
+        {"key": "D", "text": "$6$"}
+      ],
+      "correct_option": "B",
+      "hint": "Cari pasangan bilangan yang jika digabung dengan $6$ menjadi $10$.",
+      "explanation": "$6$ dan $4$ jika digabungkan menjadi $10$. Jadi, bola biru ada $4$."
+    }
+  ]
+}

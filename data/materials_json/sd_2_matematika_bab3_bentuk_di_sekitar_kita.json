@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_ii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Bentuk di Sekitar Kita",
+    "slug": "sd-2-matematika-bentuk-di-sekitar-kita",
+    "kelas": 2,
+    "topic": "Bentuk di Sekitar Kita",
+    "topic_code": "MTK2-BAB3",
+    "summary": "Mengenal bangun datar segi banyak dan bentuk lengkung, mengurai serta menyusun bangun datar, dan mengenal bangun ruang di sekitar kita.",
+    "source": "Matematika untuk SD/MI Kelas II (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 3,
+    "status": "published",
+    "content": "# Bentuk di Sekitar Kita\n\n## Tujuan Pembelajaran\n- Membedakan segi banyak dan bentuk lengkung.\n- Mengenal segitiga, segi empat, segi lima, dan segi enam berdasarkan banyak sisinya.\n- Mengurai satu bangun datar menjadi beberapa bangun dan menyusun beberapa bangun menjadi satu bentuk.\n- Mengenal bangun ruang: kubus, balok, tabung, kerucut, dan bola.\n\n---\n\n## 1. Bangun Datar\nDi kelas I, kita sudah mengenal tiga bentuk dasar, yaitu segitiga, segi empat, dan bentuk lengkung. Bentuk-bentuk tersebut dinamakan **bangun datar**.\n\nBangun datar ada yang dibatasi oleh garis lurus dan ada yang dibatasi oleh kurva atau garis lengkung. Garis lurus pada bangun datar dinamakan **sisi**.\n\n## 2. Segi Banyak\nBangun datar yang dibatasi oleh beberapa sisi atau garis lurus dinamakan **segi banyak**. Nama segi banyak ditentukan oleh banyak sisinya.\n\n| Bangun | Banyak Sisi |\n|---|---|\n| Segitiga | $3$ sisi |\n| Segi empat | $4$ sisi |\n| Segi lima | $5$ sisi |\n| Segi enam | $6$ sisi |\n\nContoh segi banyak di sekitar kita adalah rambu lalu lintas berbentuk segitiga, jendela berbentuk segi empat, dan sarang lebah berbentuk segi enam. Permukaan sarang lebah mempunyai enam sisi.\n\n## 3. Bentuk Lengkung dan Lingkaran\nBangun datar yang dibatasi oleh kurva atau garis lengkung dinamakan **bentuk lengkung**. Lingkaran adalah salah satu bentuk lengkung. Berbeda dengan bentuk lengkung lainnya, permukaan lingkaran terlihat bulat sempurna.\n\nContoh benda berbentuk lingkaran adalah uang logam, jam dinding, dan tutup gelas. Jika uang logam diputar di atas cetakannya, bentuknya tetap sama karena lingkaran bulat sempurna.\n\n## 4. Mengurai Bangun Datar\nMengurai berarti memotong satu bangun datar menjadi beberapa bangun baru. Cara mengurai dapat berbeda-beda, sehingga hasilnya juga dapat berbeda.\n\nContoh:\n- Satu segi empat dapat diurai menjadi $2$ segitiga dan $1$ segi empat.\n- Satu segi empat dapat diurai menjadi $2$ segitiga dan $2$ segi empat.\n\nJika sebuah persegi dipotong melalui salah satu diagonalnya, hasilnya adalah $2$ segitiga.\n\n## 5. Menyusun Bangun Datar\nMenyusun berarti menggabungkan beberapa bangun datar menjadi satu bentuk baru. Cara menyusun juga memengaruhi hasilnya.\n\nContoh:\n- $2$ segitiga dan $1$ segi empat dapat disusun menjadi satu bentuk baru.\n- Dua segitiga dapat disusun dengan cara berbeda sehingga menghasilkan bentuk yang berbeda.\n\nKegiatan mengurai dan menyusun bangun datar dapat dilakukan dengan kertas, gunting, atau tangram.\n\n## 6. Bangun Ruang\nBangun datar hanya mempunyai satu permukaan. Bangun ruang mempunyai lebih dari satu permukaan dan dapat diisi.\n\nBangun ruang dibedakan berdasarkan permukaannya.\n- Permukaan **datar**: kubus dan balok.\n- Permukaan **lengkung**: tabung, kerucut, dan bola.\n\n| Bangun Ruang | Ciri Permukaan |\n|---|---|\n| Kubus | permukaan datar berbentuk segi empat yang sama ukurannya |\n| Balok | permukaan datar berbentuk segi empat yang berbeda ukurannya |\n| Tabung | permukaan datar dan lengkung |\n| Kerucut | permukaan datar dan lengkung |\n| Bola | seluruh permukaan lengkung |\n\nBenda dengan permukaan lengkung mudah menggelinding, misalnya bola dan kaleng susu berbentuk tabung. Benda dengan permukaan datar tidak mudah menggelinding, misalnya kotak pensil berbentuk balok.\n\nContoh benda di sekitar kita:\n- Kubus: dadu dan kotak kado.\n- Balok: kotak pensil dan bata.\n- Tabung: kaleng susu dan gelas.\n- Kerucut: topi ulang tahun dan corong.\n- Bola: bola sepak dan kelereng.\n\n---\n\n## Ringkasan\nSegi banyak adalah bangun datar yang dibatasi garis lurus. Namanya ditentukan oleh banyak sisi: segitiga, segi empat, segi lima, dan segi enam. Lingkaran adalah bentuk lengkung yang bulat sempurna. Bangun datar dapat diurai dan disusun. Bangun ruang mempunyai lebih dari satu permukaan dan dapat diisi, yaitu kubus, balok, tabung, kerucut, dan bola.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk2-bab3-q01",
+      "difficulty": 1,
+      "concept_tags": ["segi banyak", "segitiga"],
+      "question_text": "Segitiga adalah segi banyak yang mempunyai ... sisi.",
+      "options": [
+        {"key": "A", "text": "$2$"},
+        {"key": "B", "text": "$3$"},
+        {"key": "C", "text": "$4$"},
+        {"key": "D", "text": "$5$"}
+      ],
+      "correct_option": "B",
+      "hint": "Nama segitiga berkaitan dengan banyak sisinya.",
+      "explanation": "Segitiga dibatasi oleh $3$ sisi, sehingga disebut segi banyak dengan $3$ sisi."
+    },
+    {
+      "source_id": "mtk2-bab3-q02",
+      "difficulty": 1,
+      "concept_tags": ["bangun ruang", "bola"],
+      "question_text": "Benda berikut yang berbentuk bola adalah ...",
+      "options": [
+        {"key": "A", "text": "dadu"},
+        {"key": "B", "text": "kaleng susu"},
+        {"key": "C", "text": "kelereng"},
+        {"key": "D", "text": "kotak pensil"}
+      ],
+      "correct_option": "C",
+      "hint": "Bentuk dengan seluruh permukaan lengkung.",
+      "explanation": "Kelereng berbentuk bola. Dadu berbentuk kubus, kaleng susu berbentuk tabung, dan kotak pensil berbentuk balok."
+    },
+    {
+      "source_id": "mtk2-bab3-q03",
+      "difficulty": 2,
+      "concept_tags": ["segi banyak", "segi enam"],
+      "question_text": "Bangun datar segi banyak yang dibatasi oleh $6$ sisi disebut ...",
+      "options": [
+        {"key": "A", "text": "segitiga"},
+        {"key": "B", "text": "segi empat"},
+        {"key": "C", "text": "segi lima"},
+        {"key": "D", "text": "segi enam"}
+      ],
+      "correct_option": "D",
+      "hint": "Banyak sisi menentukan nama segi banyak.",
+      "explanation": "Segi banyak dengan $6$ sisi dinamakan segi enam, seperti permukaan sarang lebah."
+    },
+    {
+      "source_id": "mtk2-bab3-q04",
+      "difficulty": 2,
+      "concept_tags": ["bangun ruang", "permukaan datar"],
+      "question_text": "Bangun ruang yang seluruh permukaannya datar adalah ...",
+      "options": [
+        {"key": "A", "text": "kubus dan balok"},
+        {"key": "B", "text": "tabung dan kerucut"},
+        {"key": "C", "text": "bola dan tabung"},
+        {"key": "D", "text": "kerucut dan bola"}
+      ],
+      "correct_option": "A",
+      "hint": "Kubus dan balok tidak dapat menggelinding.",
+      "explanation": "Kubus dan balok mempunyai permukaan datar. Tabung, kerucut, dan bola mempunyai permukaan lengkung."
+    },
+    {
+      "source_id": "mtk2-bab3-q05",
+      "difficulty": 3,
+      "concept_tags": ["bentuk lengkung", "lingkaran"],
+      "question_text": "Bangun datar yang dibatasi oleh kurva dan permukaannya bulat sempurna adalah ...",
+      "options": [
+        {"key": "A", "text": "segi empat"},
+        {"key": "B", "text": "segitiga"},
+        {"key": "C", "text": "lingkaran"},
+        {"key": "D", "text": "segi enam"}
+      ],
+      "correct_option": "C",
+      "hint": "Contohnya uang logam dan jam dinding.",
+      "explanation": "Lingkaran adalah bentuk lengkung yang permukaannya bulat sempurna, berbeda dengan bentuk lengkung lainnya."
+    },
+    {
+      "source_id": "mtk2-bab3-q06",
+      "difficulty": 3,
+      "concept_tags": ["mengurai bangun datar"],
+      "question_text": "Sebuah persegi dipotong melalui salah satu diagonalnya. Dua bangun yang dihasilkan adalah ...",
+      "options": [
+        {"key": "A", "text": "dua segitiga"},
+        {"key": "B", "text": "dua lingkaran"},
+        {"key": "C", "text": "dua segi lima"},
+        {"key": "D", "text": "dua segi enam"}
+      ],
+      "correct_option": "A",
+      "hint": "Potongan melalui dua titik sudut yang berhadapan.",
+      "explanation": "Diagonal membagi persegi menjadi dua bagian, dan setiap bagian berbentuk segitiga. Jadi, dihasilkan dua segitiga."
+    }
+  ]
+}

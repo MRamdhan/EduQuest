@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_vi",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Peluang",
+    "slug": "sd-6-matematika-peluang",
+    "kelas": 6,
+    "topic": "Peluang",
+    "topic_code": "MTK6-BAB4",
+    "summary": "Mengenal peluang melalui skala peluang, melakukan percobaan, membandingkan peluang dua kejadian, serta membedakan permainan yang adil dan kurang adil.",
+    "source": "Matematika untuk SD/MI Kelas VI (Kemendikbudristek 2022)",
+    "estimated_minutes": 20,
+    "order": 4,
+    "status": "published",
+    "content": "# Peluang\n\n## Tujuan Pembelajaran\n- Melihat kegunaan konsep peluang dalam kehidupan sehari-hari.\n- Mengenal peluang melalui skala peluang.\n- Melakukan percobaan untuk memahami peluang.\n- Membandingkan peluang dua kejadian untuk mengambil keputusan.\n- Menerapkan konsep peluang untuk memecahkan masalah dan memenangkan permainan.\n\n---\n\n## 1. Apa Itu Peluang\nSetiap hari kita membuat perkiraan tentang apa yang akan terjadi. Kita memperkirakan apakah hari ini akan hujan, makanan apa yang paling disukai, atau siapa yang mungkin menang dalam suatu pertandingan. Perhitungan tentang seberapa mungkin suatu kejadian terjadi disebut peluang.\n\nPeluang dapat digambarkan dengan skala peluang yang memiliki lima kategori:\n- **Tidak mungkin**, jika kejadian tidak dapat terjadi sama sekali.\n- **Kurang mungkin**, jika kejadian kecil kemungkinannya terjadi.\n- **Mungkin**, jika kejadian dapat terjadi tetapi tidak dapat dipastikan.\n- **Sangat mungkin**, jika kejadian besar kemungkinannya terjadi.\n- **Pasti**, jika kejadian selalu terjadi.\n\nContohnya, \"matahari terbit besok pagi\" termasuk kategori pasti. \"Usia seseorang berkurang tahun depan\" termasuk tidak mungkin. \"Hujan di sekitar rumah\" mungkin terjadi, sedangkan \"besok turun hujan setiap saat\" termasuk kurang mungkin.\n\n## 2. Percobaan dan Skala Peluang\nPeluang dapat dipelajari melalui percobaan sederhana, misalnya melempar koin, melempar dadu, atau memutar roda putar. Hasil setiap percobaan dicatat, lalu dibandingkan dengan perkiraan kita.\n\nPada pelemparan koin, ada $2$ kemungkinan hasil, yaitu sisi angka dan sisi gambar. Peluang munculnya sisi angka adalah $1$ dari $2$ kemungkinan. Pada pelemparan dadu bersisi enam, ada $6$ kemungkinan hasil, sehingga peluang munculnya angka $6$ adalah $1$ dari $6$ kemungkinan.\n\nSemakin banyak percobaan dilakukan, hasilnya biasanya semakin mendekati perkiraan peluang. Namun, hasil percobaan tidak harus selalu sama dengan perkiraan. Misalnya, walaupun peluang munculnya angka $6$ adalah $1$ dari $6$, bukan berarti dalam $6$ kali lemparan pasti muncul tepat satu kali angka $6$.\n\nSkala peluang juga dapat dibuat berdasarkan isi suatu wadah. Jika dalam kantong terdapat $6$ bola merah, $3$ bola putih, dan $1$ bola kuning, maka bola merah paling mungkin terambil, bola kuning kurang mungkin terambil, dan bola hijau tidak mungkin terambil karena tidak ada.\n\n## 3. Membandingkan Peluang Kejadian\nUntuk membandingkan peluang, bandingkan banyaknya hasil yang diinginkan dengan banyaknya seluruh kemungkinan. Peluang menang saat melempar koin lebih besar daripada saat melempar dadu, karena koin hanya memiliki $2$ kemungkinan, sedangkan dadu memiliki $6$ kemungkinan.\n\nContoh lain, Ibu ingin mendapatkan bola biru dari salah satu kotak hadiah. Kotak A berisi $4$ bola biru dari $7$ bola, sedangkan Kotak B berisi $3$ bola biru dari $7$ bola. Peluang mendapatkan bola biru lebih besar di Kotak A karena $4$ dari $7$ lebih besar daripada $3$ dari $7$. Namun, memilih Kotak A tidak menjamin pasti mendapat bola biru.\n\nPeluang juga membantu kita mengambil keputusan. Jika ingin memperbesar kesempatan mendapatkan suatu warna atau hadiah, pilihlah wadah yang memiliki bagian warna tersebut lebih banyak.\n\n## 4. Permainan Adil dan Kurang Adil\nPermainan disebut **adil** jika setiap pemain memiliki kemungkinan menang yang sama. Contohnya, dua pemain melempar satu koin; masing-masing menang jika mendapat sisi yang berbeda. Karena setiap pemain memiliki peluang $1$ dari $2$, permainan ini adil.\n\nPermainan disebut **kurang adil** jika kemungkinan menang setiap pemain tidak sama. Contohnya, Pemain 1 menang jika dadu menunjukkan angka $3$, sedangkan Pemain 2 menang jika dadu menunjukkan angka $6$. Keduanya memiliki peluang $1$ dari $6$, sehingga permainan itu sebenarnya adil. Sebaliknya, jika Pemain 1 menang pada angka $1$ atau $3$ (dua kemungkinan) dan Pemain 2 hanya pada angka $5$ (satu kemungkinan), permainan menjadi kurang adil karena peluang Pemain 1 lebih besar.\n\nDalam permainan, kita perlu memeriksa syarat menang dan banyaknya kemungkinan yang menguntungkan setiap pemain. Keadilan berarti setiap orang memperoleh kesempatan yang sama.\n\n## Ringkasan\n- Peluang adalah perhitungan tentang seberapa mungkin suatu kejadian terjadi.\n- Skala peluang terdiri atas tidak mungkin, kurang mungkin, mungkin, sangat mungkin, dan pasti.\n- Peluang dapat diperkirakan melalui percobaan dan perbandingan banyaknya kemungkinan.\n- Peluang dua kejadian dibandingkan melalui banyaknya hasil yang diinginkan terhadap seluruh kemungkinan.\n- Permainan adil memberi peluang menang yang sama kepada setiap pemain."
+  },
+  "questions": [
+    {
+      "source_id": "mtk6-bab4-q01",
+      "difficulty": 1,
+      "concept_tags": ["skala peluang"],
+      "question_text": "Kejadian \"matahari terbit besok pagi\" termasuk kategori ...",
+      "options": [
+        {"key": "A", "text": "tidak mungkin"},
+        {"key": "B", "text": "kurang mungkin"},
+        {"key": "C", "text": "mungkin"},
+        {"key": "D", "text": "pasti"}
+      ],
+      "correct_option": "D",
+      "hint": "Kejadian ini selalu terjadi setiap hari.",
+      "explanation": "Matahari terbit setiap pagi, sehingga kejadian ini termasuk kategori pasti."
+    },
+    {
+      "source_id": "mtk6-bab4-q02",
+      "difficulty": 1,
+      "concept_tags": ["peluang koin"],
+      "question_text": "Sebuah koin dilempar satu kali. Peluang munculnya sisi angka adalah ...",
+      "options": [
+        {"key": "A", "text": "$1$ dari $2$ kemungkinan"},
+        {"key": "B", "text": "$1$ dari $4$ kemungkinan"},
+        {"key": "C", "text": "$1$ dari $6$ kemungkinan"},
+        {"key": "D", "text": "$2$ dari $2$ kemungkinan"}
+      ],
+      "correct_option": "A",
+      "hint": "Koin memiliki dua sisi, yaitu angka dan gambar.",
+      "explanation": "Ada $2$ kemungkinan hasil dan hanya $1$ sisi angka, sehingga peluangnya $1$ dari $2$."
+    },
+    {
+      "source_id": "mtk6-bab4-q03",
+      "difficulty": 2,
+      "concept_tags": ["peluang dadu"],
+      "question_text": "Sebuah dadu bersisi enam dilempar satu kali. Peluang munculnya angka $6$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$1$ dari $2$ kemungkinan"},
+        {"key": "B", "text": "$1$ dari $6$ kemungkinan"},
+        {"key": "C", "text": "$2$ dari $6$ kemungkinan"},
+        {"key": "D", "text": "$6$ dari $6$ kemungkinan"}
+      ],
+      "correct_option": "B",
+      "hint": "Ada enam sisi dadu dan hanya satu sisi bernilai $6$.",
+      "explanation": "Dadu memiliki $6$ kemungkinan hasil dan angka $6$ hanya muncul pada $1$ sisi, sehingga peluangnya $1$ dari $6$."
+    },
+    {
+      "source_id": "mtk6-bab4-q04",
+      "difficulty": 2,
+      "concept_tags": ["membandingkan peluang"],
+      "question_text": "Kotak A berisi $4$ bola biru dari $7$ bola, sedangkan Kotak B berisi $3$ bola biru dari $7$ bola. Agar peluang mendapatkan bola biru lebih besar, sebaiknya memilih ...",
+      "options": [
+        {"key": "A", "text": "Kotak A, karena $4$ dari $7$ lebih besar daripada $3$ dari $7$"},
+        {"key": "B", "text": "Kotak B, karena jumlah bolanya lebih sedikit"},
+        {"key": "C", "text": "Kotak B, karena $3$ lebih kecil daripada $4$"},
+        {"key": "D", "text": "Kotak mana saja, karena peluangnya sama"}
+      ],
+      "correct_option": "A",
+      "hint": "Bandingkan banyak bola biru pada kedua kotak dengan jumlah bola yang sama.",
+      "explanation": "Kedua kotak berisi $7$ bola. Kotak A memiliki $4$ bola biru dan Kotak B memiliki $3$, sehingga peluang bola biru lebih besar di Kotak A."
+    },
+    {
+      "source_id": "mtk6-bab4-q05",
+      "difficulty": 3,
+      "concept_tags": ["peluang dadu", "membandingkan peluang"],
+      "question_text": "Sebuah dadu memiliki sisi bernilai $1, 1, 3, 3, 6, 6$. Peluang munculnya angka $3$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$\\frac{1}{6}$"},
+        {"key": "B", "text": "$\\frac{1}{3}$"},
+        {"key": "C", "text": "$\\frac{1}{2}$"},
+        {"key": "D", "text": "$\\frac{2}{3}$"}
+      ],
+      "correct_option": "B",
+      "hint": "Hitung banyak sisi bernilai $3$, lalu bandingkan dengan seluruh sisi.",
+      "explanation": "Ada $2$ sisi bernilai $3$ dari $6$ sisi, sehingga peluangnya $\\frac{2}{6} = \\frac{1}{3}$."
+    },
+    {
+      "source_id": "mtk6-bab4-q06",
+      "difficulty": 3,
+      "concept_tags": ["peluang kejadian", "soal cerita"],
+      "question_text": "Sebuah kantong berisi $5$ bola merah, $3$ bola biru, dan $2$ bola kuning. Satu bola diambil secara acak. Peluang terambilnya bola merah adalah ...",
+      "options": [
+        {"key": "A", "text": "$\\frac{1}{5}$"},
+        {"key": "B", "text": "$\\frac{3}{10}$"},
+        {"key": "C", "text": "$\\frac{1}{2}$"},
+        {"key": "D", "text": "$\\frac{5}{3}$"}
+      ],
+      "correct_option": "C",
+      "hint": "Jumlah seluruh bola adalah $5 + 3 + 2 = 10$.",
+      "explanation": "Jumlah seluruh bola $10$. Bola merah ada $5$, sehingga peluangnya $\\frac{5}{10} = \\frac{1}{2}$."
+    }
+  ]
+}

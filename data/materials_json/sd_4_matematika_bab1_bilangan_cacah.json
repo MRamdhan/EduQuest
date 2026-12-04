@@ -1,0 +1,141 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_iv",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Bilangan Cacah sampai 10.000",
+    "slug": "sd-4-matematika-bilangan-cacah",
+    "kelas": 4,
+    "topic": "Bilangan Cacah sampai 10.000",
+    "topic_code": "MTK4-BAB1",
+    "summary": "Membaca, menulis, membandingkan, dan menguraikan bilangan cacah sampai 10.000, serta menghitung penjumlahan, pengurangan, perkalian, pembagian, faktor, dan kelipatan.",
+    "source": "Matematika untuk SD/MI Kelas IV (Kemendikbudristek 2022)",
+    "estimated_minutes": 20,
+    "order": 1,
+    "status": "published",
+    "content": "# Bilangan Cacah sampai 10.000\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Membaca, menulis, dan menentukan **nilai tempat** bilangan cacah sampai $10.000$.\n- Membandingkan, mengurutkan, dan menguraikan bilangan.\n- Menghitung penjumlahan dan pengurangan sampai $1.000$, perkalian dan pembagian sampai $100$.\n- Menentukan **faktor** dan **kelipatan**.\n\n---\n\n## 1. Nilai Tempat\nSetiap angka dalam bilangan punya nilai sesuai tempatnya: satuan, puluhan, ratusan, dan ribuan.\n\nContoh bilangan $3.482$:\n\n| Angka | Tempat | Nilai |\n|---|---|---|\n| 3 | ribuan | $3.000$ |\n| 4 | ratusan | $400$ |\n| 8 | puluhan | $80$ |\n| 2 | satuan | $2$ |\n\nBilangan ini dibaca **tiga ribu empat ratus delapan puluh dua**.\n\n## 2. Menguraikan Bilangan (Dekomposisi)\n$$3.482 = 3.000 + 400 + 80 + 2$$\n\n## 3. Membandingkan dan Mengurutkan\nBandingkan angka dari tempat paling kiri (nilai terbesar). Jika sama, lanjut ke tempat berikutnya.\n\n- $4.325 < 4.352$ karena angka puluhan $2 < 5$.\n- Gunakan tanda $<$ (kurang dari), $>$ (lebih dari), atau $=$ (sama dengan).\n\n## 4. Operasi Hitung\n- **Penjumlahan:** $356 + 428 = 784$\n- **Pengurangan:** $503 - 278 = 225$\n- **Perkalian:** $7 \\times 8 = 56$ (perkalian adalah penjumlahan berulang)\n- **Pembagian:** $56 \\div 7 = 8$ (kebalikan dari perkalian)\n\n## 5. Faktor dan Kelipatan\n- **Faktor** adalah bilangan yang habis membagi suatu bilangan. Faktor dari $12$: $1, 2, 3, 4, 6, 12$.\n- **Kelipatan** adalah hasil perkalian bilangan dengan bilangan cacah. Kelipatan $6$: $6, 12, 18, 24, 30, \\ldots$\n\n---\n\n## Ringkasan\nNilai tempat menentukan nilai sebuah angka. Bilangan dapat diuraikan, dibandingkan, dan dioperasikan. Faktor membagi habis suatu bilangan, sedangkan kelipatan adalah hasil kali bilangan tersebut.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk4-bab1-q01",
+      "difficulty": 1,
+      "concept_tags": ["nilai tempat"],
+      "question_text": "Nilai angka $7$ pada bilangan $7.364$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$7$"},
+        {"key": "B", "text": "$700$"},
+        {"key": "C", "text": "$7.000$"},
+        {"key": "D", "text": "$70$"}
+      ],
+      "correct_option": "C",
+      "hint": "Angka 7 berada paling kiri, di tempat ribuan.",
+      "explanation": "Angka $7$ berada di tempat ribuan, sehingga nilainya $7.000$."
+    },
+    {
+      "source_id": "mtk4-bab1-q02",
+      "difficulty": 1,
+      "concept_tags": ["membaca bilangan"],
+      "question_text": "Bilangan $5.208$ dibaca ...",
+      "options": [
+        {"key": "A", "text": "lima ribu dua ratus delapan"},
+        {"key": "B", "text": "lima ratus dua puluh delapan"},
+        {"key": "C", "text": "lima ribu dua puluh delapan"},
+        {"key": "D", "text": "lima ribu delapan ratus dua"}
+      ],
+      "correct_option": "A",
+      "hint": "Ada angka 5 di ribuan, 2 di ratusan, 0 di puluhan, dan 8 di satuan.",
+      "explanation": "$5.208 = 5.000 + 200 + 0 + 8$, dibaca lima ribu dua ratus delapan."
+    },
+    {
+      "source_id": "mtk4-bab1-q03",
+      "difficulty": 1,
+      "concept_tags": ["dekomposisi"],
+      "question_text": "Penguraian yang benar untuk bilangan $3.482$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$3.000 + 40 + 80 + 2$"},
+        {"key": "B", "text": "$3.000 + 400 + 80 + 2$"},
+        {"key": "C", "text": "$300 + 400 + 80 + 2$"},
+        {"key": "D", "text": "$3.000 + 400 + 8 + 2$"}
+      ],
+      "correct_option": "B",
+      "hint": "Tulis nilai setiap angka sesuai tempatnya.",
+      "explanation": "Angka 3 (ribuan) = $3.000$, 4 (ratusan) = $400$, 8 (puluhan) = $80$, 2 (satuan) = $2$."
+    },
+    {
+      "source_id": "mtk4-bab1-q04",
+      "difficulty": 1,
+      "concept_tags": ["membandingkan bilangan"],
+      "question_text": "Tanda yang tepat untuk melengkapi $4.325 \\ldots 4.352$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$>$"},
+        {"key": "B", "text": "$<$"},
+        {"key": "C", "text": "$=$"},
+        {"key": "D", "text": "$\\geq$"}
+      ],
+      "correct_option": "B",
+      "hint": "Ribuan dan ratusannya sama, bandingkan angka puluhan.",
+      "explanation": "Angka puluhan $2 < 5$, sehingga $4.325 < 4.352$."
+    },
+    {
+      "source_id": "mtk4-bab1-q05",
+      "difficulty": 2,
+      "concept_tags": ["penjumlahan"],
+      "question_text": "Hasil dari $356 + 428$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$774$"},
+        {"key": "B", "text": "$784$"},
+        {"key": "C", "text": "$794$"},
+        {"key": "D", "text": "$884$"}
+      ],
+      "correct_option": "B",
+      "hint": "Jumlahkan satuan dulu, lalu puluhan, lalu ratusan (ingat menyimpan).",
+      "explanation": "$6 + 8 = 14$ (tulis 4, simpan 1); $5 + 2 + 1 = 8$; $3 + 4 = 7$. Hasilnya $784$."
+    },
+    {
+      "source_id": "mtk4-bab1-q06",
+      "difficulty": 2,
+      "concept_tags": ["pengurangan"],
+      "question_text": "Ibu membawa uang Rp503. Setelah membeli barang seharga Rp278, sisa uang Ibu adalah Rp ...",
+      "options": [
+        {"key": "A", "text": "$215$"},
+        {"key": "B", "text": "$225$"},
+        {"key": "C", "text": "$235$"},
+        {"key": "D", "text": "$325$"}
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan pengurangan dengan meminjam dari puluhan dan ratusan.",
+      "explanation": "$503 - 278 = 225$."
+    },
+    {
+      "source_id": "mtk4-bab1-q07",
+      "difficulty": 2,
+      "concept_tags": ["faktor"],
+      "question_text": "Semua faktor dari $12$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$1, 2, 3, 4, 6, 12$"},
+        {"key": "B", "text": "$2, 3, 4, 6$"},
+        {"key": "C", "text": "$1, 2, 4, 6, 12$"},
+        {"key": "D", "text": "$12, 24, 36, 48$"}
+      ],
+      "correct_option": "A",
+      "hint": "Cari semua bilangan yang dapat membagi habis $12$.",
+      "explanation": "$12 = 1 \\times 12 = 2 \\times 6 = 3 \\times 4$, sehingga faktornya $1, 2, 3, 4, 6, 12$."
+    },
+    {
+      "source_id": "mtk4-bab1-q08",
+      "difficulty": 3,
+      "concept_tags": ["kelipatan"],
+      "question_text": "Kelipatan $6$ yang pertama lebih dari $20$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$22$"},
+        {"key": "B", "text": "$24$"},
+        {"key": "C", "text": "$26$"},
+        {"key": "D", "text": "$30$"}
+      ],
+      "correct_option": "B",
+      "hint": "Daftar kelipatan $6$: $6, 12, 18, \\ldots$",
+      "explanation": "Kelipatan $6$: $6, 12, 18, 24, \\ldots$ Bilangan pertama yang lebih dari $20$ adalah $24$."
+    }
+  ]
+}

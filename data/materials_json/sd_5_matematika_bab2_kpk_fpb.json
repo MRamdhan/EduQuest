@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_v",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "KPK dan FPB",
+    "slug": "sd-5-matematika-kpk-fpb",
+    "kelas": 5,
+    "topic": "KPK dan FPB",
+    "topic_code": "MTK5-BAB2",
+    "summary": "Menentukan kelipatan, faktor, KPK, dan FPB, termasuk dengan faktor prima.",
+    "source": "Matematika untuk SD/MI Kelas V (Kemendikbudristek 2022)",
+    "estimated_minutes": 20,
+    "order": 2,
+    "status": "published",
+    "content": "# KPK dan FPB\n\n## Tujuan Pembelajaran\n- Menentukan kelipatan dan kelipatan persekutuan.\n- Menentukan faktor dan faktor persekutuan.\n- Menentukan **KPK** dan **FPB** dua bilangan, termasuk dengan faktor prima.\n\n---\n\n## 1. Kelipatan dan KPK\nKelipatan $4$: $4, 8, 12, 16, 20, 24, \\ldots$\nKelipatan $6$: $6, 12, 18, 24, 30, \\ldots$\n\nKelipatan persekutuan $4$ dan $6$: $12, 24, \\ldots$\n\n**KPK** (Kelipatan Persekutuan Terkecil) adalah yang paling kecil, yaitu $12$.\n\n## 2. Faktor dan FPB\nFaktor $12$: $1, 2, 3, 4, 6, 12$\nFaktor $18$: $1, 2, 3, 6, 9, 18$\n\nFaktor persekutuan: $1, 2, 3, 6$. **FPB** (Faktor Persekutuan Terbesar) adalah $6$.\n\n## 3. Faktor Prima\nBilangan prima hanya punya dua faktor: $1$ dan bilangan itu sendiri ($2, 3, 5, 7, 11, \\ldots$).\n\nContoh: $12 = 2 \\times 2 \\times 3 = 2^2 \\times 3$ dan $18 = 2 \\times 3 \\times 3 = 2 \\times 3^2$.\n\n- **KPK:** ambil semua faktor prima dengan pangkat **terbesar**: $2^2 \\times 3^2 = 36$.\n- **FPB:** ambil faktor prima yang sama dengan pangkat **terkecil**: $2 \\times 3 = 6$.\n\n## 4. Penerapan\n- KPK dipakai untuk masalah yang terjadi **bersamaan berulang** (jadwal).\n- FPB dipakai untuk masalah **membagi sama banyak** (kelompok).\n\n---\n\n## Ringkasan\nKPK adalah kelipatan persekutuan terkecil, FPB adalah faktor persekutuan terbesar. Faktorisasi prima memudahkan mencarinya.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk5-bab2-q01",
+      "difficulty": 1,
+      "concept_tags": ["KPK"],
+      "question_text": "KPK dari $4$ dan $6$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$6$"},
+        {"key": "B", "text": "$12$"},
+        {"key": "C", "text": "$24$"},
+        {"key": "D", "text": "$2$"}
+      ],
+      "correct_option": "B",
+      "hint": "Tuliskan kelipatan $4$ dan $6$, cari yang pertama sama.",
+      "explanation": "Kelipatan $4$: $4, 8, 12$. Kelipatan $6$: $6, 12$. KPK $= 12$."
+    },
+    {
+      "source_id": "mtk5-bab2-q02",
+      "difficulty": 1,
+      "concept_tags": ["FPB"],
+      "question_text": "FPB dari $12$ dan $18$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$2$"},
+        {"key": "B", "text": "$3$"},
+        {"key": "C", "text": "$6$"},
+        {"key": "D", "text": "$36$"}
+      ],
+      "correct_option": "C",
+      "hint": "Cari faktor persekutuan yang paling besar.",
+      "explanation": "Faktor persekutuan $12$ dan $18$: $1, 2, 3, 6$. FPB $= 6$."
+    },
+    {
+      "source_id": "mtk5-bab2-q03",
+      "difficulty": 2,
+      "concept_tags": ["faktor prima"],
+      "question_text": "Faktorisasi prima dari $60$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$2^2 \\times 3 \\times 5$"},
+        {"key": "B", "text": "$2 \\times 3 \\times 10$"},
+        {"key": "C", "text": "$2^3 \\times 5$"},
+        {"key": "D", "text": "$3^2 \\times 5$"}
+      ],
+      "correct_option": "A",
+      "hint": "Bagi $60$ dengan bilangan prima secara berulang.",
+      "explanation": "$60 = 2 \\times 2 \\times 3 \\times 5 = 2^2 \\times 3 \\times 5$."
+    },
+    {
+      "source_id": "mtk5-bab2-q04",
+      "difficulty": 2,
+      "concept_tags": ["KPK faktor prima"],
+      "question_text": "KPK dari $12 = 2^2 \\times 3$ dan $18 = 2 \\times 3^2$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$6$"},
+        {"key": "B", "text": "$18$"},
+        {"key": "C", "text": "$36$"},
+        {"key": "D", "text": "$72$"}
+      ],
+      "correct_option": "C",
+      "hint": "Ambil semua faktor prima dengan pangkat terbesar.",
+      "explanation": "KPK $= 2^2 \\times 3^2 = 4 \\times 9 = 36$."
+    },
+    {
+      "source_id": "mtk5-bab2-q05",
+      "difficulty": 3,
+      "concept_tags": ["soal cerita KPK"],
+      "question_text": "Bus A berangkat tiap $12$ menit dan bus B tiap $15$ menit. Jika berangkat bersamaan pukul $06.00$, keduanya berangkat bersamaan lagi setelah ... menit.",
+      "options": [
+        {"key": "A", "text": "$3$"},
+        {"key": "B", "text": "$27$"},
+        {"key": "C", "text": "$60$"},
+        {"key": "D", "text": "$180$"}
+      ],
+      "correct_option": "C",
+      "hint": "Jadwal berulang bersamaan menggunakan KPK.",
+      "explanation": "$12 = 2^2 \\times 3$ dan $15 = 3 \\times 5$, KPK $= 2^2 \\times 3 \\times 5 = 60$ menit."
+    },
+    {
+      "source_id": "mtk5-bab2-q06",
+      "difficulty": 3,
+      "concept_tags": ["soal cerita FPB"],
+      "question_text": "Ibu memiliki $24$ apel dan $36$ jeruk yang dibagi ke kantong dengan isi sama banyak. Banyak kantong terbanyak yang dapat dibuat adalah ...",
+      "options": [
+        {"key": "A", "text": "$6$"},
+        {"key": "B", "text": "$8$"},
+        {"key": "C", "text": "$12$"},
+        {"key": "D", "text": "$72$"}
+      ],
+      "correct_option": "C",
+      "hint": "Membagi sama banyak menggunakan FPB.",
+      "explanation": "FPB dari $24$ dan $36$ adalah $12$, sehingga paling banyak $12$ kantong."
+    }
+  ]
+}

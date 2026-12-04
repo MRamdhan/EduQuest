@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_ii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Penjumlahan dan Pengurangan",
+    "slug": "sd-2-matematika-penjumlahan-pengurangan",
+    "kelas": 2,
+    "topic": "Penjumlahan dan Pengurangan",
+    "topic_code": "MTK2-BAB2",
+    "summary": "Melakukan penjumlahan dan pengurangan dengan cara menghitung maju atau mundur, bersusun, dan pasangan bilangan, lalu menyelesaikan soal cerita.",
+    "source": "Matematika untuk SD/MI Kelas II (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 2,
+    "status": "published",
+    "content": "# Penjumlahan dan Pengurangan\n\n## Tujuan Pembelajaran\n- Menghitung penjumlahan dengan cara menghitung maju, bersusun, dan pasangan bilangan.\n- Menghitung pengurangan dengan cara menghitung mundur, bersusun, dan pasangan bilangan.\n- Menyelesaikan soal cerita penjumlahan dan pengurangan dengan langkah yang berurutan.\n\n---\n\n## 1. Penjumlahan dengan Menghitung Maju\nPenjumlahan berarti menggabungkan dua bilangan. Salah satu caranya adalah menghitung maju.\n\nContoh: $12 + 6 = \\ldots$\n\nMulai dari bilangan $12$, lalu melompat $6$ langkah ke depan: $13, 14, 15, 16, 17, 18$. Jadi, $12 + 6 = 18$.\n\nTika memetik $12$ jambu air. Kira memetik $6$ jambu air lebih banyak. Banyak jambu air Kira adalah $12 + 6 = 18$ buah.\n\n## 2. Penjumlahan Bersusun\nPenjumlahan juga dapat dilakukan dengan cara bersusun. Susun satuan lurus dengan satuan, lalu puluhan lurus dengan puluhan.\n\nContoh: $12 + 6 = \\ldots$\n\n| Puluhan | Satuan |\n|---|---|\n| 1 | 2 |\n|  | 6 |\n| 1 | 8 |\n\nLangkahnya:\n1. Jumlahkan satuan: $2 + 6 = 8$.\n2. Jumlahkan puluhan: $1 + 0 = 1$.\n3. Hasilnya $18$.\n\nJika jumlah satuan mencapai $10$ atau lebih, kita menyimpan $1$ puluhan ke kolom puluhan. Contoh: $18 + 2$. Satuan $8 + 2 = 10$, yaitu $1$ puluhan dan $0$ satuan. Jadi, $18 + 2 = 20$.\n\n## 3. Penjumlahan dengan Pasangan Bilangan\nCara lain adalah memakai pasangan bilangan. Pisahkan bilangan menjadi puluhan dan satuan.\n\nContoh: $14 + 3 = \\ldots$\n- $14$ dipisah menjadi $10$ dan $4$.\n- Hitung $4 + 3 = 7$.\n- Hitung $10 + 7 = 17$.\n\nJadi, $14 + 3 = 17$.\n\n## 4. Pengurangan dengan Menghitung Mundur\nPengurangan berarti mengambil sebagian dari suatu bilangan. Salah satu caranya adalah menghitung mundur.\n\nContoh: $18 - 12 = \\ldots$\n\nMulai dari $18$, lalu melompat $12$ langkah ke belakang: $17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6$. Jadi, $18 - 12 = 6$.\n\nTika mempunyai $12$ jambu air dan Kira mempunyai $18$ jambu air. Selisih banyak jambu air mereka adalah $18 - 12 = 6$ buah.\n\n## 5. Pengurangan Bersusun\nPengurangan bersusun dilakukan dengan menyusun bilangan sesuai nilai tempat.\n\nContoh: $18 - 12 = \\ldots$\n\n| Puluhan | Satuan |\n|---|---|\n| 1 | 8 |\n| 1 | 2 |\n| 0 | 6 |\n\nKurangkan satuan: $8 - 2 = 6$. Kurangkan puluhan: $1 - 1 = 0$. Hasilnya $6$.\n\nJika satuan yang dikurangi lebih kecil, kita meminjam $1$ puluhan. Contoh: $12 - 8$. Satuan $2$ tidak cukup dikurangi $8$, sehingga $1$ puluhan diurai menjadi $10$ satuan. Bilangan $12$ menjadi $0$ puluhan dan $12$ satuan. Kemudian $12 - 8 = 4$. Jadi, $12 - 8 = 4$.\n\n## 6. Pengurangan dengan Pasangan Bilangan\nContoh: $18 - 12 = \\ldots$\n- $18$ adalah $10$ dan $8$.\n- $12$ adalah $10$ dan $2$.\n- Hitung $10 - 10 = 0$.\n- Hitung $8 - 2 = 6$.\n\nJadi, $18 - 12 = 6$.\n\n## 7. Soal Cerita\nPerhatikan kata-kata berikut: **lebihnya**, **kurangnya**, **selisih**, dan **jumlah**.\n\nContoh: Tika mempunyai $12$ donat. Malosi mempunyai $5$ donat kurangnya dari Tika.\n- Donat Malosi: $12 - 5 = 7$ donat.\n- Jumlah donat mereka: $12 + 7 = 19$ donat.\n\nContoh lain: Halim memberikan $4$ jeruk kepada Lili. Jeruk Halim tersisa $12$. Banyak jeruk Halim sebelumnya adalah $12 + 4 = 16$ buah.\n\nSaat menyelesaikan soal cerita, tuliskan diketahui, ditanya, solusi, lalu kesimpulan.\n\n---\n\n## Ringkasan\nPenjumlahan dan pengurangan dapat diselesaikan dengan menghitung maju atau mundur, cara bersusun, dan pasangan bilangan. Pilih cara yang paling mudah. Soal cerita diselesaikan dengan membaca kata kunci dan menulis langkahnya secara berurutan.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk2-bab2-q01",
+      "difficulty": 1,
+      "concept_tags": ["penjumlahan", "menghitung maju"],
+      "question_text": "Hasil dari $12 + 6$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$16$"},
+        {"key": "B", "text": "$17$"},
+        {"key": "C", "text": "$18$"},
+        {"key": "D", "text": "$19$"}
+      ],
+      "correct_option": "C",
+      "hint": "Dari $12$, hitung maju $6$ langkah.",
+      "explanation": "Dari $12$ dihitung maju: $13, 14, 15, 16, 17, 18$. Jadi, $12 + 6 = 18$."
+    },
+    {
+      "source_id": "mtk2-bab2-q02",
+      "difficulty": 1,
+      "concept_tags": ["pengurangan", "menghitung mundur"],
+      "question_text": "Hasil dari $18 - 12$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$4$"},
+        {"key": "B", "text": "$5$"},
+        {"key": "C", "text": "$6$"},
+        {"key": "D", "text": "$7$"}
+      ],
+      "correct_option": "C",
+      "hint": "Hitung mundur $12$ langkah dari $18$.",
+      "explanation": "Dari $18$ dihitung mundur sebanyak $12$ langkah, berhenti di $6$. Jadi, $18 - 12 = 6$."
+    },
+    {
+      "source_id": "mtk2-bab2-q03",
+      "difficulty": 2,
+      "concept_tags": ["penjumlahan", "pasangan bilangan"],
+      "question_text": "Dengan pasangan bilangan, $14 + 3 = \\ldots$",
+      "options": [
+        {"key": "A", "text": "$10 + 3 = 13$"},
+        {"key": "B", "text": "$4 + 3 = 7$, lalu $10 + 7 = 17$"},
+        {"key": "C", "text": "$14 + 3 = 16$"},
+        {"key": "D", "text": "$10 + 3 = 7$"}
+      ],
+      "correct_option": "B",
+      "hint": "Pisahkan $14$ menjadi $10$ dan $4$.",
+      "explanation": "$14$ adalah $10$ dan $4$. Hitung $4 + 3 = 7$, lalu $10 + 7 = 17$. Jadi, $14 + 3 = 17$."
+    },
+    {
+      "source_id": "mtk2-bab2-q04",
+      "difficulty": 2,
+      "concept_tags": ["pengurangan", "bersusun"],
+      "question_text": "Hasil dari $12 - 8$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$3$"},
+        {"key": "B", "text": "$4$"},
+        {"key": "C", "text": "$5$"},
+        {"key": "D", "text": "$6$"}
+      ],
+      "correct_option": "B",
+      "hint": "Urai $1$ puluhan menjadi $10$ satuan, lalu kurangkan.",
+      "explanation": "$12$ diurai menjadi $10$ dan $2$, sehingga ada $12$ satuan. Kemudian $12 - 8 = 4$."
+    },
+    {
+      "source_id": "mtk2-bab2-q05",
+      "difficulty": 3,
+      "concept_tags": ["soal cerita", "penjumlahan", "pengurangan"],
+      "question_text": "Tika mempunyai $12$ donat. Malosi mempunyai $5$ donat kurangnya dari Tika. Jumlah donat Tika dan Malosi adalah ...",
+      "options": [
+        {"key": "A", "text": "$7$ donat"},
+        {"key": "B", "text": "$17$ donat"},
+        {"key": "C", "text": "$19$ donat"},
+        {"key": "D", "text": "$24$ donat"}
+      ],
+      "correct_option": "C",
+      "hint": "Cari dulu banyak donat Malosi, lalu jumlahkan.",
+      "explanation": "Donat Malosi $12 - 5 = 7$. Jumlah donat mereka $12 + 7 = 19$ donat."
+    },
+    {
+      "source_id": "mtk2-bab2-q06",
+      "difficulty": 3,
+      "concept_tags": ["soal cerita", "pengurangan"],
+      "question_text": "Halim memberikan $4$ jeruk kepada Lili. Jeruk Halim sekarang tersisa $12$ buah. Banyak jeruk Halim sebelum diberikan adalah ...",
+      "options": [
+        {"key": "A", "text": "$8$ buah"},
+        {"key": "B", "text": "$12$ buah"},
+        {"key": "C", "text": "$16$ buah"},
+        {"key": "D", "text": "$20$ buah"}
+      ],
+      "correct_option": "C",
+      "hint": "Jeruk yang tersisa ditambah jeruk yang diberikan.",
+      "explanation": "Banyak jeruk sebelumnya adalah $12 + 4 = 16$ buah."
+    }
+  ]
+}

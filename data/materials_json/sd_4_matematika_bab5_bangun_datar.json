@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_iv",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Bangun Datar",
+    "slug": "sd-4-matematika-bangun-datar",
+    "kelas": 4,
+    "topic": "Bangun Datar",
+    "topic_code": "MTK4-BAB5",
+    "summary": "Mengenali ciri-ciri segitiga dan segiempat, serta menyusun dan menguraikan bangun datar.",
+    "source": "Matematika untuk SD/MI Kelas IV (Kemendikbudristek 2022)",
+    "estimated_minutes": 20,
+    "order": 5,
+    "status": "published",
+    "content": "# Bangun Datar\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menuliskan ciri-ciri **segitiga** dan **segiempat**.\n- Menyusun dan menguraikan bangun datar dengan berbagai cara.\n\n---\n\n## 1. Segitiga\nSegitiga memiliki $3$ sisi, $3$ sudut, dan jumlah besar sudutnya $180^\\circ$.\n\n**Berdasarkan sisi:**\n- **Sama sisi:** ketiga sisi sama panjang.\n- **Sama kaki:** dua sisi sama panjang.\n- **Sembarang:** ketiga sisi berbeda panjang.\n\n**Berdasarkan sudut:**\n- **Lancip:** semua sudut kurang dari $90^\\circ$.\n- **Siku-siku:** satu sudut tepat $90^\\circ$.\n- **Tumpul:** satu sudut lebih dari $90^\\circ$.\n\n## 2. Segiempat\nSegiempat memiliki $4$ sisi dan $4$ sudut.\n\n| Bangun | Ciri utama |\n|---|---|\n| Persegi | $4$ sisi sama panjang, $4$ sudut siku-siku |\n| Persegi panjang | Sisi berhadapan sama panjang, $4$ sudut siku-siku |\n| Jajar genjang | Sisi berhadapan sejajar dan sama panjang |\n| Belah ketupat | $4$ sisi sama panjang, sudut berhadapan sama besar |\n| Trapesium | Memiliki sepasang sisi sejajar |\n| Layang-layang | Dua pasang sisi berdekatan sama panjang |\n\n## 3. Menyusun dan Menguraikan\n- **Menyusun:** menggabungkan beberapa bangun menjadi bangun baru. Dua segitiga siku-siku yang sama dapat disusun menjadi persegi panjang.\n- **Menguraikan:** memecah satu bangun menjadi beberapa bangun lain. Persegi panjang dapat diuraikan menjadi dua segitiga.\n\n---\n\n## Ringkasan\nSegitiga dibedakan menurut sisi dan sudutnya, segiempat menurut sisi dan sudutnya. Bangun datar dapat disusun dan diuraikan dengan banyak cara.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk4-bab5-q01",
+      "difficulty": 1,
+      "concept_tags": ["segitiga"],
+      "question_text": "Segitiga yang ketiga sisinya sama panjang disebut segitiga ...",
+      "options": [
+        {"key": "A", "text": "sama kaki"},
+        {"key": "B", "text": "sama sisi"},
+        {"key": "C", "text": "sembarang"},
+        {"key": "D", "text": "siku-siku"}
+      ],
+      "correct_option": "B",
+      "hint": "Perhatikan jumlah sisi yang sama panjang.",
+      "explanation": "Segitiga dengan tiga sisi sama panjang disebut segitiga sama sisi."
+    },
+    {
+      "source_id": "mtk4-bab5-q02",
+      "difficulty": 1,
+      "concept_tags": ["segitiga siku-siku"],
+      "question_text": "Segitiga yang salah satu sudutnya tepat $90^\\circ$ disebut segitiga ...",
+      "options": [
+        {"key": "A", "text": "lancip"},
+        {"key": "B", "text": "tumpul"},
+        {"key": "C", "text": "siku-siku"},
+        {"key": "D", "text": "sama sisi"}
+      ],
+      "correct_option": "C",
+      "hint": "Sudut $90^\\circ$ disebut sudut siku-siku.",
+      "explanation": "Segitiga yang memiliki satu sudut $90^\\circ$ adalah segitiga siku-siku."
+    },
+    {
+      "source_id": "mtk4-bab5-q03",
+      "difficulty": 1,
+      "concept_tags": ["persegi"],
+      "question_text": "Bangun datar yang memiliki $4$ sisi sama panjang dan $4$ sudut siku-siku adalah ...",
+      "options": [
+        {"key": "A", "text": "persegi"},
+        {"key": "B", "text": "persegi panjang"},
+        {"key": "C", "text": "trapesium"},
+        {"key": "D", "text": "layang-layang"}
+      ],
+      "correct_option": "A",
+      "hint": "Semua sisinya sama panjang.",
+      "explanation": "Persegi memiliki empat sisi sama panjang dan empat sudut siku-siku."
+    },
+    {
+      "source_id": "mtk4-bab5-q04",
+      "difficulty": 2,
+      "concept_tags": ["trapesium"],
+      "question_text": "Segiempat yang memiliki tepat sepasang sisi sejajar adalah ...",
+      "options": [
+        {"key": "A", "text": "jajar genjang"},
+        {"key": "B", "text": "belah ketupat"},
+        {"key": "C", "text": "trapesium"},
+        {"key": "D", "text": "persegi"}
+      ],
+      "correct_option": "C",
+      "hint": "Ciri utamanya hanya satu pasang sisi yang sejajar.",
+      "explanation": "Trapesium memiliki sepasang sisi yang sejajar."
+    },
+    {
+      "source_id": "mtk4-bab5-q05",
+      "difficulty": 2,
+      "concept_tags": ["sudut segitiga"],
+      "question_text": "Jumlah besar ketiga sudut dalam sebuah segitiga adalah ...",
+      "options": [
+        {"key": "A", "text": "$90^\\circ$"},
+        {"key": "B", "text": "$180^\\circ$"},
+        {"key": "C", "text": "$270^\\circ$"},
+        {"key": "D", "text": "$360^\\circ$"}
+      ],
+      "correct_option": "B",
+      "hint": "Jumlah ini selalu sama untuk semua segitiga.",
+      "explanation": "Jumlah sudut dalam segitiga selalu $180^\\circ$."
+    },
+    {
+      "source_id": "mtk4-bab5-q06",
+      "difficulty": 3,
+      "concept_tags": ["menyusun bangun datar"],
+      "question_text": "Dua segitiga siku-siku yang sama bentuk dan ukurannya dapat disusun menjadi ...",
+      "options": [
+        {"key": "A", "text": "persegi panjang"},
+        {"key": "B", "text": "segilima"},
+        {"key": "C", "text": "lingkaran"},
+        {"key": "D", "text": "trapesium dengan 5 sisi"}
+      ],
+      "correct_option": "A",
+      "hint": "Gabungkan kedua sisi miringnya.",
+      "explanation": "Dua segitiga siku-siku yang kongruen jika digabung pada sisi miringnya membentuk persegi panjang (atau persegi)."
+    }
+  ]
+}

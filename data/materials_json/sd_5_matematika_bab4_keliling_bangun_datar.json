@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_v",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Keliling Bangun Datar",
+    "slug": "sd-5-matematika-keliling-bangun-datar",
+    "kelas": 5,
+    "topic": "Keliling Bangun Datar",
+    "topic_code": "MTK5-BAB4",
+    "summary": "Menentukan keliling persegi, persegi panjang, segitiga, dan bangun datar gabungan.",
+    "source": "Matematika untuk SD/MI Kelas V (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 4,
+    "status": "published",
+    "content": "# Keliling Bangun Datar\n\n## Tujuan Pembelajaran\n- Menentukan keliling persegi, persegi panjang, dan segitiga.\n- Menyelesaikan masalah keliling bangun datar.\n\n---\n\n## 1. Pengertian\nKeliling adalah panjang garis yang mengelilingi suatu bangun, yaitu jumlah panjang semua sisinya.\n\n## 2. Rumus Keliling\n| Bangun | Rumus |\n|---|---|\n| Persegi (sisi $s$) | $K = 4 \\times s$ |\n| Persegi panjang ($p$, $l$) | $K = 2 \\times (p + l)$ |\n| Segitiga ($a$, $b$, $c$) | $K = a + b + c$ |\n\n## 3. Contoh\n- Persegi sisi $9$ cm: $K = 4 \\times 9 = 36$ cm.\n- Persegi panjang $p = 12$ cm, $l = 7$ cm: $K = 2 \\times (12 + 7) = 38$ cm.\n- Segitiga sisi $5$, $6$, $7$ cm: $K = 5 + 6 + 7 = 18$ cm.\n\n## 4. Mencari Sisi\nJika keliling persegi $48$ cm, maka $s = 48 \\div 4 = 12$ cm.\n\n---\n\n## Ringkasan\nKeliling adalah jumlah panjang seluruh sisi. Gunakan rumus sesuai bentuk bangunnya.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk5-bab4-q01",
+      "difficulty": 1,
+      "concept_tags": ["keliling persegi"],
+      "question_text": "Keliling persegi dengan sisi $9$ cm adalah ...",
+      "options": [
+        {"key": "A", "text": "$18$ cm"},
+        {"key": "B", "text": "$27$ cm"},
+        {"key": "C", "text": "$36$ cm"},
+        {"key": "D", "text": "$81$ cm"}
+      ],
+      "correct_option": "C",
+      "hint": "$K = 4 \\times s$.",
+      "explanation": "$K = 4 \\times 9 = 36$ cm."
+    },
+    {
+      "source_id": "mtk5-bab4-q02",
+      "difficulty": 1,
+      "concept_tags": ["keliling persegi panjang"],
+      "question_text": "Persegi panjang berukuran $12$ cm $\\times$ $7$ cm memiliki keliling ...",
+      "options": [
+        {"key": "A", "text": "$19$ cm"},
+        {"key": "B", "text": "$38$ cm"},
+        {"key": "C", "text": "$84$ cm"},
+        {"key": "D", "text": "$76$ cm"}
+      ],
+      "correct_option": "B",
+      "hint": "$K = 2 \\times (p + l)$.",
+      "explanation": "$K = 2 \\times (12 + 7) = 38$ cm."
+    },
+    {
+      "source_id": "mtk5-bab4-q03",
+      "difficulty": 1,
+      "concept_tags": ["keliling segitiga"],
+      "question_text": "Segitiga bersisi $5$ cm, $6$ cm, dan $7$ cm memiliki keliling ...",
+      "options": [
+        {"key": "A", "text": "$12$ cm"},
+        {"key": "B", "text": "$18$ cm"},
+        {"key": "C", "text": "$210$ cm"},
+        {"key": "D", "text": "$35$ cm"}
+      ],
+      "correct_option": "B",
+      "hint": "Jumlahkan ketiga sisinya.",
+      "explanation": "$5 + 6 + 7 = 18$ cm."
+    },
+    {
+      "source_id": "mtk5-bab4-q04",
+      "difficulty": 2,
+      "concept_tags": ["mencari sisi"],
+      "question_text": "Keliling sebuah persegi adalah $48$ cm. Panjang sisinya adalah ...",
+      "options": [
+        {"key": "A", "text": "$8$ cm"},
+        {"key": "B", "text": "$12$ cm"},
+        {"key": "C", "text": "$16$ cm"},
+        {"key": "D", "text": "$24$ cm"}
+      ],
+      "correct_option": "B",
+      "hint": "Bagi keliling dengan $4$.",
+      "explanation": "$s = 48 \\div 4 = 12$ cm."
+    },
+    {
+      "source_id": "mtk5-bab4-q05",
+      "difficulty": 3,
+      "concept_tags": ["mencari lebar"],
+      "question_text": "Keliling persegi panjang $40$ cm dan panjangnya $12$ cm. Lebarnya adalah ...",
+      "options": [
+        {"key": "A", "text": "$6$ cm"},
+        {"key": "B", "text": "$8$ cm"},
+        {"key": "C", "text": "$10$ cm"},
+        {"key": "D", "text": "$28$ cm"}
+      ],
+      "correct_option": "B",
+      "hint": "$p + l = K \\div 2$.",
+      "explanation": "$p + l = 40 \\div 2 = 20$, sehingga $l = 20 - 12 = 8$ cm."
+    },
+    {
+      "source_id": "mtk5-bab4-q06",
+      "difficulty": 3,
+      "concept_tags": ["soal cerita keliling"],
+      "question_text": "Taman berbentuk persegi panjang $20$ m $\\times$ $15$ m akan dipagari. Panjang pagar yang dibutuhkan adalah ...",
+      "options": [
+        {"key": "A", "text": "$35$ m"},
+        {"key": "B", "text": "$70$ m"},
+        {"key": "C", "text": "$300$ m"},
+        {"key": "D", "text": "$140$ m"}
+      ],
+      "correct_option": "B",
+      "hint": "Pagar mengelilingi taman, jadi hitung keliling.",
+      "explanation": "$K = 2 \\times (20 + 15) = 70$ m."
+    }
+  ]
+}

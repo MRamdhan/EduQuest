@@ -1,0 +1,171 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Geografi",
+  "source_dataset": "kemendikbud_bs_sma12",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Pengembangan Wilayah, Tata Ruang, dan Pengaruhnya terhadap Kebahagiaan",
+    "slug": "sma-12-geografi-pengembangan-wilayah-tata-ruang",
+    "kelas": 12,
+    "topic": "Pengembangan Wilayah, Tata Ruang, dan Pengaruhnya terhadap Kebahagiaan",
+    "topic_code": "GEO12-BAB1",
+    "summary": "Mempelajari konsep wilayah dan perwilayahan, tujuan serta teori pengembangan wilayah, karakteristik desa dan kota, penataan ruang berjenjang, dan indeks kebahagiaan sebagai ukuran hasil pembangunan.",
+    "source": "Geografi untuk SMA/MA Kelas XII (Kemendikbudristek)",
+    "estimated_minutes": 20,
+    "order": 1,
+    "status": "published",
+    "content": "# Pengembangan Wilayah, Tata Ruang, dan Pengaruhnya terhadap Kebahagiaan\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menjelaskan wilayah, jenis wilayah, dan perwilayahan.\n- Menganalisis tujuan, prinsip, dan teori pengembangan wilayah.\n- Membedakan karakteristik desa dan kota serta dampak interaksinya.\n- Menjelaskan konsep dan asas penataan ruang.\n- Menganalisis indeks kebahagiaan serta pengaruh pengembangan wilayah dan tata ruang terhadap kebahagiaan penduduk.\n\n---\n\n## 1. Wilayah, Jenis Wilayah, dan Perwilayahan\n**Wilayah** adalah bagian permukaan bumi yang memiliki karakteristik khas. Ada tiga jenis wilayah:\n\n1. **Wilayah formal (homogen)**, digolongkan berdasarkan kesamaan karakteristik. Contoh: wilayah pertanian dengan mata pencaharian petani, atau wilayah industri dengan deretan pabrik.\n2. **Wilayah nodal (fungsional)**, tersusun dari satuan yang heterogen tetapi saling bergantung karena pengaruh pusat. Contoh: Jabodetabek dan Gerbangkertosusila dengan Surabaya sebagai pusat.\n3. **Wilayah perencanaan (program)**, menjadi objek program pembangunan. Contoh: kawasan Ibu Kota Nusantara dan food estate di Kalimantan Tengah serta Sumatra Utara.\n\n**Perwilayahan (regionalisasi)** adalah proses identifikasi dan pengelompokan wilayah berdasarkan persamaan dan perbedaan karakteristiknya. Hasilnya dapat berupa perwilayahan formal, nodal, atau perencanaan.\n\n## 2. Tujuan, Prinsip, dan Teori Pengembangan Wilayah\nPengembangan wilayah bertujuan (1) mewujudkan pemerataan pertumbuhan, (2) menjaga stabilitas ekonomi nasional, dan (3) mendorong efisiensi pertumbuhan wilayah. Prinsipnya: keterpaduan dan keberlanjutan. Tiga elemen utamanya adalah sumber daya alam, sumber daya manusia, dan teknologi.\n\n### Teori Kutub Pertumbuhan\nDikemukakan Francois Perroux (1955). Pertumbuhan tidak terjadi merata, tetapi terkonsentrasi di **kutub pertumbuhan** yang memiliki industri kunci. Dampaknya bagi wilayah sekitar dapat berupa **spread** (penjalaran kemajuan), **trickling down effect** (tetesan investasi ke wilayah dengan hierarki lebih rendah), atau **backwash effect** (penarikan tenaga kerja dan modal sehingga wilayah sekitar terhambat). \n\n### Teori Lokasi\n- **Teori sewa tanah (Von Thunen):** nilai sewa lahan menurun makin jauh dari pusat kota/pasar karena biaya transportasi meningkat.\n- **Teori lokasi optimum (Alfred Weber, 1909):** lokasi industri dipilih agar biaya transportasi dan tenaga kerja minimum. Kuncinya adalah **indeks material**:\n $$\\text{Indeks material} = \\frac{\\text{berat bahan baku}}{\\text{berat produk akhir}}$$\n Jika nilainya $<1$, lokasi cenderung dekat pasar; jika $>1$, dekat bahan baku; jika mendekati $1$, lokasi berada di antara keduanya.\n- **Teori lokasi sentral (Walter Christaller, 1933):** pusat pelayanan tersusun hierarkis dalam pola heksagonal. Dua variabelnya adalah **threshold** (nilai minimum usaha agar bertahan) dan **range** (jarak maksimum yang ditempuh konsumen).\n- **Teori agropolitan (Friedman dan Douglass, 1978):** memadukan kegiatan pertanian pedesaan dengan industri dan fasilitas perkotaan agar kesejahteraan desa meningkat.\n\n## 3. Pengembangan Desa dan Kota\nMenurut UU No. 6 Tahun 2014, **desa** adalah kesatuan masyarakat hukum yang memiliki batas wilayah dan berwenang mengatur urusan pemerintahan serta kepentingan masyarakat setempat.\n\nBerdasarkan **Indeks Desa Membangun (IDM)**:\n- desa mandiri: $\\text{IDM} > 0{,}8155$;\n- desa berkembang: $0{,}5989 < \\text{IDM} \\le 0{,}7072$;\n- desa tertinggal: $0{,}4907 < \\text{IDM} \\le 0{,}5989$.\n\nBerdasarkan kemampuan mengembangkan potensi, desa dibedakan menjadi **swadaya** (memenuhi kebutuhan sendiri, interaksi dengan luar sangat terbatas), **swakarya** (mulai menjual kelebihan produksi), dan **swasembada** (mengembangkan potensi secara optimal dan berinteraksi luas).\n\n**Kota** adalah pusat permukiman dan kegiatan ekonomi nonagraris dengan fasilitas publik lengkap dan kepadatan penduduk tinggi. Berdasarkan pusat pelayanannya, kota dibedakan menjadi monosentris (satu CBD), polisentris (beberapa pusat pelayanan), dan metropolitan (kota besar dengan kota satelit). Struktur keruangan kota dijelaskan oleh teori **konsentris** (Burgess), **sektoral**, dan **inti berganda** (Harris–Ullman).\n\nDesa dan kota saling melengkapi: kota menjadi pasar dan penyedia jasa, desa memasok pangan dan tenaga kerja.\n\n**Contoh:** wilayah seluas $400\\ \\text{km}^2$ berpenduduk $320.000$ jiwa memiliki kepadatan $\\frac{320.000}{400} = 800\\ \\text{jiwa/km}^2$.\n\n## 4. Tata Ruang dan Dinamikanya\nMenurut UU No. 26 Tahun 2007, **penataan ruang** adalah kegiatan perencanaan, pemanfaatan, dan pengendalian pemanfaatan ruang. Tujuannya mewujudkan ruang yang aman, nyaman, produktif, dan berkelanjutan. Tiga tahapnya:\n1. **Perencanaan tata ruang** — menyusun rencana struktur dan pola ruang.\n2. **Pemanfaatan ruang** — mewujudkan rencana melalui program dan pembiayaan.\n3. **Pengendalian pemanfaatan ruang** — pengawasan dan penertiban agar pemanfaatan sesuai rencana.\n\nAsas penataan ruang antara lain keterpaduan, keseimbangan, keberlanjutan, keterbukaan, kemitraan, dan akuntabilitas.\n\n## 5. Indeks Kebahagiaan dan Pengaruhnya\n Karena dianggap belum mewakili kesejahteraan secara utuh, PBB (2011) mendorong penggunaan **indeks kebahagiaan**, yaitu ukuran kesejahteraan subjektif dengan skala $0$–$100$. Tiga dimensinya:\n\n- **Kepuasan hidup** — kesehatan, pendidikan, pekerjaan, pendapatan, rumah, keharmonisan keluarga, waktu luang, hubungan sosial, kualitas lingkungan, dan keamanan.\n- **Perasaan** — senang, tidak khawatir, dan tidak tertekan.\n- **Makna hidup (eudaimonia)** — penerimaan diri, tujuan hidup, pengembangan diri, kemandirian, penguasaan lingkungan, dan hubungan positif dengan orang lain.\n\nBPS mencatat indeks kebahagiaan Indonesia naik dari $70{,}69$ pada 2017 menjadi $71{,}49$ pada 2021, atau bertambah $0{,}80$ poin. Kenaikan terbesar terjadi di Jambi ($+4{,}72$), Sulawesi Barat ($+3{,}44$), dan Kalimantan Utara ($+3{,}00$).\n\nPengembangan wilayah yang merata — misalnya melalui paradigma agropolitan — memperkecil ketimpangan fasilitas dan pendapatan desa–kota sehingga kepuasan hidup meningkat. Tata ruang yang baik menyediakan permukiman tertata, ruang terbuka, dan akses layanan; sebaliknya kawasan kumuh, banjir rob, dan kemacetan menurunkan kebahagiaan.\n\n## Ringkasan\n\n- Wilayah dibedakan menjadi formal, nodal, dan perencanaan; perwilayahan adalah proses pengelompokannya.\n- Pengembangan wilayah bertujuan pemerataan, stabilitas ekonomi, dan efisiensi, dengan teori utama kutub pertumbuhan, lokasi, dan agropolitan.\n- Desa dan kota memiliki karakteristik berbeda dan saling membutuhkan; klasifikasi desa dapat memakai IDM atau tingkat kemandirian.\n- Penataan ruang meliputi perencanaan, pemanfaatan, dan pengendalian, disusun berjenjang dari nasional hingga kabupaten/kota.\n- Indeks kebahagiaan mengukur kepuasan hidup, perasaan, dan makna hidup; pengembangan wilayah serta tata ruang yang baik cenderung meningkatkan kebahagiaan."
+  },
+  "questions": [
+    {
+      "source_id": "geo12-bab1-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "jenis wilayah",
+        "wilayah formal"
+      ],
+      "question_text": "Wilayah pertanian di perdesaan yang ditandai oleh kesamaan mata pencaharian penduduk sebagai petani dan lahan budi daya pertanian termasuk jenis wilayah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "formal (homogen)"
+        },
+        {
+          "key": "B",
+          "text": "nodal (fungsional)"
+        },
+        {
+          "key": "C",
+          "text": "perencanaan (program)"
+        },
+        {
+          "key": "D",
+          "text": "metropolitan"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Perhatikan dasar pengelompokannya: kesamaan karakteristik atau hubungan pusat–penyangga.",
+      "explanation": "Wilayah formal digolongkan berdasarkan karakteristik yang sama, misalnya mata pencaharian petani dan lahan pertanian. Wilayah nodal didasarkan pada hubungan fungsional dengan pusat, sedangkan wilayah perencanaan menjadi objek program pembangunan."
+    },
+    {
+      "source_id": "geo12-bab1-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "kutub pertumbuhan",
+        "backwash effect"
+      ],
+      "question_text": "Menurut teori kutub pertumbuhan, kondisi ketika tenaga kerja produktif dan modal terserap ke wilayah pusat sehingga pertumbuhan wilayah sekitarnya terhambat disebut ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "spread effect"
+        },
+        {
+          "key": "B",
+          "text": "trickling down effect"
+        },
+        {
+          "key": "C",
+          "text": "backwash effect"
+        },
+        {
+          "key": "D",
+          "text": "multiplier effect"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Bandingkan istilah yang berarti penjalaran kemajuan dengan istilah yang berarti penarikan sumber daya.",
+      "explanation": "Backwash effect adalah penarikan tenaga kerja dan modal dari wilayah sekitar ke kutub pertumbuhan, sehingga wilayah sekitar mengalami kemunduran. Spread dan trickling down justru menggambarkan penyebaran kemajuan ke wilayah bawah."
+    },
+    {
+      "source_id": "geo12-bab1-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "kepadatan penduduk",
+        "perhitungan"
+      ],
+      "question_text": "Kecamatan X memiliki luas wilayah $250\\ \\text{km}^2$ dan jumlah penduduk $300.000$ jiwa. Kepadatan penduduk Kecamatan X adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$750\\ \\text{jiwa/km}^2$"
+        },
+        {
+          "key": "B",
+          "text": "$1.000\\ \\text{jiwa/km}^2$"
+        },
+        {
+          "key": "C",
+          "text": "$1.200\\ \\text{jiwa/km}^2$"
+        },
+        {
+          "key": "D",
+          "text": "$1.500\\ \\text{jiwa/km}^2$"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Bagi jumlah penduduk dengan luas wilayah dalam satuan yang sama.",
+      "explanation": "Kepadatan $= \\frac{300.000\\ \\text{jiwa}}{250\\ \\text{km}^2} = 1.200\\ \\text{jiwa/km}^2$."
+    },
+    {
+      "source_id": "geo12-bab1-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "klasifikasi desa",
+        "indeks desa membangun"
+      ],
+      "question_text": "Sebuah desa memiliki Indeks Desa Membangun (IDM) sebesar $0{,}65$. Berdasarkan tingkat kemajuannya, desa tersebut termasuk ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "desa mandiri"
+        },
+        {
+          "key": "B",
+          "text": "desa berkembang"
+        },
+        {
+          "key": "C",
+          "text": "desa tertinggal"
+        },
+        {
+          "key": "D",
+          "text": "desa swadaya"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Bandingkan nilai IDM dengan ambang desa tertinggal, berkembang, dan mandiri.",
+      "explanation": "Desa berkembang memiliki $0{,}5989 < \\text{IDM} \\le 0{,}7072$. Nilai $0{,}65$ berada pada rentang tersebut, sehingga desa tergolong berkembang. Desa mandiri memiliki IDM $> 0{,}8155$, sedangkan desa tertinggal berada pada $0{,}4907 < \\text{IDM} \\le 0{,}5989$."
+    },
+    {
+      "source_id": "geo12-bab1-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "indeks kebahagiaan",
+        "analisis data"
+      ],
+      "question_text": "Indeks Kebahagiaan Kota A tercatat $68{,}25$ pada 2017 dan $71{,}49$ pada 2021. Rata-rata peningkatan indeks kebahagiaan kota tersebut per tahun adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0{,}54$ poin"
+        },
+        {
+          "key": "B",
+          "text": "$0{,}81$ poin"
+        },
+        {
+          "key": "C",
+          "text": "$1{,}08$ poin"
+        },
+        {
+          "key": "D",
+          "text": "$3{,}24$ poin"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Hitung selisih indeks lebih dahulu, lalu bagi dengan jumlah tahun antara 2017 dan 2021.",
+      "explanation": "Selisih indeks $= 71{,}49 - 68{,}25 = 3{,}24$ poin. Rentang 2017–2021 adalah 4 tahun, sehingga rata-rata peningkatan per tahun $= \\frac{3{,}24}{4} = 0{,}81$ poin per tahun."
+    }
+  ]
+}

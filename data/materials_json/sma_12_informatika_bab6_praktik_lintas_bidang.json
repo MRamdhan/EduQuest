@@ -1,0 +1,111 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Informatika",
+  "source_dataset": "kemendikbud_bs_xii_informatika",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Praktik Lintas Bidang",
+    "slug": "sma-12-informatika-praktik-lintas-bidang",
+    "kelas": 12,
+    "topic": "Praktik Lintas Bidang",
+    "topic_code": "INF12-BAB6",
+    "summary": "Melaksanakan proyek lintas bidang secara berkelompok, mulai dari perencanaan, pembagian peran, jurnal kegiatan, pembuatan laporan, hingga asesmen dan refleksi.",
+    "source": "Informatika untuk SMA/MA/SMK/MAK Kelas XII (Kemendikbudristek 2022)",
+    "estimated_minutes": 20,
+    "order": 6,
+    "status": "published",
+    "content": "# Praktik Lintas Bidang\n\n## Tujuan Pembelajaran\n- Menjelaskan tujuan dan manfaat proyek lintas bidang.\n- Menyusun rencana proyek dan pembagian peran.\n- Melaksanakan proyek sesuai jadwal.\n- Menyusun laporan, jurnal, dan refleksi.\n\n---\n\n## 1. Tema Proyek\nPraktik lintas bidang menggabungkan pengetahuan informatika dengan bidang lain untuk menyelesaikan masalah nyata. Tema yang dapat dipilih misalnya pengelolaan sampah dengan prinsip *reduce*, *reuse*, dan *recycle* (3R).\n\nContoh subtema:\n- Daur ulang sampah plastik menjadi produk berguna.\n- Pembuatan kompos dari sampah organik.\n- Tempat sampah pintar berbasis sensor.\n- Kampanye digital pengurangan sampah plastik.\n\n## 2. Tujuan dan Manfaat\nProyek ini melatih kerja sama, komunikasi, berpikir kritis, kreativitas, dan tanggung jawab. Siswa belajar merancang solusi, menggunakan teknologi, dan mengevaluasi hasil.\n\n## 3. Perencanaan Proyek\nLangkah perencanaan:\n1. Menentukan tema dan tujuan proyek.\n2. Membentuk kelompok dan membagi peran.\n3. Menyusun rencana kerja dan jadwal.\n4. Menyiapkan alat dan bahan.\n5. Menentukan cara pengumpulan data dan evaluasi.\n\nPembagian peran dapat meliputi ketua, sekretaris, perancang, pembuat, dan penyaji. Setiap anggota bertanggung jawab atas tugasnya.\n\n## 4. Pelaksanaan dan Jurnal\nSelama proyek, kelompok mencatat aktivitas dalam jurnal. Jurnal memuat tanggal, kegiatan, hasil, kendala, dan tindak lanjut. Dokumentasi berupa foto atau video membantu laporan.\n\nKendala yang muncul didiskusikan bersama dan dicari solusinya. Perubahan rencana dicatat agar proyek tetap terarah.\n\n## 5. Laporan Proyek\nLaporan proyek umumnya memuat:\n- Judul dan latar belakang.\n- Tujuan dan manfaat.\n- Alat dan bahan.\n- Langkah pelaksanaan.\n- Hasil dan pembahasan.\n- Kendala dan solusi.\n- Kesimpulan dan saran.\n\nLaporan disusun secara sistematis dan menggunakan bahasa yang jelas.\n\n## 6. Asesmen dan Refleksi\nAsesmen meliputi penilaian kelompok, pribadi, dan antarteman. Aspek yang dinilai dapat berupa proses, hasil, kerja sama, dan presentasi.\n\nRefleksi dilakukan untuk mengevaluasi pengalaman: apa yang berhasil, apa yang perlu diperbaiki, dan pelajaran apa yang diperoleh. Refleksi membantu siswa berkembang pada proyek berikutnya.\n\n---\n\n## Ringkasan\nPraktik lintas bidang melatih siswa menyelesaikan masalah nyata secara berkelompok. Proyek dimulai dari perencanaan, pembagian peran, pelaksanaan dengan jurnal, penyusunan laporan, hingga asesmen dan refleksi. Kolaborasi dan tanggung jawab menjadi kunci keberhasilan.\n"
+  },
+  "questions": [
+    {
+      "source_id": "inf12-bab6-q01",
+      "difficulty": 1,
+      "concept_tags": ["tema proyek"],
+      "question_text": "Prinsip 3R dalam pengelolaan sampah adalah ...",
+      "options": [
+        {"key": "A", "text": "reduce, reuse, recycle"},
+        {"key": "B", "text": "remove, reuse, repair"},
+        {"key": "C", "text": "reduce, replace, rebuild"},
+        {"key": "D", "text": "recycle, remove, return"}
+      ],
+      "correct_option": "A",
+      "hint": "Artinya mengurangi, memakai ulang, dan mendaur ulang.",
+      "explanation": "3R terdiri atas reduce, reuse, dan recycle."
+    },
+    {
+      "source_id": "inf12-bab6-q02",
+      "difficulty": 1,
+      "concept_tags": ["perencanaan proyek"],
+      "question_text": "Langkah pertama dalam perencanaan proyek adalah ...",
+      "options": [
+        {"key": "A", "text": "menyusun laporan akhir"},
+        {"key": "B", "text": "menentukan tema dan tujuan proyek"},
+        {"key": "C", "text": "melakukan presentasi"},
+        {"key": "D", "text": "menilai teman kelompok"}
+      ],
+      "correct_option": "B",
+      "hint": "Tema dan tujuan menjadi arah proyek.",
+      "explanation": "Proyek dimulai dengan menentukan tema dan tujuan."
+    },
+    {
+      "source_id": "inf12-bab6-q03",
+      "difficulty": 2,
+      "concept_tags": ["pembagian peran"],
+      "question_text": "Manfaat pembagian peran dalam kelompok proyek adalah ...",
+      "options": [
+        {"key": "A", "text": "semua pekerjaan ditanggung satu orang"},
+        {"key": "B", "text": "tugas menjadi jelas dan kerja sama lebih efektif"},
+        {"key": "C", "text": "proyek tidak perlu direncanakan"},
+        {"key": "D", "text": "anggota lain tidak perlu berkontribusi"}
+      ],
+      "correct_option": "B",
+      "hint": "Setiap anggota memiliki tanggung jawab.",
+      "explanation": "Pembagian peran membuat tugas jelas dan kerja sama lebih efektif."
+    },
+    {
+      "source_id": "inf12-bab6-q04",
+      "difficulty": 2,
+      "concept_tags": ["jurnal kegiatan"],
+      "question_text": "Jurnal kegiatan proyek sebaiknya memuat ...",
+      "options": [
+        {"key": "A", "text": "hanya foto tanpa keterangan"},
+        {"key": "B", "text": "tanggal, kegiatan, hasil, kendala, dan tindak lanjut"},
+        {"key": "C", "text": "nilai akhir saja"},
+        {"key": "D", "text": "daftar nama anggota saja"}
+      ],
+      "correct_option": "B",
+      "hint": "Jurnal mencatat proses secara lengkap.",
+      "explanation": "Jurnal memuat tanggal, kegiatan, hasil, kendala, dan tindak lanjut."
+    },
+    {
+      "source_id": "inf12-bab6-q05",
+      "difficulty": 3,
+      "concept_tags": ["laporan proyek"],
+      "question_text": "Bagian laporan yang menjelaskan kendala dan cara mengatasinya adalah ...",
+      "options": [
+        {"key": "A", "text": "judul"},
+        {"key": "B", "text": "hasil dan pembahasan serta kendala dan solusi"},
+        {"key": "C", "text": "daftar pustaka"},
+        {"key": "D", "text": "sampul"}
+      ],
+      "correct_option": "B",
+      "hint": "Bagian ini membahas proses dan hambatan.",
+      "explanation": "Kendala dan solusi dibahas pada bagian hasil, pembahasan, serta kendala dan solusi."
+    },
+    {
+      "source_id": "inf12-bab6-q06",
+      "difficulty": 3,
+      "concept_tags": ["refleksi"],
+      "question_text": "Tujuan refleksi setelah proyek adalah ...",
+      "options": [
+        {"key": "A", "text": "menilai siapa yang paling salah"},
+        {"key": "B", "text": "mengevaluasi pengalaman dan menentukan perbaikan"},
+        {"key": "C", "text": "menghapus catatan proyek"},
+        {"key": "D", "text": "mengulang proyek tanpa perubahan"}
+      ],
+      "correct_option": "B",
+      "hint": "Refleksi membantu pembelajaran berikutnya.",
+      "explanation": "Refleksi mengevaluasi pengalaman untuk menentukan perbaikan."
+    }
+  ]
+}

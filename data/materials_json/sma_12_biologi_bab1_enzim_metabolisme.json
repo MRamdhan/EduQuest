@@ -1,0 +1,172 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Biologi",
+  "source_dataset": "kemendikbud_bs_sma12",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Enzim dan Metabolisme",
+    "slug": "sma-12-biologi-enzim-metabolisme",
+    "kelas": 12,
+    "topic": "Enzim dan Metabolisme",
+    "topic_code": "BIO12-BAB1",
+    "summary": "Membahas struktur dan sifat enzim, mekanisme kerja serta faktor yang memengaruhinya, kemudian menerapkannya untuk memahami anabolisme, katabolisme, respirasi aerob, fermentasi, dan fotosintesis.",
+    "source": "Biologi untuk SMA/MA Kelas XII (Kemendikbudristek)",
+    "estimated_minutes": 20,
+    "order": 1,
+    "status": "published",
+    "content": "# Enzim dan Metabolisme\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- menjelaskan struktur, sifat, dan mekanisme kerja enzim;\n- menganalisis faktor yang memengaruhi kerja enzim;\n- membedakan anabolisme dan katabolisme;\n- menguraikan tahapan respirasi aerob serta fermentasi alkohol dan asam laktat;\n- menganalisis reaksi terang dan reaksi gelap fotosintesis.\n\n---\n\n## 1. Struktur, Sifat, dan Cara Kerja Enzim\n**Enzim** adalah protein yang berfungsi sebagai katalis, yaitu mempercepat reaksi kimia tanpa ikut terpakai. Enzim tersusun atas **apoenzim** (bagian protein) dan **gugus prostetik**. Gugus prostetik berupa **koenzim** (senyawa organik nonprotein seperti vitamin, NAD, NADP, dan Koenzim A) atau **kofaktor** (ion logam seperti Fe, Cu, Zn, dan Mn). Apoenzim yang telah mengikat gugus prostetik disebut **holoenzim**, bentuk aktif enzim. Substrat melekat pada **sisi aktif** apoenzim.\n\nSifat penting enzim:\n\n1. Bekerja pada kisaran suhu dan pH tertentu. Suhu terlalu tinggi menyebabkan **denaturasi** protein enzim, sedangkan pH ekstrem mengubah ionisasi gugus asam amino.\n2. **Menurunkan energi aktivasi** sehingga reaksi berlangsung lebih cepat.\n3. **Spesifik**: satu enzim umumnya hanya bekerja pada satu jenis substrat, misalnya amilase memecah amilum menjadi maltosa.\n4. Kerjanya dipengaruhi suhu, pH, konsentrasi enzim, konsentrasi substrat, aktivator, dan inhibitor.\n\nDua teori yang menjelaskan cara kerja enzim adalah **lock and key** (sisi aktif kaku seperti gembok dan substrat seperti anak kunci) serta **induced fit** (sisi aktif fleksibel dan menyesuaikan bentuk saat mengikat substrat).\n\n**Inhibitor kompetitif** menyerupai substrat sehingga menempati sisi aktif; penghambatannya dapat dikurangi dengan menambah konsentrasi substrat. Contohnya penisilin yang menghambat enzim transpeptidase bakteri. **Inhibitor nonkompetitif** terikat pada sisi alosterik, mengubah bentuk sisi aktif, dan tidak dapat diatasi hanya dengan menambah substrat.\n\nLaju reaksi enzim dapat diukur dari jumlah produk yang terbentuk per satuan waktu:\n\n$$v = \\frac{\\Delta V}{\\Delta t}$$\n\nMisalnya katalase menghasilkan $4{,}7\\ \\text{mL}$ gas oksigen dalam $240\\ \\text{s}$, maka $v \\approx 0{,}020\\ \\text{mL/s}$.\n\n---\n\n## 2. Anabolisme dan Katabolisme\n**Metabolisme** adalah keseluruhan reaksi kimia dalam sel yang dibantu enzim. Berdasarkan arah reaksinya, metabolisme dibagi menjadi dua.\n\n| Aspek | Anabolisme | Katabolisme |\n|---|---|---|\n| Arah reaksi | Menyusun molekul sederhana menjadi kompleks | Memecah molekul kompleks menjadi sederhana |\n| Energi | Membutuhkan energi (endergonik) | Melepaskan energi (eksergonik) |\n| Contoh | Fotosintesis, kemosintesis | Respirasi seluler, fermentasi |\n| Hasil energi | Menyimpan energi | Menghasilkan ATP |\n\nFotosintesis menyusun glukosa dari karbon dioksida dan air dengan bantuan energi cahaya:\n\n$$6CO_2 + 6H_2O \\rightarrow C_6H_{12}O_6 + 6O_2$$\n\nSebaliknya, respirasi aerob memecah glukosa dengan oksigen dan membebaskan energi:\n\n$$C_6H_{12}O_6 + 6O_2 \\rightarrow 6CO_2 + 6H_2O + 38\\ \\text{ATP}$$\n\n---\n\n## 3. Respirasi Seluler dan Fermentasi\nRespirasi aerob berlangsung dalam empat tahap.\n\n1. **Glikolisis** di sitosol: satu glukosa dipecah menjadi 2 asam piruvat, menghasilkan bersih $2\\ \\text{ATP}$ dan $2\\ \\text{NADH}$.\n2. **Dekarboksilasi oksidatif** di matriks mitokondria: 2 asam piruvat diubah menjadi 2 asetil KoA, melepaskan $2CO_2$ dan $2\\ \\text{NADH}$.\n3. **Siklus Krebs** di matriks mitokondria: 2 asetil KoA dipecah menjadi $4CO_2$ sambil menghasilkan $2\\ \\text{ATP}$, $6\\ \\text{NADH}$, dan $2\\ \\text{FADH}_2$.\n4. **Transpor elektron dan kemiosmosis** di membran krista: $10\\ \\text{NADH}$ menghasilkan $30\\ \\text{ATP}$ dan $2\\ \\text{FADH}_2$ menghasilkan $4\\ \\text{ATP}$, sehingga tahap ini menyumbang $34\\ \\text{ATP}$ dan $12H_2O$.\n\nTotal energi respirasi aerob adalah $34 + 4 = 38\\ \\text{ATP}$ per molekul glukosa.\n\nJika oksigen tidak tersedia, sel melakukan **fermentasi** yang hanya melalui glikolisis sehingga hasil energinya kecil.\n\n- **Fermentasi alkohol** oleh ragi: $C_6H_{12}O_6 \\rightarrow 2C_2H_5OH + 2CO_2 + 2\\ \\text{ATP}$.\n- **Fermentasi asam laktat** pada otot: $C_6H_{12}O_6 \\rightarrow 2C_3H_6O_3 + 2\\ \\text{ATP}$.\n\n---\n\n## 4. Fotosintesis\nFotosintesis berlangsung di kloroplas. **Reaksi terang** terjadi pada membran tilakoid (grana), sedangkan **reaksi gelap** terjadi di stroma.\n\nPada reaksi terang, klorofil menyerap foton. Fotosistem II ($P680$) dan fotosistem I ($P700$) bekerja sama. **Fotolisis air** menghasilkan elektron, ion $H^+$, dan gas $O_2$. Melalui **fotofosforilasi nonsiklik** dihasilkan ATP dan NADPH, sedangkan fotofosforilasi siklik hanya menghasilkan ATP. ATP dan NADPH kemudian dipakai pada reaksi gelap.\n\nReaksi gelap atau **siklus Calvin** terdiri atas empat tahap: fiksasi $CO_2$ oleh RuBP dengan enzim rubisco, reduksi PGA menjadi PGAL, sintesis glukosa dari PGAL, dan regenerasi RuBP. Untuk membentuk satu molekul glukosa diperlukan $6CO_2$, $18\\ \\text{ATP}$, dan $12\\ \\text{NADPH}$.\n\nKecepatan fotosintesis dipengaruhi **intensitas cahaya**, **konsentrasi $CO_2$**, dan **suhu**. Pada suhu ekstrem enzim rusak sehingga fotosintesis terhenti. Ketika stomata menutup pada cuaca panas dan kering, rubisco dapat mengikat $O_2$ sehingga terjadi **fotorespirasi** yang merugikan karena tidak menghasilkan ATP maupun gula. Tumbuhan C3, C4, dan CAM memiliki strategi berbeda dalam memfiksasi karbon; CAM membuka stomata pada malam hari.\n\n---\n\n## Ringkasan\n\n- Enzim adalah katalis protein yang menurunkan energi aktivasi dan bekerja spesifik pada kondisi suhu serta pH tertentu.\n- Apoenzim bergabung dengan koenzim atau kofaktor membentuk holoenzim yang aktif.\n- Anabolisme menyusun senyawa kompleks dan membutuhkan energi; katabolisme menguraikan senyawa dan menghasilkan ATP.\n- Respirasi aerob menghasilkan $38\\ \\text{ATP}$ melalui glikolisis, dekarboksilasi oksidatif, siklus Krebs, dan transpor elektron.\n- Fermentasi alkohol dan asam laktat hanya menghasilkan $2\\ \\text{ATP}$ per glukosa.\n- Fotosintesis mengubah energi cahaya menjadi energi kimia melalui reaksi terang dan reaksi gelap."
+  },
+  "questions": [
+    {
+      "source_id": "bio12-bab1-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "struktur enzim",
+        "apoenzim"
+      ],
+      "question_text": "Enzim tersusun atas apoenzim dan gugus prostetik. Bagian enzim yang merupakan protein dan memiliki sisi aktif tempat melekatnya substrat adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "koenzim"
+        },
+        {
+          "key": "B",
+          "text": "kofaktor"
+        },
+        {
+          "key": "C",
+          "text": "apoenzim"
+        },
+        {
+          "key": "D",
+          "text": "holoenzim"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Ingat bahwa gugus prostetik hanya membantu kerja bagian protein enzim, sedangkan sisi aktif berada pada bagian protein tersebut.",
+      "explanation": "Apoenzim adalah bagian enzim yang tersusun dari protein dan memiliki sisi aktif. Koenzim dan kofaktor merupakan gugus prostetik, sedangkan holoenzim adalah gabungan apoenzim dengan gugus prostetik."
+    },
+    {
+      "source_id": "bio12-bab1-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "sifat enzim",
+        "denaturasi"
+      ],
+      "question_text": "Enzim yang dipanaskan pada suhu sangat tinggi kehilangan kemampuan mengkatalisis reaksi karena ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "energi aktivasi reaksi meningkat"
+        },
+        {
+          "key": "B",
+          "text": "struktur protein enzim mengalami denaturasi"
+        },
+        {
+          "key": "C",
+          "text": "enzim berubah menjadi substrat"
+        },
+        {
+          "key": "D",
+          "text": "konsentrasi substrat di sekitar enzim menurun"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Enzim bersifat seperti protein. Apa yang terjadi pada putih telur saat digoreng?",
+      "explanation": "Suhu tinggi memutus ikatan pada struktur protein enzim sehingga terjadi denaturasi. Sisi aktif berubah bentuk, substrat tidak dapat melekat, dan enzim tidak berfungsi."
+    },
+    {
+      "source_id": "bio12-bab1-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "respirasi aerob",
+        "atp"
+      ],
+      "question_text": "Satu molekul glukosa yang mengalami respirasi aerob sempurna menghasilkan $38\\ \\text{ATP}$. Jika dua molekul glukosa mengalami respirasi aerob sempurna, jumlah ATP yang dihasilkan adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$19\\ \\text{ATP}$"
+        },
+        {
+          "key": "B",
+          "text": "$38\\ \\text{ATP}$"
+        },
+        {
+          "key": "C",
+          "text": "$64\\ \\text{ATP}$"
+        },
+        {
+          "key": "D",
+          "text": "$76\\ \\text{ATP}$"
+        }
+      ],
+      "correct_option": "D",
+      "hint": "Hasil ATP respirasi aerob sebanding dengan jumlah molekul glukosa yang dipecah.",
+      "explanation": "Setiap molekul glukosa menghasilkan $38\\ \\text{ATP}$, sehingga dua molekul menghasilkan $2 \\times 38 = 76\\ \\text{ATP}$."
+    },
+    {
+      "source_id": "bio12-bab1-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "inhibitor enzim",
+        "inhibisi kompetitif"
+      ],
+      "question_text": "Penisilin dapat menghambat enzim transpeptidase bakteri karena bentuknya menyerupai substrat dan menempati sisi aktif enzim. Jenis inhibitor tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "inhibitor kompetitif"
+        },
+        {
+          "key": "B",
+          "text": "inhibitor nonkompetitif"
+        },
+        {
+          "key": "C",
+          "text": "aktivator enzim"
+        },
+        {
+          "key": "D",
+          "text": "koenzim"
+        }
+      ],
+      "correct_option": "A",
+      "hint": "Perhatikan tempat perlekatan inhibitor: apakah pada sisi aktif atau sisi alosterik?",
+      "explanation": "Inhibitor kompetitif memiliki kemiripan dengan substrat sehingga berikatan pada sisi aktif dan menghalangi substrat. Penghambatannya dapat dikurangi dengan menambah konsentrasi substrat."
+    },
+    {
+      "source_id": "bio12-bab1-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "respirasi aerob",
+        "fermentasi",
+        "perhitungan atp"
+      ],
+      "question_text": "Lima molekul glukosa difermentasi menjadi asam laktat, sedangkan lima molekul glukosa lainnya mengalami respirasi aerob sempurna. Selisih jumlah ATP yang dihasilkan dari kedua proses tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$36\\ \\text{ATP}$"
+        },
+        {
+          "key": "B",
+          "text": "$170\\ \\text{ATP}$"
+        },
+        {
+          "key": "C",
+          "text": "$180\\ \\text{ATP}$"
+        },
+        {
+          "key": "D",
+          "text": "$190\\ \\text{ATP}$"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Hitung total ATP masing-masing proses lebih dahulu. Fermentasi asam laktat hanya menghasilkan ATP dari glikolisis.",
+      "explanation": "Fermentasi asam laktat menghasilkan $2\\ \\text{ATP}$ per glukosa, sehingga $5 \\times 2 = 10\\ \\text{ATP}$. Respirasi aerob menghasilkan $38\\ \\text{ATP}$ per glukosa, sehingga $5 \\times 38 = 190\\ \\text{ATP}$. Selisihnya $190 - 10 = 180\\ \\text{ATP}$."
+    }
+  ]
+}

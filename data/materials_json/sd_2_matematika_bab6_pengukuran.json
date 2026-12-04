@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_ii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Pengukuran",
+    "slug": "sd-2-matematika-pengukuran",
+    "kelas": 2,
+    "topic": "Pengukuran",
+    "topic_code": "MTK2-BAB6",
+    "summary": "Membandingkan berat benda, mengukur berat dengan satuan tidak baku, membaca jam, serta membandingkan lama dan sebentar suatu kegiatan.",
+    "source": "Matematika untuk SD/MI Kelas II (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 6,
+    "status": "published",
+    "content": "# Pengukuran\n\n## Tujuan Pembelajaran\n- Membandingkan berat dua benda atau lebih.\n- Mengukur berat benda menggunakan satuan tidak baku.\n- Membaca waktu pada jam analog dan jam digital.\n- Menghubungkan waktu dengan kegiatan sehari-hari.\n- Membandingkan kegiatan yang lebih lama dan lebih sebentar.\n\n---\n\n## 1. Membandingkan Berat Benda\nBerat benda dapat dibandingkan dengan beberapa cara:\n- **timbangan jungkat-jungkit**, yaitu papan yang bagian tengahnya diam dan ujungnya naik turun,\n- **gantungan baju**,\n- **kedua tangan** kita.\n\nPada timbangan jungkat-jungkit, benda yang lebih berat berada lebih bawah. Benda yang lebih ringan berada lebih atas.\n\nContoh: semangka, apel, dan anggur.\n- Apel lebih berat dari anggur.\n- Semangka lebih berat dari apel.\n- Semangka lebih berat dari apel dan anggur.\n\nJadi, semangka paling berat dan anggur paling ringan.\n\nKita juga dapat merasakan berat benda dengan kedua tangan. Jeruk dan apel dapat terasa sama berat.\n\nKata yang digunakan untuk membandingkan berat adalah **lebih berat**, **lebih ringan**, **paling berat**, **paling ringan**, dan **sama berat**.\n\n## 2. Mengukur Berat dengan Satuan Tidak Baku\nBerat benda dapat diukur menggunakan benda-benda kecil, misalnya kelereng, koin, bola tenis, atau balok mainan. Benda kecil itu menjadi satuan tidak baku.\n\nContoh: Tika mengukur berat bonekanya menggunakan bola tenis.\n- Berat $1$ boneka lebih berat dari $1$ bola tenis.\n- Berat $1$ boneka lebih berat dari $2$ bola tenis.\n- Berat $1$ boneka lebih berat dari $3$ bola tenis.\n- Berat $1$ boneka sama berat dengan $4$ bola tenis.\n\nJadi, berat boneka Tika adalah $4$ bola tenis.\n\nTika juga mengukur boneka yang sama dengan kelereng. Ternyata berat boneka itu sama dengan $10$ kelereng.\n\nHasil pengukuran berat dapat berbeda-beda bergantung pada benda yang digunakan sebagai pengukur. Berat boneka adalah $4$ bola tenis atau $10$ kelereng.\n\n## 3. Membaca Jam\nJam membantu kita mengetahui waktu. Ada dua jenis jam, yaitu **jam analog** dan **jam digital**.\n\nPada jam analog terdapat dua jarum:\n- **jarum pendek** menunjukkan jam,\n- **jarum panjang** menunjukkan menit.\n\nJika jarum pendek berada di angka $5$ dan jarum panjang berada di angka $12$, jam menunjukkan **pukul $5$ tepat**.\n\nContoh lain: jarum pendek di angka $7$ dan jarum panjang di angka $12$ menunjukkan pukul $7$ tepat.\n\nPada jam digital, waktu ditulis dengan angka, misalnya $05.00$ atau $07.00$.\n\n## 4. Waktu dan Kegiatan Sehari-hari\nWaktu membantu kita mengatur kegiatan. Contoh kegiatan Tika:\n- pukul $6$ pagi: sarapan,\n- pukul $7$ pagi: belajar di sekolah,\n- pukul $12$ siang: makan di kantin,\n- pukul $4$ sore: bermain bersama adik,\n- pukul $9$ malam: tidur.\n\nDengan membaca jam, kita tahu kapan suatu kegiatan dilakukan: pagi, siang, sore, atau malam.\n\n## 5. Lebih Lama dan Lebih Sebentar\nDua kegiatan dapat dibandingkan lama waktunya. Kita menggunakan kata **lebih lama** dan **lebih sebentar**.\n\nContoh: Kira berolahraga mulai pukul $6$ sampai pukul $7$ pagi. Setelah itu, Kira mandi. Berolahraga memakan waktu satu jam, sedangkan mandi lebih singkat.\n\nJadi, berolahraga lebih lama daripada mandi. Mandi lebih sebentar daripada berolahraga.\n\nContoh lain:\n- Tidur malam lebih lama daripada menyikat gigi.\n- Belajar di sekolah lebih lama daripada sarapan.\n- Bermain bola lebih lama daripada mencuci tangan.\n\n## 6. Mengurutkan Kegiatan Berdasarkan Waktu\nKegiatan sehari-hari dapat diurutkan sesuai waktu terjadinya. Contoh:\n1. Pukul $6$ pagi: sarapan.\n2. Pukul $7$ pagi: berangkat dan belajar di sekolah.\n3. Pukul $12$ siang: makan siang.\n4. Pukul $4$ sore: bermain.\n5. Pukul $9$ malam: tidur.\n\nUrutan ini membantu kita memahami bahwa pagi terjadi sebelum siang, siang sebelum sore, dan sore sebelum malam.\n\n---\n\n## Ringkasan\nBerat benda dapat dibandingkan dengan timbangan jungkat-jungkit, gantungan baju, atau kedua tangan. Berat juga dapat diukur dengan satuan tidak baku seperti kelereng dan bola tenis. Jam analog memiliki jarum pendek untuk jam dan jarum panjang untuk menit. Waktu membantu mengatur kegiatan, dan kegiatan dapat dibandingkan dengan kata lebih lama atau lebih sebentar.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk2-bab6-q01",
+      "difficulty": 1,
+      "concept_tags": ["membandingkan berat"],
+      "question_text": "Perhatikan tiga buah berikut: semangka, apel, dan anggur. Semangka lebih berat dari apel, dan apel lebih berat dari anggur. Buah yang paling berat adalah ...",
+      "options": [
+        {"key": "A", "text": "anggur"},
+        {"key": "B", "text": "apel"},
+        {"key": "C", "text": "semangka"},
+        {"key": "D", "text": "jeruk"}
+      ],
+      "correct_option": "C",
+      "hint": "Bandingkan berat ketiga buah secara berurutan.",
+      "explanation": "Semangka lebih berat dari apel, dan apel lebih berat dari anggur. Jadi, semangka paling berat."
+    },
+    {
+      "source_id": "mtk2-bab6-q02",
+      "difficulty": 1,
+      "concept_tags": ["membaca jam"],
+      "question_text": "Pada jam analog, jarum pendek berada di angka $5$ dan jarum panjang berada di angka $12$. Jam menunjukkan pukul ...",
+      "options": [
+        {"key": "A", "text": "$5$ tepat"},
+        {"key": "B", "text": "$12$ tepat"},
+        {"key": "C", "text": "$5$ lewat $12$"},
+        {"key": "D", "text": "$12$ lewat $5$"}
+      ],
+      "correct_option": "A",
+      "hint": "Jarum pendek menunjukkan jam, jarum panjang menunjukkan menit.",
+      "explanation": "Jarum pendek di angka $5$ dan jarum panjang di angka $12$ menunjukkan pukul $5$ tepat."
+    },
+    {
+      "source_id": "mtk2-bab6-q03",
+      "difficulty": 2,
+      "concept_tags": ["satuan tidak baku", "berat"],
+      "question_text": "Berat $1$ boneka sama dengan $4$ bola tenis. Berat $2$ boneka yang sama adalah ... bola tenis.",
+      "options": [
+        {"key": "A", "text": "$2$"},
+        {"key": "B", "text": "$4$"},
+        {"key": "C", "text": "$6$"},
+        {"key": "D", "text": "$8$"}
+      ],
+      "correct_option": "D",
+      "hint": "Kalikan berat satu boneka dengan $2$.",
+      "explanation": "Satu boneka sama dengan $4$ bola tenis. Dua boneka sama dengan $4 + 4 = 8$ bola tenis."
+    },
+    {
+      "source_id": "mtk2-bab6-q04",
+      "difficulty": 2,
+      "concept_tags": ["membaca jam"],
+      "question_text": "Jarum pendek sebuah jam berada di angka $7$ dan jarum panjangnya di angka $12$. Jam tersebut menunjukkan pukul ...",
+      "options": [
+        {"key": "A", "text": "$7$ tepat"},
+        {"key": "B", "text": "$12$ tepat"},
+        {"key": "C", "text": "$7$ lewat $30$"},
+        {"key": "D", "text": "$12$ lewat $7$"}
+      ],
+      "correct_option": "A",
+      "hint": "Jarum panjang di angka $12$ berarti tepat.",
+      "explanation": "Jarum pendek di angka $7$ menunjukkan jam $7$, dan jarum panjang di angka $12$ menunjukkan menit $00$. Jadi pukul $7$ tepat."
+    },
+    {
+      "source_id": "mtk2-bab6-q05",
+      "difficulty": 3,
+      "concept_tags": ["satuan tidak baku", "berat"],
+      "question_text": "Berat $1$ pepaya sama dengan $2$ mangga. Berat $1$ mangga sama dengan $2$ manggis. Berat $1$ pepaya sama dengan ... manggis.",
+      "options": [
+        {"key": "A", "text": "$2$"},
+        {"key": "B", "text": "$3$"},
+        {"key": "C", "text": "$4$"},
+        {"key": "D", "text": "$6$"}
+      ],
+      "correct_option": "C",
+      "hint": "Ganti setiap mangga dengan $2$ manggis.",
+      "explanation": "$1$ pepaya $= 2$ mangga. Setiap mangga $= 2$ manggis, sehingga $2$ mangga $= 4$ manggis. Jadi, $1$ pepaya $= 4$ manggis."
+    },
+    {
+      "source_id": "mtk2-bab6-q06",
+      "difficulty": 3,
+      "concept_tags": ["waktu", "mengurutkan kegiatan"],
+      "question_text": "Urutan kegiatan berikut dari pagi sampai malam yang benar adalah ...",
+      "options": [
+        {"key": "A", "text": "makan siang, sarapan, belajar, tidur"},
+        {"key": "B", "text": "sarapan, belajar, makan siang, tidur"},
+        {"key": "C", "text": "belajar, sarapan, tidur, makan siang"},
+        {"key": "D", "text": "tidur, makan siang, sarapan, belajar"}
+      ],
+      "correct_option": "B",
+      "hint": "Pagi terjadi sebelum siang, dan malam adalah waktu terakhir.",
+      "explanation": "Sarapan dilakukan pagi, belajar pagi hingga siang, makan siang pada siang hari, dan tidur pada malam hari. Urutannya sarapan, belajar, makan siang, tidur."
+    }
+  ]
+}

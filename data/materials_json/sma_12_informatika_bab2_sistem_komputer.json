@@ -1,0 +1,111 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Informatika",
+  "source_dataset": "kemendikbud_bs_xii_informatika",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Sistem Komputer",
+    "slug": "sma-12-informatika-sistem-komputer",
+    "kelas": 12,
+    "topic": "Sistem Komputer",
+    "topic_code": "INF12-BAB2",
+    "summary": "Memahami single board computer, single board controller, Arduino, instalasi IDE, komponen penunjang, dan simulator Arduino.",
+    "source": "Informatika untuk SMA/MA/SMK/MAK Kelas XII (Kemendikbudristek 2022)",
+    "estimated_minutes": 20,
+    "order": 2,
+    "status": "published",
+    "content": "# Sistem Komputer\n\n## Tujuan Pembelajaran\n- Menjelaskan single board computer dan single board controller.\n- Mengenal Arduino dan komponen penunjangnya.\n- Menjelaskan cara instalasi IDE Arduino.\n- Menggunakan simulator Arduino.\n\n---\n\n## 1. Single Board Computer\nSingle board computer (SBC) adalah komputer lengkap yang dibangun pada satu papan sirkuit. SBC memiliki prosesor, memori, penyimpanan, dan port input/output. Contohnya Raspberry Pi.\n\nSBC dapat menjalankan sistem operasi dan digunakan untuk belajar pemrograman, server kecil, media center, dan proyek IoT. Salah satu keunggulannya adalah ukurannya kecil dan konsumsi dayanya rendah.\n\n## 2. Single Board Controller\nSingle board controller adalah papan kendali yang digunakan untuk mengontrol perangkat elektronik. Contohnya Arduino. Arduino memiliki mikrokontroler yang dapat diprogram untuk membaca sensor dan mengendalikan aktuator.\n\nPerbedaan utama SBC dan single board controller: SBC menjalankan sistem operasi penuh, sedangkan controller biasanya menjalankan satu program khusus secara langsung.\n\n## 3. Pengantar Arduino\nArduino adalah platform elektronik open source yang terdiri atas papan mikrokontroler dan perangkat lunak IDE. Arduino banyak digunakan untuk proyek lampu LED, sensor, robot, dan otomasi.\n\nBagian penting Arduino:\n- **Mikrokontroler**: otak papan.\n- **Pin digital**: untuk input/output digital.\n- **Pin analog**: untuk membaca sensor analog.\n- **Pin daya**: untuk memberi tegangan pada komponen.\n- **Port USB**: untuk menghubungkan ke komputer.\n\n## 4. Instalasi IDE Arduino\nIDE Arduino adalah aplikasi untuk menulis, mengompilasi, dan mengunggah program ke papan Arduino.\n\nLangkah umum:\n1. Unduh IDE Arduino dari situs resmi.\n2. Instal aplikasi pada komputer.\n3. Hubungkan Arduino ke komputer dengan kabel USB.\n4. Pilih jenis papan dan port yang sesuai.\n5. Tulis program, lalu klik tombol upload.\n\n## 5. Komponen Penunjang\nKomponen penunjang Arduino antara lain:\n- LED sebagai indikator.\n- Resistor untuk membatasi arus.\n- Breadboard untuk merangkai tanpa solder.\n- Sensor (suhu, cahaya, gerak).\n- Buzzer untuk bunyi.\n- Kabel jumper untuk menghubungkan komponen.\n\n## 6. Simulator Arduino\nSimulator memungkinkan pengujian program tanpa perangkat keras. Contohnya UnoArduSim. Simulator membantu memahami rangkaian dan logika program sebelum merakit perangkat sebenarnya.\n\nLangkah menggunakan simulator:\n1. Buka aplikasi simulator.\n2. Susun komponen dan rangkaian.\n3. Tulis atau muat program.\n4. Jalankan simulasi dan amati hasilnya.\n\n---\n\n## Ringkasan\nSBC adalah komputer lengkap dalam satu papan, sedangkan single board controller seperti Arduino digunakan untuk mengendalikan perangkat elektronik. Arduino diprogram melalui IDE dan didukung berbagai komponen. Simulator membantu menguji rangkaian tanpa perangkat keras.\n"
+  },
+  "questions": [
+    {
+      "source_id": "inf12-bab2-q01",
+      "difficulty": 1,
+      "concept_tags": ["single board computer"],
+      "question_text": "Contoh single board computer adalah ...",
+      "options": [
+        {"key": "A", "text": "Raspberry Pi"},
+        {"key": "B", "text": "monitor"},
+        {"key": "C", "text": "printer"},
+        {"key": "D", "text": "keyboard"}
+      ],
+      "correct_option": "A",
+      "hint": "Papan ini dapat menjalankan sistem operasi lengkap.",
+      "explanation": "Raspberry Pi adalah contoh single board computer."
+    },
+    {
+      "source_id": "inf12-bab2-q02",
+      "difficulty": 1,
+      "concept_tags": ["Arduino"],
+      "question_text": "Arduino termasuk ...",
+      "options": [
+        {"key": "A", "text": "single board controller"},
+        {"key": "B", "text": "single board computer"},
+        {"key": "C", "text": "sistem operasi"},
+        {"key": "D", "text": "bahasa pemrograman"}
+      ],
+      "correct_option": "A",
+      "hint": "Arduino digunakan untuk mengendalikan perangkat elektronik.",
+      "explanation": "Arduino adalah contoh single board controller."
+    },
+    {
+      "source_id": "inf12-bab2-q03",
+      "difficulty": 2,
+      "concept_tags": ["IDE Arduino"],
+      "question_text": "Fungsi utama IDE Arduino adalah ...",
+      "options": [
+        {"key": "A", "text": "menulis, mengompilasi, dan mengunggah program"},
+        {"key": "B", "text": "mengedit foto"},
+        {"key": "C", "text": "membuat presentasi"},
+        {"key": "D", "text": "menjelajah internet"}
+      ],
+      "correct_option": "A",
+      "hint": "IDE adalah lingkungan pengembangan terpadu.",
+      "explanation": "IDE Arduino digunakan untuk menulis, mengompilasi, dan mengunggah program ke papan."
+    },
+    {
+      "source_id": "inf12-bab2-q04",
+      "difficulty": 2,
+      "concept_tags": ["komponen Arduino"],
+      "question_text": "Komponen yang berfungsi membatasi arus listrik pada rangkaian LED adalah ...",
+      "options": [
+        {"key": "A", "text": "resistor"},
+        {"key": "B", "text": "buzzer"},
+        {"key": "C", "text": "sensor"},
+        {"key": "D", "text": "breadboard"}
+      ],
+      "correct_option": "A",
+      "hint": "Komponen ini memiliki nilai hambatan tertentu.",
+      "explanation": "Resistor membatasi arus agar komponen tidak rusak."
+    },
+    {
+      "source_id": "inf12-bab2-q05",
+      "difficulty": 3,
+      "concept_tags": ["simulator Arduino"],
+      "question_text": "Manfaat utama simulator Arduino adalah ...",
+      "options": [
+        {"key": "A", "text": "menggantikan seluruh komponen fisik selamanya"},
+        {"key": "B", "text": "menguji rangkaian dan program tanpa perangkat keras"},
+        {"key": "C", "text": "mempercepat koneksi internet"},
+        {"key": "D", "text": "menambah daya baterai"}
+      ],
+      "correct_option": "B",
+      "hint": "Simulator berjalan di komputer.",
+      "explanation": "Simulator memungkinkan pengujian rangkaian dan program tanpa perangkat keras."
+    },
+    {
+      "source_id": "inf12-bab2-q06",
+      "difficulty": 3,
+      "concept_tags": ["SBC vs controller"],
+      "question_text": "Perbedaan utama single board computer dan single board controller adalah ...",
+      "options": [
+        {"key": "A", "text": "SBC menjalankan sistem operasi penuh, controller biasanya menjalankan satu program khusus"},
+        {"key": "B", "text": "SBC tidak memiliki prosesor"},
+        {"key": "C", "text": "controller selalu lebih besar dari SBC"},
+        {"key": "D", "text": "SBC tidak dapat terhubung ke internet"}
+      ],
+      "correct_option": "A",
+      "hint": "SBC seperti komputer kecil, controller fokus mengendalikan perangkat.",
+      "explanation": "SBC menjalankan sistem operasi penuh, sedangkan controller menjalankan program khusus untuk kendali."
+    }
+  ]
+}

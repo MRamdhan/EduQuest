@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_vi",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Pecahan dan Desimal",
+    "slug": "sd-6-matematika-pecahan-dan-desimal",
+    "kelas": 6,
+    "topic": "Pecahan dan Desimal",
+    "topic_code": "MTK6-BAB1",
+    "summary": "Mempelajari perkalian dan pembagian pecahan dengan bilangan asli, mengubah pecahan menjadi desimal, serta membandingkan dan mengurutkan bilangan desimal.",
+    "source": "Matematika untuk SD/MI Kelas VI (Kemendikbudristek 2022)",
+    "estimated_minutes": 20,
+    "order": 1,
+    "status": "published",
+    "content": "# Pecahan dan Desimal\n\n## Tujuan Pembelajaran\n- Memahami dan menghitung perkalian pecahan dengan bilangan asli maupun sebaliknya.\n- Memahami dan menghitung pembagian pecahan dengan bilangan asli maupun sebaliknya.\n- Mengubah pecahan menjadi desimal serta membandingkan dan mengurutkan bilangan desimal.\n\n---\n\n## 1. Perkalian Pecahan\n\n### a. Bilangan Asli dengan Pecahan\nAgam membantu ayahnya menyiram kebun. Satu ember besar dapat menyiram $2\\ \\text{m}^2$, sedangkan satu ember kecil dapat menyiram $\\frac{3}{5}\\ \\text{m}^2$.\n\nLima ember besar menyiram kebun seluas:\n$$5 \\times 2 = 10\\ \\text{m}^2$$\n\nDua ember kecil menyiram kebun seluas:\n$$2 \\times \\frac{3}{5} = \\frac{6}{5} = 1\\frac{1}{5}\\ \\text{m}^2$$\n\nMengalikan bilangan asli dengan pecahan berarti menggandakan banyaknya bagian pecahan sebanyak bilangan asli tersebut. Kalikan bilangan asli dengan pembilang, sedangkan penyebutnya tetap:\n$$a \\times \\frac{b}{c} = \\frac{a \\times b}{c}$$\n\nHasil perkalian bilangan asli dengan pecahan sejati lebih kecil daripada bilangan aslinya. Contohnya $2 \\times \\frac{3}{5} = 1\\frac{1}{5}$, dan $1\\frac{1}{5} < 2$.\n\n### b. Pecahan dengan Bilangan Asli\nAgam memiliki $15$ pohon mangga. Dua pertiga dari pohon tersebut adalah mangga manalagi. Banyaknya pohon manalagi adalah:\n$$\\frac{2}{3} \\times 15 = \\frac{2 \\times 15}{3} = 10\\ \\text{pohon}$$\n\nSifatnya sama dengan perkalian sebelumnya, yaitu pembilang dikalikan bilangan asli dan penyebut tetap:\n$$\\frac{a}{c} \\times b = \\frac{a \\times b}{c}$$\n\n## 2. Pembagian Pecahan\n\n### a. Pecahan Dibagi Bilangan Asli\nSetengah liter air dituang rata ke dalam $3$ gelas. Setiap gelas berisi:\n$$\\frac{1}{2} \\div 3 = \\frac{1}{2 \\times 3} = \\frac{1}{6}\\ \\text{liter}$$\n\nDemikian pula $\\frac{1}{3} \\div 3 = \\frac{1}{9}$. Membagi pecahan dengan bilangan asli membuat bagiannya bertambah banyak, tetapi nilai setiap bagian mengecil. Aturannya:\n$$\\frac{a}{b} \\div c = \\frac{a}{b \\times c}$$\n\n### b. Bilangan Asli Dibagi Pecahan\nTiga liter jus dituang ke gelas berkapasitas $\\frac{1}{4}$ liter. Banyak gelas yang diperlukan:\n$$3 \\div \\frac{1}{4} = 3 \\times 4 = 12\\ \\text{gelas}$$\n\nJika gelasnya berkapasitas $\\frac{2}{5}$ liter:\n$$3 \\div \\frac{2}{5} = 3 \\times \\frac{5}{2} = \\frac{15}{2} = 7\\frac{1}{2}\\ \\text{gelas}$$\n\nMembagi bilangan asli dengan pecahan sama dengan mengalikan bilangan asli dengan kebalikan pecahan tersebut:\n$$a \\div \\frac{b}{c} = a \\times \\frac{c}{b}$$\n\nHasil pembagian bilangan asli dengan pecahan lebih besar daripada bilangan aslinya, karena yang dihitung adalah banyaknya bagian pecahan di dalam bilangan itu.\n\n## 3. Mengubah Pecahan menjadi Desimal\nPecahan berpenyebut $2$, $5$, atau kelipatannya mudah diubah menjadi desimal dengan menjadikan penyebut $10$ atau $100$:\n$$\\frac{1}{2} = \\frac{5}{10} = 0{,}5$$\n$$\\frac{1}{5} = \\frac{2}{10} = 0{,}2$$\n$$\\frac{3}{4} = \\frac{75}{100} = 0{,}75$$\n\nAngka di kanan koma menempati tempat persepuluhan, perseratusan, dan seterusnya. Jadi $0{,}5$ sama dengan $0{,}50$ karena keduanya bernilai lima persepuluh. Sebaliknya, $0{,}25$ berarti dua persepuluh dan lima perseratus, atau $\\frac{25}{100} = \\frac{1}{4}$.\n\n## 4. Membandingkan dan Mengurutkan Desimal\nBandingkan nilai tempat dari kiri ke kanan. Pada $2{,}3$ dan $2{,}6$, angka satuannya sama, tetapi persepuluhan $3 < 6$, sehingga $2{,}3 < 2{,}6$.\n\nHati-hati: $2{,}49$ **tidak** lebih besar dari $2{,}9$. Angka satuannya sama, lalu persepuluhan $4 < 9$, jadi $2{,}49 < 2{,}9$. Banyaknya angka di belakang koma bukan penentu nilai.\n\nData jarak rumah ke sekolah $0{,}9$ km, $1{,}9$ km, $2{,}3$ km, $2{,}6$ km, dan $3{,}6$ km dapat diurutkan dari yang terdekat:\n$$0{,}9 < 1{,}9 < 2{,}3 < 2{,}6 < 3{,}6$$\n\n## Ringkasan\n- Perkalian pecahan dengan bilangan asli: kalikan pembilang dengan bilangan asli, penyebut tetap.\n- Pembagian pecahan dengan bilangan asli: penyebut dikalikan bilangan asli.\n- Pembagian bilangan asli dengan pecahan: kalikan dengan kebalikan pecahan.\n- Pecahan dapat diubah ke desimal melalui penyebut $10$ atau $100$.\n- Desimal dibandingkan melalui nilai tempat, bukan banyaknya angka di belakang koma."
+  },
+  "questions": [
+    {
+      "source_id": "mtk6-bab1-q01",
+      "difficulty": 1,
+      "concept_tags": ["perkalian pecahan"],
+      "question_text": "Dua pertiga dari $15$ pohon mangga adalah jenis mangga manalagi. Banyak pohon mangga manalagi adalah ...",
+      "options": [
+        {"key": "A", "text": "$5$ pohon"},
+        {"key": "B", "text": "$10$ pohon"},
+        {"key": "C", "text": "$15$ pohon"},
+        {"key": "D", "text": "$30$ pohon"}
+      ],
+      "correct_option": "B",
+      "hint": "Kalikan pembilang dengan bilangan asli, lalu bagi dengan penyebut.",
+      "explanation": "$\\frac{2}{3} \\times 15 = \\frac{2 \\times 15}{3} = \\frac{30}{3} = 10$ pohon."
+    },
+    {
+      "source_id": "mtk6-bab1-q02",
+      "difficulty": 1,
+      "concept_tags": ["pecahan ke desimal"],
+      "question_text": "Bentuk desimal dari pecahan $\\frac{1}{2}$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$0{,}1$"},
+        {"key": "B", "text": "$0{,}2$"},
+        {"key": "C", "text": "$0{,}5$"},
+        {"key": "D", "text": "$1{,}2$"}
+      ],
+      "correct_option": "C",
+      "hint": "Ubah penyebut menjadi $10$.",
+      "explanation": "$\\frac{1}{2} = \\frac{5}{10} = 0{,}5$."
+    },
+    {
+      "source_id": "mtk6-bab1-q03",
+      "difficulty": 2,
+      "concept_tags": ["pembagian bilangan asli dengan pecahan"],
+      "question_text": "Tiga liter air dituang ke dalam gelas berkapasitas $\\frac{1}{4}$ liter. Banyak gelas yang diperlukan adalah ...",
+      "options": [
+        {"key": "A", "text": "$\\frac{3}{4}$ gelas"},
+        {"key": "B", "text": "$7$ gelas"},
+        {"key": "C", "text": "$12$ gelas"},
+        {"key": "D", "text": "$16$ gelas"}
+      ],
+      "correct_option": "C",
+      "hint": "Membagi dengan $\\frac{1}{4}$ sama dengan mengalikan dengan $4$.",
+      "explanation": "$3 \\div \\frac{1}{4} = 3 \\times 4 = 12$ gelas."
+    },
+    {
+      "source_id": "mtk6-bab1-q04",
+      "difficulty": 2,
+      "concept_tags": ["pembagian pecahan"],
+      "question_text": "Setengah liter air dituang rata ke dalam $3$ gelas. Banyak air di setiap gelas adalah ...",
+      "options": [
+        {"key": "A", "text": "$\\frac{1}{6}$ liter"},
+        {"key": "B", "text": "$\\frac{1}{5}$ liter"},
+        {"key": "C", "text": "$\\frac{3}{2}$ liter"},
+        {"key": "D", "text": "$6$ liter"}
+      ],
+      "correct_option": "A",
+      "hint": "Penyebut dikalikan dengan banyaknya gelas.",
+      "explanation": "$\\frac{1}{2} \\div 3 = \\frac{1}{2 \\times 3} = \\frac{1}{6}$ liter."
+    },
+    {
+      "source_id": "mtk6-bab1-q05",
+      "difficulty": 3,
+      "concept_tags": ["pembagian bilangan asli dengan pecahan", "soal cerita"],
+      "question_text": "Agam menyiapkan $3$ liter air mineral. Air tersebut dituang ke botol berkapasitas $\\frac{2}{5}$ liter. Banyak botol yang diperoleh Agam adalah ...",
+      "options": [
+        {"key": "A", "text": "$1\\frac{1}{5}$ botol"},
+        {"key": "B", "text": "$6$ botol"},
+        {"key": "C", "text": "$7\\frac{1}{2}$ botol"},
+        {"key": "D", "text": "$15$ botol"}
+      ],
+      "correct_option": "C",
+      "hint": "Kalikan $3$ dengan kebalikan dari $\\frac{2}{5}$.",
+      "explanation": "$3 \\div \\frac{2}{5} = 3 \\times \\frac{5}{2} = \\frac{15}{2} = 7\\frac{1}{2}$ botol."
+    },
+    {
+      "source_id": "mtk6-bab1-q06",
+      "difficulty": 3,
+      "concept_tags": ["pembagian pecahan", "soal cerita"],
+      "question_text": "Rania memiliki $\\frac{5}{8}$ potong kue. Kue tersebut dimasukkan ke dalam $4$ kotak secara merata. Bagian kue di setiap kotak adalah ...",
+      "options": [
+        {"key": "A", "text": "$\\frac{5}{32}$ bagian"},
+        {"key": "B", "text": "$\\frac{5}{12}$ bagian"},
+        {"key": "C", "text": "$\\frac{5}{2}$ bagian"},
+        {"key": "D", "text": "$20$ bagian"}
+      ],
+      "correct_option": "A",
+      "hint": "Bagi $\\frac{5}{8}$ menjadi $4$ bagian yang sama.",
+      "explanation": "$\\frac{5}{8} \\div 4 = \\frac{5}{8 \\times 4} = \\frac{5}{32}$ bagian."
+    }
+  ]
+}

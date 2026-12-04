@@ -1,0 +1,111 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Informatika",
+  "source_dataset": "kemendikbud_bs_xii_informatika",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Jaringan Komputer dan Internet",
+    "slug": "sma-12-informatika-jaringan-komputer-internet",
+    "kelas": 12,
+    "topic": "Jaringan Komputer dan Internet",
+    "topic_code": "INF12-BAB4",
+    "summary": "Memahami manfaat dan klasifikasi jaringan, topologi, lapisan OSI dan TCP/IP, komponen jaringan, komunikasi data, keamanan siber, dan tata kelola data.",
+    "source": "Informatika untuk SMA/MA/SMK/MAK Kelas XII (Kemendikbudristek 2022)",
+    "estimated_minutes": 25,
+    "order": 4,
+    "status": "published",
+    "content": "# Jaringan Komputer dan Internet\n\n## Tujuan Pembelajaran\n- Menjelaskan manfaat dan klasifikasi jaringan komputer.\n- Menjelaskan topologi dan lapisan jaringan.\n- Mengidentifikasi komponen jaringan dan media transmisi.\n- Menjelaskan keamanan siber dan tata kelola data.\n\n---\n\n## 1. Jaringan Komputer dan Manfaatnya\nJaringan komputer adalah kumpulan komputer dan perangkat yang saling terhubung untuk berkomunikasi dan berbagi sumber daya. Manfaatnya:\n- Berbagi file, printer, dan koneksi internet.\n- Komunikasi cepat melalui email, chat, dan video conference.\n- Akses informasi bersama.\n- Kolaborasi kerja jarak jauh.\n\n## 2. Klasifikasi Jaringan\nBerdasarkan cakupannya:\n- **LAN** (Local Area Network): jaringan kecil, misalnya di sekolah atau kantor.\n- **MAN** (Metropolitan Area Network): mencakup satu kota.\n- **WAN** (Wide Area Network): mencakup wilayah luas, misalnya antarnegara.\n- **Internet**: jaringan global yang menghubungkan banyak jaringan.\n\n## 3. Topologi Jaringan\nTopologi adalah susunan hubungan antarperangkat:\n- **Bus**: semua perangkat terhubung ke satu kabel utama.\n- **Star**: semua perangkat terhubung ke satu pusat (switch).\n- **Ring**: perangkat terhubung membentuk lingkaran.\n- **Mesh**: setiap perangkat terhubung ke banyak perangkat lain.\n\nTopologi star banyak digunakan karena mudah dikelola dan jika satu kabel rusak, perangkat lain tetap berjalan.\n\n## 4. Lapisan Jaringan\n**Model OSI** memiliki tujuh lapisan: physical, data link, network, transport, session, presentation, dan application. Model ini membantu memahami proses komunikasi data.\n\n**TCP/IP** adalah protokol utama internet, terdiri atas lapisan network interface, internet, transport, dan application. TCP memastikan data terkirim lengkap dan berurutan, sedangkan IP mengatur pengalamatan dan routing.\n\n## 5. Komponen Jaringan\nPerangkat keras jaringan:\n- **Router**: menghubungkan jaringan dan mengarahkan paket data.\n- **Switch**: menghubungkan perangkat dalam LAN.\n- **Access point**: menyediakan koneksi Wi-Fi.\n- **Kartu jaringan (NIC)**: menghubungkan komputer ke jaringan.\n- **Kabel dan konektor**: media transmisi.\n\nPerangkat lunak jaringan meliputi sistem operasi jaringan, browser, dan aplikasi komunikasi.\n\n## 6. Komunikasi Data dan Media Transmisi\nMode komunikasi:\n- **Simplex**: satu arah, misalnya radio siaran.\n- **Half duplex**: dua arah bergantian, misalnya walkie-talkie.\n- **Full duplex**: dua arah bersamaan, misalnya telepon.\n\nMedia transmisi dapat berupa kabel (tembaga, serat optik) atau nirkabel (gelombang radio, Wi-Fi). Serat optik memiliki kecepatan tinggi dan tahan gangguan elektromagnetik.\n\n## 7. Keamanan Siber\nCyber security adalah upaya melindungi sistem, data, dan jaringan dari ancaman. Ancaman meliputi malware, phishing, ransomware, dan serangan DDoS.\n\nPencegahan:\n- Gunakan kata sandi kuat dan autentikasi dua faktor.\n- Perbarui perangkat lunak.\n- Waspadai tautan dan lampiran mencurigakan.\n- Cadangkan data secara berkala.\n- Gunakan firewall dan antivirus.\n\n## 8. Tata Kelola Data\nTata kelola data mengatur siapa yang boleh mengakses data dan bagaimana data disimpan, digunakan, serta dilindungi. Prinsipnya meliputi kerahasiaan, integritas, dan ketersediaan data. Penguatan database dan pengaturan hak akses penting untuk mencegah kebocoran data.\n\n---\n\n## Ringkasan\nJaringan komputer memungkinkan komunikasi dan berbagi sumber daya. Jaringan diklasifikasikan berdasarkan cakupan dan topologi. OSI dan TCP/IP menjelaskan lapisan komunikasi. Keamanan siber dan tata kelola data melindungi sistem serta informasi dari ancaman.\n"
+  },
+  "questions": [
+    {
+      "source_id": "inf12-bab4-q01",
+      "difficulty": 1,
+      "concept_tags": ["klasifikasi jaringan"],
+      "question_text": "Jaringan yang mencakup satu sekolah atau kantor disebut ...",
+      "options": [
+        {"key": "A", "text": "WAN"},
+        {"key": "B", "text": "MAN"},
+        {"key": "C", "text": "LAN"},
+        {"key": "D", "text": "internet"}
+      ],
+      "correct_option": "C",
+      "hint": "Cakupannya lokal.",
+      "explanation": "LAN (Local Area Network) mencakup wilayah kecil seperti sekolah atau kantor."
+    },
+    {
+      "source_id": "inf12-bab4-q02",
+      "difficulty": 1,
+      "concept_tags": ["topologi"],
+      "question_text": "Topologi yang menghubungkan semua perangkat ke satu pusat disebut ...",
+      "options": [
+        {"key": "A", "text": "bus"},
+        {"key": "B", "text": "star"},
+        {"key": "C", "text": "ring"},
+        {"key": "D", "text": "mesh"}
+      ],
+      "correct_option": "B",
+      "hint": "Bentuknya seperti bintang dengan pusat switch.",
+      "explanation": "Topologi star menghubungkan semua perangkat ke satu pusat."
+    },
+    {
+      "source_id": "inf12-bab4-q03",
+      "difficulty": 2,
+      "concept_tags": ["protokol jaringan"],
+      "question_text": "Protokol yang memastikan data terkirim lengkap dan berurutan adalah ...",
+      "options": [
+        {"key": "A", "text": "IP"},
+        {"key": "B", "text": "TCP"},
+        {"key": "C", "text": "HTTP"},
+        {"key": "D", "text": "FTP"}
+      ],
+      "correct_option": "B",
+      "hint": "Protokol ini bekerja pada lapisan transport.",
+      "explanation": "TCP memastikan data terkirim lengkap dan berurutan."
+    },
+    {
+      "source_id": "inf12-bab4-q04",
+      "difficulty": 2,
+      "concept_tags": ["komponen jaringan"],
+      "question_text": "Perangkat yang berfungsi menghubungkan jaringan dan mengarahkan paket data adalah ...",
+      "options": [
+        {"key": "A", "text": "switch"},
+        {"key": "B", "text": "router"},
+        {"key": "C", "text": "access point"},
+        {"key": "D", "text": "NIC"}
+      ],
+      "correct_option": "B",
+      "hint": "Perangkat ini menentukan jalur paket data.",
+      "explanation": "Router menghubungkan jaringan dan mengarahkan paket data."
+    },
+    {
+      "source_id": "inf12-bab4-q05",
+      "difficulty": 3,
+      "concept_tags": ["keamanan siber"],
+      "question_text": "Upaya yang tepat untuk mencegah serangan phishing adalah ...",
+      "options": [
+        {"key": "A", "text": "membuka semua tautan yang dikirim"},
+        {"key": "B", "text": "waspada terhadap tautan dan lampiran mencurigakan"},
+        {"key": "C", "text": "membagikan kata sandi kepada teman"},
+        {"key": "D", "text": "mematikan pembaruan perangkat lunak"}
+      ],
+      "correct_option": "B",
+      "hint": "Phishing sering menyamar sebagai pesan resmi.",
+      "explanation": "Mewaspadai tautan dan lampiran mencurigakan membantu mencegah phishing."
+    },
+    {
+      "source_id": "inf12-bab4-q06",
+      "difficulty": 3,
+      "concept_tags": ["media transmisi"],
+      "question_text": "Media transmisi yang memiliki kecepatan tinggi dan tahan gangguan elektromagnetik adalah ...",
+      "options": [
+        {"key": "A", "text": "kabel tembaga"},
+        {"key": "B", "text": "serat optik"},
+        {"key": "C", "text": "gelombang radio"},
+        {"key": "D", "text": "kabel listrik"}
+      ],
+      "correct_option": "B",
+      "hint": "Menggunakan cahaya untuk mengirim data.",
+      "explanation": "Serat optik menggunakan cahaya sehingga cepat dan tahan gangguan elektromagnetik."
+    }
+  ]
+}

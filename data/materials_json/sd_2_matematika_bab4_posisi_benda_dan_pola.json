@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_ii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Posisi Benda dan Pola di Sekitar Kita",
+    "slug": "sd-2-matematika-posisi-benda-dan-pola",
+    "kelas": 2,
+    "topic": "Posisi Benda dan Pola di Sekitar Kita",
+    "topic_code": "MTK2-BAB4",
+    "summary": "Menjelaskan posisi benda menggunakan kata kanan, kiri, depan, belakang, atas, dan bawah, serta mengenali dan melanjutkan pola bentuk, warna, gerakan, dan suara.",
+    "source": "Matematika untuk SD/MI Kelas II (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 4,
+    "status": "published",
+    "content": "# Posisi Benda dan Pola di Sekitar Kita\n\n## Tujuan Pembelajaran\n- Menjelaskan posisi benda menggunakan kata kanan, kiri, depan, belakang, atas, dan bawah.\n- Menemukan posisi benda berdasarkan petunjuk.\n- Mengenali pola bentuk, pola warna, pola gerakan, dan pola suara.\n- Melanjutkan pola yang sudah ada.\n\n---\n\n## 1. Posisi Benda\nKita dapat menunjukkan posisi benda di sekitar kita dengan kata-kata tertentu.\n\n- Kupu-kupu hinggap **di atas** bunga. Bunga berada **di bawah** kupu-kupu.\n- Burung berjalan **di depan** ulat. Ulat bergerak **di belakang** burung.\n- Burung berdiri **di sebelah kiri** rumput. Rumput berada **di sebelah kanan** burung.\n\nKata **kanan** dan **kiri** pada gambar mengikuti posisi pembaca. Jika kita menghadap gambar, sisi kanan kita adalah kanan gambar.\n\nPosisi juga dapat ditentukan dari sudut pandang kita sendiri. Misalnya, ketika kita berdiri di halaman, ayam mungkin berada di sebelah kiri kita dan rumput di sebelah kanan kita.\n\n## 2. Menentukan Posisi dengan Petunjuk\nPosisi suatu benda dapat dicari dengan menggabungkan beberapa petunjuk. Contoh:\n- Bola berada di bawah tempat tidur.\n- Burung terbang di atas pohon.\n- Sepeda berada di depan rumah.\n- Kucing duduk di sebelah kanan kursi.\n\nJika petunjuknya digabung, kita dapat menemukan benda yang dimaksud. Misalnya, \"Aku di atas lemari, di bawah lukisan, dan di sebelah kiri ikan.\" Petunjuk seperti ini membantu kita menentukan satu benda dengan tepat.\n\n## 3. Pola\nPola adalah hal yang berulang dan teratur. Pola dapat ditemukan di sekitar kita, misalnya pada taplak meja, kaus, lantai, dan gerakan sehari-hari.\n\n### a. Pola Bentuk\nPerhatikan urutan bentuk pada taplak meja: bunga, segi empat, bunga, segi empat, dan seterusnya. Urutan ini berulang secara teratur sehingga membentuk pola bentuk.\n\nPola lain misalnya: hati, hati, segitiga, segitiga, hati, hati, segitiga, segitiga, dan seterusnya.\n\n### b. Pola Warna\nPada kaus, kita dapat menemukan warna merah, biru, merah, biru, dan seterusnya. Warna yang berulang secara teratur membentuk pola warna.\n\nPola warna juga dapat ditemukan pada deretan bunga atau gambar ikan berwarna-warni.\n\n### c. Pola Gerakan\nPola gerakan adalah gerakan yang dilakukan berulang secara teratur. Contohnya membungkuk, berdiri, membungkuk, berdiri, dan seterusnya. Gerakan lain misalnya melompat, berjongkok, melompat, berjongkok.\n\n### d. Pola Suara\nPola suara dapat dibuat dengan tepukan tangan. Misalnya bertepuk satu kali, dua kali, satu kali, dua kali, dan seterusnya. Suara yang dihasilkan berulang secara teratur sehingga membentuk pola suara.\n\n## 4. Melanjutkan Pola\nUntuk melanjutkan pola, kita harus menemukan bagian yang berulang. Setelah bagian itu diketahui, kita dapat meneruskannya.\n\nContoh pola bentuk: bunga, segi empat, bunga, segi empat, ...\n- Bagian yang berulang adalah bunga lalu segi empat.\n- Setelah segi empat, bentuk berikutnya adalah bunga.\n- Bentuk setelah bunga adalah segi empat.\n\nContoh pola warna: merah, biru, merah, biru, ...\n- Warna berikutnya adalah merah, lalu biru.\n\nContoh pola suara: tepuk satu kali, tepuk dua kali, tepuk satu kali, tepuk dua kali, ...\n- Bunyi berikutnya adalah tepuk satu kali, lalu tepuk dua kali.\n\n## 5. Pola di Sekitar Kita\nPola dapat ditemukan pada banyak benda, misalnya:\n- Pola bentuk pada ubin lantai.\n- Pola warna pada kain dan taplak meja.\n- Pola gerakan pada senam atau tarian.\n- Pola suara pada permainan musik sederhana.\n\nMengamati pola melatih kita melihat keteraturan dan memprediksi apa yang muncul berikutnya.\n\n---\n\n## Ringkasan\nPosisi benda dapat dijelaskan dengan kata kanan, kiri, depan, belakang, atas, dan bawah. Pola adalah hal yang berulang dan teratur. Pola dapat berupa pola bentuk, warna, gerakan, dan suara. Untuk melanjutkan pola, temukan bagian yang berulang lalu teruskan urutannya.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk2-bab4-q01",
+      "difficulty": 1,
+      "concept_tags": ["posisi benda"],
+      "question_text": "Kupu-kupu hinggap di atas bunga. Posisi bunga terhadap kupu-kupu adalah ...",
+      "options": [
+        {"key": "A", "text": "di atas"},
+        {"key": "B", "text": "di bawah"},
+        {"key": "C", "text": "di depan"},
+        {"key": "D", "text": "di belakang"}
+      ],
+      "correct_option": "B",
+      "hint": "Jika kupu-kupu di atas, bunga berada pada posisi sebaliknya.",
+      "explanation": "Kupu-kupu berada di atas bunga, sehingga bunga berada di bawah kupu-kupu."
+    },
+    {
+      "source_id": "mtk2-bab4-q02",
+      "difficulty": 1,
+      "concept_tags": ["pola warna"],
+      "question_text": "Pola warna pada kaus adalah merah, biru, merah, biru, merah, .... Warna berikutnya adalah ...",
+      "options": [
+        {"key": "A", "text": "merah"},
+        {"key": "B", "text": "biru"},
+        {"key": "C", "text": "kuning"},
+        {"key": "D", "text": "hijau"}
+      ],
+      "correct_option": "B",
+      "hint": "Warna bergantian merah dan biru.",
+      "explanation": "Setelah merah, warna berikutnya dalam pola bergantian adalah biru."
+    },
+    {
+      "source_id": "mtk2-bab4-q03",
+      "difficulty": 2,
+      "concept_tags": ["pola bentuk"],
+      "question_text": "Pola bentuk pada taplak meja adalah bunga, segi empat, bunga, segi empat, bunga, .... Bentuk berikutnya adalah ...",
+      "options": [
+        {"key": "A", "text": "bunga"},
+        {"key": "B", "text": "segitiga"},
+        {"key": "C", "text": "segi empat"},
+        {"key": "D", "text": "lingkaran"}
+      ],
+      "correct_option": "C",
+      "hint": "Bagian yang berulang adalah bunga lalu segi empat.",
+      "explanation": "Setelah bunga selalu muncul segi empat. Jadi, bentuk berikutnya adalah segi empat."
+    },
+    {
+      "source_id": "mtk2-bab4-q04",
+      "difficulty": 2,
+      "concept_tags": ["posisi benda"],
+      "question_text": "Burung berdiri di sebelah kiri rumput. Posisi rumput terhadap burung adalah di sebelah ...",
+      "options": [
+        {"key": "A", "text": "kiri"},
+        {"key": "B", "text": "kanan"},
+        {"key": "C", "text": "atas"},
+        {"key": "D", "text": "bawah"}
+      ],
+      "correct_option": "B",
+      "hint": "Kanan dan kiri saling berlawanan.",
+      "explanation": "Jika burung di sebelah kiri rumput, maka rumput berada di sebelah kanan burung."
+    },
+    {
+      "source_id": "mtk2-bab4-q05",
+      "difficulty": 3,
+      "concept_tags": ["pola bentuk", "melanjutkan pola"],
+      "question_text": "Perhatikan pola berikut: hati, hati, segitiga, segitiga, hati, hati, segitiga, segitiga, .... Dua bentuk berikutnya adalah ...",
+      "options": [
+        {"key": "A", "text": "hati, hati"},
+        {"key": "B", "text": "segitiga, segitiga"},
+        {"key": "C", "text": "hati, segitiga"},
+        {"key": "D", "text": "segitiga, hati"}
+      ],
+      "correct_option": "A",
+      "hint": "Pola berulang setiap empat bentuk: hati, hati, segitiga, segitiga.",
+      "explanation": "Setelah dua segitiga, pola kembali ke awal, yaitu hati, hati."
+    },
+    {
+      "source_id": "mtk2-bab4-q06",
+      "difficulty": 3,
+      "concept_tags": ["pola suara", "melanjutkan pola"],
+      "question_text": "Pola suara dilakukan dengan tepukan: satu kali, dua kali, satu kali, dua kali, satu kali, .... Dua bunyi berikutnya adalah ...",
+      "options": [
+        {"key": "A", "text": "satu kali, satu kali"},
+        {"key": "B", "text": "dua kali, satu kali"},
+        {"key": "C", "text": "dua kali, dua kali"},
+        {"key": "D", "text": "tiga kali, satu kali"}
+      ],
+      "correct_option": "B",
+      "hint": "Pola berulang: satu kali lalu dua kali.",
+      "explanation": "Setelah tepukan satu kali, pola berlanjut dengan tepukan dua kali, lalu kembali ke satu kali. Jadi, dua bunyi berikutnya adalah dua kali, satu kali."
+    }
+  ]
+}

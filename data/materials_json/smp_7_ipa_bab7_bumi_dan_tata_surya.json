@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_vii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Bumi dan Tata Surya",
+    "slug": "smp-7-ipa-bumi-dan-tata-surya",
+    "kelas": 7,
+    "topic": "Bumi dan Tata Surya",
+    "topic_code": "IPA7-BAB7",
+    "summary": "Mengenal anggota tata surya, pergerakan Bumi dan benda langit, serta pengaruhnya terhadap kehidupan dan iklim di Bumi.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas VII (Edisi Revisi, Kemendikbudristek)",
+    "estimated_minutes": 20,
+    "order": 7,
+    "status": "published",
+    "content": "# Bumi dan Tata Surya\n\n## Tujuan Pembelajaran\n- Menjelaskan susunan tata surya dan anggota-anggotanya.\n- Menjelaskan rotasi dan revolusi Bumi serta pengaruhnya.\n- Menjelaskan gerhana Bulan dan gerhana Matahari.\n- Menjelaskan pengaruh benda langit terhadap iklim Bumi.\n\n---\n\n## 1. Sistem Tata Surya\nTata surya terdiri atas Matahari sebagai pusat dan benda langit yang mengelilinginya. Anggota tata surya meliputi planet, satelit, asteroid, komet, dan meteoroid.\n\nMatahari adalah bintang terdekat dengan Bumi. Matahari menghasilkan cahaya dan panas melalui reaksi fusi nuklir.\n\nDelapan planet dalam tata surya, dari yang terdekat ke Matahari:\n1. Merkurius\n2. Venus\n3. Bumi\n4. Mars\n5. Jupiter\n6. Saturnus\n7. Uranus\n8. Neptunus\n\nPlanet dibedakan menjadi **planet dalam** (Merkurius, Venus, Bumi, Mars) yang berbatu, dan **planet luar** (Jupiter, Saturnus, Uranus, Neptunus) yang sebagian besar berupa gas.\n\n## 2. Rotasi Bumi\n**Rotasi** adalah perputaran Bumi pada porosnya. Bumi berotasi dari barat ke timur selama kurang lebih $24$ jam.\n\nAkibat rotasi Bumi:\n- Terjadinya siang dan malam.\n- Perbedaan waktu di berbagai tempat.\n- Gerak semu harian Matahari.\n- Arah angin dan arus laut terpengaruh.\n\n## 3. Revolusi Bumi\n**Revolusi** adalah perputaran Bumi mengelilingi Matahari. Satu kali revolusi memerlukan waktu sekitar $365\\frac{1}{4}$ hari.\n\nAkibat revolusi Bumi:\n- Terjadinya perubahan musim.\n- Perbedaan lama siang dan malam.\n- Gerak semu tahunan Matahari.\n- Terlihatnya rasi bintang yang berbeda pada bulan tertentu.\n\nKemiringan poros Bumi sekitar $23{,}5$ derajat menyebabkan terjadinya musim.\n\n## 4. Gerhana\nGerhana terjadi karena posisi Matahari, Bumi, dan Bulan berada pada satu garis.\n\n- **Gerhana Bulan** terjadi ketika Bumi berada di antara Matahari dan Bulan, sehingga Bulan masuk ke bayangan Bumi.\n- **Gerhana Matahari** terjadi ketika Bulan berada di antara Matahari dan Bumi, sehingga cahaya Matahari tertutup Bulan.\n\n## 5. Pengaruh Benda Langit terhadap Bumi\nBulan menyebabkan pasang surut air laut karena gaya gravitasinya. Matahari menjadi sumber energi utama bagi kehidupan. Perubahan posisi Bumi terhadap Matahari memengaruhi iklim dan musim.\n\nAktivitas Matahari, seperti flares dan badai Matahari, dapat memengaruhi medan magnet Bumi dan komunikasi radio. Perubahan iklim juga dipengaruhi oleh faktor alami dan aktivitas manusia.\n\n---\n\n## Ringkasan\nTata surya terdiri atas Matahari dan benda langit yang mengelilinginya. Rotasi Bumi menyebabkan siang dan malam, sedangkan revolusi Bumi menyebabkan perubahan musim. Gerhana terjadi akibat posisi Matahari, Bumi, dan Bulan yang segaris. Benda langit memengaruhi kehidupan dan iklim di Bumi.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa7-bab7-q01",
+      "difficulty": 1,
+      "concept_tags": ["tata surya"],
+      "question_text": "Pusat tata surya adalah ...",
+      "options": [
+        {"key": "A", "text": "Bumi"},
+        {"key": "B", "text": "Bulan"},
+        {"key": "C", "text": "Matahari"},
+        {"key": "D", "text": "Jupiter"}
+      ],
+      "correct_option": "C",
+      "hint": "Benda langit ini menjadi sumber energi utama di tata surya.",
+      "explanation": "Matahari adalah pusat tata surya."
+    },
+    {
+      "source_id": "ipa7-bab7-q02",
+      "difficulty": 1,
+      "concept_tags": ["rotasi bumi"],
+      "question_text": "Peristiwa siang dan malam disebabkan oleh ...",
+      "options": [
+        {"key": "A", "text": "rotasi Bumi"},
+        {"key": "B", "text": "revolusi Bumi"},
+        {"key": "C", "text": "gerhana Bulan"},
+        {"key": "D", "text": "pasang surut"}
+      ],
+      "correct_option": "A",
+      "hint": "Bumi berputar pada porosnya.",
+      "explanation": "Rotasi Bumi menyebabkan bagian Bumi yang menghadap Matahari mengalami siang dan bagian lainnya malam."
+    },
+    {
+      "source_id": "ipa7-bab7-q03",
+      "difficulty": 2,
+      "concept_tags": ["revolusi bumi"],
+      "question_text": "Waktu yang diperlukan Bumi untuk satu kali revolusi adalah sekitar ...",
+      "options": [
+        {"key": "A", "text": "$24$ jam"},
+        {"key": "B", "text": "$30$ hari"},
+        {"key": "C", "text": "$365\\frac{1}{4}$ hari"},
+        {"key": "D", "text": "$12$ tahun"}
+      ],
+      "correct_option": "C",
+      "hint": "Satu tahun Bumi.",
+      "explanation": "Bumi mengelilingi Matahari selama sekitar $365\\frac{1}{4}$ hari."
+    },
+    {
+      "source_id": "ipa7-bab7-q04",
+      "difficulty": 2,
+      "concept_tags": ["gerhana"],
+      "question_text": "Gerhana Matahari terjadi ketika ...",
+      "options": [
+        {"key": "A", "text": "Bumi berada di antara Matahari dan Bulan"},
+        {"key": "B", "text": "Bulan berada di antara Matahari dan Bumi"},
+        {"key": "C", "text": "Matahari berada di antara Bumi dan Bulan"},
+        {"key": "D", "text": "Bulan dan Bumi berada di sisi yang sama"}
+      ],
+      "correct_option": "B",
+      "hint": "Bulan menghalangi cahaya Matahari menuju Bumi.",
+      "explanation": "Gerhana Matahari terjadi saat Bulan berada di antara Matahari dan Bumi."
+    },
+    {
+      "source_id": "ipa7-bab7-q05",
+      "difficulty": 3,
+      "concept_tags": ["revolusi bumi", "musim"],
+      "question_text": "Perubahan musim di Bumi terutama disebabkan oleh ...",
+      "options": [
+        {"key": "A", "text": "rotasi Bumi dan pasang surut"},
+        {"key": "B", "text": "revolusi Bumi dan kemiringan poros Bumi"},
+        {"key": "C", "text": "gerhana Matahari"},
+        {"key": "D", "text": "perubahan fase Bulan"}
+      ],
+      "correct_option": "B",
+      "hint": "Poros Bumi miring sekitar $23{,}5$ derajat.",
+      "explanation": "Revolusi Bumi bersama kemiringan porosnya menyebabkan perubahan musim."
+    },
+    {
+      "source_id": "ipa7-bab7-q06",
+      "difficulty": 3,
+      "concept_tags": ["pengaruh benda langit"],
+      "question_text": "Pasang surut air laut terutama dipengaruhi oleh gaya gravitasi ...",
+      "options": [
+        {"key": "A", "text": "Matahari dan Bulan"},
+        {"key": "B", "text": "Mars dan Jupiter"},
+        {"key": "C", "text": "Venus dan Merkurius"},
+        {"key": "D", "text": "meteoroid dan komet"}
+      ],
+      "correct_option": "A",
+      "hint": "Bulan paling dekat dengan Bumi, Matahari sangat besar.",
+      "explanation": "Gaya gravitasi Bulan dan Matahari menyebabkan pasang surut air laut."
+    }
+  ]
+}

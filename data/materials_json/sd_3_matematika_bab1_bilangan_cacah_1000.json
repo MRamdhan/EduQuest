@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_iii",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Bilangan Cacah sampai 1.000",
+    "slug": "sd-3-matematika-bilangan-cacah-1000",
+    "kelas": 3,
+    "topic": "Bilangan Cacah sampai 1.000",
+    "topic_code": "MTK3-BAB1",
+    "summary": "Membaca, menulis, menentukan nilai tempat, membandingkan, dan mengurutkan bilangan cacah sampai 1.000, serta melakukan penjumlahan, pengurangan, perkalian, dan pembagian sampai 100.",
+    "source": "Matematika untuk SD/MI Kelas III (Kemendikbudristek 2022)",
+    "estimated_minutes": 20,
+    "order": 1,
+    "status": "published",
+    "content": "# Bilangan Cacah sampai 1.000\n\n## Tujuan Pembelajaran\n- Membaca dan menulis lambang bilangan cacah sampai $1.000$.\n- Menentukan nilai tempat ratusan, puluhan, dan satuan.\n- Membandingkan dan mengurutkan bilangan cacah sampai $1.000$.\n- Melakukan penjumlahan, pengurangan, perkalian, dan pembagian bilangan cacah sampai $100$.\n\n---\n\n## 1. Bilangan dan Lambang Bilangan\nBilangan cacah adalah bilangan yang dimulai dari $0, 1, 2, 3, \\ldots$ dan seterusnya. Bilangan cacah sampai $1.000$ terdiri atas tiga angka.\n\nContoh: $245$ dibaca **dua ratus empat puluh lima**.\n\n- $100$ dibaca seratus\n- $200$ dibaca dua ratus\n- $999$ dibaca sembilan ratus sembilan puluh sembilan\n- $1.000$ dibaca seribu\n\n## 2. Nilai Tempat\nSetiap angka pada bilangan memiliki nilai tempat. Urutan dari kanan adalah satuan, puluhan, lalu ratusan.\n\nContoh bilangan $245$:\n\n| Angka | Nilai tempat | Nilai |\n|---|---|---|\n| 2 | ratusan | $200$ |\n| 4 | puluhan | $40$ |\n| 5 | satuan | $5$ |\n\nJadi, $245 = 200 + 40 + 5$.\n\nContoh lain: $306 = 300 + 0 + 6$ dan $480 = 400 + 80 + 0$.\n\n## 3. Membandingkan dan Mengurutkan Bilangan\nUntuk membandingkan bilangan, bandingkan angka ratusan terlebih dahulu. Jika sama, bandingkan angka puluhan. Jika masih sama, bandingkan angka satuan.\n\n- $245 < 265$ karena puluhan $4$ kurang dari $6$.\n- $318 > 298$ karena ratusan $3$ lebih dari $2$.\n- $450 = 450$ karena semua angka sama.\n\nUntuk mengurutkan, susun bilangan dari yang terkecil ke terbesar atau sebaliknya. Contoh: $312, 289, 330$ diurutkan dari terkecil menjadi $289, 312, 330$.\n\n## 4. Penjumlahan dan Pengurangan sampai 100\nPenjumlahan dan pengurangan dapat dilakukan dengan cara bersusun. Susun satuan dengan satuan, puluhan dengan puluhan.\n\nContoh penjumlahan: $47 + 35$.\n- $7 + 5 = 12$, tulis $2$ dan simpan $1$ puluhan.\n- $4 + 3 + 1 = 8$ puluhan.\n- Hasilnya $82$.\n\nContoh pengurangan: $84 - 37$.\n- Karena $4$ tidak cukup dikurangi $7$, pinjam $1$ puluhan menjadi $14 - 7 = 7$.\n- Puluhan menjadi $7 - 3 = 4$.\n- Hasilnya $47$.\n\n## 5. Perkalian dan Pembagian sampai 100\nPerkalian adalah penjumlahan berulang. Contoh: $4 \\times 6$ berarti $6 + 6 + 6 + 6 = 24$.\n\nPerkalian bersifat pertukaran: $4 \\times 6 = 6 \\times 4$.\n\nPembagian adalah kebalikan perkalian. Jika $4 \\times 6 = 24$, maka $24 : 6 = 4$ dan $24 : 4 = 6$.\n\nContoh soal cerita: Ibu mempunyai $36$ kue yang akan dimasukkan ke dalam $6$ kotak sama banyak. Setiap kotak berisi $36 : 6 = 6$ kue.\n\n---\n\n## Ringkasan\nBilangan cacah sampai $1.000$ memiliki nilai tempat ratusan, puluhan, dan satuan. Bilangan dapat dibandingkan dan diurutkan berdasarkan nilai tempatnya. Penjumlahan, pengurangan, perkalian, dan pembagian dapat diselesaikan dengan cara bersusun atau hubungan perkalian dan pembagian.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk3-bab1-q01",
+      "difficulty": 1,
+      "concept_tags": ["nilai tempat"],
+      "question_text": "Nilai angka $4$ pada bilangan $245$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$4$"},
+        {"key": "B", "text": "$40$"},
+        {"key": "C", "text": "$400$"},
+        {"key": "D", "text": "$245$"}
+      ],
+      "correct_option": "B",
+      "hint": "Angka $4$ berada di tempat puluhan.",
+      "explanation": "Angka $4$ pada $245$ menempati puluhan, sehingga nilainya $40$."
+    },
+    {
+      "source_id": "mtk3-bab1-q02",
+      "difficulty": 1,
+      "concept_tags": ["membaca bilangan"],
+      "question_text": "Bilangan $306$ dibaca ...",
+      "options": [
+        {"key": "A", "text": "tiga ratus enam"},
+        {"key": "B", "text": "tiga ratus enam puluh"},
+        {"key": "C", "text": "tiga puluh enam"},
+        {"key": "D", "text": "tiga ribu enam"}
+      ],
+      "correct_option": "A",
+      "hint": "Angka $0$ di tempat puluhan tidak dibaca.",
+      "explanation": "$306$ terdiri atas tiga ratus, nol puluhan, dan enam satuan, dibaca tiga ratus enam."
+    },
+    {
+      "source_id": "mtk3-bab1-q03",
+      "difficulty": 2,
+      "concept_tags": ["membandingkan bilangan"],
+      "question_text": "Bilangan yang lebih besar dari $318$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$298$"},
+        {"key": "B", "text": "$308$"},
+        {"key": "C", "text": "$312$"},
+        {"key": "D", "text": "$328$"}
+      ],
+      "correct_option": "D",
+      "hint": "Bandingkan angka ratusan, lalu puluhan.",
+      "explanation": "$328 > 318$ karena angka puluhan $2$ lebih dari $1$."
+    },
+    {
+      "source_id": "mtk3-bab1-q04",
+      "difficulty": 2,
+      "concept_tags": ["penjumlahan bersusun"],
+      "question_text": "Hasil dari $47 + 35$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$72$"},
+        {"key": "B", "text": "$82$"},
+        {"key": "C", "text": "$92$"},
+        {"key": "D", "text": "$102$"}
+      ],
+      "correct_option": "B",
+      "hint": "Jumlahkan satuan dahulu: $7 + 5 = 12$, simpan $1$ puluhan.",
+      "explanation": "$47 + 35 = 82$."
+    },
+    {
+      "source_id": "mtk3-bab1-q05",
+      "difficulty": 3,
+      "concept_tags": ["perkalian", "pembagian"],
+      "question_text": "Ibu mempunyai $36$ kue yang dimasukkan ke dalam $6$ kotak sama banyak. Setiap kotak berisi ... kue.",
+      "options": [
+        {"key": "A", "text": "$5$"},
+        {"key": "B", "text": "$6$"},
+        {"key": "C", "text": "$7$"},
+        {"key": "D", "text": "$8$"}
+      ],
+      "correct_option": "B",
+      "hint": "Gunakan pembagian $36 : 6$.",
+      "explanation": "$36 : 6 = 6$ karena $6 \\times 6 = 36$."
+    },
+    {
+      "source_id": "mtk3-bab1-q06",
+      "difficulty": 3,
+      "concept_tags": ["mengurutkan bilangan"],
+      "question_text": "Urutan bilangan $312, 289, 330$ dari yang terkecil adalah ...",
+      "options": [
+        {"key": "A", "text": "$289, 312, 330$"},
+        {"key": "B", "text": "$312, 289, 330$"},
+        {"key": "C", "text": "$330, 312, 289$"},
+        {"key": "D", "text": "$289, 330, 312$"}
+      ],
+      "correct_option": "A",
+      "hint": "Bilangan dengan ratusan $2$ paling kecil.",
+      "explanation": "$289 < 312 < 330$."
+    }
+  ]
+}

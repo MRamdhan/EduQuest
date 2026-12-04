@@ -1,0 +1,171 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Geografi",
+  "source_dataset": "kemendikbud_bs_sma12",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Pembangunan Wilayah, Revolusi Industri, dan Pengaruhnya terhadap Ruang Muka Bumi dan Kesejahteraan",
+    "slug": "sma-12-geografi-pembangunan-wilayah-revolusi-industri",
+    "kelas": 12,
+    "topic": "Pembangunan Wilayah, Revolusi Industri, dan Pengaruhnya terhadap Ruang Muka Bumi dan Kesejahteraan",
+    "topic_code": "GEO12-BAB2",
+    "summary": "Membahas pengertian dan paradigma pembangunan, pendekatan serta indikator keberhasilannya, tahapan revolusi industri hingga Masyarakat 5.0, dan pengaruhnya terhadap perubahan ruang muka bumi serta kesejahteraan penduduk.",
+    "source": "Geografi untuk SMA/MA Kelas XII (Kemendikbudristek)",
+    "estimated_minutes": 20,
+    "order": 2,
+    "status": "published",
+    "content": "# Pembangunan Wilayah, Revolusi Industri, dan Pengaruhnya terhadap Ruang Muka Bumi dan Kesejahteraan\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- Menjelaskan pengertian dan paradigma pembangunan.\n- Membandingkan pendekatan pembangunan berwawasan kependudukan, lingkungan, berkelanjutan, dan berpusat pada manusia.\n- Menilai keberhasilan pembangunan dengan indikator ekonomi dan sosial.\n- Menjelaskan tahapan revolusi industri serta keterkaitannya dengan Masyarakat 5.0.\n- Menganalisis pengaruh pembangunan dan Revolusi Industri 4.0 terhadap perubahan ruang muka bumi dan kesejahteraan.\n\n---\n\n## 1. Pengertian dan Paradigma Pembangunan\n**Pembangunan** adalah usaha sadar dan terencana untuk meningkatkan kesejahteraan serta kemajuan kehidupan masyarakat. Perubahan yang mengarah pada kebaikan disebut pembangunan (*constructive*), sedangkan perubahan menuju keburukan adalah perusakan (*destructive*). Pembangunan mencakup aspek fisik maupun nonfisik, dan pada akhirnya bertujuan menyejahterakan masyarakat.\n\nParadigma pembangunan:\n- **Top-down:** program dirancang dari atas; masyarakat menjadi objek sehingga program sering tidak sesuai kebutuhan lokal.\n- **Bottom-up:** masyarakat dilibatkan sebagai subjek melalui forum komunikasi pembangunan; lebih sesuai dengan kebutuhan dan potensi setempat.\n\n## 2. Pendekatan Pembangunan\n1. **Berwawasan kependudukan (population based):** penduduk sebagai titik sentral; menekankan peningkatan kualitas SDM, pengendalian fertilitas–mortalitas–migrasi, dan program Keluarga Berencana.\n2. **Berwawasan lingkungan (environmental based):** memadukan pemanfaatan sumber daya dengan kelestarian dan daya dukung lingkungan.\n3. **Pembangunan berkelanjutan (sustainable development):** memenuhi kebutuhan sekarang tanpa mengorbankan kemampuan generasi mendatang; mencakup dimensi ekonomi, sosial, dan lingkungan.\n4. **Berpusat pada manusia (people centered):** manusia menjadi tujuan pembangunan, bukan alat; menekankan pemberdayaan dan partisipasi.\n\n## 3. Indikator Keberhasilan Pembangunan\n- **Pertumbuhan ekonomi:** diukur dengan GNP. Agar dapat dibandingkan antarnegara, digunakan pendapatan per kapita.\n  $$\\text{Pendapatan per kapita} = \\frac{\\text{GNP}}{\\text{jumlah penduduk}}$$\n  Kelemahannya: mengabaikan struktur umur penduduk, nilai tukar, distribusi pendapatan, dan kondisi sosial budaya.\n- **Rasio Gini:** mengukur ketimpangan pendapatan dengan rentang $0$ (merata sempurna) sampai $1$ (timpang sempurna). Nilai di atas $0{,}5$ tergolong buruk dan rawan menimbulkan masalah sosial.\n- **Indeks Kualitas Hidup (IKH):** gabungan angka harapan hidup, kematian bayi, dan melek huruf, berskala $1$–$100$.\n- **Indeks Pembangunan Manusia (IPM):** angka harapan hidup, pendidikan (harapan lama sekolah dan rata-rata lama sekolah), serta kemampuan daya beli.\n\n**Contoh:** GNP suatu negara Rp$9.600$ triliun dengan penduduk $240$ juta jiwa. Pendapatan per kapita $= \\frac{9.600\\ \\text{triliun}}{240\\ \\text{juta}} = \\text{Rp}40\\ \\text{juta}$ per jiwa per tahun.\n\n## 4. Dampak Pembangunan terhadap Ruang Muka Bumi\nPembangunan mengubah kenampakan fisik. Pembangunan Bendungan Sutami mengubah Sungai Brantas menjadi hamparan waduk untuk irigasi, pembangkit listrik, dan pariwisata; kawasan pertanian di Mojokerto berubah menjadi kawasan industri. Pembangunan Jalan Tol Trans-Jawa dan Jembatan Suramadu meningkatkan mobilitas penduduk dan memicu pertumbuhan permukiman serta kawasan usaha di sekitarnya. Perubahan ruang juga dapat berupa dampak bencana, misalnya banjir akibat alih fungsi lahan.\n\n## 5. Revolusi Industri 1.0 hingga Masyarakat 5.0\n- **Revolusi Industri 1.0** (Inggris, abad ke-18): mekanisasi dan mesin uap menggantikan tenaga manusia dan hewan.\n- **Revolusi Industri 2.0** (awal abad ke-20): produksi massal dengan tenaga listrik dan lini perakitan (*assembly line*) serta ban berjalan pada 1913.\n- **Revolusi Industri 3.0** (sekitar 1969): otomasi, komputer, dan elektronik.\n- **Revolusi Industri 4.0** (digagas pada 2011 di Hannover Trade Fair): sistem siber-fisik, internet, kecerdasan buatan (AI), dan Internet of Things (IoT).\n\n**Masyarakat 5.0** bukan sekadar lanjutan Revolusi Industri 4.0, melainkan tahap peradaban yang menempatkan manusia sebagai pusat. AI dan IoT diarahkan untuk meningkatkan kesejahteraan, bukan menggantikan peran manusia. Perubahan perilaku keruangan akibat revolusi ini tampak pada desain rumah (*smart home*), moda transportasi, pemanfaatan energi, kegiatan sosial ekonomi daring, dan mitigasi bencana berbasis data.\n\n## 6. Kesejahteraan Penduduk\nKesejahteraan adalah terpenuhinya kebutuhan material, spiritual, dan sosial warga negara agar dapat hidup layak dan mengembangkan diri (UU No. 11 Tahun 2009). Indikator utamanya adalah **IPM** dengan kategori:\n- rendah: $\\text{IPM} < 60$;\n- sedang: $60 \\le \\text{IPM} < 70$;\n- tinggi: $70 \\le \\text{IPM} < 80$;\n- sangat tinggi: $\\text{IPM} \\ge 80$.\n\nFaktor yang memengaruhi kesejahteraan dirangkum dalam lima aset: sumber daya manusia, sumber daya alam, modal finansial, fisik/infrastruktur, dan modal sosial. Modal sosial berupa kepercayaan, jaringan sosial, dan institusi sosial yang memudahkan masyarakat bekerja sama.\n\n## 7. Pengaruh Pembangunan dan Revolusi Industri 4.0\nPembangunan meningkatkan kesejahteraan bila masyarakat dilibatkan sebagai subjek. Pembangunan tol, pelabuhan, atau ibu kota baru dapat menimbulkan masalah jika mengabaikan nasib pedagang kecil; karena itu dampak sosial perlu diselesaikan, misalnya dengan penyediaan lapangan kerja pengganti. Di Papua, pembangunan ekonomi perlu diimbangi pembangunan manusia agar ketimpangan dan konflik tidak melebar.\n\nRevolusi Industri 4.0 mempercepat produksi, distribusi, dan pemasaran, tetapi juga menghilangkan sebagian pekerjaan rutin. Pemerintah merespons melalui peta jalan *Making Indonesia 4.0*, pengembangan ekonomi digital, dan penyiapan keterampilan baru. Pertumbuhan ekonomi diproyeksikan mencapai $6$–$7\\%$ pada 2030 jika implementasi industri 4.0 berjalan tepat, dengan kontribusi manufaktur di atas $20\\%$ terhadap PDB.\n\n## Ringkasan\n\n- Pembangunan adalah perubahan terencana menuju kesejahteraan; paradigma bottom-up menempatkan masyarakat sebagai subjek.\n- Empat pendekatan pembangunan: kependudukan, lingkungan, berkelanjutan, dan berpusat pada manusia.\n- Keberhasilan diukur dengan pertumbuhan ekonomi, rasio Gini, IKH, dan IPM.\n- Revolusi industri bergerak dari mesin uap, produksi massal, otomasi, hingga sistem siber-fisik; Masyarakat 5.0 berpusat pada manusia.\n- Pembangunan dan revolusi industri mengubah ruang muka bumi dan kesejahteraan, sehingga dampak sosial serta lingkungan perlu dikelola."
+  },
+  "questions": [
+    {
+      "source_id": "geo12-bab2-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "paradigma pembangunan",
+        "bottom-up"
+      ],
+      "question_text": "Paradigma pembangunan yang melibatkan masyarakat sejak perencanaan sehingga masyarakat berperan sebagai subjek pembangunan disebut ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "top-down"
+        },
+        {
+          "key": "B",
+          "text": "bottom-up"
+        },
+        {
+          "key": "C",
+          "text": "sentralistik"
+        },
+        {
+          "key": "D",
+          "text": "monetary based"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Perhatikan arah aliran gagasan: dari masyarakat ke pemerintah atau sebaliknya.",
+      "explanation": "Paradigma bottom-up memberi ruang bagi masyarakat untuk terlibat dalam proses pembangunan, termasuk melalui forum komunikasi pembangunan. Masyarakat diposisikan sebagai subjek, bukan sekadar objek atau target program."
+    },
+    {
+      "source_id": "geo12-bab2-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "revolusi industri",
+        "teknologi"
+      ],
+      "question_text": "Pemanfaatan kecerdasan buatan (AI), Internet of Things (IoT), dan sistem siber-fisik dalam proses industri merupakan ciri ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Revolusi Industri 1.0"
+        },
+        {
+          "key": "B",
+          "text": "Revolusi Industri 2.0"
+        },
+        {
+          "key": "C",
+          "text": "Revolusi Industri 3.0"
+        },
+        {
+          "key": "D",
+          "text": "Revolusi Industri 4.0"
+        }
+      ],
+      "correct_option": "D",
+      "hint": "Urutkan ciri tiap revolusi: mesin uap, lini perakitan, komputer, lalu sistem terhubung internet.",
+      "explanation": "Revolusi Industri 4.0 ditandai oleh sistem siber-fisik yang menghubungkan mesin, data, dan internet, termasuk AI dan IoT. Revolusi 1.0 memakai mesin uap, 2.0 produksi massal, dan 3.0 komputer serta otomasi."
+    },
+    {
+      "source_id": "geo12-bab2-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "pendapatan per kapita",
+        "indikator pembangunan"
+      ],
+      "question_text": "Sebuah negara memiliki GNP sebesar Rp$6.400$ triliun dan jumlah penduduk $160$ juta jiwa. Pendapatan per kapita negara tersebut adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rp$4$ juta per jiwa"
+        },
+        {
+          "key": "B",
+          "text": "Rp$25$ juta per jiwa"
+        },
+        {
+          "key": "C",
+          "text": "Rp$40$ juta per jiwa"
+        },
+        {
+          "key": "D",
+          "text": "Rp$400$ juta per jiwa"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Bagi GNP dengan jumlah penduduk, lalu perhatikan satuan triliun dan juta.",
+      "explanation": "Pendapatan per kapita $= \\frac{\\text{GNP}}{\\text{jumlah penduduk}} = \\frac{6.400\\ \\text{triliun}}{160\\ \\text{juta}} = \\text{Rp}40\\ \\text{juta}$ per jiwa per tahun."
+    },
+    {
+      "source_id": "geo12-bab2-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "indeks pembangunan manusia",
+        "kesejahteraan"
+      ],
+      "question_text": "Suatu kabupaten memiliki IPM sebesar $74{,}2$. Berdasarkan kategori pembangunan manusia, kabupaten tersebut tergolong ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "rendah"
+        },
+        {
+          "key": "B",
+          "text": "sedang"
+        },
+        {
+          "key": "C",
+          "text": "tinggi"
+        },
+        {
+          "key": "D",
+          "text": "sangat tinggi"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Kelompokkan nilai IPM ke dalam ambang $60$, $70$, dan $80$.",
+      "explanation": "Kategori IPM: rendah $<60$, sedang $60$–$<70$, tinggi $70$–$<80$, dan sangat tinggi $\\ge 80$. Nilai $74{,}2$ berada pada rentang $70 \\le \\text{IPM} < 80$, sehingga tergolong tinggi."
+    },
+    {
+      "source_id": "geo12-bab2-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "rasio gini",
+        "pembangunan inklusif"
+      ],
+      "question_text": "Pendapatan per kapita suatu wilayah naik dari Rp$36$ juta menjadi Rp$45$ juta, tetapi rasio Gini naik dari $0{,}38$ menjadi $0{,}46$. Kesimpulan yang paling tepat adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pembangunan gagal karena pendapatan per kapita tidak meningkat."
+        },
+        {
+          "key": "B",
+          "text": "Pertumbuhan ekonomi meningkat, tetapi pemerataan memburuk sehingga pembangunan belum sepenuhnya inklusif."
+        },
+        {
+          "key": "C",
+          "text": "Ketimpangan menurun karena rasio Gini masih di bawah $0{,}5$."
+        },
+        {
+          "key": "D",
+          "text": "Kesejahteraan seluruh penduduk pasti meningkat karena rasio Gini masih rendah."
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Bandingkan arah perubahan pendapatan per kapita dengan arah perubahan rasio Gini.",
+      "explanation": "Pendapatan per kapita naik dari Rp$36$ juta ke Rp$45$ juta, jadi pertumbuhan ekonomi positif. Namun, rasio Gini naik dari $0{,}38$ ke $0{,}46$, berarti ketimpangan melebar dan mendekati ambang $0{,}5$. Karena itu, pertumbuhan belum tentu dinikmati secara merata."
+    }
+  ]
+}

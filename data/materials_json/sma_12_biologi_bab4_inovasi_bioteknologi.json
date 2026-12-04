@@ -1,0 +1,171 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Biologi",
+  "source_dataset": "kemendikbud_bs_sma12",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Inovasi Bioteknologi",
+    "slug": "sma-12-biologi-inovasi-bioteknologi",
+    "kelas": 12,
+    "topic": "Inovasi Bioteknologi",
+    "topic_code": "BIO12-BAB4",
+    "summary": "Membahas definisi dan sejarah bioteknologi, perbedaan bioteknologi konvensional dan modern, aplikasi fermentasi pangan, rekayasa genetika, kultur jaringan, kloning, vaksin, sel punca, serta bioetika.",
+    "source": "Biologi untuk SMA/MA Kelas XII (Kemendikbudristek)",
+    "estimated_minutes": 20,
+    "order": 4,
+    "status": "published",
+    "content": "# Inovasi Bioteknologi\n\n## Tujuan Pembelajaran\nSetelah mempelajari bab ini, kamu diharapkan mampu:\n\n- menjelaskan definisi dan manfaat bioteknologi;\n- membandingkan bioteknologi konvensional dan modern;\n- menganalisis peran agen biologi dalam produk pangan dan industri;\n- menjelaskan aplikasi rekayasa genetika, kultur jaringan, kloning, vaksin, dan sel punca;\n- mengevaluasi pemanfaatan bioteknologi berdasarkan prinsip bioetika.\n\n---\n\n## 1. Definisi, Sejarah, dan Jenis Bioteknologi\n**Bioteknologi** adalah penerapan prinsip ilmiah dan rekayasa pengolahan bahan oleh **agen biologi** seperti mikroorganisme, tumbuhan, hewan, enzim, atau hormon untuk menghasilkan barang dan jasa yang dibutuhkan manusia. Tempe, tape, yoghurt, dan kecap adalah contoh produk bioteknologi yang mudah ditemukan sehari-hari.\n\nPerkembangan bioteknologi berlangsung sangat panjang. Sejak sekitar 6000 SM manusia telah memanfaatkan mikroorganisme untuk membuat roti, alkohol, dan keju. Louis Pasteur mengembangkan teknik fermentasi pada 1857, Ereky memperkenalkan istilah bioteknologi pada 1917, Watson dan Crick menemukan struktur DNA pada 1953, Boyer dan Cohen memaparkan teknologi DNA rekombinan pada 1973, insulin manusia diproduksi di *E. coli* pada 1978, PCR dipublikasikan pada 1988, dan domba Dolly hasil kloning lahir pada 1997.\n\n| Aspek | Bioteknologi Konvensional | Bioteknologi Modern |\n|---|---|---|\n| Kondisi proses | Tidak steril | Steril |\n| Teknologi | Fermentasi (bioproses) | Rekayasa genetika, kultur jaringan, kloning |\n| Sifat agen | Alami | Dimodifikasi |\n| Contoh produk | Tempe, tape, yoghurt, nata de coco | Tanaman transgenik, insulin sintetis, antibodi monoklonal |\n\nBerdasarkan bidangnya, bioteknologi juga dikenal dengan istilah warna: **merah** untuk kesehatan, **hijau** untuk pertanian dan peternakan, **putih** untuk industri, dan **biru** untuk perairan serta kelautan.\n\n---\n\n## 2. Bioteknologi Konvensional\nBioteknologi konvensional memanfaatkan fermentasi oleh mikroorganisme. Prosesnya tidak steril dan umumnya menggunakan bahan alami.\n\n**Tempe** dibuat dari kedelai melalui fermentasi jamur *Rhizopus oryzae* atau *Rhizopus oligosporus*. Jamur membentuk hifa yang mengikat biji kedelai dan menghasilkan enzim:\n\n- **protease** memecah protein menjadi asam amino;\n- **lipase** memecah lemak menjadi asam lemak dan gliserol;\n- **amilase** memecah amilum menjadi maltosa;\n- **fitase** memecah asam fitat menjadi inositol, kalium, dan fosfor.\n\nFermentasi tempe berlangsung optimum pada suhu $35\\text{--}40\\,^{\\circ}\\text{C}$ selama $48\\text{--}72\\ \\text{jam}$. Selain kedelai, tempe dapat dibuat dari kacang gude, kacang merah, kacang hijau, lamtoro gung, atau jagung, meskipun kadar proteinnya berbeda.\n\nProduk konvensional lain:\n\n- **tape** dari singkong atau beras ketan menggunakan *Saccharomyces cerevisiae*;\n- **yoghurt** dari susu menggunakan *Lactobacillus bulgaricus* dan *Streptococcus thermophilus*;\n- **kecap** dari kedelai menggunakan *Aspergillus wentii*;\n- **nata de coco** dari air kelapa menggunakan *Acetobacter xylinum*;\n- **oncom** menggunakan *Neurospora sitophila*.\n\nFermentasi juga dimanfaatkan untuk menghasilkan **biogas** dari limbah organik, **bioetanol**, dan pengolahan limbah cair melalui **lumpur aktif** di instalasi pengolahan air limbah.\n\n---\n\n## 3. Bioteknologi Modern\nBioteknologi modern menggunakan teknologi yang lebih kompleks dan kondisi steril. Beberapa aplikasinya sebagai berikut.\n\n**Kultur jaringan** memperbanyak tanaman dengan menumbuhkan potongan jaringan (eksplan) pada media steril yang mengandung nutrisi dan hormon. Sel tumbuhan bersifat totipotensi sehingga dapat membentuk kalus dan akhirnya tanaman baru yang identik dengan induknya.\n\n**Rekayasa genetika** memindahkan gen dari satu organisme ke organisme lain. Gen target diisolasi, disisipkan ke **plasmid** menggunakan enzim restriksi dan ligase, lalu plasmid dimasukkan ke sel bakteri atau sel tumbuhan. Organisme yang menerima gen asing disebut **transgenik** atau GMO. Contohnya kedelai transgenik, padi golden rice yang kaya beta karoten, dan bakteri penghasil insulin manusia.\n\n**Kloning** menghasilkan individu yang identik secara genetik. Pada domba Dolly, inti sel somatik donor dimasukkan ke sel telur yang intinya telah dikeluarkan, lalu embrio ditanam pada induk pengganti. Kloning dapat bersifat reproduktif (menghasilkan individu) atau terapeutik (menghasilkan sel punca untuk terapi).\n\nAplikasi modern lainnya:\n\n- **antibodi monoklonal** dari fusi sel limfosit B dengan sel mieloma (hibridoma);\n- **vaksin** yang dibuat dari mikroorganisme dilemahkan, dimatikan, atau mRNA;\n- **sel punca (stem cell)** yang belum berdiferensiasi dan dapat berkembang menjadi berbagai jenis sel;\n- **PCR** untuk memperbanyak DNA secara in vitro;\n- **penyuntingan gen** dengan CRISPR dan **bioinformatika** untuk menganalisis data genom.\n\n---\n\n## 4. Bioetika\n**Bioetika** adalah penerapan etika dalam biologi, kedokteran, dan bidang terkait berdasarkan data ilmiah. Prinsip dasarnya meliputi menghormati orang, berbuat baik, tidak merugikan, dan keadilan.\n\nPenggunaan **GMO** masih menimbulkan perdebatan karena risiko terhadap lingkungan dan kesehatan. Karena itu, pelepasan dan produksi komersial GMO memerlukan kajian risiko yang teliti agar tidak merugikan keanekaragaman hayati.\n\nPenelitian yang menggunakan **hewan uji** harus memegang prinsip **3R**:\n\n1. **Replacement**: mengganti hewan dengan metode alternatif seperti kultur sel atau simulasi komputer.\n2. **Reduction**: mengurangi jumlah hewan tanpa mengurangi validitas data.\n3. **Refinement**: memperbaiki prosedur agar hewan tidak menderita stres atau sakit.\n\nPenelitian dengan **subjek manusia** memerlukan *ethical clearance* dan persetujuan setelah penjelasan (informed consent). Rekayasa gen pada embrio manusia, kloning manusia, dan terapi gen masih menjadi isu etika karena menyangkut martabat manusia dan kesucian hidup.\n\n---\n\n## Ringkasan\n\n- Bioteknologi memanfaatkan agen biologi untuk menghasilkan barang dan jasa.\n- Bioteknologi konvensional menggunakan fermentasi nonsteril, sedangkan bioteknologi modern menggunakan rekayasa genetika dan kondisi steril.\n- Tempe dibuat oleh *Rhizopus* sp., tape oleh *Saccharomyces cerevisiae*, yoghurt oleh bakteri asam laktat, dan nata de coco oleh *Acetobacter xylinum*.\n- Kultur jaringan, transgenik, kloning, antibodi monoklonal, vaksin, sel punca, PCR, dan CRISPR merupakan aplikasi bioteknologi modern.\n- Pemanfaatan bioteknologi harus memperhatikan bioetika, termasuk prinsip 3R pada hewan uji dan persetujuan subjek manusia."
+  },
+  "questions": [
+    {
+      "source_id": "bio12-bab4-q01",
+      "difficulty": 1,
+      "concept_tags": [
+        "bioteknologi konvensional",
+        "tempe"
+      ],
+      "question_text": "Jamur yang berperan utama dalam fermentasi kedelai menjadi tempe adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "*Saccharomyces cerevisiae*"
+        },
+        {
+          "key": "B",
+          "text": "*Rhizopus oryzae*"
+        },
+        {
+          "key": "C",
+          "text": "*Aspergillus wentii*"
+        },
+        {
+          "key": "D",
+          "text": "*Acetobacter xylinum*"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Jamur ini membentuk hifa yang mengikat biji kedelai dan sering disebut sebagai laru atau usar tempe.",
+      "explanation": "*Rhizopus oryzae* dan *Rhizopus oligosporus* adalah jamur utama dalam fermentasi tempe. *Saccharomyces cerevisiae* digunakan pada tape dan roti, *Aspergillus wentii* pada kecap, sedangkan *Acetobacter xylinum* pada nata de coco."
+    },
+    {
+      "source_id": "bio12-bab4-q02",
+      "difficulty": 1,
+      "concept_tags": [
+        "bioteknologi modern",
+        "ciri bioteknologi"
+      ],
+      "question_text": "Ciri yang membedakan bioteknologi modern dari bioteknologi konvensional adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "menggunakan bahan mentah alami"
+        },
+        {
+          "key": "B",
+          "text": "prosesnya berlangsung tanpa sterilisasi"
+        },
+        {
+          "key": "C",
+          "text": "menerapkan rekayasa genetika dan kondisi steril"
+        },
+        {
+          "key": "D",
+          "text": "hanya menghasilkan produk makanan"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Bandingkan tabel perbedaan konvensional dan modern: perhatikan kondisi proses serta teknologi yang dipakai.",
+      "explanation": "Bioteknologi modern menggunakan kondisi steril dan teknologi rekayasa genetika, kultur jaringan, atau kloning. Bioteknologi konvensional umumnya nonsteril dan mengandalkan fermentasi."
+    },
+    {
+      "source_id": "bio12-bab4-q03",
+      "difficulty": 2,
+      "concept_tags": [
+        "fermentasi tempe",
+        "suhu optimum"
+      ],
+      "question_text": "Fermentasi tempe oleh *Rhizopus* sp. berlangsung optimum pada kondisi ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "$10\\text{--}15\\,^{\\circ}\\text{C}$ selama $12\\ \\text{jam}$"
+        },
+        {
+          "key": "B",
+          "text": "$25\\text{--}30\\,^{\\circ}\\text{C}$ selama $24\\ \\text{jam}$"
+        },
+        {
+          "key": "C",
+          "text": "$35\\text{--}40\\,^{\\circ}\\text{C}$ selama $48\\text{--}72\\ \\text{jam}$"
+        },
+        {
+          "key": "D",
+          "text": "$50\\text{--}60\\,^{\\circ}\\text{C}$ selama $96\\ \\text{jam}$"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Suhu fermentasi tempe mendekati suhu tubuh, dan prosesnya berlangsung beberapa hari.",
+      "explanation": "Menurut buku, fermentasi tempe berlangsung pada kisaran suhu $35\\text{--}40\\,^{\\circ}\\text{C}$ selama $48\\text{--}72\\ \\text{jam}$. Pada suhu terlalu rendah pertumbuhan jamur lambat, sedangkan suhu terlalu tinggi dapat merusak enzim."
+    },
+    {
+      "source_id": "bio12-bab4-q04",
+      "difficulty": 2,
+      "concept_tags": [
+        "kultur jaringan",
+        "bioteknologi modern"
+      ],
+      "question_text": "Teknik memperbanyak tanaman unggul dengan menumbuhkan potongan jaringan pada media steril yang mengandung nutrisi dan hormon disebut ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "kloning reproduktif"
+        },
+        {
+          "key": "B",
+          "text": "kultur jaringan"
+        },
+        {
+          "key": "C",
+          "text": "hibridoma"
+        },
+        {
+          "key": "D",
+          "text": "transgenik"
+        }
+      ],
+      "correct_option": "B",
+      "hint": "Teknik ini memanfaatkan sifat totipotensi sel tumbuhan.",
+      "explanation": "Kultur jaringan menumbuhkan eksplan pada media steril sehingga terbentuk kalus dan tanaman baru yang identik dengan induknya. Hibridoma digunakan untuk membuat antibodi monoklonal, sedangkan transgenik berkaitan dengan pemindahan gen."
+    },
+    {
+      "source_id": "bio12-bab4-q05",
+      "difficulty": 3,
+      "concept_tags": [
+        "rekayasa genetika",
+        "tanaman transgenik"
+      ],
+      "question_text": "Perhatikan tahapan pembuatan tanaman transgenik berikut: (1) gen target diisolasi; (2) gen disisipkan ke plasmid; (3) plasmid dimasukkan ke sel tanaman; (4) jaringan ditumbuhkan menjadi tanaman baru. Urutan tahapan yang benar adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "1-3-2-4"
+        },
+        {
+          "key": "B",
+          "text": "2-1-4-3"
+        },
+        {
+          "key": "C",
+          "text": "1-2-3-4"
+        },
+        {
+          "key": "D",
+          "text": "3-2-1-4"
+        }
+      ],
+      "correct_option": "C",
+      "hint": "Gen harus disisipkan ke pembawa (vektor) sebelum masuk ke sel, dan tanaman baru terbentuk paling akhir.",
+      "explanation": "Gen target diisolasi lebih dahulu, lalu disisipkan ke plasmid sebagai vektor. Plasmid yang membawa gen baru dimasukkan ke sel tanaman, kemudian jaringan yang mengandung gen tersebut dikulturkan hingga tumbuh menjadi tanaman transgenik."
+    }
+  ]
+}

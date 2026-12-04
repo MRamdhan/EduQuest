@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_i",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Ayo Membilang sampai dengan 20",
+    "slug": "sd-1-matematika-membilang-sampai-20",
+    "kelas": 1,
+    "topic": "Ayo Membilang sampai dengan 20",
+    "topic_code": "MTK1-BAB5",
+    "summary": "Menghitung, membaca, dan menulis bilangan 11 sampai 20, menghitung maju dan mundur, memahami nilai tempat puluhan dan satuan, serta membandingkan dan mengurutkan bilangan.",
+    "source": "Matematika untuk SD/MI Kelas I (Kemendikbudristek 2022)",
+    "estimated_minutes": 15,
+    "order": 5,
+    "status": "published",
+    "content": "# Ayo Membilang sampai dengan 20\n\n## Tujuan Pembelajaran\n- Menghitung, membaca, dan menulis bilangan $11$ sampai $20$.\n- Melengkapi urutan bilangan dengan menghitung maju dan mundur.\n- Menentukan nilai tempat puluhan dan satuan.\n- Membandingkan dan mengurutkan bilangan sampai dengan $20$.\n\n---\n\n## 1. Menghitung, Membaca, dan Menulis Bilangan\nBilangan $11$ sampai $20$ dibentuk dari $10$ ditambah bilangan satuan.\n\n| Lambang | Dibaca |\n|---|---|\n| $11$ | sebelas |\n| $12$ | dua belas |\n| $13$ | tiga belas |\n| $14$ | empat belas |\n| $15$ | lima belas |\n| $16$ | enam belas |\n| $17$ | tujuh belas |\n| $18$ | delapan belas |\n| $19$ | sembilan belas |\n| $20$ | dua puluh |\n\nContoh: $10$ ditambah $1$ menjadi $11$. $10$ ditambah $2$ menjadi $12$. $10$ ditambah $5$ menjadi $15$.\n\nHalim menghitung kelerengnya: $9, 10, 11, 12, 13, 14, 15$. Ternyata Halim mempunyai $15$ kelereng.\n\nKita juga dapat memperkirakan banyak benda. Misalnya, kita menebak banyak kelereng di dalam stoples, lalu menghitungnya untuk membuktikan tebakan. Menebak dan menghitung membantu kita berlatih membilang.\n\n## 2. Menghitung Maju dan Mundur\nMenghitung maju dimulai dari bilangan kecil ke bilangan besar. Langkahnya sama.\n\nContoh: $10, 11, 12, 13, 14, \\ldots$\n\nMenghitung mundur dimulai dari bilangan besar ke bilangan kecil. Langkahnya juga sama.\n\nContoh: $15, 14, 13, 12, 11, \\ldots$\n\nDengan urutan ini, kita dapat melengkapi bilangan yang hilang. Bilangan setelah $17$ adalah $18$. Bilangan sebelum $13$ adalah $12$.\n\n## 3. Nilai Tempat\nBilangan dua angka memiliki nilai tempat puluhan dan satuan.\n\nContoh: Halim memiliki $15$ kelereng. Sepuluh kelereng dimasukkan ke dalam kantong, sisanya $5$ kelereng.\n\n- $10$ kelereng menjadi **$1$ puluhan**.\n- $5$ kelereng menjadi **$5$ satuan**.\n\nJadi, nilai tempat $15$ adalah $1$ puluhan dan $5$ satuan. Bilangan $10$ dan $5$ jika digabungkan menjadi $15$.\n\nContoh lain:\n- $13$ kelereng terdiri atas $1$ puluhan dan $3$ satuan. Jadi, $10 + 3 = 13$.\n- $14$ balok terdiri atas $1$ puluhan dan $4$ satuan. Jadi, $10 + 4 = 14$.\n- $20$ terdiri atas $2$ puluhan dan $0$ satuan. Jadi, $20 = 10 + 10$.\n\nPada bilangan $17$, angka $1$ menempati puluhan dan angka $7$ menempati satuan.\n\n## 4. Membandingkan dan Mengurutkan Bilangan\nUntuk membandingkan dua bilangan, lihat bilangan yang lebih besar atau lebih kecil.\n\nContoh: Halim memiliki $15$ kelereng dan Upe memiliki $11$ kelereng. Kelereng Halim lebih banyak dari kelereng Upe, karena $15$ lebih besar dari $11$. Kelereng Upe lebih sedikit dari kelereng Halim.\n\nUntuk mengurutkan tiga bilangan, tentukan bilangan terkecil sampai terbesar atau sebaliknya.\n\nContoh: Kira mempunyai $10$ jeruk, Tika $14$ jeruk, dan Wei $12$ jeruk.\n- Urutan dari yang paling sedikit: $10, 12, 14$.\n- Urutan dari yang paling banyak: $14, 12, 10$.\n\nJadi, Tika mempunyai jeruk paling banyak dan Kira mempunyai jeruk paling sedikit.\n\n## Ringkasan\nBilangan $11$ sampai $20$ dibaca dan ditulis sesuai namanya. Setiap bilangan dua angka memiliki nilai tempat puluhan dan satuan. Urutan bilangan dapat dilengkapi dengan menghitung maju atau mundur. Dua bilangan atau lebih dapat dibandingkan dan diurutkan dari yang terkecil atau terbesar.\n"
+  },
+  "questions": [
+    {
+      "source_id": "mtk1-bab5-q01",
+      "difficulty": 1,
+      "concept_tags": ["urutan bilangan"],
+      "question_text": "Bilangan setelah $14$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$12$"},
+        {"key": "B", "text": "$13$"},
+        {"key": "C", "text": "$15$"},
+        {"key": "D", "text": "$16$"}
+      ],
+      "correct_option": "C",
+      "hint": "Hitung maju satu langkah dari $14$.",
+      "explanation": "Setelah $14$ adalah $15$."
+    },
+    {
+      "source_id": "mtk1-bab5-q02",
+      "difficulty": 1,
+      "concept_tags": ["membaca bilangan"],
+      "question_text": "Lambang bilangan **sebelas** adalah ...",
+      "options": [
+        {"key": "A", "text": "$10$"},
+        {"key": "B", "text": "$11$"},
+        {"key": "C", "text": "$12$"},
+        {"key": "D", "text": "$20$"}
+      ],
+      "correct_option": "B",
+      "hint": "Sebelas berarti $10$ ditambah $1$.",
+      "explanation": "Sebelas ditulis dengan lambang $11$."
+    },
+    {
+      "source_id": "mtk1-bab5-q03",
+      "difficulty": 2,
+      "concept_tags": ["nilai tempat"],
+      "question_text": "Nilai tempat bilangan $17$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$1$ puluhan dan $7$ satuan"},
+        {"key": "B", "text": "$7$ puluhan dan $1$ satuan"},
+        {"key": "C", "text": "$1$ puluhan dan $1$ satuan"},
+        {"key": "D", "text": "$7$ puluhan dan $7$ satuan"}
+      ],
+      "correct_option": "A",
+      "hint": "Angka depan adalah puluhan, angka belakang adalah satuan.",
+      "explanation": "Pada $17$, angka $1$ menempati puluhan dan angka $7$ menempati satuan."
+    },
+    {
+      "source_id": "mtk1-bab5-q04",
+      "difficulty": 2,
+      "concept_tags": ["penjumlahan puluhan dan satuan"],
+      "question_text": "Hasil dari $10 + 5$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$10$"},
+        {"key": "B", "text": "$14$"},
+        {"key": "C", "text": "$15$"},
+        {"key": "D", "text": "$16$"}
+      ],
+      "correct_option": "C",
+      "hint": "$10$ ditambah $5$ menjadi bilangan lima belas.",
+      "explanation": "$10 + 5 = 15$."
+    },
+    {
+      "source_id": "mtk1-bab5-q05",
+      "difficulty": 3,
+      "concept_tags": ["mengurutkan bilangan"],
+      "question_text": "Urutan bilangan $13, 11, 18$ mulai dari yang terkecil adalah ...",
+      "options": [
+        {"key": "A", "text": "$13, 11, 18$"},
+        {"key": "B", "text": "$11, 13, 18$"},
+        {"key": "C", "text": "$18, 13, 11$"},
+        {"key": "D", "text": "$11, 18, 13$"}
+      ],
+      "correct_option": "B",
+      "hint": "Cari bilangan paling kecil terlebih dahulu, yaitu $11$.",
+      "explanation": "Urutan dari terkecil adalah $11, 13, 18$."
+    },
+    {
+      "source_id": "mtk1-bab5-q06",
+      "difficulty": 3,
+      "concept_tags": ["mengurutkan bilangan"],
+      "question_text": "Urutan bilangan $20, 17, 19$ mulai dari yang terbesar adalah ...",
+      "options": [
+        {"key": "A", "text": "$17, 19, 20$"},
+        {"key": "B", "text": "$19, 20, 17$"},
+        {"key": "C", "text": "$20, 19, 17$"},
+        {"key": "D", "text": "$20, 17, 19$"}
+      ],
+      "correct_option": "C",
+      "hint": "Bilangan terbesar adalah $20$, lalu bandingkan $17$ dan $19$.",
+      "explanation": "Urutan dari terbesar adalah $20, 19, 17$."
+    }
+  ]
+}

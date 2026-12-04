@@ -1,0 +1,111 @@
+{
+  "level_code": "SMP",
+  "subject_name": "IPA",
+  "source_dataset": "kemendikbud_bs_vii_rev",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Ekologi dan Pelestarian Lingkungan",
+    "slug": "smp-7-ipa-ekologi-dan-pelestarian-lingkungan",
+    "kelas": 7,
+    "topic": "Ekologi dan Pelestarian Lingkungan",
+    "topic_code": "IPA7-BAB6",
+    "summary": "Memahami pengaruh lingkungan terhadap organisme, interaksi antarkomponen ekosistem, dampak manusia terhadap ekosistem, serta upaya pelestarian lingkungan.",
+    "source": "Ilmu Pengetahuan Alam untuk SMP/MTs Kelas VII (Edisi Revisi, Kemendikbudristek)",
+    "estimated_minutes": 20,
+    "order": 6,
+    "status": "published",
+    "content": "# Ekologi dan Pelestarian Lingkungan\n\n## Tujuan Pembelajaran\n- Menjelaskan pengaruh lingkungan terhadap suatu organisme.\n- Mengidentifikasi komponen biotik dan abiotik serta interaksinya.\n- Menjelaskan pengaruh manusia terhadap ekosistem.\n- Menyebutkan upaya pelestarian lingkungan.\n\n---\n\n## 1. Lingkungan dan Organisme\nLingkungan adalah segala sesuatu di sekitar organisme yang memengaruhi kehidupannya. Lingkungan terdiri atas komponen **biotik** (makhluk hidup) dan **abiotik** (benda tak hidup).\n\nKomponen abiotik meliputi cahaya matahari, air, udara, tanah, suhu, dan kelembapan. Setiap organisme memiliki kondisi lingkungan yang sesuai untuk hidup. Makhluk hidup yang mampu menyesuaikan diri dengan lingkungannya akan bertahan hidup.\n\nContoh: tumbuhan hijau memerlukan cahaya matahari untuk fotosintesis. Jika cahaya berkurang, pertumbuhan tumbuhan dapat terganggu.\n\n## 2. Interaksi dalam Ekosistem\nEkosistem adalah kesatuan antara makhluk hidup dan lingkungannya. Di dalam ekosistem terjadi hubungan saling memengaruhi.\n\n- **Rantai makanan** menunjukkan perpindahan energi dari produsen ke konsumen. Contoh: rumput dimakan belalang, belalang dimakan burung, burung dimakan ular.\n- **Simbiosis** adalah hubungan antara dua makhluk hidup. Contoh simbiosis mutualisme: kupu-kupu dan bunga. Contoh simbiosis parasitisme: kutu dan manusia.\n- **Kompetisi** terjadi ketika dua organisme memperebutkan sumber daya yang sama, seperti air, cahaya, atau makanan.\n\nProdusen menghasilkan makanan sendiri melalui fotosintesis. Konsumen memakan organisme lain. Pengurai menguraikan sisa-sisa makhluk hidup menjadi zat yang dapat digunakan tumbuhan.\n\n## 3. Pengaruh Manusia terhadap Ekosistem\nManusia memanfaatkan sumber daya alam untuk memenuhi kebutuhan. Namun, kegiatan manusia dapat menimbulkan dampak negatif, antara lain:\n\n- **Penebangan hutan** secara liar menyebabkan hilangnya habitat dan tanah longsor.\n- **Pencemaran air** oleh limbah rumah tangga dan industri merusak kehidupan air.\n- **Pencemaran udara** oleh asap kendaraan dan pabrik menyebabkan gangguan pernapasan.\n- **Sampah plastik** sulit terurai dan mencemari tanah serta laut.\n- **Perburuan liar** dapat menyebabkan kepunahan hewan.\n\n## 4. Pelestarian Lingkungan\nUpaya pelestarian lingkungan dapat dilakukan dengan:\n\n- Mengurangi penggunaan plastik sekali pakai dan menerapkan prinsip 3R: *reduce*, *reuse*, *recycle*.\n- Menanam pohon dan melakukan reboisasi.\n- Menghemat air dan energi listrik.\n- Membuang sampah pada tempatnya dan memilah sampah organik dan anorganik.\n- Melindungi hewan dan tumbuhan yang terancam punah.\n- Menggunakan sumber daya alam secara bijaksana.\n\nPelestarian lingkungan memerlukan kerja sama semua pihak, termasuk siswa di sekolah.\n\n---\n\n## Ringkasan\nLingkungan terdiri atas komponen biotik dan abiotik yang saling berinteraksi. Manusia dapat memengaruhi ekosistem secara positif maupun negatif. Pelestarian lingkungan dilakukan dengan menjaga keseimbangan ekosistem, mengurangi pencemaran, dan menggunakan sumber daya secara bijaksana.\n"
+  },
+  "questions": [
+    {
+      "source_id": "ipa7-bab6-q01",
+      "difficulty": 1,
+      "concept_tags": ["komponen ekosistem"],
+      "question_text": "Komponen abiotik pada ekosistem antara lain ...",
+      "options": [
+        {"key": "A", "text": "rumput dan belalang"},
+        {"key": "B", "text": "air, tanah, dan cahaya matahari"},
+        {"key": "C", "text": "bakteri dan jamur"},
+        {"key": "D", "text": "pohon dan burung"}
+      ],
+      "correct_option": "B",
+      "hint": "Abiotik berarti komponen tak hidup.",
+      "explanation": "Air, tanah, dan cahaya matahari adalah komponen tak hidup (abiotik)."
+    },
+    {
+      "source_id": "ipa7-bab6-q02",
+      "difficulty": 1,
+      "concept_tags": ["rantai makanan"],
+      "question_text": "Organisme yang mampu membuat makanan sendiri melalui fotosintesis disebut ...",
+      "options": [
+        {"key": "A", "text": "produsen"},
+        {"key": "B", "text": "konsumen"},
+        {"key": "C", "text": "pengurai"},
+        {"key": "D", "text": "predator"}
+      ],
+      "correct_option": "A",
+      "hint": "Tumbuhan hijau termasuk kelompok ini.",
+      "explanation": "Produsen membuat makanan sendiri melalui fotosintesis."
+    },
+    {
+      "source_id": "ipa7-bab6-q03",
+      "difficulty": 2,
+      "concept_tags": ["simbiosis"],
+      "question_text": "Hubungan antara kupu-kupu dan bunga yang saling menguntungkan disebut simbiosis ...",
+      "options": [
+        {"key": "A", "text": "parasitisme"},
+        {"key": "B", "text": "komensalisme"},
+        {"key": "C", "text": "mutualisme"},
+        {"key": "D", "text": "amensalisme"}
+      ],
+      "correct_option": "C",
+      "hint": "Kedua pihak mendapat keuntungan.",
+      "explanation": "Kupu-kupu mendapat makanan, bunga terbantu penyerbukannya. Hubungan ini disebut mutualisme."
+    },
+    {
+      "source_id": "ipa7-bab6-q04",
+      "difficulty": 2,
+      "concept_tags": ["pengaruh manusia"],
+      "question_text": "Penebangan hutan secara liar dapat menyebabkan ...",
+      "options": [
+        {"key": "A", "text": "tanah menjadi subur"},
+        {"key": "B", "text": "hilangnya habitat dan tanah longsor"},
+        {"key": "C", "text": "bertambahnya air tanah"},
+        {"key": "D", "text": "berkurangnya pencemaran udara"}
+      ],
+      "correct_option": "B",
+      "hint": "Akar pohon membantu menahan tanah.",
+      "explanation": "Penebangan liar menghilangkan habitat dan meningkatkan risiko tanah longsor."
+    },
+    {
+      "source_id": "ipa7-bab6-q05",
+      "difficulty": 3,
+      "concept_tags": ["pelestarian lingkungan"],
+      "question_text": "Prinsip 3R dalam pengelolaan sampah adalah ...",
+      "options": [
+        {"key": "A", "text": "reduce, reuse, recycle"},
+        {"key": "B", "text": "remove, reuse, repair"},
+        {"key": "C", "text": "reduce, replace, rebuild"},
+        {"key": "D", "text": "recycle, remove, return"}
+      ],
+      "correct_option": "A",
+      "hint": "Artinya mengurangi, menggunakan kembali, dan mendaur ulang.",
+      "explanation": "3R terdiri atas reduce (mengurangi), reuse (menggunakan kembali), dan recycle (mendaur ulang)."
+    },
+    {
+      "source_id": "ipa7-bab6-q06",
+      "difficulty": 3,
+      "concept_tags": ["interaksi ekosistem"],
+      "question_text": "Dua jenis burung memakan ulat yang sama pada satu pohon. Interaksi yang terjadi adalah ...",
+      "options": [
+        {"key": "A", "text": "simbiosis mutualisme"},
+        {"key": "B", "text": "kompetisi"},
+        {"key": "C", "text": "parasitisme"},
+        {"key": "D", "text": "penguraian"}
+      ],
+      "correct_option": "B",
+      "hint": "Keduanya memperebutkan sumber makanan yang sama.",
+      "explanation": "Dua organisme yang memperebutkan sumber daya yang sama melakukan kompetisi."
+    }
+  ]
+}

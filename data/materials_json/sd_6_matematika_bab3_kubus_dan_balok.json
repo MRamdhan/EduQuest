@@ -1,0 +1,111 @@
+{
+  "level_code": "SD",
+  "subject_name": "Matematika",
+  "source_dataset": "kemendikbud_bs_vi",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Kubus dan Balok",
+    "slug": "sd-6-matematika-kubus-dan-balok",
+    "kelas": 6,
+    "topic": "Kubus dan Balok",
+    "topic_code": "MTK6-BAB3",
+    "summary": "Mengonstruksi dan mengurai susunan kubus serta balok, menggambar tampak depan, kanan, dan atas, menentukan lokasi pada sistem berpetak, serta menghitung jarak horizontal dan vertikal.",
+    "source": "Matematika untuk SD/MI Kelas VI (Kemendikbudristek 2022)",
+    "estimated_minutes": 20,
+    "order": 3,
+    "status": "published",
+    "content": "# Kubus dan Balok\n\n## Tujuan Pembelajaran\n- Menentukan hasil menyusun dan mengurai kubus, balok, dan gabungannya.\n- Menyusun bangun ruang berdasarkan model dua dimensinya dan sebaliknya.\n- Menggunakan sistem berpetak untuk menyatakan lokasi serta menentukan jarak horizontal dan vertikal antara dua lokasi.\n\n---\n\n## 1. Mengonstruksi dan Mengurai Bangun Ruang\nBangun ruang dapat digabungkan menjadi bangun yang lebih besar, dan sebaliknya dapat diurai menjadi beberapa bangun yang lebih kecil. Tembok, misalnya, tersusun atas banyak batu bata.\n\nDua kubus yang sama dapat disusun berdampingan atau ditumpuk. Susunan yang tampak berbeda belum tentu bangun yang berbeda; bisa jadi itu bangun yang sama, hanya dipandang dari arah berbeda.\n\nDengan tiga kubus, kita dapat membuat beberapa susunan. Jika hanya boleh satu lantai, kubus dapat disusun berjajar. Jika boleh dua lantai, satu kubus dapat diletakkan di atas kubus lain. Setiap susunan dapat dicatat pada kertas isometrik agar bentuknya tergambar dengan jelas.\n\nHal yang sama berlaku untuk balok. Dua balok dapat disusun memanjang, menyilang, atau bertumpuk. Susunan kubus dan balok menghasilkan bentuk yang berbeda karena ukuran sisinya berbeda, tetapi prinsip menyusun dan mengurainya tetap sama.\n\nUntuk menentukan banyaknya kubus pada suatu susunan, hitung per lapisan dari bawah ke atas, lalu jumlahkan. Contohnya, lapisan bawah berisi $6$ kubus, lapisan tengah $2$ kubus, dan lapisan atas $1$ kubus, sehingga seluruhnya $6 + 2 + 1 = 9$ kubus.\n\n## 2. Visualisasi Spasial\nBangun ruang terlihat berbeda jika dilihat dari arah yang berbeda. Karena itu, arsitek menggambar rancangan bangunan dari beberapa arah agar idenya mudah dipahami.\n\nTiga tampakan yang biasa digunakan adalah:\n- **Tampak depan**, yaitu gambar bangun dilihat dari depan.\n- **Tampak kanan**, yaitu gambar bangun dilihat dari sisi kanan.\n- **Tampak atas**, yaitu gambar bangun dilihat dari atas.\n\nDengan mengetahui tampak dari beberapa arah, kita dapat menentukan susunan kubus yang dimaksud. Namun, satu atau dua tampakan kadang belum cukup karena ada lebih dari satu susunan yang menghasilkan tampilan sama. Semakin banyak arah yang diketahui, semakin pasti bentuk susunannya.\n\n## 3. Lokasi pada Sistem Berpetak\nPada sistem berpetak, garis vertikal diberi nama dengan huruf, sedangkan garis horizontal diberi nama dengan bilangan. Setiap perpotongan kedua garis disebut dengan pasangan huruf dan bilangan.\n\nContoh, tanda X pada perpotongan garis B dan garis 4 ditulis $(B,4)$. Tanda O pada perpotongan garis D dan garis 1 ditulis $(D,1)$. Urutan penulisan harus diperhatikan: huruf lebih dahulu, kemudian bilangan.\n\nSistem berpetak banyak digunakan pada peta dan denah. Pada peta Indonesia, Kota Makassar terletak pada petak C2. Pada denah kelas, posisi kursi siswa juga dapat ditulis dengan cara yang sama.\n\n## 4. Jalur dan Jarak antara Dua Titik\nJika diketahui titik awal dan titik akhir, kita dapat menentukan jalur yang ditempuh. Dalam sistem berpetak, gerakan hanya boleh mendatar (ke kiri atau ke kanan) dan vertikal (ke atas atau ke bawah), tidak diagonal.\n\nMisalnya titik P terletak di $(B,5)$ dan titik Q di $(E,1)$. Dari P ke Q diperlukan $3$ langkah ke kanan dan $4$ langkah ke bawah. Jarak terpendeknya adalah:\n$$3 + 4 = 7\\ \\text{langkah}$$\n\nJarak tersebut merupakan jumlah jarak horizontal dan jarak vertikal. Ada banyak jalur berbeda yang panjangnya sama, asalkan jumlah langkah ke kanan tetap $3$ dan langkah ke bawah tetap $4$.\n\nContoh lain, dari $(A,3)$ ke $(E,5)$ diperlukan $4$ langkah ke kanan dan $2$ langkah ke atas, sehingga jaraknya $4 + 2 = 6$ langkah. Jalur yang lebih panjang dapat terjadi jika kita bergerak ke arah yang berlawanan lalu kembali.\n\n## Ringkasan\n- Kubus dan balok dapat disusun menjadi bangun baru dan diurai menjadi bagian yang lebih kecil.\n- Banyak kubus pada susunan dihitung per lapisan.\n- Tampak depan, kanan, dan atas membantu menggambarkan bangun ruang.\n- Lokasi pada sistem berpetak ditulis sebagai pasangan (huruf, bilangan).\n- Jarak terpendek antara dua titik adalah jumlah jarak horizontal dan jarak vertikal."
+  },
+  "questions": [
+    {
+      "source_id": "mtk6-bab3-q01",
+      "difficulty": 1,
+      "concept_tags": ["mengonstruksi kubus"],
+      "question_text": "Tiga kubus disusun berjajar, lalu satu kubus diletakkan di atas kubus paling kiri. Banyak kubus pada susunan tersebut adalah ...",
+      "options": [
+        {"key": "A", "text": "$3$ kubus"},
+        {"key": "B", "text": "$4$ kubus"},
+        {"key": "C", "text": "$5$ kubus"},
+        {"key": "D", "text": "$6$ kubus"}
+      ],
+      "correct_option": "B",
+      "hint": "Hitung kubus pada lapisan bawah, lalu tambahkan kubus di atasnya.",
+      "explanation": "Ada $3$ kubus pada lapisan bawah dan $1$ kubus di atas, sehingga seluruhnya $3 + 1 = 4$ kubus."
+    },
+    {
+      "source_id": "mtk6-bab3-q02",
+      "difficulty": 1,
+      "concept_tags": ["sistem berpetak"],
+      "question_text": "Titik yang terletak pada perpotongan garis B dan garis 4 ditulis ...",
+      "options": [
+        {"key": "A", "text": "$(4,B)$"},
+        {"key": "B", "text": "$(B,4)$"},
+        {"key": "C", "text": "$(B + 4)$"},
+        {"key": "D", "text": "$(4,4)$"}
+      ],
+      "correct_option": "B",
+      "hint": "Huruf ditulis lebih dahulu, kemudian bilangan.",
+      "explanation": "Lokasi pada sistem berpetak ditulis (huruf, bilangan), sehingga titik tersebut adalah $(B,4)$."
+    },
+    {
+      "source_id": "mtk6-bab3-q03",
+      "difficulty": 2,
+      "concept_tags": ["jarak pada sistem berpetak"],
+      "question_text": "Jarak terpendek dari titik $(A,3)$ ke titik $(E,5)$ adalah ...",
+      "options": [
+        {"key": "A", "text": "$2$ langkah"},
+        {"key": "B", "text": "$4$ langkah"},
+        {"key": "C", "text": "$6$ langkah"},
+        {"key": "D", "text": "$8$ langkah"}
+      ],
+      "correct_option": "C",
+      "hint": "Jumlahkan jarak horizontal dan jarak vertikal.",
+      "explanation": "Jarak horizontal $= 4$ langkah dan jarak vertikal $= 2$ langkah, sehingga $4 + 2 = 6$ langkah."
+    },
+    {
+      "source_id": "mtk6-bab3-q04",
+      "difficulty": 2,
+      "concept_tags": ["lokasi pada sistem berpetak"],
+      "question_text": "Kinan duduk di kursi $(B,3)$. Angga duduk dua deret di sebelah kanan Kinan dan satu baris tepat di belakang Kinan. Posisi Angga adalah ...",
+      "options": [
+        {"key": "A", "text": "$(A,4)$"},
+        {"key": "B", "text": "$(D,2)$"},
+        {"key": "C", "text": "$(D,4)$"},
+        {"key": "D", "text": "$(B,5)$"}
+      ],
+      "correct_option": "C",
+      "hint": "Dua deret ke kanan menambah huruf, satu baris ke belakang menambah bilangan.",
+      "explanation": "Dua deret ke kanan dari B adalah D, dan satu baris ke belakang dari 3 adalah 4, sehingga posisi Angga $(D,4)$."
+    },
+    {
+      "source_id": "mtk6-bab3-q05",
+      "difficulty": 3,
+      "concept_tags": ["mengonstruksi balok", "berhitung"],
+      "question_text": "Sebuah tumpukan balok memiliki lapisan bawah $3 \\times 2$ balok, lapisan tengah $2$ balok, dan lapisan atas $1$ balok. Banyak balok pada tumpukan tersebut adalah ...",
+      "options": [
+        {"key": "A", "text": "$6$ balok"},
+        {"key": "B", "text": "$8$ balok"},
+        {"key": "C", "text": "$9$ balok"},
+        {"key": "D", "text": "$12$ balok"}
+      ],
+      "correct_option": "C",
+      "hint": "Hitung setiap lapisan, lalu jumlahkan.",
+      "explanation": "Lapisan bawah $3 \\times 2 = 6$ balok. Seluruhnya $6 + 2 + 1 = 9$ balok."
+    },
+    {
+      "source_id": "mtk6-bab3-q06",
+      "difficulty": 3,
+      "concept_tags": ["jarak pada sistem berpetak", "soal cerita"],
+      "question_text": "Sebuah kubus terletak di $(F,1)$ dan akan dipindahkan ke $(D,2)$ dengan cara direbahkan ke sisi tegaknya. Paling sedikit berapa kali kubus itu direbahkan?",
+      "options": [
+        {"key": "A", "text": "$2$ kali"},
+        {"key": "B", "text": "$3$ kali"},
+        {"key": "C", "text": "$4$ kali"},
+        {"key": "D", "text": "$5$ kali"}
+      ],
+      "correct_option": "B",
+      "hint": "Hitung jarak horizontal dan jarak vertikal antara kedua titik.",
+      "explanation": "Dari F ke D diperlukan $2$ langkah horizontal, dan dari 1 ke 2 diperlukan $1$ langkah vertikal. Jadi $2 + 1 = 3$ kali."
+    }
+  ]
+}

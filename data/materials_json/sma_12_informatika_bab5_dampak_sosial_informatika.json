@@ -1,0 +1,111 @@
+{
+  "level_code": "SMA",
+  "subject_name": "Informatika",
+  "source_dataset": "kemendikbud_bs_xii_informatika",
+  "license": "Kemendikbudristek (Buku Siswa Resmi)",
+  "material": {
+    "title": "Dampak Sosial Informatika",
+    "slug": "sma-12-informatika-dampak-sosial-informatika",
+    "kelas": 12,
+    "topic": "Dampak Sosial Informatika",
+    "topic_code": "INF12-BAB5",
+    "summary": "Memahami peran teknologi digital pada media sosial, pendidikan, dan ekonomi, serta ketentuan Undang-Undang ITE.",
+    "source": "Informatika untuk SMA/MA/SMK/MAK Kelas XII (Kemendikbudristek 2022)",
+    "estimated_minutes": 20,
+    "order": 5,
+    "status": "published",
+    "content": "# Dampak Sosial Informatika\n\n## Tujuan Pembelajaran\n- Menjelaskan peran media sosial dan dampaknya.\n- Menjelaskan peran informatika di bidang pendidikan dan ekonomi.\n- Memahami ketentuan penting Undang-Undang ITE.\n- Menggunakan teknologi digital secara bijak dan bertanggung jawab.\n\n---\n\n## 1. Media Sosial\nMedia sosial adalah platform digital yang memungkinkan pengguna membuat, berbagi, dan berinteraksi dengan konten. Contoh platform: Instagram, Facebook, X, TikTok, dan YouTube.\n\nFitur media sosial meliputi profil, unggahan, komentar, suka, pesan langsung, dan siaran langsung.\n\nManfaat positif media sosial:\n- Memperluas jaringan pertemanan dan komunikasi.\n- Menyebarkan informasi dan edukasi.\n- Menjadi wadah kreativitas dan usaha.\n- Memudahkan kolaborasi.\n\nDampak negatif media sosial:\n- Kecanduan dan berkurangnya waktu belajar.\n- Penyebaran hoaks dan ujaran kebencian.\n- Perundungan siber (cyberbullying).\n- Gangguan kesehatan mental akibat membandingkan diri.\n- Kebocoran data pribadi.\n\nMenggunakan media sosial secara bijak: berpikir sebelum mengunggah, menjaga privasi, menghargai orang lain, dan memverifikasi informasi.\n\n## 2. Informatika di Bidang Pendidikan\nManfaat positif:\n- Akses materi belajar secara luas.\n- Pembelajaran daring dan mandiri.\n- Media pembelajaran interaktif.\n- Kolaborasi antarsiswa dan guru.\n\nDampak negatif:\n- Gangguan fokus akibat notifikasi.\n- Ketergantungan pada internet.\n- Plagiarisme dan penyalahgunaan AI.\n- Kesenjangan akses teknologi.\n\n## 3. Informatika di Bidang Ekonomi\nManfaat positif:\n- Membuka peluang usaha digital (e-commerce).\n- Mempermudah transaksi dan pembayaran.\n- Memperluas pasar bagi UMKM.\n- Menciptakan lapangan kerja baru.\n\nDampak negatif:\n- Persaingan usaha yang tidak sehat.\n- Penipuan online.\n- Hilangnya beberapa jenis pekerjaan akibat otomasi.\n- Kesenjangan digital.\n\n## 4. Undang-Undang ITE\nUndang-Undang Informasi dan Transaksi Elektronik (UU ITE) mengatur pemanfaatan teknologi informasi. Pasal penting antara lain:\n- **Pasal 27**: mengatur tentang asusila, perjudian, penghinaan, dan pemerasan.\n- **Pasal 28**: mengatur berita bohong, berita menyesatkan, serta kebencian dan permusuhan.\n- **Pasal 29**: mengatur ancaman kekerasan dan menakut-nakuti.\n\nUU ITE bertujuan melindungi masyarakat dan menciptakan ruang digital yang aman. Setiap pengguna bertanggung jawab atas konten yang dibuat dan disebarkan.\n\n## 5. Menjadi Warga Digital yang Baik\nWarga digital yang baik memiliki literasi digital, menghargai privasi, tidak menyebarkan hoaks, dan menggunakan teknologi untuk hal produktif. Jejak digital harus dijaga karena dapat memengaruhi masa depan.\n\n---\n\n## Ringkasan\nInformatika membawa dampak positif dan negatif di media sosial, pendidikan, dan ekonomi. UU ITE mengatur perilaku di ruang digital. Pengguna perlu bersikap bijak, etis, dan bertanggung jawab agar teknologi membawa manfaat.\n"
+  },
+  "questions": [
+    {
+      "source_id": "inf12-bab5-q01",
+      "difficulty": 1,
+      "concept_tags": ["media sosial"],
+      "question_text": "Berikut yang merupakan dampak negatif media sosial adalah ...",
+      "options": [
+        {"key": "A", "text": "memperluas komunikasi"},
+        {"key": "B", "text": "penyebaran hoaks dan perundungan siber"},
+        {"key": "C", "text": "menjadi wadah kreativitas"},
+        {"key": "D", "text": "memudahkan kolaborasi"}
+      ],
+      "correct_option": "B",
+      "hint": "Informasi palsu dan perundungan merugikan pengguna.",
+      "explanation": "Penyebaran hoaks dan perundungan siber adalah dampak negatif media sosial."
+    },
+    {
+      "source_id": "inf12-bab5-q02",
+      "difficulty": 1,
+      "concept_tags": ["UU ITE"],
+      "question_text": "Undang-Undang yang mengatur informasi dan transaksi elektronik di Indonesia adalah ...",
+      "options": [
+        {"key": "A", "text": "UU ITE"},
+        {"key": "B", "text": "UU Ketenagakerjaan"},
+        {"key": "C", "text": "UU Lingkungan Hidup"},
+        {"key": "D", "text": "UU Perlindungan Anak"}
+      ],
+      "correct_option": "A",
+      "hint": "Namanya berkaitan dengan informasi elektronik.",
+      "explanation": "UU ITE mengatur informasi dan transaksi elektronik."
+    },
+    {
+      "source_id": "inf12-bab5-q03",
+      "difficulty": 2,
+      "concept_tags": ["pendidikan"],
+      "question_text": "Manfaat positif informatika di bidang pendidikan adalah ...",
+      "options": [
+        {"key": "A", "text": "menghilangkan semua interaksi guru dan siswa"},
+        {"key": "B", "text": "akses materi belajar yang lebih luas"},
+        {"key": "C", "text": "menyebarkan hoaks dengan mudah"},
+        {"key": "D", "text": "mengurangi literasi digital"}
+      ],
+      "correct_option": "B",
+      "hint": "Teknologi membuka akses informasi.",
+      "explanation": "Informatika memperluas akses materi belajar dan pembelajaran daring."
+    },
+    {
+      "source_id": "inf12-bab5-q04",
+      "difficulty": 2,
+      "concept_tags": ["ekonomi"],
+      "question_text": "Salah satu manfaat informatika di bidang ekonomi adalah ...",
+      "options": [
+        {"key": "A", "text": "menutup semua usaha kecil"},
+        {"key": "B", "text": "mempermudah transaksi dan memperluas pasar UMKM"},
+        {"key": "C", "text": "menghilangkan kebutuhan pembayaran"},
+        {"key": "D", "text": "mengurangi jumlah pelanggan"}
+      ],
+      "correct_option": "B",
+      "hint": "E-commerce membuka peluang pasar.",
+      "explanation": "Informatika mempermudah transaksi dan memperluas pasar bagi UMKM."
+    },
+    {
+      "source_id": "inf12-bab5-q05",
+      "difficulty": 3,
+      "concept_tags": ["UU ITE"],
+      "question_text": "Pasal 28 UU ITE mengatur tentang ...",
+      "options": [
+        {"key": "A", "text": "berita bohong dan ujaran kebencian"},
+        {"key": "B", "text": "tarif pajak kendaraan"},
+        {"key": "C", "text": "izin mendirikan bangunan"},
+        {"key": "D", "text": "upah minimum pekerja"}
+      ],
+      "correct_option": "A",
+      "hint": "Pasal ini berkaitan dengan informasi menyesatkan.",
+      "explanation": "Pasal 28 mengatur berita bohong, menyesatkan, serta kebencian dan permusuhan."
+    },
+    {
+      "source_id": "inf12-bab5-q06",
+      "difficulty": 3,
+      "concept_tags": ["etika digital"],
+      "question_text": "Sikap yang tepat saat menerima informasi yang belum jelas kebenarannya adalah ...",
+      "options": [
+        {"key": "A", "text": "langsung menyebarkan ke semua grup"},
+        {"key": "B", "text": "memverifikasi kebenarannya sebelum membagikan"},
+        {"key": "C", "text": "menambahkan cerita agar lebih menarik"},
+        {"key": "D", "text": "mengubah isi informasi sesuai keinginan"}
+      ],
+      "correct_option": "B",
+      "hint": "Cek sumber dan fakta terlebih dahulu.",
+      "explanation": "Memverifikasi informasi mencegah penyebaran hoaks."
+    }
+  ]
+}
