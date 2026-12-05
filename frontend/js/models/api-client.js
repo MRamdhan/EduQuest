@@ -360,6 +360,22 @@ export class ApiClient {
     return this.request(`/admin/materials/${id}/`, { method: 'DELETE' });
   }
 
+  static adminExportMaterialsCsv(subjectId = null) {
+    const query = subjectId ? `?subject=${encodeURIComponent(subjectId)}` : '';
+    return this.request(`/admin/materials/export-csv/${query}`);
+  }
+
+  static adminMaterialTemplate() {
+    return this.request('/admin/materials/import/');
+  }
+
+  static adminImportMaterials(payload) {
+    return this.request('/admin/materials/import/', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  }
+
   static adminGetQuestions(options = {}) {
     const {
       material = null,

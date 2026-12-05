@@ -53,6 +53,7 @@ const NAV_ICONS = {
   materi: '<path d="M4 4h9a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4Z"/><path d="M16 7h4v13h-4"/>',
   'buat-soal': '<path d="M12 5v14M5 12h14"/>',
   tinjauan: '<path d="M9 9a3 3 0 1 1 5 2.2c-.8.7-2 1.3-2 2.8"/><path d="M12 18h.01"/><circle cx="12" cy="12" r="9"/>',
+  'impor-materi': '<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/>',
   impor: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
   laporan: '<path d="M5 21V4h14v17"/><path d="M9 8h6M9 12h6M9 16h4"/>',
   mapel: '<path d="M4 5h16v14H4z"/><path d="M4 9h16M8 5v14"/>',
@@ -87,8 +88,14 @@ export const ADMIN_SECTIONS = [
     subtitle: 'Pilih soal lalu tandai ditinjau, terbitkan, atau tolak.'
   },
   {
+    key: 'impor-materi',
+    label: 'Impor materi CSV',
+    title: 'Impor Materi Massal (CSV)',
+    subtitle: 'Unggah banyak materi sekaligus menggunakan file CSV.'
+  },
+  {
     key: 'impor',
-    label: 'Impor CSV',
+    label: 'Impor soal CSV',
     title: 'Impor Soal Massal (CSV)',
     subtitle: 'Unggah soal sekaligus ke materi tujuan yang dipilih.'
   },
@@ -258,10 +265,14 @@ function materialGroupCards(data) {
                 </p>
               </div>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <button type="button" data-action="quick-add-material" data-subject-id="${group.subject_id}"
                 class="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-brand-200 px-3 py-1.5 font-display text-[11px] font-extrabold text-brand-700 transition hover:bg-brand-50">
                 + Tambah Materi di ${escapeHtml(group.subject)}
+              </button>
+              <button type="button" data-action="download-materials-csv" data-subject-id="${group.subject_id}" data-subject-name="${escapeHtml(group.subject)}"
+                class="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-1.5 font-display text-[11px] font-extrabold text-emerald-700 transition hover:bg-emerald-100">
+                Download CSV
               </button>
             </div>
           </div>
@@ -721,14 +732,20 @@ function materialSectionMarkup(data) {
       </form>
 
       <section class="space-y-3">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 class="font-display text-lg font-extrabold text-ink-900">Materi per Mata Pelajaran</h2>
             <p class="mt-0.5 text-xs text-slate-500">Materi dikelompokkan dalam kartu sesuai mata pelajaran beserta jumlah materi terbit.</p>
           </div>
-          <span class="rounded-full bg-brand-100/90 px-3 py-1 font-display text-[11px] font-extrabold text-brand-700">
-            ${data.materialPagination?.count || data.materialGroups?.length || data.subjects.length} mata pelajaran
-          </span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-full bg-brand-100/90 px-3 py-1 font-display text-[11px] font-extrabold text-brand-700">
+              ${data.materialPagination?.count || data.materialGroups?.length || data.subjects.length} mata pelajaran
+            </span>
+            <button type="button" data-action="download-materials-csv"
+              class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 font-display text-[11px] font-extrabold text-emerald-700 transition hover:bg-emerald-100">
+              Download Semua Materi (CSV)
+            </button>
+          </div>
         </div>
         ${materialGroupCards(data)}
       </section>
@@ -1082,6 +1099,140 @@ function importSectionMarkup(data) {
   `;
 }
 
+function materialCsvPreviewRowMarkup(row) {
+  const hasErrors = row.errors.length > 0;
+  const rowBg = hasErrors ? 'bg-rose-50/70' : 'hover:bg-brand-50/20';
+  const snippet = row.summary || row.content || '';
+  const shortSnippet = snippet.length > 100 ? `${snippet.slice(0, 100)}…` : snippet;
+
+  return `
+    <tr class="border-t border-brand-50 align-top ${rowBg}">
+      <td class="whitespace-nowrap px-3 py-2.5 font-mono text-[11px] font-bold text-slate-500">#${row.lineNumber}</td>
+      <td class="min-w-[200px] px-3 py-2.5">
+        <p class="font-semibold text-ink-900">${escapeHtml(row.title || '—')}</p>
+        ${row.topic ? `<p class="mt-0.5 text-[11px] text-slate-500">${escapeHtml(row.topic)}</p>` : ''}
+        ${row.topicCode ? `<p class="mt-0.5 font-mono text-[10px] text-slate-400">${escapeHtml(row.topicCode)}</p>` : ''}
+      </td>
+      <td class="whitespace-nowrap px-3 py-2.5 text-xs text-slate-700">
+        <span class="font-extrabold text-brand-700">${escapeHtml(row.jenjang || '—')}</span>
+        <span class="text-slate-400"> · </span>
+        <span>${escapeHtml(row.subject || '—')}</span>
+      </td>
+      <td class="whitespace-nowrap px-3 py-2.5 text-xs text-slate-600">${row.kelas ? `Kelas ${escapeHtml(row.kelas)}` : '—'}</td>
+      <td class="whitespace-nowrap px-3 py-2.5">${materialBadge(row.status || 'published')}</td>
+      <td class="min-w-[200px] px-3 py-2.5 text-[11px] text-slate-600">${escapeHtml(shortSnippet || '—')}</td>
+      <td class="min-w-[170px] px-3 py-2.5">
+        ${hasErrors
+          ? `<ul class="space-y-0.5 text-[11px] font-semibold text-rose-700">${row.errors.map(err => `<li>• ${escapeHtml(err)}</li>`).join('')}</ul>`
+          : '<span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800">Valid</span>'}
+      </td>
+    </tr>
+  `;
+}
+
+function materialCsvPreviewInnerMarkup(data) {
+  const preview = data.materialCsvPreview;
+  if (!preview) {
+    return `
+      <div class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-brand-200 bg-brand-50/30 px-4 py-10 text-center">
+        <p class="font-display text-sm font-extrabold text-ink-900">Pratinjau Materi CSV</p>
+        <p class="mt-1 max-w-md text-xs text-slate-500">Pilih file CSV di atas untuk melihat daftar judul materi, jenjang, mata pelajaran, status, serta hasil validasi sebelum mengimpor.</p>
+      </div>
+    `;
+  }
+
+  let bannerHtml = '';
+  if (preview.globalErrors.length) {
+    bannerHtml = `
+      <div class="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800">
+        <p class="font-extrabold">File CSV tidak dapat diimpor:</p>
+        <ul class="mt-1 list-disc pl-4 space-y-0.5">${preview.globalErrors.map(e => `<li>${escapeHtml(e)}</li>`).join('')}</ul>
+      </div>
+    `;
+  } else if (preview.errorCount > 0) {
+    bannerHtml = `
+      <div class="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-800">
+        Ditemukan <span class="font-extrabold">${preview.errorCount}</span> baris bermasalah. Perbaiki file CSV sebelum mengimpor, karena semua baris harus valid.
+      </div>
+    `;
+  } else if (preview.rows.length > 0) {
+    bannerHtml = `
+      <div class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">
+        Semua <span class="font-extrabold">${preview.validCount}</span> materi valid dan siap diimpor. Klik tombol <span class="font-extrabold">Impor CSV</span> untuk menyimpan.
+      </div>
+    `;
+  }
+
+  return `
+    <div class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="font-display text-base font-extrabold text-ink-900">Pratinjau Materi CSV</h3>
+          <p class="mt-0.5 text-[11px] text-slate-500">
+            <span class="font-bold text-ink-900">${escapeHtml(preview.fileName)}</span> (${formatBytes(preview.fileSize)})
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
+          <span class="rounded-full bg-slate-100 px-2.5 py-1 text-slate-700">${preview.rows.length} baris</span>
+          <span class="rounded-full bg-emerald-100 px-2.5 py-1 text-emerald-800">${preview.validCount} valid</span>
+          ${preview.errorCount > 0 ? `<span class="rounded-full bg-rose-100 px-2.5 py-1 text-rose-700">${preview.errorCount} bermasalah</span>` : ''}
+        </div>
+      </div>
+      ${bannerHtml}
+      ${preview.rows.length ? `
+        <div class="max-h-[460px] overflow-auto rounded-2xl border border-brand-100">
+          <table class="w-full min-w-[760px] text-left text-xs">
+            <thead class="sticky top-0 z-10 bg-brand-50/95 text-[10px] uppercase tracking-wide text-slate-600 backdrop-blur-xs">
+              <tr>
+                <th class="px-3 py-2.5">Baris</th>
+                <th class="px-3 py-2.5">Judul & Topik</th>
+                <th class="px-3 py-2.5">Jenjang / Mapel</th>
+                <th class="px-3 py-2.5">Kelas</th>
+                <th class="px-3 py-2.5">Status</th>
+                <th class="px-3 py-2.5">Ringkasan / Konten</th>
+                <th class="px-3 py-2.5">Validasi</th>
+              </tr>
+            </thead>
+            <tbody>${preview.rows.map(materialCsvPreviewRowMarkup).join('')}</tbody>
+          </table>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function importMaterialSectionMarkup(data) {
+  return `
+    <div class="space-y-5">
+      <form id="admin-material-csv-form" class="space-y-3 rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+        <div>
+          <h2 class="font-display text-lg font-extrabold text-ink-900">Impor Materi Massal (CSV)</h2>
+          <p class="mt-0.5 text-xs text-slate-500">Semua baris divalidasi terlebih dahulu; jika ada satu baris yang salah, tidak ada materi yang disimpan.</p>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <label class="block flex-1 text-xs font-extrabold text-ink-900">File CSV
+            <input type="file" name="csv_file" accept=".csv,text/csv" required
+              class="mt-1 w-full rounded-2xl border border-brand-100 bg-white px-3 py-2 text-xs outline-none focus:border-brand-600">
+          </label>
+          <button type="submit" class="btn-primary btn-sm shrink-0">Impor CSV</button>
+          <button type="button" data-action="material-csv-template"
+            class="shrink-0 cursor-pointer rounded-2xl border border-brand-200 px-4 py-2.5 font-display text-xs font-extrabold text-brand-700 transition hover:bg-brand-50">
+            Unduh Template
+          </button>
+        </div>
+        <div class="rounded-2xl border border-brand-100 bg-brand-50/60 p-4 text-[11px] leading-relaxed text-slate-600">
+          <p class="font-extrabold text-ink-900">Tips impor</p>
+          <p class="mt-1">Kolom wajib: <span class="font-bold">title, jenjang, subject, content</span>. Kolom opsional: <span class="font-bold">kelas, topic, topic_code, status, summary</span>.</p>
+          <p class="mt-1">Nilai <span class="font-bold">status</span> yang diterima: <span class="font-mono">published</span>, <span class="font-mono">draft</span>, atau <span class="font-mono">archived</span> (default: <span class="font-mono">published</span>). Unduh template untuk melihat contoh format lengkap.</p>
+        </div>
+      </form>
+      <section id="admin-material-csv-preview" class="overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
+        ${materialCsvPreviewInnerMarkup(data)}
+      </section>
+    </div>
+  `;
+}
+
 function reportSectionMarkup(data) {
   return `
     <section class="overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-xs">
@@ -1188,6 +1339,8 @@ function sectionMarkup(data) {
       return questionSectionMarkup(data);
     case 'tinjauan':
       return reviewSectionMarkup(data);
+    case 'impor-materi':
+      return importMaterialSectionMarkup(data);
     case 'impor':
       return importSectionMarkup(data);
     case 'laporan':
@@ -1467,6 +1620,12 @@ export class AdminView {
   renderCsvPreview(data) {
     const box = this.root?.querySelector('#admin-csv-preview');
     if (box) box.innerHTML = csvPreviewInnerMarkup(data);
+  }
+
+  /** Perbarui pratinjau CSV materi tanpa mereset input file. */
+  renderMaterialCsvPreview(data) {
+    const box = this.root?.querySelector('#admin-material-csv-preview');
+    if (box) box.innerHTML = materialCsvPreviewInnerMarkup(data);
   }
 
   /** Perbarui opsi kelas & mapel pada form materi tanpa mereset isi form. */

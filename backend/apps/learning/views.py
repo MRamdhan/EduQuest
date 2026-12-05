@@ -3,6 +3,7 @@ from django.db.models import Count, Q
 from django.db.models.deletion import ProtectedError
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from django.utils.text import slugify
 from rest_framework import serializers, status
 from rest_framework.permissions import AllowAny, IsAdminUser
 from rest_framework.response import Response
@@ -37,6 +38,14 @@ from apps.learning.serializers import (
     SubjectSerializer,
 )
 from apps.learning.services import quiz_service
+from apps.learning.services.material_export import (
+    MATERIAL_CSV_COLUMNS,
+    export_materials_csv,
+)
+from apps.learning.services.material_import import (
+    import_materials_csv,
+    material_csv_template,
+)
 from apps.learning.services.question_import import (
     CSV_COLUMNS,
     csv_template,
@@ -488,6 +497,76 @@ class AdminMaterialDetailView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
         return Response({"deleted": True, "id": pk, "title": title})
+
+
+class AdminMaterialExportCsvView(APIView):
+    """Ekspor semua materi atau materi per mata pelajaran ke format CSV."""
+
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        materials = Material.objects.select_related("subject__level").order_by(
+            "subject__level__order",
+            "subject__name",
+            "kelas",
+            "order",
+            "title",
+        )
+        subject_param = request.query_params.get("subject")
+        filename = "materi-semua.csv"
+        if subject_param not in (None, ""):
+            if not str(subject_param).isdigit():
+                return Response(
+                    {"detail": "Mata pelajaran tidak valid."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            subject_obj = get_object_or_404(
+                Subject.objects.select_related("level"),
+                pk=int(subject_param),
+            )
+            materials = materials.filter(subject_id=subject_obj.pk)
+            subject_slug = slugify(f"{subject_obj.level.code}-{subject_obj.name}") or str(
+                subject_obj.pk
+            )
+            filename = f"materi-{subject_slug}.csv"
+
+        csv_text, count = export_materials_csv(materials)
+        return Response(
+            {
+                "csv": csv_text,
+                "columns": MATERIAL_CSV_COLUMNS,
+                "count": count,
+                "filename": filename,
+            }
+        )
+
+
+class AdminMaterialImportView(APIView):
+    """Template dan impor massal materi pembelajaran dari file CSV."""
+
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        return Response(
+            {
+                "csv": material_csv_template(),
+                "columns": MATERIAL_CSV_COLUMNS,
+            }
+        )
+
+    def post(self, request):
+        csv_text = request.data.get("csv") or ""
+        if not csv_text.strip():
+            return Response(
+                {"detail": "Isi CSV masih kosong."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        result = import_materials_csv(csv_text.encode("utf-8"))
+        return Response(
+            {"created": result.created, "errors": result.errors},
+            status=status.HTTP_201_CREATED if result.ok else status.HTTP_400_BAD_REQUEST,
+        )
 
 
 class AdminSubjectView(APIView):

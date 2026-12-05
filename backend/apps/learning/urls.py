@@ -2,6 +2,8 @@ from django.urls import path
 
 from apps.learning.views import (
     AdminMaterialDetailView,
+    AdminMaterialExportCsvView,
+    AdminMaterialImportView,
     AdminMaterialView,
     AdminDashboardView,
     AdminQuizHistoryView,
@@ -37,6 +39,16 @@ urlpatterns = [
     path("quizzes/<int:pk>/answer/", AnswerQuestionView.as_view(), name="quiz-answer"),
     path("questions/<int:pk>/report/", QuestionReportView.as_view(), name="question-report"),
     path("admin/materials/", AdminMaterialView.as_view(), name="admin-materials"),
+    path(
+        "admin/materials/export-csv/",
+        AdminMaterialExportCsvView.as_view(),
+        name="admin-material-export-csv",
+    ),
+    path(
+        "admin/materials/import/",
+        AdminMaterialImportView.as_view(),
+        name="admin-material-import",
+    ),
     path(
         "admin/materials/<int:pk>/",
         AdminMaterialDetailView.as_view(),

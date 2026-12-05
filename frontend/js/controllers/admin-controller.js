@@ -157,6 +157,108 @@ function buildCsvPreview(text, { fileName, fileSize, hasMaterial }) {
   };
 }
 
+const MATERIAL_STATUS_ALIASES = {
+  published: 'published',
+  terbit: 'published',
+  draft: 'draft',
+  draf: 'draft',
+  archived: 'archived',
+  arsip: 'archived',
+  diarsipkan: 'archived'
+};
+
+function buildMaterialCsvPreview(text, { fileName, fileSize }) {
+  const globalErrors = [];
+  if (!String(text || '').trim()) {
+    globalErrors.push('File CSV kosong.');
+    return { fileName, fileSize, globalErrors, rows: [], validCount: 0, errorCount: 0 };
+  }
+
+  const matrix = parseCsvMatrix(text);
+  if (!matrix.length) {
+    globalErrors.push('File tidak berisi materi.');
+    return { fileName, fileSize, globalErrors, rows: [], validCount: 0, errorCount: 0 };
+  }
+
+  const headers = matrix[0].map(h => h.trim());
+  const hasSubject = headers.includes('subject') || headers.includes('mapel');
+  const required = ['title', 'jenjang', 'content'];
+  const missing = required.filter(col => !headers.includes(col));
+  if (!hasSubject) missing.push('subject');
+  if (missing.length) {
+    globalErrors.push(`Kolom wajib tidak ada: ${missing.join(', ')}.`);
+    return { fileName, fileSize, globalErrors, rows: [], validCount: 0, errorCount: 0 };
+  }
+
+  const dataRows = matrix.slice(1);
+  if (!dataRows.length) {
+    globalErrors.push('File tidak berisi materi.');
+    return { fileName, fileSize, globalErrors, rows: [], validCount: 0, errorCount: 0 };
+  }
+  if (dataRows.length > CSV_MAX_ROWS) {
+    globalErrors.push(`Maksimal ${CSV_MAX_ROWS} materi per file (ditemukan ${dataRows.length} baris).`);
+  }
+
+  const rows = dataRows.slice(0, CSV_MAX_ROWS).map((cells, idx) => {
+    const record = {};
+    headers.forEach((h, colIdx) => {
+      record[h] = (cells[colIdx] ?? '').trim();
+    });
+
+    const errors = [];
+    const title = record.title || '';
+    const jenjang = record.jenjang || '';
+    const subject = record.subject || record.mapel || '';
+    const kelasRaw = record.kelas || '';
+    const topic = record.topic || '';
+    const topicCode = record.topic_code || '';
+    const statusRaw = (record.status || '').toLowerCase();
+    const summary = record.summary || '';
+    const content = record.content || '';
+
+    if (!title) errors.push('title tidak boleh kosong.');
+    else if (title.length > 200) errors.push('title maksimal 200 karakter.');
+    if (!jenjang) errors.push('jenjang tidak boleh kosong.');
+    if (!subject) errors.push('subject tidak boleh kosong.');
+    if (!content) errors.push('content tidak boleh kosong.');
+    if (kelasRaw && !/^-?\d+$/.test(kelasRaw)) {
+      errors.push(`kelas harus berupa angka (isi: '${kelasRaw}').`);
+    }
+
+    let status = 'published';
+    if (statusRaw) {
+      status = MATERIAL_STATUS_ALIASES[statusRaw] || '';
+      if (!status) {
+        errors.push(`status '${statusRaw}' tidak valid (published/draft/archived).`);
+      }
+    }
+
+    return {
+      lineNumber: idx + 2,
+      title,
+      jenjang,
+      subject,
+      kelas: kelasRaw,
+      topic,
+      topicCode,
+      status: status || statusRaw,
+      summary,
+      content,
+      errors
+    };
+  });
+
+  const errorCount = rows.filter(r => r.errors.length > 0).length;
+  return {
+    fileName,
+    fileSize,
+    globalErrors,
+    rows,
+    validCount: rows.length - errorCount,
+    errorCount
+  };
+}
+
 function errorText(error) {
   const data = error?.data;
   if (data && typeof data === 'object') {
@@ -214,6 +316,9 @@ export class AdminController extends BaseController {
     this.csvFileMeta = null;
     this.csvRawText = '';
     this.csvPreview = null;
+    this.materialCsvFileMeta = null;
+    this.materialCsvRawText = '';
+    this.materialCsvPreview = null;
     this.notice = query.imported ? `${Number(query.imported)} soal berhasil diimpor ke materi.` : null;
   }
 
@@ -233,6 +338,7 @@ export class AdminController extends BaseController {
     this.onSubmit('#admin-question-form', (event, form) => this.createQuestion(form));
     this.onSubmit('#admin-ai-form', (event, form) => this.generateQuestions(form));
     this.onSubmit('#admin-csv-form', (event, form) => this.importCsv(form));
+    this.onSubmit('#admin-material-csv-form', (event, form) => this.importMaterialCsv(form));
 
     this.bind('click', '[data-question-mode]', (event, button) => {
       this.questionMode = button.dataset.questionMode;
@@ -304,6 +410,13 @@ export class AdminController extends BaseController {
     });
 
     this.bind('click', '[data-action="csv-template"]', () => this.downloadTemplate());
+    this.bind('change', '#admin-material-csv-form input[name="csv_file"]', async (event, input) => {
+      await this.loadMaterialCsvPreview(input.files?.[0] || null);
+    });
+    this.bind('click', '[data-action="material-csv-template"]', () => this.downloadMaterialTemplate());
+    this.bind('click', '[data-action="download-materials-csv"]', (event, button) => {
+      this.downloadMaterialsCsv(button.dataset.subjectId || null, button.dataset.subjectName || '');
+    });
 
     // Modal dialog controls
     this.bind('click', '[data-action="close-modal"]', () => {
@@ -1061,6 +1174,31 @@ export class AdminController extends BaseController {
     }
   }
 
+  triggerCsvDownload(csvText, filename) {
+    const blob = new Blob(['\ufeff', csvText], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async downloadMaterialsCsv(subjectId = null, subjectName = '') {
+    try {
+      const data = await ApiClient.adminExportMaterialsCsv(subjectId);
+      const filename = data.filename || 'materi.csv';
+      this.triggerCsvDownload(data.csv || '', filename);
+      const label = subjectName ? `mata pelajaran ${subjectName}` : 'semua mata pelajaran';
+      const msg = data.count
+        ? `${data.count} materi (${label}) diunduh.`
+        : `Belum ada materi pada ${label}; template header CSV diunduh.`;
+      this.setFeedback(null, msg);
+    } catch (error) {
+      this.setFeedback(errorText(error), null);
+    }
+  }
+
   async downloadTemplate() {
     if (!this.materialId) {
       this.setFeedback('Pilih materi dulu.', null);
@@ -1069,16 +1207,99 @@ export class AdminController extends BaseController {
 
     try {
       const data = await ApiClient.adminQuestionTemplate(this.materialId);
-      const blob = new Blob([data.csv], { type: 'text/csv;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'template-soal.csv';
-      link.click();
-      URL.revokeObjectURL(url);
+      this.triggerCsvDownload(data.csv, 'template-soal.csv');
       this.setFeedback(null, 'Template CSV diunduh.');
     } catch (error) {
       this.setFeedback(errorText(error), null);
     }
+  }
+
+  async loadMaterialCsvPreview(file) {
+    if (!file) {
+      this.materialCsvFileMeta = null;
+      this.materialCsvRawText = '';
+      this.materialCsvPreview = null;
+      this.view.renderMaterialCsvPreview(this);
+      return;
+    }
+
+    this.materialCsvFileMeta = { name: file.name, size: file.size };
+    if (file.size > CSV_MAX_BYTES * 2) {
+      this.materialCsvRawText = '';
+      this.materialCsvPreview = {
+        fileName: file.name,
+        fileSize: file.size,
+        globalErrors: ['Ukuran file melebihi batas 2 MB.'],
+        rows: [],
+        validCount: 0,
+        errorCount: 0
+      };
+      this.view.renderMaterialCsvPreview(this);
+      return;
+    }
+
+    this.materialCsvRawText = await file.text();
+    this.materialCsvPreview = buildMaterialCsvPreview(this.materialCsvRawText, {
+      fileName: this.materialCsvFileMeta.name,
+      fileSize: this.materialCsvFileMeta.size
+    });
+    this.view.renderMaterialCsvPreview(this);
+  }
+
+  async downloadMaterialTemplate() {
+    try {
+      const data = await ApiClient.adminMaterialTemplate();
+      this.triggerCsvDownload(data.csv || '', 'template-materi.csv');
+      this.setFeedback(null, 'Template CSV materi diunduh.');
+    } catch (error) {
+      this.setFeedback(errorText(error), null);
+    }
+  }
+
+  async importMaterialCsv(form) {
+    const file = form.elements.csv_file.files?.[0];
+    if (!file) {
+      this.setFeedback('Pilih file CSV materi terlebih dahulu.', null);
+      return;
+    }
+
+    const csv = this.materialCsvRawText || await file.text();
+    if (!csv.trim()) {
+      this.setFeedback('File CSV kosong.', null);
+      return;
+    }
+
+    const preview = this.materialCsvPreview;
+    if (preview?.globalErrors?.length) {
+      this.setFeedback(preview.globalErrors[0], null);
+      return;
+    }
+    if (preview?.errorCount > 0) {
+      this.setFeedback(`Masih ada ${preview.errorCount} baris bermasalah. Perbaiki CSV terlebih dahulu.`, null);
+      return;
+    }
+
+    const rowCount = preview?.validCount || '';
+    const confirmed = await this.app.toast.confirm(
+      'Impor Materi CSV?',
+      `Anda akan mengimpor ${rowCount ? `${rowCount} materi ` : ''}dari file "${file.name}". Lanjutkan proses impor?`,
+      { confirmText: 'Ya, Impor Sekarang', cancelText: 'Batal' }
+    );
+    if (!confirmed) return;
+
+    try {
+      const result = await ApiClient.adminImportMaterials({ csv });
+      this.materialCsvFileMeta = null;
+      this.materialCsvRawText = '';
+      this.materialCsvPreview = null;
+      this.notice = `${result.created} materi berhasil diimpor dari CSV.`;
+      this.error = null;
+      this.app.toast.show('Impor Berhasil', this.notice, '✅');
+      await this.refreshData();
+    } catch (error) {
+      this.setFeedback(errorText(error), null);
+      return;
+    }
+    this.view.render(this);
   }
 }

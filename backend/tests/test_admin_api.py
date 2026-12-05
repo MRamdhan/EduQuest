@@ -598,3 +598,118 @@ def test_admin_questions_filter_by_level_kelas_and_status(api, staff):
     resp = api.get("/api/admin/questions/?level=SD&kelas=4&review_status=validated")
     assert resp.status_code == 200
     assert [q["id"] for q in resp.data] == [match.id]
+
+
+def test_admin_export_materials_csv_all_and_by_subject(api, staff, student, subject):
+    import csv
+    import io
+
+    other_subject = Subject.objects.create(
+        level=subject.level,
+        name="Bahasa Indonesia",
+        slug="smp-bindo",
+    )
+    Material.objects.create(
+        subject=subject,
+        title="Ekosistem Darat",
+        slug="smp-ipa-ekosistem",
+        kelas=7,
+        topic="Ekosistem",
+        topic_code="SMP-IPA-01",
+        summary="Ringkasan ekosistem",
+        content="# Ekosistem\n\nParagraf dengan, koma dan \"kutipan\".",
+        status=Material.Status.PUBLISHED,
+    )
+    Material.objects.create(
+        subject=other_subject,
+        title="Teks Deskripsi",
+        slug="smp-bindo-deskripsi",
+        kelas=8,
+        topic="Teks",
+        topic_code="",
+        summary="",
+        content="# Teks Deskripsi\n\nIsi materi.",
+        status=Material.Status.DRAFT,
+    )
+
+    # Non-staff ditolak
+    api.force_authenticate(student)
+    assert api.get("/api/admin/materials/export-csv/").status_code == 403
+
+    # Staff ekspor semua materi
+    api.force_authenticate(staff)
+    resp_all = api.get("/api/admin/materials/export-csv/")
+    assert resp_all.status_code == 200
+    assert resp_all.data["count"] == 2
+    assert resp_all.data["filename"] == "materi-semua.csv"
+
+    rows_all = list(csv.DictReader(io.StringIO(resp_all.data["csv"])))
+    assert len(rows_all) == 2
+    by_title = {row["title"]: row for row in rows_all}
+    assert by_title["Ekosistem Darat"]["jenjang"] == subject.level.code
+    assert by_title["Ekosistem Darat"]["subject"] == subject.name
+    assert by_title["Ekosistem Darat"]["kelas"] == "7"
+    assert by_title["Ekosistem Darat"]["topic"] == "Ekosistem"
+    assert by_title["Ekosistem Darat"]["topic_code"] == "SMP-IPA-01"
+    assert by_title["Ekosistem Darat"]["status"] == "published"
+    assert by_title["Ekosistem Darat"]["summary"] == "Ringkasan ekosistem"
+    assert "koma dan \"kutipan\"" in by_title["Ekosistem Darat"]["content"]
+    assert by_title["Teks Deskripsi"]["summary"] == ""
+    assert by_title["Teks Deskripsi"]["status"] == "draft"
+
+    # Staff ekspor per mata pelajaran
+    resp_subj = api.get(f"/api/admin/materials/export-csv/?subject={other_subject.id}")
+    assert resp_subj.status_code == 200
+    assert resp_subj.data["count"] == 1
+    assert resp_subj.data["filename"] == "materi-smp-bahasa-indonesia.csv"
+    rows_subj = list(csv.DictReader(io.StringIO(resp_subj.data["csv"])))
+    assert [r["title"] for r in rows_subj] == ["Teks Deskripsi"]
+
+    # Parameter subject tidak valid
+    assert api.get("/api/admin/materials/export-csv/?subject=abc").status_code == 400
+    assert api.get("/api/admin/materials/export-csv/?subject=999999").status_code == 404
+
+
+def test_admin_import_materials_csv_template_roundtrip_and_validation(api, staff, student, subject):
+    # Non-staff ditolak
+    api.force_authenticate(student)
+    assert api.get("/api/admin/materials/import/").status_code == 403
+    assert api.post("/api/admin/materials/import/", {"csv": "title\n"}, format="json").status_code == 403
+
+    # Template CSV
+    api.force_authenticate(staff)
+    tmpl_resp = api.get("/api/admin/materials/import/")
+    assert tmpl_resp.status_code == 200
+    assert "title,jenjang,subject,kelas,topic,topic_code,status,summary,content" in tmpl_resp.data["csv"]
+
+    # Round-trip: ekspor materi lalu impor ulang sebagai materi baru
+    Material.objects.create(
+        subject=subject,
+        title="Energi Terbarukan",
+        slug="smp-ipa-energi-terbarukan",
+        kelas=7,
+        topic="Energi",
+        topic_code="SMP-IPA-02",
+        summary="Ringkasan energi",
+        content="# Energi Terbarukan\n\nContoh isi materi.",
+        status=Material.Status.PUBLISHED,
+    )
+    exported = api.get("/api/admin/materials/export-csv/").data["csv"]
+
+    import_resp = api.post("/api/admin/materials/import/", {"csv": exported}, format="json")
+    assert import_resp.status_code == 201
+    assert import_resp.data["created"] == 1
+    assert import_resp.data["errors"] == []
+    assert Material.objects.filter(title="Energi Terbarukan").count() == 2
+
+    # Validasi all-or-nothing: jika ada baris invalid, tidak ada yang tersimpan
+    bad_csv = (
+        "title,jenjang,subject,kelas,topic,topic_code,status,summary,content\n"
+        f"Valid Satu,{subject.level.code},{subject.name},7,Topik,T-1,draft,,# Isi\n"
+        f"Invalid Kelas,{subject.level.code},{subject.name},99,Topik,T-2,published,,# Isi\n"
+    )
+    bad_resp = api.post("/api/admin/materials/import/", {"csv": bad_csv}, format="json")
+    assert bad_resp.status_code == 400
+    assert bad_resp.data["created"] == 0
+    assert len(bad_resp.data["errors"]) >= 1
+    assert not Material.objects.filter(title="Valid Satu").exists()
