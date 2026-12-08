@@ -61,11 +61,25 @@ def material_csv_template() -> str:
 @dataclass
 class MaterialImportResult:
     created: int = 0
+    updated: int = 0
+    subjects_created: int = 0
     errors: list[str] = field(default_factory=list)
 
     @property
     def ok(self) -> bool:
         return not self.errors
+
+
+MaterialKey = tuple[int, str, int | None]
+
+
+def _material_identity_key(
+    subject_id: int,
+    title: str,
+    kelas: int | None,
+) -> MaterialKey:
+    """Kunci identitas alami materi untuk proses merge/replace saat impor CSV."""
+    return (subject_id, title.strip().lower(), kelas)
 
 
 def _unique_material_slug(
@@ -85,13 +99,52 @@ def _unique_material_slug(
     return candidate
 
 
+def _unique_subject_slug(
+    level_id: int,
+    subject_name: str,
+    used_subject_slugs: set[tuple[int, str]],
+) -> str:
+    base = slugify(subject_name)[:90] or "mapel"
+    candidate = base
+    suffix = 2
+    while (level_id, candidate) in used_subject_slugs:
+        tail = f"-{suffix}"
+        candidate = f"{base[: 100 - len(tail)]}{tail}"
+        suffix += 1
+    used_subject_slugs.add((level_id, candidate))
+    return candidate
+
+
+def _get_or_create_subject(
+    level: EducationLevel,
+    subject_name: str,
+    subjects_by_key: dict[tuple[int, str], Subject],
+    used_subject_slugs: set[tuple[int, str]],
+) -> tuple[Subject, bool]:
+    key = (level.pk, subject_name.lower())
+    existing = subjects_by_key.get(key)
+    if existing is not None:
+        return existing, False
+
+    subject = Subject.objects.create(
+        level=level,
+        name=subject_name,
+        slug=_unique_subject_slug(level.pk, subject_name, used_subject_slugs),
+    )
+    subjects_by_key[key] = subject
+    return subject, True
+
+
 def _parse_material_row(
     row: dict[str, str],
     line_number: int,
     levels_by_code: dict[str, EducationLevel],
     subjects_by_key: dict[tuple[int, str], Subject],
+    used_subject_slugs: set[tuple[int, str]],
     used_slugs: set[str],
-) -> tuple[Material | None, list[str]]:
+    existing_by_key: dict[MaterialKey, Material],
+    pending_new_by_key: dict[MaterialKey, Material],
+) -> tuple[Material | None, bool, bool, MaterialKey | None, list[str]]:
     errors: list[str] = []
 
     title = (row.get("title") or "").strip()
@@ -119,14 +172,18 @@ def _parse_material_row(
         errors.append(f"Baris {line_number}: jenjang '{jenjang_raw}' tidak ditemukan.")
 
     subject = None
+    subject_created = False
     if not subject_raw:
         errors.append(f"Baris {line_number}: subject tidak boleh kosong.")
+    elif len(subject_raw) > 80:
+        errors.append(f"Baris {line_number}: subject maksimal 80 karakter.")
     elif level is not None:
-        subject = subjects_by_key.get((level.pk, subject_raw.lower()))
-        if subject is None:
-            errors.append(
-                f"Baris {line_number}: mata pelajaran '{subject_raw}' untuk jenjang '{level.code}' tidak ditemukan."
-            )
+        subject, subject_created = _get_or_create_subject(
+            level,
+            subject_raw,
+            subjects_by_key,
+            used_subject_slugs,
+        )
 
     kelas = None
     if kelas_raw:
@@ -153,32 +210,43 @@ def _parse_material_row(
         errors.append(f"Baris {line_number}: topic_code maksimal 40 karakter.")
 
     if errors or subject is None or level is None:
-        return None, errors
+        return None, False, subject_created, None, errors
 
-    material = Material(
-        subject=subject,
-        title=title,
-        slug=_unique_material_slug(level.code, subject.name, title, used_slugs),
-        kelas=kelas,
-        topic=topic,
-        topic_code=topic_code,
-        summary=summary,
-        content=content,
-        status=status_value,
-    )
+    key = _material_identity_key(subject.pk, title, kelas)
+    existing = existing_by_key.get(key)
+    is_update = existing is not None
+
+    if existing is not None:
+        material = existing
+    elif key in pending_new_by_key:
+        material = pending_new_by_key[key]
+    else:
+        material = Material(
+            subject=subject,
+            slug=_unique_material_slug(level.code, subject.name, title, used_slugs),
+        )
+
+    material.title = title
+    material.kelas = kelas
+    material.topic = topic
+    material.topic_code = topic_code
+    material.summary = summary
+    material.content = content
+    material.status = status_value
+
     try:
         material.full_clean()
     except ValidationError as exc:
         for field_errors in exc.message_dict.values():
             for message in field_errors:
                 errors.append(f"Baris {line_number}: {message}")
-        return None, errors
+        return None, is_update, subject_created, key, errors
 
-    return material, []
+    return material, is_update, subject_created, key, []
 
 
 def import_materials_csv(raw_bytes: bytes) -> MaterialImportResult:
-    """Validasi dan simpan seluruh materi dari payload byte CSV."""
+    """Validasi dan simpan seluruh materi dari payload byte CSV (merge/replace jika sama)."""
     if len(raw_bytes) > MAX_BYTES:
         return MaterialImportResult(
             errors=[f"Ukuran file melebihi batas {MAX_BYTES // 1_000_000} MB."]
@@ -218,32 +286,58 @@ def import_materials_csv(raw_bytes: bytes) -> MaterialImportResult:
         )
 
     levels_by_code = {lvl.code.lower(): lvl for lvl in EducationLevel.objects.all()}
+    all_subjects = list(Subject.objects.select_related("level").all())
     subjects_by_key = {
         (subj.level_id, subj.name.lower()): subj
-        for subj in Subject.objects.select_related("level").all()
+        for subj in all_subjects
     }
+    used_subject_slugs = {(subj.level_id, subj.slug) for subj in all_subjects}
     used_slugs = set(Material.objects.values_list("slug", flat=True))
+    existing_by_key: dict[MaterialKey, Material] = {}
+    for existing in Material.objects.order_by("id"):
+        key = _material_identity_key(existing.subject_id, existing.title, existing.kelas)
+        existing_by_key.setdefault(key, existing)
 
-    to_create: list[Material] = []
+    pending_new_by_key: dict[MaterialKey, Material] = {}
+    pending_update_by_key: dict[MaterialKey, Material] = {}
     errors: list[str] = []
-    for line_number, row in raw_rows:
-        material, row_errors = _parse_material_row(
-            row,
-            line_number,
-            levels_by_code,
-            subjects_by_key,
-            used_slugs,
-        )
-        if row_errors:
-            errors.extend(row_errors)
-        elif material is not None:
-            to_create.append(material)
-
-    if errors:
-        return MaterialImportResult(errors=errors)
+    subjects_created = 0
 
     with transaction.atomic():
+        for line_number, row in raw_rows:
+            material, is_update, subject_created, key, row_errors = _parse_material_row(
+                row,
+                line_number,
+                levels_by_code,
+                subjects_by_key,
+                used_subject_slugs,
+                used_slugs,
+                existing_by_key,
+                pending_new_by_key,
+            )
+            if subject_created:
+                subjects_created += 1
+            if row_errors:
+                errors.extend(row_errors)
+            elif material is not None and key is not None:
+                if is_update:
+                    pending_update_by_key[key] = material
+                else:
+                    pending_new_by_key[key] = material
+
+        if errors:
+            transaction.set_rollback(True)
+            return MaterialImportResult(errors=errors)
+
+        to_create = list(pending_new_by_key.values())
+        to_update = list(pending_update_by_key.values())
         for material in to_create:
             material.save()
+        for material in to_update:
+            material.save()
 
-    return MaterialImportResult(created=len(to_create))
+    return MaterialImportResult(
+        created=len(to_create),
+        updated=len(to_update),
+        subjects_created=subjects_created,
+    )

@@ -1292,7 +1292,16 @@ export class AdminController extends BaseController {
       this.materialCsvFileMeta = null;
       this.materialCsvRawText = '';
       this.materialCsvPreview = null;
-      this.notice = `${result.created} materi berhasil diimpor dari CSV.`;
+      const created = result.created || 0;
+      const updated = result.updated || 0;
+      const subjectsCreated = result.subjects_created || 0;
+      const parts = [];
+      if (created > 0) parts.push(`${created} materi baru ditambahkan`);
+      if (updated > 0) parts.push(`${updated} materi diperbarui`);
+      if (subjectsCreated > 0) parts.push(`${subjectsCreated} mata pelajaran baru dibuat otomatis`);
+      this.notice = parts.length
+        ? `${parts.join(', ')} dari CSV.`
+        : `${created} materi berhasil diimpor dari CSV.`;
       this.error = null;
       this.app.toast.show('Impor Berhasil', this.notice, '✅');
       await this.refreshData();

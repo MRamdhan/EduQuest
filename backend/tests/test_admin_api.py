@@ -682,8 +682,8 @@ def test_admin_import_materials_csv_template_roundtrip_and_validation(api, staff
     assert tmpl_resp.status_code == 200
     assert "title,jenjang,subject,kelas,topic,topic_code,status,summary,content" in tmpl_resp.data["csv"]
 
-    # Round-trip: ekspor materi lalu impor ulang sebagai materi baru
-    Material.objects.create(
+    # Round-trip: ekspor materi lalu impor ulang -> merge/replace, tidak jadi double
+    existing_material = Material.objects.create(
         subject=subject,
         title="Energi Terbarukan",
         slug="smp-ipa-energi-terbarukan",
@@ -698,18 +698,62 @@ def test_admin_import_materials_csv_template_roundtrip_and_validation(api, staff
 
     import_resp = api.post("/api/admin/materials/import/", {"csv": exported}, format="json")
     assert import_resp.status_code == 201
-    assert import_resp.data["created"] == 1
+    assert import_resp.data["created"] == 0
+    assert import_resp.data["updated"] == 1
     assert import_resp.data["errors"] == []
-    assert Material.objects.filter(title="Energi Terbarukan").count() == 2
+    assert Material.objects.filter(title="Energi Terbarukan").count() == 1
 
-    # Validasi all-or-nothing: jika ada baris invalid, tidak ada yang tersimpan
+    # Impor ulang dengan isi diperbarui + baris baru duplikat di dalam CSV yang sama
+    merge_csv = (
+        "title,jenjang,subject,kelas,topic,topic_code,status,summary,content\n"
+        f"Energi Terbarukan,{subject.level.code},{subject.name},7,Energi Baru,SMP-IPA-02,draft,Ringkasan baru,# Isi Baru\n"
+        f"Materi Baru,{subject.level.code},{subject.name},7,Topik A,T-A,published,Ringkasan 1,# Konten 1\n"
+        f"Materi Baru,{subject.level.code},{subject.name},7,Topik B,T-B,published,Ringkasan 2,# Konten 2\n"
+    )
+    merge_resp = api.post("/api/admin/materials/import/", {"csv": merge_csv}, format="json")
+    assert merge_resp.status_code == 201
+    assert merge_resp.data["created"] == 1
+    assert merge_resp.data["updated"] == 1
+    assert merge_resp.data["errors"] == []
+
+    existing_material.refresh_from_db()
+    assert existing_material.slug == "smp-ipa-energi-terbarukan"
+    assert existing_material.topic == "Energi Baru"
+    assert existing_material.summary == "Ringkasan baru"
+    assert existing_material.content == "# Isi Baru"
+    assert existing_material.status == Material.Status.DRAFT
+
+    assert Material.objects.filter(title="Materi Baru").count() == 1
+    merged_new = Material.objects.get(title="Materi Baru")
+    assert merged_new.topic == "Topik B"
+    assert merged_new.content == "# Konten 2"
+
+    # Validasi all-or-nothing: jika ada baris invalid, tidak ada yang tersimpan (termasuk mapel baru)
     bad_csv = (
         "title,jenjang,subject,kelas,topic,topic_code,status,summary,content\n"
-        f"Valid Satu,{subject.level.code},{subject.name},7,Topik,T-1,draft,,# Isi\n"
+        f"Valid Satu,{subject.level.code},Seni Budaya,7,Topik,T-1,draft,,# Isi\n"
         f"Invalid Kelas,{subject.level.code},{subject.name},99,Topik,T-2,published,,# Isi\n"
     )
     bad_resp = api.post("/api/admin/materials/import/", {"csv": bad_csv}, format="json")
     assert bad_resp.status_code == 400
     assert bad_resp.data["created"] == 0
+    assert bad_resp.data["updated"] == 0
+    assert bad_resp.data["subjects_created"] == 0
     assert len(bad_resp.data["errors"]) >= 1
     assert not Material.objects.filter(title="Valid Satu").exists()
+    assert not Subject.objects.filter(level=subject.level, name="Seni Budaya").exists()
+
+    # Auto-create mata pelajaran jika belum ada di jenjang tersebut
+    auto_subject_csv = (
+        "title,jenjang,subject,kelas,topic,topic_code,status,summary,content\n"
+        f"Senam Lantai,{subject.level.code},Penjas,7,Olahraga,PJ-01,published,Ringkasan,# Senam\n"
+        f"Atletik Dasar,{subject.level.code},penjas,8,Olahraga,PJ-02,published,Ringkasan,# Atletik\n"
+    )
+    auto_resp = api.post("/api/admin/materials/import/", {"csv": auto_subject_csv}, format="json")
+    assert auto_resp.status_code == 201
+    assert auto_resp.data["created"] == 2
+    assert auto_resp.data["updated"] == 0
+    assert auto_resp.data["subjects_created"] == 1
+    assert auto_resp.data["errors"] == []
+    assert Subject.objects.filter(level=subject.level, name__iexact="Penjas").count() == 1
+    assert Material.objects.filter(subject__level=subject.level, subject__name="Penjas").count() == 2

@@ -564,7 +564,12 @@ class AdminMaterialImportView(APIView):
 
         result = import_materials_csv(csv_text.encode("utf-8"))
         return Response(
-            {"created": result.created, "errors": result.errors},
+            {
+                "created": result.created,
+                "updated": result.updated,
+                "subjects_created": result.subjects_created,
+                "errors": result.errors,
+            },
             status=status.HTTP_201_CREATED if result.ok else status.HTTP_400_BAD_REQUEST,
         )
 
