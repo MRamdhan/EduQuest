@@ -24,12 +24,16 @@ class EducationLevelChoiceField(serializers.Field):
 
         level = None
         if isinstance(data, int):
+            if not 0 < data < 2**63:
+                self.fail("invalid")
             level = EducationLevel.objects.filter(pk=data).first()
         elif isinstance(data, str):
             value = data.strip()
             if not value:
                 self.fail("blank")
             if value.isdigit():
+                if not value.isascii() or len(value) > 19 or int(value) >= 2**63:
+                    self.fail("invalid")
                 level = EducationLevel.objects.filter(pk=int(value)).first()
             else:
                 level = (

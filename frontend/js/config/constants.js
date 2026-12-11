@@ -3,7 +3,17 @@
  * Berisi nilai yang dipakai lintas model, view, dan controller.
  */
 
-export const API_BASE_URL = window.EDUQUEST_API_URL || 'http://127.0.0.1:8000/api';
+export function resolveApiBase(location, override) {
+  if (override?.trim()) return override.trim().replace(/\/+$/, '');
+  // Local static servers run separately from Django. Keep the browser's
+  // hostname so a phone on the LAN reaches the same development machine.
+  if (location?.protocol === 'http:' && ['5173', '5500', '8080'].includes(location.port)) {
+    return `http://${location.hostname}:8000/api`;
+  }
+  return '/api';
+}
+
+export const API_BASE_URL = resolveApiBase(window.location, window.EDUQUEST_API_URL);
 
 export const TOKEN_TTL_MS = Number(window.EDUQUEST_TOKEN_TTL_MS) > 0
   ? Number(window.EDUQUEST_TOKEN_TTL_MS)

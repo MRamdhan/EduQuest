@@ -309,7 +309,9 @@ export class QuizController extends BaseController {
     if (response.correct) {
       this.app.toast.show(
         'Jawaban Benar!',
-        `Kamu mendapatkan +${Number(response.xp_gained || 0)} XP.`,
+        response.xp_gained
+          ? `Kamu mendapatkan +${Number(response.xp_gained)} XP.`
+          : 'Kamu sudah mendapatkan XP dari soal ini. Jawaban tetap dihitung dalam skor.',
         '🎉'
       );
       return;

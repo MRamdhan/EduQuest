@@ -7,6 +7,31 @@
 
 ---
 
+## Konfigurasi keamanan
+
+- Instal dependensi dari `backend/requirements.txt`, termasuk `nh3` untuk menyaring HTML materi. Gunakan `DJANGO_SECRET_KEY` acak tersendiri per lingkungan. Buat dengan `python -c "import secrets; print(secrets.token_urlsafe(64))"` dan simpan di pengelola rahasia atau `backend/.env` lokal yang diabaikan Git.
+- Untuk HTTP lokal, gunakan `DJANGO_DEBUG=true`. Di produksi tetapkan `DJANGO_DEBUG=false`, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS` dan `DJANGO_CSRF_TRUSTED_ORIGINS` secara eksplisit. Pisahkan daftar dengan koma. Origin memuat skema dan port. Jangan salin konfigurasi lokal ke produksi.
+- Saat debug mati, Django mengalihkan HTTP ke HTTPS, mewajibkan cookie Secure, dan mengirim HSTS satu jam. Pastikan Django mengenali HTTPS di balik proxy tepercaya sebelum deployment. Aktifkan `DJANGO_HSTS_INCLUDE_SUBDOMAINS` hanya setelah semua subdomain mendukung HTTPS. `DJANGO_HSTS_PRELOAD` memerlukan opsi tersebut dan menaikkan durasi menjadi satu tahun. Uji dengan `python manage.py check --deploy`.
+- `python manage.py seed_demo` hanya membuat data referensi. Untuk akun lokal, aktifkan debug dan tetapkan dua sandi berbeda melalui `EDUQUEST_DEMO_STUDENT_PASSWORD` dan `EDUQUEST_DEMO_ADMIN_PASSWORD`, lalu jalankan `python manage.py seed_demo --with-users`. Hapus variabel sandi setelah penggunaan. Akun lama tidak diubah. Jika pernah memakai kredensial demo bawaan, ganti sandinya dan cabut token lama.
+- API admin memerlukan staf aktif serta izin Django per model dan operasi. Berikan izin melalui grup. Daftar siswa memerlukan `accounts.view_studentprofile`. Dashboard membutuhkan izin lihat materi, soal, laporan soal, dan sesi kuis. Impor materi memerlukan izin tambah serta ubah materi dan tambah mapel. Impor atau pembuatan soal AI memerlukan izin tambah soal serta lihat materi.
+- Kunci pribadi dari formulir Google AI Studio hanya dikirim ke endpoint resmi Gemini. Untuk penyedia lain, gunakan konfigurasi server tanpa mengisi kunci di formulir.
+
+## Perubahan kontrak API dan migrasi
+
+- Jalankan `python manage.py migrate` dari folder backend pada salinan basis data yang sudah dicadangkan sebelum memakai versi ini. Migrasi `accounts.0003` menambahkan penghitung penggunaan. Migrasi `learning.0008` menambahkan batas unik dan menyimpan level awal serta akhir sesi. Jika sesi ganda ditemukan, sesi dengan jawaban benar terbanyak tetap aktif. Jika jumlahnya sama, sesi terbaru dipertahankan. Laporan terbuka ganda yang lebih lama ditandai ditinjau. Tidak ada baris sesi atau laporan yang dihapus.
+- Level sesi lama direkonstruksi dari transaksi XP bertanggal dan hadiah sesi sehingga bisa berupa perkiraan jika buku transaksi tidak lengkap. Saldo XP lama tidak diubah. XP soal hanya diberikan untuk jawaban benar pertama per siswa dan ID soal bank. Latihan berikutnya tetap memengaruhi skor. XP materi diberikan sekali per siswa dan materi.
+- Login API dan Django admin berbagi batas 10 percobaan per nama akun dan 30 per alamat koneksi dalam 15 menit, termasuk percobaan berhasil. Balasan 429 berarti batas tercapai. Header `X-Forwarded-For` diabaikan. Perhatikan bahwa jika semua pengguna berada di belakang satu reverse proxy, mereka dapat berbagi batas IP.
+- Chat dan rekomendasi berbagi kuota bawaan 30 permintaan per jam per akun (`API_TUTOR_RATE`). Panggilan model dari chat, rekomendasi, dan hint memiliki penghitung bersama di database dengan batas per akun dan global (`AI_GLOBAL_HOURLY_LIMIT`, bawaan 300 per jam). Batas menghitung permintaan logis, bukan token atau pengulangan HTTP internal. Rekomendasi disimpan di cache per akun dan topik selama 10 menit. Saat penyedia gagal atau kuota model habis, gunakan respons lokal. Permintaan API yang melewati throttle mendapat 429.
+- Chat baru tidak disimpan di tabel percakapan. Penyedia eksternal masih menerima pertanyaan dan konteks yang sudah disaring. Jangan masukkan data pribadi. Untuk riwayat sebelum perubahan, `python manage.py purge_tutor_history` hanya menghitung baris. Opsi `--confirm` menghapus semua percakapan lama secara permanen dan hanya digunakan setelah mendapat izin penghapusan.
+
+## Perlindungan tambahan
+
+- Detail materi hanya menyertakan prasyarat terbit. Relasi ke draf dan arsip tetap tersimpan untuk pengelolaan.
+- Django admin menolak unggahan soal CSV di atas 1.000.000 byte sebelum membaca isinya. Unggahan besar ditampung sementara di disk. Terapkan juga batas ukuran request pada reverse proxy.
+- Ekspor CSV materi menandai sel berawalan operator formula sebagai teks. Impor langsung mengenali dan melepas penanda ini. Aplikasi spreadsheet yang menyimpan ulang berkas bisa mengubah format CSV.
+- Login bertumpang tindih untuk akun yang sama memakai hasil rotasi token yang sama. Login baru setelah respons sebelumnya tetap mengganti token. Kegagalan rotasi membatalkan perubahan.
+- Frontend memakai aset lokal dan URL API yang mengikuti host halaman. Lihat [panduan frontend](../frontend/README.md) untuk konfigurasi LAN dan cara membangun ulang aset.
+
 ## 📑 Daftar Isi
 1. [Autentikasi & Akun](#1-autentikasi--profil-siswa)
 2. [Jenjang, Kelas, & Mata Pelajaran](#2-jenjang-kelas--mata-pelajaran)
@@ -231,11 +256,12 @@
 
 ### 🔹 Tandai Materi Selesai
 - **Endpoint:** `POST /api/materials/<id>/complete/`
+- Ambil `reading_token` dari `GET /api/materials/<id>/` lalu kirim JSON `{"reading_token":"<token>"}`. Bukti akses berlaku 24 jam untuk siswa dan versi materi yang sama. Jika tidak valid, buka kembali materi. Token ini menunjukkan akses ke detail, bukan tingkat pemahaman siswa.
 - **Header:** `Authorization: Token <token>`
 - **Response (200 OK):**
 ```json
 {
-  "completed": true,
+  "progress": {"xp": 15},
   "xp_gained": 15,
   "already_completed": false
 }
@@ -384,6 +410,7 @@
 
 ### 🔹 Laporkan Soal Bermasalah
 - **Endpoint:** `POST /api/questions/<question_id>/report/`
+- Siswa hanya dapat melaporkan soal yang pernah tersedia di sesi miliknya. Laporan baru mendapat 201, pengiriman ulang mendapat 200 dengan ID laporan terbuka yang sama. Batas 20 permintaan per jam per siswa.
 - **Header:** `Authorization: Token <token>`
 - **Request Body:**
 ```json
@@ -527,7 +554,7 @@ Frontend developer dapat menyalin file JavaScript bantuan ini untuk mempermudah 
 ```javascript
 // static/js/api.js
 
-const API_BASE = 'http://127.0.0.1:8000/api';
+import { API_BASE_URL as API_BASE } from './js/config/constants.js';
 
 class EduQuestAPI {
   static getToken() {
@@ -611,8 +638,11 @@ class EduQuestAPI {
     return this.request(`/materials/${id}/`);
   }
 
-  static completeMaterial(id) {
-    return this.request(`/materials/${id}/complete/`, { method: 'POST' });
+  static completeMaterial(id, readingToken) {
+    return this.request(`/materials/${id}/complete/`, {
+      method: 'POST',
+      body: JSON.stringify({ reading_token: readingToken })
+    });
   }
 
   // Quizzes

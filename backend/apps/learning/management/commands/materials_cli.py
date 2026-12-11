@@ -43,7 +43,6 @@ class Command(BaseCommand):
         materials = list(
             Material.objects.filter(status=Material.Status.PUBLISHED)
             .select_related("subject__level")
-            .prefetch_related("prerequisites__subject__level")
             .order_by("subject__level__order", "subject__name", "order")
         )
         if not materials:
@@ -59,7 +58,7 @@ class Command(BaseCommand):
         if not user:
             raise CommandError(
                 f"User '{options['username']}' tidak ditemukan. "
-                "Jalankan `python manage.py seed_demo` terlebih dahulu."
+                "Gunakan akun yang ada atau siapkan akun lokal dengan `python manage.py seed_demo --with-users`."
             )
 
         material = self._choose_material(materials, options.get("material"))
@@ -86,7 +85,7 @@ class Command(BaseCommand):
         if material.source:
             self.stdout.write(f"Sumber        : {material.source}")
 
-        prerequisites = list(material.prerequisites.all())
+        prerequisites = list(material.prerequisites.filter(status=Material.Status.PUBLISHED))
         if prerequisites:
             self.stdout.write("")
             self.stdout.write("Prasyarat:")

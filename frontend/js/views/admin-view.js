@@ -533,7 +533,7 @@ function sidebarMarkup(data) {
 function dashboardMarkup(data) {
   const dashboard = data.dashboard;
   if (!dashboard) {
-    return '<div class="rounded-3xl border border-brand-100 bg-white p-6 text-sm text-slate-500">Ringkasan admin belum dapat dimuat.</div>';
+    return '<div class="rounded-3xl border border-brand-100 bg-white p-6 text-sm text-slate-500">Ringkasan belum tersedia. Pilih menu yang sesuai dengan izin akunmu.</div>';
   }
 
   const stats = dashboard.stats || {};

@@ -608,8 +608,10 @@ def test_materials_can_be_filtered_by_kelas(api, student, material):
 @pytest.mark.django_db
 def test_material_completion_awards_xp_once(api, student, material):
     api.force_authenticate(student)
-    first = api.post(f"/api/materials/{material.pk}/complete/")
-    second = api.post(f"/api/materials/{material.pk}/complete/")
+    token = api.get(f"/api/materials/{material.pk}/").data["reading_token"]
+    data = {"reading_token": token}
+    first = api.post(f"/api/materials/{material.pk}/complete/", data, format="json")
+    second = api.post(f"/api/materials/{material.pk}/complete/", data, format="json")
 
     assert first.status_code == 200
     assert first.data["xp_gained"] == 15
@@ -661,7 +663,8 @@ def test_health_and_authentication_required(api):
 @pytest.mark.django_db
 def test_question_report_is_saved_for_admin(api, student, material, questions):
     api.force_authenticate(student)
-    question = questions[0]
+    started = start_quiz(api, material)
+    question = Question.objects.get(pk=started.data["attempt"]["questions"][0]["id"])
 
     response = api.post(
         f"/api/questions/{question.pk}/report/",
@@ -740,7 +743,8 @@ def test_material_explorer_unlocks_after_five_materials(api, student, material):
         )
 
     for item in materials:
-        response = api.post(f"/api/materials/{item.pk}/complete/")
+        token = api.get(f"/api/materials/{item.pk}/").data["reading_token"]
+        response = api.post(f"/api/materials/{item.pk}/complete/", {"reading_token": token}, format="json")
         assert response.status_code == 200
 
     # 5 materi x 15 XP + material-explorer 30 XP.

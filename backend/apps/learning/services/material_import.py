@@ -16,7 +16,7 @@ from django.utils.text import slugify
 
 from apps.learning.constants import is_valid_kelas
 from apps.learning.models import EducationLevel, Material, Subject
-from apps.learning.services.material_export import MATERIAL_CSV_COLUMNS
+from apps.learning.services.material_export import MATERIAL_CSV_COLUMNS, imported_text
 
 MAX_ROWS = 500
 MAX_BYTES = 2_000_000
@@ -187,7 +187,7 @@ def _parse_material_row(
 
     kelas = None
     if kelas_raw:
-        if not kelas_raw.lstrip("-").isdigit():
+        if not (kelas_raw.isascii() and kelas_raw.isdecimal() and len(kelas_raw) <= 2):
             errors.append(f"Baris {line_number}: kelas harus berupa angka (isi: '{kelas_raw}').")
         else:
             kelas = int(kelas_raw)
@@ -274,7 +274,7 @@ def import_materials_csv(raw_bytes: bytes) -> MaterialImportResult:
         )
 
     raw_rows = [
-        (idx, {k.strip(): (v or "") for k, v in row.items() if k is not None})
+        (idx, {k.strip(): imported_text(v or "") for k, v in row.items() if k is not None})
         for idx, row in enumerate(reader, start=2)
         if any((v or "").strip() for v in row.values())
     ]

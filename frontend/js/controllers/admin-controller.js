@@ -260,6 +260,7 @@ function buildMaterialCsvPreview(text, { fileName, fileSize }) {
 }
 
 function errorText(error) {
+  if (error?.status === 403) return 'Akun ini belum memiliki izin untuk tindakan tersebut.';
   const data = error?.data;
   if (data && typeof data === 'object') {
     const messages = Object.entries(data)
@@ -522,11 +523,20 @@ export class AdminController extends BaseController {
   }
 
   async fetchCore() {
+    // A denied sidebar resource must not block a different, authorized section.
+    const optional = async (request) => {
+      try {
+        return await request;
+      } catch (error) {
+        if (error?.status === 403) return null;
+        throw error;
+      }
+    };
     const [subjects, levels, materials, dashboard] = await Promise.all([
-      ApiClient.adminGetSubjects(),
+      optional(ApiClient.adminGetSubjects()),
       ApiClient.getLevels(),
-      ApiClient.adminGetMaterials(),
-      ApiClient.adminGetDashboard()
+      optional(ApiClient.adminGetMaterials()),
+      optional(ApiClient.adminGetDashboard())
     ]);
     this.subjects = subjects || [];
     this.levels = levels || [];

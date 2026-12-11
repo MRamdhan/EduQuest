@@ -196,7 +196,9 @@ class MaterialPrerequisiteSerializer(serializers.ModelSerializer):
 
 class MaterialDetailSerializer(MaterialListSerializer):
     content_html = serializers.CharField(read_only=True)
-    prerequisites = MaterialPrerequisiteSerializer(many=True, read_only=True)
+    prerequisites = MaterialPrerequisiteSerializer(
+        source="published_prerequisites", many=True, read_only=True, default=list
+    )
     status = serializers.CharField(read_only=True)
     source = serializers.CharField(read_only=True)
     updated_at = serializers.DateTimeField(read_only=True)

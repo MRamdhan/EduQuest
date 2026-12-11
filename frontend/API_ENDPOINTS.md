@@ -6,7 +6,7 @@ Dokumentasi ini dibuat khusus untuk mempermudah developer Frontend (**Raffa & Ra
 
 ## ⚙️ Base URL & Header
 
-- **Base URL API**: `http://127.0.0.1:8000/api`
+- **Base URL API** mengikuti origin halaman pada `/api` atau host server pengembangan pada port 8000. Lihat `README.md` untuk akses LAN dan override.
 - **Default Headers**:
   ```http
   Content-Type: application/json
@@ -187,6 +187,7 @@ Dokumentasi ini dibuat khusus untuk mempermudah developer Frontend (**Raffa & Ra
 
 ### E. Tandai Materi Selesai
 - **Endpoint**: `POST /api/materials/{id}/complete/`
+- Kirim `{"reading_token":"<token>"}` dari respons detail materi. Token terikat pada akun dan versi materi selama 24 jam.
 - **Auth**: Wajib
 - **Response `200 OK`**:
   ```json
@@ -418,7 +419,7 @@ Dokumentasi ini dibuat khusus untuk mempermudah developer Frontend (**Raffa & Ra
 
 ## 6. 🛠️ Admin Konten (`/admin/`)
 
-Semua endpoint di bagian ini memakai header `Authorization: Token <token>` dan hanya untuk akun dengan `is_staff = true` (cek lewat `GET /api/auth/me/` → `is_staff`). Akun siswa mendapat `403`.
+Semua endpoint di bagian ini memakai header `Authorization: Token <token>` dan memerlukan izin Django sesuai model dan operasi serta akun dengan `is_staff = true` (cek lewat `GET /api/auth/me/` → `is_staff`). Akun siswa mendapat `403`.
 
 ### Dashboard Admin
 - **Endpoint**: `GET /api/admin/dashboard/`

@@ -48,7 +48,7 @@ export class MaterialController extends BaseController {
     this.bind('click', '[data-action="finish-next"]', async (event, target) => {
       const currentId = Number(target.dataset.current || this.materialId);
       const nextId = Number(target.dataset.next || 0);
-      const result = await this.app.models.quest.markMaterialDone(currentId);
+      const result = await this.app.models.quest.markMaterialDone(currentId, this.detail?.reading_token);
 
       if (result.ok && !result.already) {
         this.app.toast.show('Materi Selesai!', 'Progres materi tersimpan di akunmu.', '🎉');
@@ -75,7 +75,7 @@ export class MaterialController extends BaseController {
 
     this.bind('click', '[data-action="finish-quiz"]', async (event, target) => {
       const materialId = Number(target.dataset.material || this.materialId);
-      const result = await this.app.models.quest.markMaterialDone(materialId);
+      const result = await this.app.models.quest.markMaterialDone(materialId, this.detail?.reading_token);
 
       if (result.ok && !result.already) {
         this.app.toast.show('Materi Selesai!', 'Siap mengerjakan kuis dari bank soal backend.', '🎉');

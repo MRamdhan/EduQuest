@@ -8,6 +8,7 @@ from pathlib import Path
 import os
 
 from dotenv import load_dotenv
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -22,13 +23,26 @@ def env_list(name: str, default: str = "") -> list[str]:
     return [item.strip() for item in os.getenv(name, default).split(",") if item.strip()]
 
 
-SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-only-insecure-secret-key-change-me")
-DEBUG = env_bool("DJANGO_DEBUG", True)
+DEBUG = env_bool("DJANGO_DEBUG")
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "").strip()
+if not SECRET_KEY or (not DEBUG and (
+    len(SECRET_KEY) < 50 or len(set(SECRET_KEY)) < 5 or SECRET_KEY.startswith("django-insecure-")
+)):
+    raise ImproperlyConfigured("Set DJANGO_SECRET_KEY ke kunci acak yang kuat.")
+
+SECURE_SSL_REDIRECT = not DEBUG
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+SECURE_HSTS_SECONDS = 0 if DEBUG else 3600
+SECURE_HSTS_INCLUDE_SUBDOMAINS = not DEBUG and env_bool("DJANGO_HSTS_INCLUDE_SUBDOMAINS")
+SECURE_HSTS_PRELOAD = SECURE_HSTS_INCLUDE_SUBDOMAINS and env_bool("DJANGO_HSTS_PRELOAD")
+if SECURE_HSTS_PRELOAD:
+    SECURE_HSTS_SECONDS = 31536000
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]")
 
 CSRF_TRUSTED_ORIGINS = env_list(
     "DJANGO_CSRF_TRUSTED_ORIGINS",
-    "http://localhost:5173,http://127.0.0.1:5173",
+    "http://localhost:5173,http://127.0.0.1:5173" if DEBUG else "",
 )
 
 INSTALLED_APPS = [
@@ -55,6 +69,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "apps.accounts.login_limits.LoginLimitMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -83,6 +98,8 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / "data" / "db.sqlite3",
+        # Acquire the SQLite write reservation before reading a balance/session.
+        "OPTIONS": {"transaction_mode": "IMMEDIATE", "timeout": 10},
     }
 }
 
@@ -100,6 +117,7 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+FILE_UPLOAD_MAX_MEMORY_SIZE = 500_000  # Spool larger multipart uploads to a temporary file.
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
@@ -107,6 +125,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # --- API, autentikasi, dan CORS -------------------------------------------
 REST_FRAMEWORK = {
+    "NUM_PROXIES": 0,  # Ignore client-controlled X-Forwarded-For.
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "apps.accounts.authentication.ExpiringTokenAuthentication",
         "rest_framework.authentication.SessionAuthentication",
@@ -122,6 +141,7 @@ REST_FRAMEWORK = {
         "user": os.getenv("API_USER_RATE", "600/hour"),
         "anon": os.getenv("API_ANON_RATE", "60/hour"),
         "tutor": os.getenv("API_TUTOR_RATE", "30/hour"),
+        "reports": "20/hour",
     },
     "DEFAULT_PAGINATION_CLASS": None,
     "EXCEPTION_HANDLER": "apps.core.exceptions.api_exception_handler",
@@ -131,9 +151,9 @@ CORS_ALLOWED_ORIGINS = env_list(
     "CORS_ALLOWED_ORIGINS",
     "http://localhost:5173,http://127.0.0.1:5173,"
     "http://localhost:5500,http://127.0.0.1:5500,"
-    "http://localhost:8080,http://127.0.0.1:8080",
+    "http://localhost:8080,http://127.0.0.1:8080" if DEBUG else "",
 )
-CORS_ALLOW_ALL_ORIGINS = DEBUG
+CORS_ALLOW_ALL_ORIGINS = False
 CORS_ALLOW_CREDENTIALS = False
 
 # --- AI provider (belum final) --------------------------------------------
@@ -145,6 +165,8 @@ AI_API_KEY = os.getenv("AI_API_KEY", "")
 # Isi keduanya hanya bila ingin menimpanya.
 AI_BASE_URL = os.getenv("AI_BASE_URL", "")
 AI_MODEL = os.getenv("AI_MODEL", "")
+AI_GLOBAL_HOURLY_LIMIT = int(os.getenv("AI_GLOBAL_HOURLY_LIMIT", "300"))
+AI_RECOMMENDATION_CACHE_SECONDS = 600
 AI_TIMEOUT_SECONDS = int(os.getenv("AI_TIMEOUT_SECONDS", "20"))
 AI_MAX_INPUT_CHARS = int(os.getenv("AI_MAX_INPUT_CHARS", "1000"))
 AI_MAX_CONTEXT_CHARS = int(os.getenv("AI_MAX_CONTEXT_CHARS", "4000"))

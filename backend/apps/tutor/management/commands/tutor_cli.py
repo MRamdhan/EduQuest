@@ -50,7 +50,7 @@ class Command(BaseCommand):
         if not user:
             raise CommandError(
                 f"User '{options['username']}' tidak ditemukan. "
-                "Jalankan `python manage.py seed_demo` terlebih dahulu."
+                "Gunakan akun yang ada atau siapkan akun lokal dengan `python manage.py seed_demo --with-users`."
             )
 
         material = self._choose_material(options.get("material"))

@@ -43,7 +43,7 @@ frontend/
 │   │   └── *-controller.js       # Controller per halaman + auth/navbar/feature modal
 │   ├── assets/
 │   │   └── mascot-assets.js      # Data URI maskot & emblem (export ASSETS)
-│   └── tailwind-config.js        # Konfigurasi tema Tailwind (classic script)
+│   └── tailwind-config.js        # Konfigurasi tema untuk build Tailwind lokal
 ├── css/
 │   └── style.css                 # CSS legacy, tidak dipakai halaman MVC
 ├── API_ENDPOINTS.md              # Dokumentasi endpoint backend
@@ -123,6 +123,18 @@ Pemisahan tanggung jawab:
 
 Frontend **wajib** dijalankan lewat HTTP karena memakai ES Modules dan `fetch()` untuk template.
 
+### Aset lokal
+
+Tailwind, SweetAlert2 dan KaTeX sudah tersedia di `vendor/`. Server statis dapat langsung menyajikan halaman tanpa menjalankan npm. Jika mengubah kelas Tailwind, komponen CSS, atau versi paket, jalankan dari folder `frontend` dengan Node.js 24:
+
+```bash
+npm ci --ignore-scripts
+npm run build
+npm test
+```
+
+Sertakan keluaran `vendor/` saat deployment. Hindari menyajikan folder `node_modules/` di produksi. Font antarmuka Baloo 2 dan Nunito tetap memakai Google Fonts dengan font sistem sebagai cadangan.
+
 ### Opsi 1 — Python
 
 ```bash
@@ -142,7 +154,7 @@ Buka `http://127.0.0.1:5500`.
 ```bash
 # terminal terpisah, dari root repository
 cd backend
-..\.venv\Scripts\python.exe manage.py runserver
+.\.venv\Scripts\python.exe manage.py runserver
 ```
 
 Backend berjalan di `http://127.0.0.1:8000`.
@@ -151,10 +163,11 @@ Backend berjalan di `http://127.0.0.1:8000`.
 
 ## ⚙️ Konfigurasi API & Sesi
 
-- Base URL default: `http://127.0.0.1:8000/api`
+- Frontend memakai `/api` pada origin yang sama. Jika frontend berjalan melalui HTTP di port 5173, 5500, atau 8080, browser menggunakan host halaman tersebut dan port Django 8000.
+- Untuk HP di jaringan pengembangan tepercaya, gunakan alamat LAN komputer. Contoh halaman `http://192.168.1.10:5500` akan mengakses `http://192.168.1.10:8000/api`. Django harus mendengarkan pada alamat LAN itu. Tambahkan IP komputer ke `DJANGO_ALLOWED_HOSTS` dan origin frontend lengkap ke `CORS_ALLOWED_ORIGINS`. Gunakan HTTPS untuk data nyata.
 - Override sebelum `js/main.js` dimuat (mis. untuk staging):
   ```html
-  <script>window.EDUQUEST_API_URL = 'http://127.0.0.1:8000/api';</script>
+  <script>window.EDUQUEST_API_URL = 'https://api.example.org/api';</script>
   ```
 - Token disimpan di `localStorage`:
   - `eduquest_token`

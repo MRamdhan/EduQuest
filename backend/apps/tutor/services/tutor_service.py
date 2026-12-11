@@ -6,7 +6,7 @@ import re
 from django.conf import settings
 
 from apps.core.errors import ProviderUnavailable
-from apps.tutor.models import TutorConversation
+from apps.tutor.services.safety import safe_data, student_completion
 from apps.tutor.services.provider import get_provider
 
 logger = logging.getLogger(__name__)
@@ -57,54 +57,22 @@ def ask_tutor(user, material, question: str) -> dict:
     question = question[: settings.AI_MAX_INPUT_CHARS]
     context = material.content[: settings.AI_MAX_CONTEXT_CHARS]
 
-    user_prompt = f"""Konteks pembelajaran aktif:
-Materi: {material.title} (Topik: {material.topic or "-"})
-Jenjang: {material.subject.level.name} - Mata Pelajaran: {material.subject.name}
-
-Isi materi terkait:
-{context}
-
-Pertanyaan siswa:
-{question}
-
-Tolong jawab pertanyaan siswa di atas dengan ramah, jelas, dan edukatif."""
-
-    conversation = TutorConversation(
-        user=user,
-        material=material,
-        question=question,
-        provider=settings.AI_PROVIDER,
-        model_name=settings.AI_MODEL,
-    )
-
     try:
+        user_prompt = safe_data(
+            user, materi=material.title, jenjang=material.subject.level.name,
+            mapel=material.subject.name, konteks=context, pertanyaan=question,
+        )
         provider = get_provider()
-        answer = provider.complete(
-            system_prompt=SYSTEM_PROMPT,
-            user_prompt=user_prompt,
+        answer = student_completion(
+            provider, user, system_prompt=SYSTEM_PROMPT, user_prompt=user_prompt,
         )
     except ProviderUnavailable as exc:
-        logger.info("Tutor fallback: %s", exc)
-        payload = _fallback_answer(material, str(exc))
-        conversation.answer = payload["answer"]
-        conversation.is_degraded = True
-        conversation.error_message = str(exc)[:1000]
-        conversation.save()
-        return payload
-    except Exception as exc:  # jangan pernah memutus alur belajar karena provider
-        logger.exception("Tutor provider gagal")
-        payload = _fallback_answer(
-            material,
-            "Terjadi gangguan pada layanan AI.",
-        )
-        conversation.answer = payload["answer"]
-        conversation.is_degraded = True
-        conversation.error_message = str(exc)[:1000]
-        conversation.save()
-        return payload
+        return _fallback_answer(material, str(exc))
+    except Exception:
+        logger.warning("AI Tutor gagal memproses permintaan.")
+        return _fallback_answer(material, "Terjadi gangguan pada layanan AI.")
 
-    conversation.answer = answer
-    conversation.save()
+    # Chat stays in the current browser session. Never persist student prompts or replies.
     return {
         "available": True,
         "degraded": False,

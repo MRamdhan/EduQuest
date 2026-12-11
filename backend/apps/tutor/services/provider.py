@@ -137,13 +137,14 @@ class OpenAICompatibleProvider(TutorProvider):
             f"{self.base_url}/chat/completions",
             data=body,
             headers={
-                "Authorization": f"Bearer {self.api_key}",
                 "Content-Type": "application/json",
                 "User-Agent": "EduQuest/1.0",
             },
             method="POST",
         )
 
+        # urllib must never copy a bearer credential onto a redirected request.
+        request.add_unredirected_header("Authorization", f"Bearer {self.api_key}")
         payload = self._send(request)
 
         try:
@@ -174,12 +175,7 @@ class OpenAICompatibleProvider(TutorProvider):
                 ) as response:
                     return json.loads(response.read().decode("utf-8"))
             except urllib.error.HTTPError as exc:
-                detail = ""
-                try:
-                    detail = exc.read().decode("utf-8", "replace")[:300]
-                except Exception:  # body error hanya untuk log, jangan gagalkan alur
-                    pass
-                logger.warning("Provider AI HTTP %s: %s", exc.code, detail)
+                logger.warning("Provider AI HTTP %s", exc.code)
 
                 if exc.code in (429, 500, 502, 503, 504) and attempt < attempts - 1:
                     delay = _retry_delay(exc, attempt)
@@ -218,13 +214,19 @@ class GeminiProvider(OpenAICompatibleProvider):
     default_base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
     default_model = "gemini-3.5-flash-lite"
 
+    def __init__(self, api_key: str | None = None):
+        super().__init__(api_key=api_key)
+        if api_key and api_key.strip():
+            # A key typed into the Google AI Studio form belongs only to Google.
+            self.base_url = self.default_base_url
+            if settings.AI_PROVIDER.strip().lower() not in {"gemini", "google", "google-ai", "google-ai-studio"}:
+                self.model = self.default_model
+
 
 def get_provider(api_key: str | None = None) -> TutorProvider:
     provider = settings.AI_PROVIDER.strip().lower()
-    # Admin boleh mengisi kunci sendiri tanpa mengubah .env; anggap Gemini
-    # karena itu penyedia yang paling mungkin dipakai untuk kunci pribadi.
-    if not provider and api_key:
-        provider = "gemini"
+    if api_key and api_key.strip():
+        return GeminiProvider(api_key=api_key)
     if provider in {"gemini", "google", "google-ai", "google-ai-studio"}:
         return GeminiProvider(api_key=api_key)
     if provider in {"openai-compatible", "openai", "compatible"}:

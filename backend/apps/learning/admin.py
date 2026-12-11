@@ -1,3 +1,4 @@
+import csv
 import uuid
 from pathlib import Path
 from urllib.parse import quote
@@ -34,6 +35,8 @@ from apps.learning.services.question_ai import (
 )
 from apps.learning.services.question_import import (
     CSV_COLUMNS,
+    ImportResult,
+    MAX_BYTES as MAX_QUESTION_CSV_BYTES,
     OPTION_KEYS,
     build_options,
     csv_template,
@@ -250,12 +253,12 @@ class MaterialAdmin(admin.ModelAdmin):
             extra_context["quiz_question_count"] = quiz_question_count(material)
         return super().change_view(request, object_id, form_url, extra_context)
 
-    @admin.action(description="Terbitkan materi terpilih")
+    @admin.action(permissions=["change"], description="Terbitkan materi terpilih")
     def publish_materials(self, request, queryset):
         count = queryset.update(status=Material.Status.PUBLISHED)
         self.message_user(request, f"{count} materi diterbitkan.", messages.SUCCESS)
 
-    @admin.action(description="Jadikan draf (sembunyikan dari siswa)")
+    @admin.action(permissions=["change"], description="Jadikan draf (sembunyikan dari siswa)")
     def draft_materials(self, request, queryset):
         count = queryset.update(status=Material.Status.DRAFT)
         self.message_user(request, f"{count} materi dijadikan draf.", messages.SUCCESS)
@@ -449,15 +452,15 @@ class QuestionAdmin(admin.ModelAdmin):
         count = queryset.update(review_status=status)
         self.message_user(request, f"{count} soal ditandai {label}.", messages.SUCCESS)
 
-    @admin.action(description="Tandai ditinjau (reviewed)")
+    @admin.action(permissions=["change"], description="Tandai ditinjau (reviewed)")
     def mark_reviewed(self, request, queryset):
         self._set_status(request, queryset, Question.ReviewStatus.REVIEWED, "ditinjau")
 
-    @admin.action(description="Tandai terbit (published)")
+    @admin.action(permissions=["change"], description="Tandai terbit (published)")
     def mark_published(self, request, queryset):
         self._set_status(request, queryset, Question.ReviewStatus.PUBLISHED, "terbit")
 
-    @admin.action(description="Tolak soal (tidak dipakai di kuis)")
+    @admin.action(permissions=["change"], description="Tolak soal (tidak dipakai di kuis)")
     def mark_rejected(self, request, queryset):
         self._set_status(request, queryset, Question.ReviewStatus.REJECTED, "ditolak")
 
@@ -478,7 +481,7 @@ class QuestionAdmin(admin.ModelAdmin):
 
     @method_decorator(sensitive_post_parameters("api_key"))
     def generate_ai_view(self, request):
-        if not self.has_add_permission(request):
+        if not self.has_add_permission(request) or not request.user.has_perm("learning.view_material"):
             raise PermissionDenied
 
         initial = {}
@@ -530,10 +533,15 @@ class QuestionAdmin(admin.ModelAdmin):
         )
 
     def import_csv_view(self, request):
-        if not self.has_add_permission(request):
+        if not self.has_add_permission(request) or not request.user.has_perm("learning.view_material"):
             raise PermissionDenied
 
         material_id = request.POST.get("material") or request.GET.get("material")
+        if material_id and not (
+            material_id.isascii() and material_id.isdecimal()
+            and len(material_id) <= 19 and 0 < int(material_id) < 2**63
+        ):
+            return HttpResponse("ID materi tidak valid.", status=400)
         material = (
             Material.objects.select_related("subject__level")
             .filter(pk=material_id)
@@ -567,12 +575,17 @@ class QuestionAdmin(admin.ModelAdmin):
                 status = Question.ReviewStatus.REVIEWED
             if upload is None:
                 messages.error(request, "Pilih file CSV terlebih dahulu.")
+            elif upload.size > MAX_QUESTION_CSV_BYTES:
+                messages.error(request, "File CSV terlalu besar (maksimal 1 MB).")
             else:
-                result = import_questions_csv(
-                    upload.read(),
-                    default_status=status,
-                    material=material,
-                )
+                try:
+                    result = import_questions_csv(
+                        upload.read(MAX_QUESTION_CSV_BYTES + 1),
+                        default_status=status,
+                        material=material,
+                    )
+                except csv.Error:
+                    result = ImportResult(errors=["CSV tidak valid atau kolom terlalu panjang."])
                 if result.ok:
                     self.message_user(
                         request,
@@ -613,12 +626,12 @@ class QuestionReportAdmin(admin.ModelAdmin):
     def status_badge(self, obj):
         return status_chip(obj.get_status_display(), obj.status)
 
-    @admin.action(description="Tandai laporan ditinjau")
+    @admin.action(permissions=["change"], description="Tandai laporan ditinjau")
     def mark_reviewed(self, request, queryset):
         count = queryset.update(status=QuestionReport.Status.REVIEWED)
         self.message_user(request, f"{count} laporan ditandai ditinjau.", messages.SUCCESS)
 
-    @admin.action(description="Tandai laporan selesai")
+    @admin.action(permissions=["change"], description="Tandai laporan selesai")
     def mark_resolved(self, request, queryset):
         count = queryset.update(status=QuestionReport.Status.RESOLVED)
         self.message_user(request, f"{count} laporan ditandai selesai.", messages.SUCCESS)

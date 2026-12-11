@@ -6,6 +6,7 @@ from django.db import models
 from django.utils.text import slugify
 
 import markdown
+import nh3
 
 from apps.learning.constants import is_valid_kelas
 from eduquest_logic.question_selector import ALLOWED_STATUS
@@ -124,10 +125,26 @@ class Material(models.Model):
 
     @property
     def content_html(self) -> str:
-        return markdown.markdown(
+        html = markdown.markdown(
             self.content,
             extensions=["tables", "fenced_code", "sane_lists"],
             output_format="html",
+        )
+        # Sanitize after conversion, including previously imported Markdown.
+        return nh3.clean(
+            html,
+            tags={
+                "p", "br", "hr", "blockquote", "pre", "code", "strong", "em",
+                "b", "i", "s", "del", "sub", "sup", "kbd", "mark", "a", "img",
+                "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "dl",
+                "dt", "dd", "table", "thead", "tbody", "tfoot", "tr", "th", "td",
+            },
+            attributes={
+                "a": {"href", "title"}, "img": {"src", "alt", "title"},
+                "ol": {"start"}, "td": {"colspan", "rowspan"},
+                "th": {"colspan", "rowspan", "scope"},
+            },
+            url_schemes={"https", "http", "mailto"},
         )
 
     def save(self, *args, **kwargs):
@@ -283,6 +300,12 @@ class QuestionReport(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "question"], condition=models.Q(status="open"),
+                name="one_open_question_report",
+            ),
+        ]
         verbose_name = "Laporan soal"
         verbose_name_plural = "Laporan soal"
 
@@ -323,6 +346,8 @@ class QuizAttempt(models.Model):
     wrong_count = models.PositiveSmallIntegerField(default=0)
     unanswered_count = models.PositiveSmallIntegerField(default=0)
     percent = models.FloatField(default=0)
+    level_before = models.PositiveIntegerField(null=True, blank=True)
+    level_after = models.PositiveIntegerField(null=True, blank=True)
     xp_gained = models.PositiveIntegerField(default=0)
     lives_lost = models.PositiveSmallIntegerField(default=0)
     ended_early = models.BooleanField(default=False)
@@ -332,6 +357,12 @@ class QuizAttempt(models.Model):
 
     class Meta:
         ordering = ["-started_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "material"], condition=models.Q(status="in_progress"),
+                name="one_active_material_quiz",
+            ),
+        ]
         indexes = [
             models.Index(fields=["user", "status"]),
             models.Index(fields=["user", "material"]),

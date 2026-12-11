@@ -1,8 +1,9 @@
 /**
  * EduQuest — Konfigurasi Tailwind
- * Dipakai oleh Tailwind Play CDN di index.html.
+ * Konfigurasi build lokal melalui npm run build.
  */
-tailwind.config = {
+export default {
+  content: ['./index.html', './templates/**/*.html', './js/**/*.js', '!./js/assets/**'],
   theme: {
     extend: {
       fontFamily: {

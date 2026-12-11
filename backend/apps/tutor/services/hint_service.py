@@ -17,6 +17,7 @@ from django.conf import settings
 
 from apps.core.errors import ProviderUnavailable
 from apps.tutor.services.provider import get_provider
+from apps.tutor.services.safety import safe_data, student_completion
 from eduquest_logic.relevance import STOPWORDS, keywords as _all_keywords
 
 logger = logging.getLogger(__name__)
@@ -159,32 +160,18 @@ def _looks_like_answer(hint: str, question) -> bool:
     return False
 
 
-def _ai_hint(question, material) -> str:
+def _ai_hint(user, question, material) -> str:
     context = (material.content or "")[: settings.AI_HINT_MAX_CONTEXT_CHARS]
-    headings = ", ".join(_headings(material.content)) or "-"
     options_text = "\n".join(
         f"{option.get('key')}. {option.get('text')}"
         for option in question.options or []
     )
-    user_prompt = f"""Konteks pembelajaran:
-Materi: {material.title} (Topik: {material.topic or "-"})
-Jenjang: {material.subject.level.name} - Mata Pelajaran: {material.subject.name}
-Isi materi terkait:
-{context}
-
-Soal yang dikerjakan siswa:
-{question.question_text}
-
-Pilihan Opsi:
-{options_text}
-
-Instruksi:
-Siswa baru saja salah menjawab soal di atas. Berikan SATU petunjuk berpikir spesifik berdasarkan petunjuk/ciri yang ada pada soal.
-Bimbing cara menganalisis ciri tersebut untuk memilih jawaban yang tepat.
-DILARANG memberikan arahan klise seperti "baca kembali materi" atau "perhatikan bagian materi". Langsung jelaskan cara menalar soalnya tanpa membocorkan kunci jawaban."""
-
-    provider = get_provider()
-    return provider.complete(
+    user_prompt = safe_data(
+        user, materi=material.title, konteks=context, soal=question.question_text,
+        opsi=options_text, jenjang=material.subject.level.name, mapel=material.subject.name,
+    )
+    return student_completion(
+        get_provider(), user,
         system_prompt=SYSTEM_PROMPT,
         user_prompt=user_prompt,
         max_tokens=settings.AI_HINT_MAX_OUTPUT_TOKENS,
@@ -199,7 +186,7 @@ def generate_hint(user, question, material) -> tuple[str, str]:
 
     if material is not None:
         try:
-            ai_hint = _ai_hint(question, material).strip()
+            ai_hint = _ai_hint(user, question, material).strip()
             if ai_hint and not _looks_like_answer(ai_hint, question):
                 return ai_hint, "ai"
             logger.info("Hint AI ditolak karena berpotensi membocorkan jawaban.")

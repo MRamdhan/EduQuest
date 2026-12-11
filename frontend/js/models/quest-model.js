@@ -306,13 +306,13 @@ export class QuestModel {
   }
 
   /** Tandai materi selesai di backend lalu sinkronkan state lokal. */
-  async markMaterialDone(materialId) {
+  async markMaterialDone(materialId, readingToken) {
     const id = asNumber(materialId);
     if (id === null) return { ok: false, error: new Error('ID materi tidak valid.') };
     if (this.isCompleted(id)) return { ok: true, already: true };
 
     try {
-      await this.progress.completeMaterial(id);
+      await this.progress.completeMaterial(id, readingToken);
     } catch (error) {
       return { ok: false, error };
     }

@@ -149,7 +149,7 @@ def complete_material(user, material):
     material_progress.save(update_fields=["status", "completed_at", "updated_at"])
 
     gained = DEFAULT.xp_material_complete
-    key = f"material:{material.pk}"
+    key = f"material:{user.pk}:{material.pk}"
     already_awarded = XPTransaction.objects.filter(idempotency_key=key).exists()
     if not already_awarded:
         progress.xp += gained
@@ -284,13 +284,21 @@ def calculate_learning_stats(user) -> dict:
         pass_rate = 0.0
 
     subject_stats = []
-    subjects = Subject.objects.filter(materials__quiz_attempts__user=user).distinct()
+    completed = UserMaterialProgress.objects.filter(
+        user=user, status=UserMaterialProgress.Status.COMPLETED,
+    )
+    subject_ids = user.quiz_attempts.order_by().values_list("material__subject_id", flat=True).union(
+        completed.order_by().values_list("material__subject_id", flat=True)
+    )
+    subjects = Subject.objects.filter(pk__in=subject_ids)
     for sub in subjects:
         sub_attempts = attempts.filter(material__subject=sub)
         sub_count = sub_attempts.count()
         sub_avg = round(sum(a.percent for a in sub_attempts) / sub_count, 1) if sub_count > 0 else 0.0
 
-        if sub_avg >= 80:
+        if not sub_count:
+            mastery = "Belum dinilai"
+        elif sub_avg >= 80:
             mastery = "Mahir"
         elif sub_avg >= 60:
             mastery = "Berkembang"

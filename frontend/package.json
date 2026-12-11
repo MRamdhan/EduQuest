@@ -1,0 +1,14 @@
+{
+  "name": "eduquest-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tailwindcss -c js/tailwind-config.js -i css/tailwind.css -o vendor/eduquest.min.css --minify && node build-vendor.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "katex": "0.19.1",
+    "sweetalert2": "11.26.26",
+    "tailwindcss": "3.4.19"
+  }
+}

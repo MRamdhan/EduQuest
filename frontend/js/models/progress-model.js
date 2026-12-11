@@ -84,8 +84,8 @@ export class ProgressModel {
     return progress;
   }
 
-  async completeMaterial(materialId) {
-    const result = await this.api.completeMaterial(materialId);
+  async completeMaterial(materialId, readingToken) {
+    const result = await this.api.completeMaterial(materialId, readingToken);
     if (result?.progress) this.apply(result.progress);
     await this.refresh().catch(() => {});
     return result;

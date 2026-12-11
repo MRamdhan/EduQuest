@@ -221,8 +221,10 @@ export class ApiClient {
     return this.request(`/materials/${id}/`);
   }
 
-  static completeMaterial(id) {
-    return this.request(`/materials/${id}/complete/`, { method: 'POST' });
+  static completeMaterial(id, readingToken) {
+    return this.request(`/materials/${id}/complete/`, {
+      method: 'POST', body: JSON.stringify({ reading_token: readingToken })
+    });
   }
 
   // ==========================================

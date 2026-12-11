@@ -68,3 +68,11 @@ class StudentProfile(models.Model):
                     )
                 }
             )
+
+
+class RequestBudget(models.Model):
+    """Shared fixed-window limits. Keys never contain plaintext login identifiers."""
+
+    key = models.CharField(primary_key=True, max_length=100)
+    used = models.PositiveIntegerField(default=0)
+    expires_at = models.DateTimeField(db_index=True)

@@ -13,6 +13,8 @@ from django.db.models.functions import TruncMonth
 from django.template.response import TemplateResponse
 from django.utils import timezone
 
+from apps.learning.permissions import DASHBOARD_PERMISSIONS
+
 from apps.learning.models import (
     Material,
     Question,
@@ -116,6 +118,9 @@ def _activity(months: int) -> dict:
 
 
 def dashboard_view(request):
+    if not request.user.has_perms(DASHBOARD_PERMISSIONS):
+        return admin.site.index(request)
+
     try:
         months = int(request.GET.get("months", 6))
     except (TypeError, ValueError):

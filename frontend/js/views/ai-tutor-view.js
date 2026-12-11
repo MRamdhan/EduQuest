@@ -231,7 +231,7 @@ export class AiTutorView {
                 <textarea id="ai-tutor-textarea" data-field="ai-draft" rows="2" placeholder="Tulis pertanyaan tentang materi ini..."
                   class="w-full resize-none text-xs text-ink-900 outline-none placeholder:text-slate-400 sm:text-sm">${escapeHtml(ai.draft)}</textarea>
                 <div class="mt-3 flex items-center justify-between gap-3 border-t border-brand-50 pt-2">
-                  <span class="text-[11px] text-slate-400">AI dapat keliru. Cocokkan dengan materi dan gurumu.</span>
+                  <span class="text-[11px] text-slate-400">Pertanyaan diteruskan ke penyedia AI. Hindari data pribadi dan periksa kembali jawaban.</span>
                   <button type="submit" id="ai-tutor-send-btn" ${ai.isLoading || !activeMaterial ? 'disabled' : ''}
                     class="inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 font-display text-xs font-extrabold transition ${hasDraft && !ai.isLoading ? 'bg-brand-700 text-white shadow-btn hover:bg-brand-600' : 'bg-slate-200 text-slate-600'}">
                     <span>${ai.isLoading ? 'Mengirim...' : 'Kirim'}</span>

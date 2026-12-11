@@ -1,5 +1,6 @@
 import pytest
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Permission
 from rest_framework.test import APIClient
 
 from apps.learning.models import (
@@ -24,9 +25,14 @@ def api():
 
 @pytest.fixture
 def staff(db):
-    return User.objects.create_user(
+    user = User.objects.create_user(
         username="admin-konten", password=PASSWORD, is_staff=True
     )
+    user.user_permissions.add(*Permission.objects.filter(content_type__app_label="learning"))
+    user.user_permissions.add(Permission.objects.get(
+        content_type__app_label="accounts", codename="view_studentprofile"
+    ))
+    return user
 
 
 @pytest.fixture

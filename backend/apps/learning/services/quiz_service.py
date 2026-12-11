@@ -11,7 +11,6 @@ import random
 from dataclasses import replace
 
 from django.conf import settings
-from django.db import transaction
 from django.utils import timezone
 
 from eduquest_logic.adaptive_engine import DEFAULT_CONFIG as ADAPTIVE_CONFIG
@@ -20,6 +19,7 @@ from eduquest_logic.gamification import DEFAULT as GAMIFICATION, level_from_xp
 from eduquest_logic.question_selector import ALLOWED_STATUS, public_view, select_questions
 from eduquest_logic.relevance import build_idf_from_terms, keywords, score_terms
 
+from apps.core.transactions import atomic_write
 from apps.core.errors import (
     InvalidAnswerPayload,
     LevelLocked,
@@ -181,7 +181,6 @@ def _context_payload(user, attempt: QuizAttempt, subject_progress, rank_info: di
     }
 
 
-@transaction.atomic
 def _question_document(question) -> str:
     options = " ".join(
         str(option.get("text", "")) for option in question.options or []
@@ -260,6 +259,10 @@ def _material_relevance(pool, material) -> dict[int, float]:
     return relevance
 
 
+_quiz_transaction = atomic_write(busy_code="quiz_busy", busy_status=409)
+
+
+@_quiz_transaction
 def start_quiz(user, material: Material, *, requested_difficulty: int | None = None) -> dict:
     """Membuat (atau melanjutkan) sesi kuis 5 soal untuk satu materi."""
     if material.status != Material.Status.PUBLISHED:
@@ -299,6 +302,11 @@ def start_quiz(user, material: Material, *, requested_difficulty: int | None = N
             "reused": True,
             **_context_payload(user, existing, subject_progress, rank_info),
         }
+
+    if existing:
+        # A legacy partial write may have left a session without questions.
+        existing.status = QuizAttempt.Status.EXPIRED
+        existing.save(update_fields=["status"])
 
     target = requested_difficulty or current_difficulty(user, material)
     target = max(ADAPTIVE_CONFIG.min_level, min(ADAPTIVE_CONFIG.max_level, int(target)))
@@ -370,6 +378,7 @@ def start_quiz(user, material: Material, *, requested_difficulty: int | None = N
         user=user,
         material=material,
         target_difficulty=target,
+        level_before=level_from_xp(get_or_create_progress(user).xp),
         total_questions=len(selection.questions),
         selection_fallback=selection.fallback,
         selection_notes=selection.notes,
@@ -421,6 +430,8 @@ def _next_question(attempt: QuizAttempt) -> QuizQuestion | None:
 
 def attempt_payload(user, attempt_id: int) -> dict:
     attempt = get_attempt(user, attempt_id)
+    if not attempt.material_id:
+        raise NotFoundError("Materi sesi ini tidak tersedia.", code="material_deleted")
     rank_info = rank_context(user)
     subject_progress = get_subject_progress(user, attempt.material.subject)
     payload = {
@@ -456,10 +467,9 @@ def _summary_payload(user, attempt: QuizAttempt) -> dict:
     unanswered = sum(1 for qq in quiz_questions if qq.attempts == 0)
     percent = round(correct / total * 100, 2) if total else 0.0
 
-    progress = get_or_create_progress(user)
     subject_progress = get_subject_progress(user, attempt.material.subject)
-    level_after = level_from_xp(progress.xp)
-    level_before = level_from_xp(max(0, progress.xp - attempt.xp_gained))
+    level_before = attempt.level_before
+    level_after = attempt.level_after
     adaptation = (
         attempt.adaptation_events.order_by("-created_at", "-id").first()
         if attempt.pk
@@ -480,7 +490,7 @@ def _summary_payload(user, attempt: QuizAttempt) -> dict:
             "lives_lost": attempt.lives_lost,
             "level_before": level_before,
             "level_after": level_after,
-            "leveled_up": level_after > level_before,
+            "leveled_up": level_before is not None and level_after is not None and level_after > level_before,
             "ended_early": attempt.ended_early,
         },
         "adaptation": (
@@ -587,11 +597,6 @@ def _finalize_attempt(user, attempt: QuizAttempt, *, ended_early: bool) -> dict:
         ]
     )
 
-    # Saat nyawa habis, tampilkan hint untuk semua soal yang pernah dijawab
-    # salah supaya siswa bisa belajar dari kesalahannya.
-    if ended_early:
-        _ensure_review_hints(user, attempt, quiz_questions)
-
     decision = _decide_adaptation(
         user=user,
         attempt=attempt,
@@ -606,9 +611,9 @@ def _finalize_attempt(user, attempt: QuizAttempt, *, ended_early: bool) -> dict:
     if total and correct == total:
         award_achievement(user, "perfect-score")
     bonus_xp = max(0, get_or_create_progress(user).xp - xp_before)
-    if bonus_xp:
-        attempt.xp_gained += bonus_xp
-        attempt.save(update_fields=["xp_gained"])
+    attempt.xp_gained += bonus_xp
+    attempt.level_after = level_from_xp(xp_before + bonus_xp)
+    attempt.save(update_fields=["xp_gained", "level_after"])
 
     return _summary_payload(user, attempt)
 
@@ -658,8 +663,26 @@ def _answer_context(
     return payload
 
 
-@transaction.atomic
 def answer_question(user, attempt_id: int, question_id: int, option: str) -> dict:
+    result = _save_answer(user, attempt_id, question_id, option)
+    summary = result.get("summary")
+    if summary and summary["reward"]["ended_early"]:
+        # The score and lives are committed before any provider or network call.
+        try:
+            attempt = get_attempt(user, attempt_id)
+            questions = list(attempt.quiz_questions.select_related("question"))
+            _ensure_review_hints(user, attempt, questions)
+            by_id = {q.question_id: q for q in questions}
+            for answer in summary["answers"]:
+                item = by_id[answer["question_id"]]
+                answer.update(hint=item.hint_text, hint_source=item.hint_source)
+        except Exception:
+            logger.exception("Hint tidak tersedia untuk sesi %s", attempt_id)
+    return result
+
+
+@_quiz_transaction
+def _save_answer(user, attempt_id: int, question_id: int, option: str) -> dict:
     """Memproses satu jawaban dan langsung memberi umpan balik."""
     try:
         attempt = (
@@ -752,7 +775,7 @@ def answer_question(user, attempt_id: int, question_id: int, option: str) -> dic
             GAMIFICATION.xp_per_correct,
             reason=XPTransaction.Reason.CORRECT_ANSWER,
             reference=f"quiz:{attempt.pk}:question:{quiz_question.pk}",
-            idempotency_key=f"quiz-question:{quiz_question.pk}",
+            idempotency_key=f"correct:{user.pk}:{quiz_question.question_id}",
         )
         attempt.xp_gained += xp_gained
         attempt.correct_count += 1

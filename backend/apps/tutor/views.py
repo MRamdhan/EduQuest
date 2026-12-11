@@ -36,6 +36,9 @@ class TutorAskView(APIView):
 class TutorRecommendationView(APIView):
     """Menyajikan rekomendasi materi belajar personal dari AI Tutor."""
 
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "tutor"
+
     def get(self, request):
         data = generate_learning_recommendation(request.user)
         return Response(data, status=status.HTTP_200_OK)

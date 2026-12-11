@@ -6,7 +6,13 @@ saran belajar yang memotivasi dari AI Tutor Gemini.
 
 from __future__ import annotations
 
+import hashlib
 import logging
+
+from django.conf import settings
+from django.core.cache import cache
+
+from apps.tutor.services.safety import safe_data, student_completion
 
 from apps.learning.models import Material
 from apps.progress.models import UserMaterialProgress
@@ -19,7 +25,6 @@ def generate_learning_recommendation(user) -> dict:
     """Menghasilkan rekomendasi materi belajar terpersonalisasi untuk siswa."""
     profile = getattr(user, "student_profile", None)
     nama = user.first_name or user.username
-    jenjang = profile.education_level.name if profile and profile.education_level else "Umum"
     kelas = profile.kelas if profile and profile.kelas else None
 
     # 1. Analisis topik lemah: kuis dengan skor < 70% atau gugur awal.
@@ -94,13 +99,7 @@ def generate_learning_recommendation(user) -> dict:
     ]
 
     # 3. Buat narasi personal menggunakan AI Tutor Gemini (dengan fallback)
-    personalized_message = _generate_ai_message(
-        nama=nama,
-        jenjang=jenjang,
-        kelas=kelas,
-        weak_topics=weak_topics,
-        next_topics=next_topics,
-    )
+    personalized_message = _generate_ai_message(user, nama, weak_topics, next_topics)
 
     return {
         "personalized_message": personalized_message,
@@ -109,54 +108,34 @@ def generate_learning_recommendation(user) -> dict:
     }
 
 
-def _generate_ai_message(
-    nama: str,
-    jenjang: str,
-    kelas: int | None,
-    weak_topics: list[dict],
-    next_topics: list[dict],
-) -> str:
-    """Memanggil provider AI untuk membuat saran belajar ramah dan ringkas."""
-    provider = get_provider()
-    if isinstance(provider, NullProvider):
-        return _fallback_message(nama, weak_topics, next_topics)
-
-    weak_str = (
-        ", ".join(f"{w['title']} ({w['subject']}, skor {w['last_score']}%)" for w in weak_topics)
-        if weak_topics
-        else "Tidak ada kuis bernilai rendah (performa bagus!)"
-    )
-    next_str = (
-        ", ".join(f"{n['title']} ({n['subject']})" for n in next_topics)
-        if next_topics
-        else "Semua materi pada jenjang ini sudah pernah dibaca"
-    )
-
-    system_prompt = (
-        "Kamu adalah AI Tutor EduQuest yang cerdas, ramah, dan memotivasi murid Indonesia. "
-        "Tugasmu adalah memberikan evaluasi belajar yang singkat (2-3 kalimat santun), "
-        "mengapresiasi usaha murid, dan memberi saran topik yang perlu diulang atau dipelajari berikutnya."
-    )
-
-    user_prompt = (
-        f"Nama murid: {nama}\n"
-        f"Jenjang: {jenjang}" + (f" Kelas {kelas}" if kelas else "") + "\n"
-        f"Topik yang butuh review: {weak_str}\n"
-        f"Topik baru berikutnya: {next_str}\n\n"
-        "Tuliskan pesan rekomendasi belajar yang personal, ramah, dan penuh semangat!"
-    )
-
+def _generate_ai_message(user, nama, weak_topics, next_topics):
+    # The name is added locally. Scores, identifiers and grade stay on the server.
     try:
-        reply = provider.complete(
-            system_prompt=system_prompt,
-            user_prompt=user_prompt,
-            max_tokens=300,
-        )
-        if reply and len(reply.strip()) > 10:
-            return reply.strip()
-    except Exception as exc:
-        logger.warning("Gagal memanggil AI Provider untuk rekomendasi: %s", exc)
-
+        provider = get_provider()
+        if not isinstance(provider, NullProvider):
+            prompt = safe_data(
+                user,
+                ulang=", ".join(w["title"] for w in weak_topics),
+                berikutnya=", ".join(n["title"] for n in next_topics),
+            )
+            digest = hashlib.sha256(prompt.encode()).hexdigest()
+            key = f"tutor-recommendation:{user.pk}:{digest}"
+            reply = cache.get(key)
+            if not reply:
+                reply = student_completion(
+                    provider, user,
+                    system_prompt=(
+                        "Berikan 2-3 kalimat ramah tentang topik yang perlu diulang dan "
+                        "materi berikutnya. Jangan menebak nama, kelas, atau nilai siswa."
+                    ),
+                    user_prompt=prompt, max_tokens=300,
+                ).strip()
+                if len(reply) > 10:
+                    cache.set(key, reply, settings.AI_RECOMMENDATION_CACHE_SECONDS)
+            if len(reply) > 10:
+                return f"Halo {nama}! {reply}"
+    except Exception:
+        logger.info("Rekomendasi menggunakan narasi lokal.")
     return _fallback_message(nama, weak_topics, next_topics)
 
 

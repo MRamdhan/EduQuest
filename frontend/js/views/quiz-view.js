@@ -1635,6 +1635,7 @@ export class QuizView {
                 ${quiz.reviewChatLoading ? '<p class="text-[11px] font-bold text-brand-700">AI Tutor sedang mengetik...</p>' : ''}
               </div>
 
+              <p class="mt-3 text-xs text-slate-500">Pesan dikirim ke penyedia AI. Jangan sertakan data pribadi.</p>
               <form data-review-chat-form class="mt-4 flex items-center gap-2">
                 <input type="text" data-review-chat-input placeholder="Tulis langkah yang kamu pahami..."
                   class="min-w-0 flex-1 rounded-2xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-ink-900 outline-none focus:border-brand-400"

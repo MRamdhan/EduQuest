@@ -1,16 +1,22 @@
+import csv
+import io
+
+from django.core import signing
 from django.core.paginator import Paginator
-from django.db.models import Count, Q
+from rest_framework.throttling import ScopedRateThrottle
+from django.db.models import Count, Prefetch, Q
 from django.db.models.deletion import ProtectedError
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.text import slugify
 from rest_framework import serializers, status
-from rest_framework.permissions import AllowAny, IsAdminUser
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.learning.admin_dashboard import REASON_LABELS, _activity, summary_counts
 from apps.learning.constants import is_valid_kelas
+from apps.learning.permissions import DASHBOARD_PERMISSIONS, StaffModelPermission
 from apps.learning.models import (
     EducationLevel,
     Material,
@@ -57,6 +63,33 @@ from apps.progress.models import Rank, UserMaterialProgress
 from apps.progress.serializers import UserProgressSerializer
 from apps.progress.services import complete_material, subject_lives_map
 from eduquest_logic.question_selector import ALLOWED_STATUS
+
+
+def _csv_payload(request):
+    data = request.data
+    text = data.get("csv") if hasattr(data, "get") else None
+    if not isinstance(text, str) or not text.strip():
+        raise serializers.ValidationError({"detail": "CSV wajib berupa teks yang tidak kosong."})
+    try:
+        raw = text.encode("utf-8")
+        if len(raw) > 2_000_000:
+            raise serializers.ValidationError({"detail": "CSV terlalu besar."})
+        reader = csv.reader(io.StringIO(text), strict=True)
+        header = next(reader, [])
+        if any(len(row) > len(header) for row in reader):
+            raise serializers.ValidationError({"detail": "Jumlah kolom melebihi header."})
+    except (csv.Error, UnicodeError) as exc:
+        raise serializers.ValidationError({"detail": "Format CSV tidak valid."}) from exc
+    return raw
+
+
+def _numeric(value):
+    text = str(value)
+    return text.isascii() and text.isdecimal() and len(text) <= 19 and int(text) < 2**63
+
+
+def _reading_receipt(user, material):
+    return [user.pk, material.pk, material.updated_at.isoformat()]
 
 
 def _page_params(request, *, default_size: int = 10, max_size: int = 100):
@@ -135,7 +168,7 @@ def _grouped_material_payload(request, materials) -> dict:
     subjects_qs = Subject.objects.select_related("level").order_by(
         "level__order", "name", "id"
     )
-    if subject_param and subject_param.isdigit():
+    if subject_param and _numeric(subject_param):
         subjects_qs = subjects_qs.filter(id=int(subject_param))
     if search_param:
         matching_subject_ids = materials.values_list("subject_id", flat=True).distinct()
@@ -231,7 +264,7 @@ class SubjectListView(APIView):
         kelas = request.query_params.get("kelas")
         kelas_value = None
         if kelas:
-            if not kelas.isdigit() or not 1 <= int(kelas) <= 12:
+            if not _numeric(kelas) or not 1 <= int(kelas) <= 12:
                 return Response(
                     {"detail": "Parameter kelas harus berupa angka 1-12."},
                     status=status.HTTP_400_BAD_REQUEST,
@@ -260,7 +293,7 @@ class SubjectListView(APIView):
         )
         if level:
             subjects = subjects.filter(
-                Q(level__code__iexact=level) | Q(level_id=level if level.isdigit() else None)
+                Q(level__code__iexact=level) | Q(level_id=level if _numeric(level) else None)
             )
         if kelas_value is not None:
             # Sembunyikan mapel yang tidak punya materi untuk kelas tersebut.
@@ -296,7 +329,7 @@ class MaterialListView(APIView):
 
         kelas = request.query_params.get("kelas")
         if kelas:
-            if not kelas.isdigit() or not 1 <= int(kelas) <= 12:
+            if not _numeric(kelas) or not 1 <= int(kelas) <= 12:
                 return Response(
                     {"detail": "Parameter kelas harus berupa angka 1-12."},
                     status=status.HTTP_400_BAD_REQUEST,
@@ -311,7 +344,7 @@ class MaterialListView(APIView):
 
         subject = request.query_params.get("subject")
         if subject:
-            if not subject.isdigit():
+            if not _numeric(subject):
                 return Response(
                     {"detail": "Parameter subject harus berupa ID."},
                     status=status.HTTP_400_BAD_REQUEST,
@@ -338,7 +371,12 @@ class MaterialDetailView(APIView):
     def get(self, request, pk: int):
         material = get_object_or_404(
             Material.objects.select_related("subject__level").prefetch_related(
-                "prerequisites__subject__level"
+                Prefetch(
+                    "prerequisites",
+                    queryset=Material.objects.filter(status=Material.Status.PUBLISHED)
+                    .select_related("subject__level"),
+                    to_attr="published_prerequisites",
+                )
             ),
             pk=pk,
             status=Material.Status.PUBLISHED,
@@ -353,7 +391,12 @@ class MaterialDetailView(APIView):
                 ).get(material.subject_id),
             },
         )
-        return Response(serializer.data)
+        return Response({
+            **serializer.data,
+            "reading_token": signing.dumps(
+                _reading_receipt(request.user, material), salt="material-reading"
+            ),
+        })
 
 
 class MaterialCompleteView(APIView):
@@ -363,6 +406,16 @@ class MaterialCompleteView(APIView):
             pk=pk,
             status=Material.Status.PUBLISHED,
         )
+        token = request.data.get("reading_token") if hasattr(request.data, "get") else None
+        try:
+            receipt = signing.loads(
+                token if isinstance(token, str) and len(token) <= 512 else "",
+                salt="material-reading", max_age=86400,
+            )
+        except (signing.BadSignature, UnicodeError):
+            receipt = None
+        if receipt != _reading_receipt(request.user, material):
+            raise serializers.ValidationError({"detail": "Buka kembali materi sebelum menyelesaikannya."})
         result = complete_material(request.user, material)
         return Response(
             {
@@ -421,7 +474,11 @@ class QuizHistoryView(APIView):
 class AdminMaterialView(APIView):
     """Daftar dan pembuatan materi untuk admin konten (staff)."""
 
-    permission_classes = [IsAdminUser]
+    permission_classes = [StaffModelPermission]
+    required_permissions = {
+        "GET": ("learning.view_material",),
+        "POST": ("learning.add_material",),
+    }
 
     def get(self, request):
         materials = _admin_material_queryset().order_by("-updated_at")
@@ -433,7 +490,7 @@ class AdminMaterialView(APIView):
                 | Q(topic_code__icontains=search)
             )
         subject = request.query_params.get("subject")
-        if subject and subject.isdigit():
+        if subject and _numeric(subject):
             materials = materials.filter(subject_id=int(subject))
 
         if request.query_params.get("grouped") in ("1", "true", "yes"):
@@ -461,7 +518,12 @@ class AdminMaterialView(APIView):
 class AdminMaterialDetailView(APIView):
     """Detail, edit, dan hapus materi dari panel admin."""
 
-    permission_classes = [IsAdminUser]
+    permission_classes = [StaffModelPermission]
+    required_permissions = {
+        "GET": ("learning.view_material",),
+        "PATCH": ("learning.change_material",),
+        "DELETE": ("learning.delete_material",),
+    }
 
     def get(self, request, pk: int):
         material = get_object_or_404(_admin_material_queryset(), pk=pk)
@@ -502,7 +564,10 @@ class AdminMaterialDetailView(APIView):
 class AdminMaterialExportCsvView(APIView):
     """Ekspor semua materi atau materi per mata pelajaran ke format CSV."""
 
-    permission_classes = [IsAdminUser]
+    permission_classes = [StaffModelPermission]
+    required_permissions = {
+        "GET": ("learning.view_material",),
+    }
 
     def get(self, request):
         materials = Material.objects.select_related("subject__level").order_by(
@@ -515,7 +580,7 @@ class AdminMaterialExportCsvView(APIView):
         subject_param = request.query_params.get("subject")
         filename = "materi-semua.csv"
         if subject_param not in (None, ""):
-            if not str(subject_param).isdigit():
+            if not _numeric(str(subject_param)):
                 return Response(
                     {"detail": "Mata pelajaran tidak valid."},
                     status=status.HTTP_400_BAD_REQUEST,
@@ -544,7 +609,11 @@ class AdminMaterialExportCsvView(APIView):
 class AdminMaterialImportView(APIView):
     """Template dan impor massal materi pembelajaran dari file CSV."""
 
-    permission_classes = [IsAdminUser]
+    permission_classes = [StaffModelPermission]
+    required_permissions = {
+        "GET": ("learning.add_material",),
+        "POST": ("learning.add_material", "learning.change_material", "learning.add_subject"),
+    }
 
     def get(self, request):
         return Response(
@@ -555,14 +624,9 @@ class AdminMaterialImportView(APIView):
         )
 
     def post(self, request):
-        csv_text = request.data.get("csv") or ""
-        if not csv_text.strip():
-            return Response(
-                {"detail": "Isi CSV masih kosong."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+        raw_csv = _csv_payload(request)
 
-        result = import_materials_csv(csv_text.encode("utf-8"))
+        result = import_materials_csv(raw_csv)
         return Response(
             {
                 "created": result.created,
@@ -577,7 +641,11 @@ class AdminMaterialImportView(APIView):
 class AdminSubjectView(APIView):
     """Daftar dan pembuatan mata pelajaran untuk admin konten (staff)."""
 
-    permission_classes = [IsAdminUser]
+    permission_classes = [StaffModelPermission]
+    required_permissions = {
+        "GET": ("learning.view_subject",),
+        "POST": ("learning.add_subject",),
+    }
 
     def get(self, request):
         subjects = Subject.objects.select_related("level").order_by(
@@ -587,7 +655,7 @@ class AdminSubjectView(APIView):
         if level:
             subjects = subjects.filter(
                 Q(level__code__iexact=level)
-                | Q(level_id=level if level.isdigit() else None)
+                | Q(level_id=level if _numeric(level) else None)
             )
         search = request.query_params.get("search")
         if search:
@@ -607,7 +675,11 @@ class AdminSubjectView(APIView):
 class AdminSubjectDetailView(APIView):
     """Edit dan hapus mata pelajaran dari panel admin."""
 
-    permission_classes = [IsAdminUser]
+    permission_classes = [StaffModelPermission]
+    required_permissions = {
+        "PATCH": ("learning.change_subject",),
+        "DELETE": ("learning.delete_subject",),
+    }
 
     def patch(self, request, pk: int):
         subject = get_object_or_404(
@@ -641,14 +713,19 @@ class AdminSubjectDetailView(APIView):
 class AdminQuestionView(APIView):
     """Daftar dan pembuatan soal untuk admin konten (staff)."""
 
-    permission_classes = [IsAdminUser]
+    permission_classes = [StaffModelPermission]
+    required_permissions = {
+        "GET": ("learning.view_question",),
+        "POST": ("learning.add_question",),
+        "PATCH": ("learning.change_question",),
+    }
 
     def get(self, request):
         questions = Question.objects.select_related(
             "subject__level", "material"
         ).order_by("-id")
         material_id = request.query_params.get("material")
-        if material_id and material_id.isdigit():
+        if material_id and _numeric(material_id):
             material = Material.objects.filter(pk=int(material_id)).first()
             if material is not None:
                 questions = _questions_for_material(questions, material)
@@ -658,7 +735,7 @@ class AdminQuestionView(APIView):
         if level:
             questions = questions.filter(subject__level__code__iexact=level)
         kelas = request.query_params.get("kelas")
-        if kelas and kelas.isdigit() and 1 <= int(kelas) <= 12:
+        if kelas and _numeric(kelas) and 1 <= int(kelas) <= 12:
             questions = questions.filter(kelas=int(kelas))
 
         # Filter berdasarkan status review.
@@ -703,7 +780,12 @@ class AdminQuestionView(APIView):
 class AdminQuestionDetailView(APIView):
     """Detail, edit, dan hapus satu soal dari panel admin."""
 
-    permission_classes = [IsAdminUser]
+    permission_classes = [StaffModelPermission]
+    required_permissions = {
+        "GET": ("learning.view_question",),
+        "PATCH": ("learning.change_question",),
+        "DELETE": ("learning.delete_question",),
+    }
 
     def get(self, request, pk: int):
         question = get_object_or_404(
@@ -759,7 +841,10 @@ class AdminQuestionBulkActionSerializer(serializers.Serializer):
 
 
 class AdminDashboardView(APIView):
-    permission_classes = [IsAdminUser]
+    permission_classes = [StaffModelPermission]
+    required_permissions = {
+        "GET": DASHBOARD_PERMISSIONS,
+    }
 
     def get(self, request):
         reports = QuestionReport.objects.select_related("question", "user")[:6]
@@ -800,7 +885,10 @@ class AdminQuestionGenerateSerializer(serializers.Serializer):
 
 
 class AdminQuestionGenerateView(APIView):
-    permission_classes = [IsAdminUser]
+    permission_classes = [StaffModelPermission]
+    required_permissions = {
+        "POST": ("learning.add_question", "learning.view_material"),
+    }
 
     def post(self, request):
         serializer = AdminQuestionGenerateSerializer(data=request.data)
@@ -812,7 +900,11 @@ class AdminQuestionGenerateView(APIView):
 
 
 class AdminQuestionReportView(APIView):
-    permission_classes = [IsAdminUser]
+    permission_classes = [StaffModelPermission]
+    required_permissions = {
+        "GET": ("learning.view_questionreport",),
+        "PATCH": ("learning.change_questionreport",),
+    }
     allowed_statuses = {
         QuestionReport.Status.REVIEWED,
         QuestionReport.Status.RESOLVED,
@@ -855,8 +947,8 @@ class AdminQuestionReportView(APIView):
 
     def patch(self, request, pk: int):
         report = get_object_or_404(QuestionReport, pk=pk)
-        next_status = request.data.get("status")
-        if next_status not in self.allowed_statuses:
+        next_status = request.data.get("status") if hasattr(request.data, "get") else None
+        if not isinstance(next_status, str) or next_status not in self.allowed_statuses:
             return Response(
                 {"status": "Pilih status ditinjau atau selesai."},
                 status=status.HTTP_400_BAD_REQUEST,
@@ -873,7 +965,10 @@ class AdminQuestionReportView(APIView):
 
 
 class AdminStudentListView(APIView):
-    permission_classes = [IsAdminUser]
+    permission_classes = [StaffModelPermission]
+    required_permissions = {
+        "GET": ("accounts.view_studentprofile",),
+    }
 
     def _serialize(self, profiles, ranks):
         students = []
@@ -922,7 +1017,10 @@ class AdminStudentListView(APIView):
 
 
 class AdminQuizHistoryView(APIView):
-    permission_classes = [IsAdminUser]
+    permission_classes = [StaffModelPermission]
+    required_permissions = {
+        "GET": ("learning.view_quizattempt",),
+    }
 
     def _serialize(self, attempts, now):
         return [
@@ -969,7 +1067,11 @@ class AdminQuizHistoryView(APIView):
 class AdminQuestionImportView(APIView):
     """Template dan impor CSV soal; bisa dikunci ke satu materi."""
 
-    permission_classes = [IsAdminUser]
+    permission_classes = [StaffModelPermission]
+    required_permissions = {
+        "GET": ("learning.add_question", "learning.view_material"),
+        "POST": ("learning.add_question", "learning.view_material"),
+    }
     import_statuses = {
         Question.ReviewStatus.REVIEWED,
         Question.ReviewStatus.VALIDATED,
@@ -978,7 +1080,7 @@ class AdminQuestionImportView(APIView):
 
     def _material(self, raw):
         if raw not in (None, ""):
-            if not str(raw).isdigit():
+            if not _numeric(str(raw)):
                 raise ValueError("Materi tidak valid.")
             return get_object_or_404(Material, pk=int(raw))
         return None
@@ -992,22 +1094,17 @@ class AdminQuestionImportView(APIView):
 
     def post(self, request):
         try:
-            material = self._material(request.data.get("material"))
+            material = self._material(request.data.get("material") if hasattr(request.data, "get") else None)
         except ValueError as exc:
             return Response({"detail": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
 
-        csv_text = request.data.get("csv") or ""
-        if not csv_text.strip():
-            return Response(
-                {"detail": "Isi CSV masih kosong."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+        raw_csv = _csv_payload(request)
         review_status = request.data.get("review_status")
-        if review_status not in self.import_statuses:
+        if not isinstance(review_status, str) or review_status not in self.import_statuses:
             review_status = Question.ReviewStatus.REVIEWED
 
         result = import_questions_csv(
-            csv_text.encode("utf-8"),
+            raw_csv,
             default_status=review_status,
             material=material,
         )
@@ -1018,17 +1115,23 @@ class AdminQuestionImportView(APIView):
 
 
 class QuestionReportView(APIView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "reports"
+
     def post(self, request, pk: int):
-        question = get_object_or_404(Question, pk=pk, is_active=True)
+        question = get_object_or_404(
+            Question.objects.filter(quiz_questions__attempt__user=request.user).distinct(),
+            pk=pk, is_active=True,
+        )
         serializer = QuestionReportSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        report = QuestionReport.objects.create(
+        report, created = QuestionReport.objects.get_or_create(
             question=question,
             user=request.user,
-            reason=serializer.validated_data["reason"],
-            note=serializer.validated_data.get("note", ""),
+            status=QuestionReport.Status.OPEN,
+            defaults=serializer.validated_data,
         )
         return Response(
             {"id": report.pk, "status": report.status, "question_id": question.pk},
-            status=status.HTTP_201_CREATED,
+            status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
         )
